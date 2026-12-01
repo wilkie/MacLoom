@@ -1,0 +1,26 @@
+{
+  "comment": "System software the oracle installs, pinned by URL and SHA-256 (oracle/README.md, stage 2). The MD5s are archive.org's and agree with those Gryphel publishes for Apple's own SSW_6.0.8-1.4MB disks, decoded.",
+  "systems": [
+    {
+      "version": "6.0.8",
+      "disks": [
+        {
+          "name": "System Startup",
+          "file": "MacOS_6.0.8_System_Startup.img",
+          "format": "dc42",
+          "url": "https://archive.org/download/mac_MacOS_6.0.8/MacOS_6.0.8_System_Startup.img",
+          "md5": "fe9edabb078a73b6d3f11c35425a7fc5",
+          "sha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54"
+        },
+        {
+          "name": "System Additions",
+          "file": "MacOS_6.0.8_System_Additions.img",
+          "format": "dc42",
+          "url": "https://archive.org/download/mac_MacOS_6.0.8/MacOS_6.0.8_System_Additions.img",
+          "md5": "fe5bd1240958b35c18bc02c8bed87c73",
+          "sha256": "02934a9dd3a7d455f472f7bc598c098125ee4aea72a365df454eae854213d68b"
+        }
+      ]
+    }
+  ]
+}

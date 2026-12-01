@@ -1,0 +1,20 @@
+# Rust build output
+/target/
+
+node_modules
+dist/
+
+# CPU conformance vectors (fetched) and generated reports
+test/conformance/vectors/
+test/conformance/report.md
+
+# The oracle's media, ROMs, toolchain and builds: never committed.
+oracle/.cache
+oracle/build
+oracle/roms
+
+# The corpus of Mac programs: fetched from where they are published, never
+# stored here. Only the manifest that says where each comes from is ours.
+corpus/*
+!corpus/manifest.json
+!corpus/README.md

@@ -1,0 +1,147 @@
+{
+  "probe": "rectops",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "89cdc82fe7ea76ccd12e16c394e781854bc25c796dfddcfc2af7b6ca43b0617e"
+  },
+  "records": [
+    {
+      "function": "sect",
+      "args": "overlap",
+      "result": "1,5:5:10:10"
+    },
+    {
+      "function": "sect",
+      "args": "touching",
+      "result": "0,0:0:0:0"
+    },
+    {
+      "function": "sect",
+      "args": "apart",
+      "result": "0,0:0:0:0"
+    },
+    {
+      "function": "sect",
+      "args": "empty",
+      "result": "0,0:0:0:0"
+    },
+    {
+      "function": "sect",
+      "args": "same",
+      "result": "1,0:0:10:10"
+    },
+    {
+      "function": "union",
+      "args": "apart",
+      "result": "0,0:0:30:30"
+    },
+    {
+      "function": "union",
+      "args": "empty",
+      "result": "0,0:0:50:30"
+    },
+    {
+      "function": "union",
+      "args": "both-empty",
+      "result": "0,5:5:50:30"
+    },
+    {
+      "function": "empty",
+      "args": "ordinary",
+      "result": "0,0:0:10:10"
+    },
+    {
+      "function": "empty",
+      "args": "flat",
+      "result": "1,0:0:0:10"
+    },
+    {
+      "function": "empty",
+      "args": "inverted",
+      "result": "1,10:10:0:0"
+    },
+    {
+      "function": "inset",
+      "args": "shrunk",
+      "result": "0,3:2:7:8"
+    },
+    {
+      "function": "inset",
+      "args": "grown",
+      "result": "0,-3:-2:13:12"
+    },
+    {
+      "function": "inset",
+      "args": "to-nothing",
+      "result": "0,0:5:10:5"
+    },
+    {
+      "function": "inset",
+      "args": "past-nothing",
+      "result": "0,0:6:10:4"
+    },
+    {
+      "function": "inset",
+      "args": "one-left",
+      "result": "0,0:5:10:6"
+    },
+    {
+      "function": "offset",
+      "args": "moved",
+      "result": "0,-4:3:6:13"
+    },
+    {
+      "function": "offset",
+      "args": "wrapped",
+      "result": "0,-32766:-32766:-32760:-32760"
+    },
+    {
+      "function": "equal",
+      "args": "same",
+      "result": "1,0:0:10:10"
+    },
+    {
+      "function": "equal",
+      "args": "empties",
+      "result": "0,5:5:5:5"
+    },
+    {
+      "function": "ptin",
+      "args": "top-left",
+      "result": "1,0:0:10:10"
+    },
+    {
+      "function": "ptin",
+      "args": "bottom-right",
+      "result": "1,0:0:10:10"
+    },
+    {
+      "function": "ptin",
+      "args": "bottom-edge",
+      "result": "0,0:0:10:10"
+    },
+    {
+      "function": "ptin",
+      "args": "right-edge",
+      "result": "0,0:0:10:10"
+    },
+    {
+      "function": "ptin",
+      "args": "above",
+      "result": "0,0:0:10:10"
+    },
+    {
+      "function": "ptin",
+      "args": "left-of",
+      "result": "0,0:0:10:10"
+    }
+  ]
+}

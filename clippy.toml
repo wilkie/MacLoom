@@ -1,0 +1,2 @@
+# Names the documentation uses as words, not code.
+doc-valid-idents = ["MacLoom", "CodeWarrior", "WinLoom", "QuickDraw", "TextEdit", "MacBinary", "BinHex", "StuffIt", "HyperCard", "MacPaint", "MultiFinder", ".."]

@@ -1,0 +1,17 @@
+[package]
+name = "macloom-toolbox"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+macloom-m68k.workspace = true
+macloom-machine.workspace = true
+macloom-rsrc.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+serde_json = "1"

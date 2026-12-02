@@ -727,6 +727,21 @@
     "probe": "shapes",
     "system": "System 6.0.8"
   },
+  "snddispatch": {
+    "functions": {
+      "spbgetindexeddevice": {
+        "agree": 2,
+        "records": 2
+      },
+      "version": {
+        "agree": 3,
+        "records": 3
+      }
+    },
+    "machine": "plus",
+    "probe": "snddispatch",
+    "system": "System 6.0.8"
+  },
   "stretch": {
     "functions": {
       "cols": {

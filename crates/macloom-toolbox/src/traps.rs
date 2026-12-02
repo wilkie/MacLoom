@@ -141,6 +141,15 @@ const fn os(word: u16, name: &'static str) -> Kept {
     }
 }
 
+const fn sel(word: u16, name: &'static str) -> Kept {
+    Kept {
+        word,
+        name,
+        convention: Convention::Selector,
+        stub: true,
+    }
+}
+
 /// A kept trap a function answers (`dispatch`), not a stub.
 const fn y(kept: Kept) -> Kept {
     Kept {
@@ -187,6 +196,7 @@ pub static KEPT: &[Kept] = &[
     y(os(0xA00D, "_SetFileInfo")),
     y(os(0xA045, "_FlushFile")),
     y(os(0xA012, "_SetEOF")),
+    y(os(0xA00F, "_MountVol")),
     y(os(0xA013, "_FlushVol")),
     // The Memory Manager.
     y(os(0xA11E, "_NewPtr")),
@@ -197,6 +207,7 @@ pub static KEPT: &[Kept] = &[
     y(os(0xA01B, "_SetZone")),
     y(os(0xA04C, "_CompactMem")),
     y(os(0xA04D, "_PurgeMem")),
+    y(os(0xA062, "_PurgeSpace")),
     y(os(0xA065, "_StackSpace")),
     y(os(0xA006, "_KillIO")),
     y(os(0xA033, "_VInstall")),
@@ -530,6 +541,7 @@ pub static KEPT: &[Kept] = &[
     y(tb(0xA804, "_SndDoImmediate", 8, 2)),
     y(tb(0xA805, "_SndPlay", 10, 2)),
     y(tb(0xA806, "_SndControl", 6, 2)),
+    y(sel(0xA800, "_SoundDispatch")),
     y(tb(0xA807, "_SndNewChannel", 14, 2)),
     y(tb(0xA84E, "_GetItemCmd", 10, 0)),
     y(tb(0xA84F, "_SetItemCmd", 8, 0)),

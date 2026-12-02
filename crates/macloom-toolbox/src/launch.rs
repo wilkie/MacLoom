@@ -31,6 +31,12 @@ pub const RAM: usize = 4 << 20;
 const BUF_PTR: u32 = 0x003F_A700;
 /// Where the application heap begins (`ApplZone`, measured).
 const APPL_ZONE: u32 = 0x0002_3A4C;
+/// The zone's header, before its first block: `bkLim` to `allocPtr`
+/// [documented: Inside Macintosh II-22].
+pub(crate) const ZONE_HEADER: u32 = 52;
+/// The zone's end (`HeapEnd`, its `bkLim`) as a program begins, before
+/// `MaxApplZone` [measured: the `lowmem` probe, $28640].
+pub(crate) const FIRST_HEAP_END: u32 = 0x0002_8640;
 /// `AppParmHandle`: the files the application was opened with.
 pub(crate) const APP_PARM_HANDLE: u32 = 0xAEC;
 /// The application's stack: 8 KiB below its globals, as `ApplLimit` is
@@ -130,7 +136,7 @@ pub fn launch_with(app: Fork, name: &str, system: Option<Fork>) -> Result<Mac, L
         fonts: BTreeMap::new(),
         app_name: name.to_string(),
         volume: Volume::default(),
-        heap: Heap::new(APPL_ZONE, stack_base - STACK),
+        heap: Heap::new(APPL_ZONE + ZONE_HEADER, stack_base - STACK),
         resources: BTreeMap::new(),
         calls: Vec::new(),
         stubbed: BTreeMap::new(),
@@ -191,6 +197,7 @@ pub fn launch_with(app: Fork, name: &str, system: Option<Fork>) -> Result<Mac, L
     mac.set_long(lowmem::APPL_ZONE, APPL_ZONE);
     mac.set_long(lowmem::THE_ZONE, APPL_ZONE);
     mac.set_long(lowmem::APPL_LIMIT, stack_base - STACK);
+    mac.set_zone_end(FIRST_HEAP_END);
     mac.set_long(lowmem::CURRENT_A5, a5);
     mac.set_long(lowmem::CUR_STACK_BASE, stack_base);
     mac.set_long(lowmem::WINDOW_LIST, 0xFFFF_FFFF);

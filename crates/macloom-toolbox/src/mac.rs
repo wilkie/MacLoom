@@ -186,7 +186,9 @@ impl Mac {
             // the part's exception would -- not yet what the ROM's routine
             // would.
             let limit = self.input.next_tick.min(end);
-            let exit = self.cpu.run_to(&mut self.bus, limit.max(self.cpu.cycles + 1));
+            let exit = self
+                .cpu
+                .run_to(&mut self.bus, limit.max(self.cpu.cycles + 1));
             if !matches!(exit, Exit::Budget) {
                 self.cpu.instructions += 1;
                 self.cpu.cycles += u64::from(Cpu::EXCEPTION_CYCLES);

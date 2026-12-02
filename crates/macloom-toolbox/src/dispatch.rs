@@ -450,12 +450,14 @@ fn os(number: u8) -> Option<Os> {
         0x0D => file::set_file_info,
         0x45 => file::flush_file,
         0x12 => file::set_eof,
+        0x0F => file::mount_vol,
         0x13 => file::flush_vol,
         0x66 => memory::new_empty_handle,
         0xFC => crate::managers::resmap::check_load,
         0x1B => memory::set_zone,
         0x4C => memory::compact_mem,
         0x4D => memory::purge_mem,
+        0x62 => memory::purge_space,
         0x65 => memory::stack_space,
         0x06 => crate::managers::device::kill_io,
         0x33 => crate::managers::vbl::v_install,
@@ -509,9 +511,23 @@ fn os(number: u8) -> Option<Os> {
 pub fn answers(word: u16) -> bool {
     match Trap::decode(word) {
         Some(Trap::Os { number, .. }) => os(number).is_some(),
-        Some(Trap::Toolbox { number, .. }) => toolbox(number % TOOLBOX_ENTRIES).is_some(),
+        Some(Trap::Toolbox { number, .. }) => {
+            toolbox(number % TOOLBOX_ENTRIES).is_some()
+                || toolbox_selector(number % TOOLBOX_ENTRIES).is_some()
+        }
         None => false,
     }
+}
+
+/// A selector's trap: it reads its selector and its arguments itself.
+type SelectorFn = fn(&mut Mac) -> Result<(), Stop>;
+
+/// The toolbox traps called by a selector, each answering for itself.
+fn toolbox_selector(number: u16) -> Option<SelectorFn> {
+    Some(match number {
+        0x000 => crate::managers::sound::sound_dispatch,
+        _ => return None,
+    })
 }
 
 /// The kept trap a word names, flag bits aside.
@@ -561,6 +577,13 @@ pub fn call(mac: &mut Mac, word: u16) -> Result<(), Stop> {
             let Some(k) = kept else {
                 return Err(Stop::Unimplemented(word, ""));
             };
+            // A selector's trap reads its selector and takes its arguments
+            // off the stack itself.
+            if k.convention == Convention::Selector
+                && let Some(f) = toolbox_selector(number % TOOLBOX_ENTRIES)
+            {
+                return f(mac);
+            }
             let Convention::Stack { pops, returns } = k.convention else {
                 return Err(Stop::Unsupported(format!(
                     "{} is not called by the stack",

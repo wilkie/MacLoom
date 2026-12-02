@@ -39,6 +39,37 @@ pub fn snd_new_channel(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     Ok(Answer::Word(0))
 }
 
+/// `SoundDispatch` (`$A800`): the Sound Manager's later routines, by the
+/// selector in D0 -- its top byte the arguments' size in words, popped;
+/// the result left in the room the caller made for it. As System 6.0.8
+/// answers on the Plus [measured: the `snddispatch` probe]: the Sound
+/// Manager 2.0, MACE 1.0 and sound input 1.0 (final), and no sound input
+/// device (`siBadSoundInDevice`).
+pub fn sound_dispatch(mac: &mut Mac) -> Result<(), Stop> {
+    let selector = mac.cpu.registers.d[0];
+    let sp = mac.cpu.registers.sp();
+    let pops = 2 * (selector >> 24);
+    let result = sp + pops;
+    match selector {
+        // SndSoundManagerVersion, MACEVersion, SPBVersion: a NumVersion.
+        0x000C_0008 => mac.set_long(result, 0x0200_6000),
+        0x0000_0010 => mac.set_long(result, 0x0100_0000),
+        0x0000_0014 => mac.set_long(result, 0x0100_8000),
+        // SPBGetIndexedDevice(count, deviceName, deviceIconHandle): OSErr.
+        0x0514_0014 => mac.set_word(result, SI_BAD_SOUND_IN_DEVICE as u16),
+        _ => {
+            return Err(Stop::Unsupported(format!(
+                "SoundDispatch's selector ${selector:08X} is not answered yet"
+            )));
+        }
+    }
+    mac.cpu.registers.set_sp(result);
+    Ok(())
+}
+
+/// `siBadSoundInDevice`: no such sound input device.
+const SI_BAD_SOUND_IN_DEVICE: i16 = -221;
+
 /// `SndDisposeChannel(chan, quietNow): OSErr` (`$A801`).
 pub fn snd_dispose_channel(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let _chan = args.long(mac);

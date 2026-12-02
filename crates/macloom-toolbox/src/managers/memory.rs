@@ -56,6 +56,15 @@ impl Mac {
         self.cpu.registers.d[0] = i32::from(err) as u32;
     }
 
+    /// The application zone's end moved to `end`: `HeapEnd` and the zone's
+    /// `bkLim`, which a program may read to size its heap.
+    pub(crate) fn set_zone_end(&mut self, end: u32) {
+        let zone = self.long(lowmem::APPL_ZONE);
+        self.set_long(lowmem::HEAP_END, end);
+        self.set_long(zone, end);
+        self.set_long(zone + 12, end.saturating_sub(self.heap.next));
+    }
+
     /// A block of `size` bytes, or `None` where the heap is full.
     ///
     /// Given out from the heap's end while there is room there; then from
@@ -71,6 +80,10 @@ impl Mac {
             block = header + 8;
         } else {
             self.heap.next = block + rounded;
+            // The zone grows as blocks reach its end.
+            if self.heap.next > self.long(lowmem::HEAP_END) {
+                self.set_zone_end(self.heap.next);
+            }
         }
         self.set_long(header, size);
         self.set_long(header + 4, 0);
@@ -363,8 +376,11 @@ pub fn move_h_hi(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     Ok(())
 }
 
-/// `MaxApplZone` (`$A063`): the heap already reaches `ApplLimit` here.
+/// `MaxApplZone` (`$A063`): the zone grown to `ApplLimit`, its end
+/// (`HeapEnd`, `bkLim`) there [documented: Inside Macintosh II-30].
 pub fn max_appl_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let limit = mac.heap.limit;
+    mac.set_zone_end(limit);
     mac.set_mem_err(0);
     Ok(())
 }
@@ -461,6 +477,20 @@ pub fn purge_mem(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
         MEM_FULL
     };
     mac.set_mem_err(err);
+    Ok(())
+}
+
+/// `PurgeSpace` (`$A062`): the free bytes there would be were every
+/// purgeable block purged, in D0, and the largest block, in A0
+/// [documented: Inside Macintosh IV-77]. MacLoom purges nothing, so both
+/// are what is free now; D0 holds the largest block too, as the heap is
+/// not compacted.
+pub fn purge_space(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let largest = largest_free(mac);
+    // MemErr first: it is written to D0 too.
+    mac.set_mem_err(0);
+    mac.cpu.registers.a[0] = largest;
+    mac.cpu.registers.d[0] = largest;
     Ok(())
 }
 

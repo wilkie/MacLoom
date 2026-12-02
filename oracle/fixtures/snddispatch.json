@@ -1,0 +1,42 @@
+{
+  "probe": "snddispatch",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "4243ffc0809aa873f99fcf888ccbbafdddbcea3638fe0ddabfc287a9eb2a09e9"
+  },
+  "records": [
+    {
+      "function": "version",
+      "args": "sndmanager",
+      "result": "02006000"
+    },
+    {
+      "function": "version",
+      "args": "mace",
+      "result": "01000000"
+    },
+    {
+      "function": "version",
+      "args": "spb",
+      "result": "01008000"
+    },
+    {
+      "function": "spbgetindexeddevice",
+      "args": "1",
+      "result": "-221,0,0"
+    },
+    {
+      "function": "spbgetindexeddevice",
+      "args": "2",
+      "result": "-221,0,0"
+    }
+  ]
+}

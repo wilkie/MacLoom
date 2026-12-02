@@ -189,6 +189,21 @@ pub fn set_eof(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     done(mac, NO_ERR)
 }
 
+/// `_MountVol` (`$A00F`): the volume in drive `ioVRefNum` mounted. MacLoom's
+/// one volume is mounted already, in drive 1 (`volOnLinErr`), and there is
+/// no drive past 2 (`nsDrvErr`) [documented: Inside Macintosh II-103];
+/// drive 2 is empty, `offLinErr` [inferred: the disk driver's answer for
+/// a drive without a disk, not yet probed].
+pub fn mount_vol(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let pb = mac.cpu.registers.a[0];
+    let err = match mac.word(pb + 22) as i16 {
+        1 => -55, // volOnLinErr
+        2 => -65, // offLinErr
+        _ => -56, // nsDrvErr
+    };
+    done(mac, err)
+}
+
 /// `_FlushVol` (`$A013`): nothing held back to write.
 pub fn flush_vol(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     done(mac, NO_ERR)

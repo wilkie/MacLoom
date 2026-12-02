@@ -1,4 +1,15 @@
 {
+  "beeptime": {
+    "functions": {
+      "beep": {
+        "agree": 7,
+        "records": 7
+      }
+    },
+    "machine": "plus",
+    "probe": "beeptime",
+    "system": "System 6.0.8"
+  },
   "closescroll": {
     "functions": {
       "close": {

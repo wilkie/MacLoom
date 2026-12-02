@@ -103,6 +103,8 @@ Grounded by the corpus, the Mac Plus under System 6.0.8:
   them, channels real records in the program's memory. Silent: MacLoom
   makes no sound yet, so a sound is over as it begins, and a callback
   command calls its routine at once.
+- [[measured]] `SysBeep(n)` keeps the program waiting n ticks and three
+  more, the same every time (`beeptime`, 0 to 120).
 - [[measured]] A channel of `waveTableSynth` (3) hangs the Plus: the
   `sndchannels` probe's run of it never reaches its next record, and Indy
   PPC, which makes four, never draws its menu bar -- the bare desktop for

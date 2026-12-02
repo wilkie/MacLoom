@@ -139,7 +139,7 @@ impl Mac {
         for at in [lowmem::TICKS, crate::devices::TIME, 0x828, 0x82C, 0x830] {
             new.set_long(at, self.long(at));
         }
-        new.cpu.cycles = self.cpu.cycles;
+        new.cpu.cycles = self.cpu.cycles + RELAUNCH_CYCLES;
         new.cpu.instructions = self.cpu.instructions;
         new.bus.via = self.bus.via;
         std::mem::swap(&mut new.input, &mut self.input);
@@ -153,6 +153,15 @@ impl Mac {
         true
     }
 }
+
+/// The time a program's quitting and launching again take, from
+/// `ExitToShell` to its first instruction: the Plus relaunches Suitcase
+/// Launcher (which opens a desk accessory and returns) every 6.83 ticks,
+/// 7 five times in six and then 6, over 450 launches [measured: the
+/// oracle's `LAUNCH_LOG`, the writes to `CurrentA5`] -- its own few
+/// instructions aside. The Mac's first relaunch took 133 ticks, the disk
+/// not yet in its cache: not modelled.
+const RELAUNCH_CYCLES: u64 = 889_000;
 
 /// "Welcome to Macintosh.": the startup alert the System draws as it boots
 /// (its `DSAT` 0's alert 40), still on the screen as the program begins
@@ -371,15 +380,28 @@ pub fn launch_with(app: Fork, name: &str, system: Option<Fork>) -> Result<Mac, L
     // `CurJTOffset`: where it begins above A5.
     mac.set_word(0x934, table.offset as u16);
 
-    // Supervisor mode, as the Plus runs applications; the stack below the
-    // globals; the first entry's code, its second word.
+    // The Segment Loader calls the first entry, its second word, by JSR
+    // (the Plus ROM's at $40F6D6 [read out]): a program whose main returns
+    // by RTS goes back into the ROM, which sets the volume to `BootDrive`
+    // and launches `FinderName` as `ExitToShell` does -- here its stub,
+    // called directly, as the ROM does not go by the trap table.
+    // (BirthAlert, ZipIt Drop Box and Suitcase Launcher return so, after
+    // `Gestalt` and two beeps.) D0 to D7 nought and A0 to A2 $F80000, as
+    // the ROM leaves them [read out].
+    let exit = stub_address(Trap::decode(0xA9F4).expect("ExitToShell"));
+    mac.set_long(stack_base - 4, exit);
     let cpu = &mut mac.cpu;
+    cpu.registers.d = [0; 8];
+    for a in 0..3 {
+        cpu.registers.a[a] = 0x00F8_0000;
+    }
+    // Supervisor mode, as the Plus runs applications.
     cpu.line_a_exits = true;
     cpu.line_f_exits = true;
     cpu.registers.sr = 0x2000;
     cpu.registers.a[5] = a5;
-    cpu.registers.ssp = stack_base;
-    cpu.registers.usp = stack_base;
+    cpu.registers.ssp = stack_base - 4;
+    cpu.registers.usp = stack_base - 4;
     cpu.registers.pc = a5 + table.offset + 2;
     Ok(mac)
 }

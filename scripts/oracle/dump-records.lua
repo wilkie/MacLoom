@@ -226,6 +226,20 @@ if os.getenv("SCREEN_OUT") then
   end
 end
 
+-- LAUNCH_LOG (for looking into a run by hand): each write to
+-- `CurrentA5` ($0904), which the Segment Loader makes as it launches a
+-- program, a line `ticks value` in LAUNCH_LOG -- the launches of a program
+-- that quits and is launched again, as the oracle's FinderName has it.
+local launch_log = os.getenv("LAUNCH_LOG")
+if launch_log then
+  local mem = manager.machine.devices[":maincpu"].spaces["program"]
+  local log = assert(io.open(launch_log, "w"))
+  launch_tap = mem:install_write_tap(0x0904, 0x0907, "launch_log", function(offset, data, mask)
+    log:write(string.format("%d %x %x %x\n", mem:read_u32(0x016A), offset, data, mask))
+    log:flush()
+  end)
+end
+
 -- The clock's phase: the tick (`Ticks`, $016A) at which `Time` ($020C)
 -- last went on, for a corpus program's screen (SCREEN_OUT).
 if os.getenv("SCREEN_OUT") then

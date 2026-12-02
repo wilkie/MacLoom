@@ -87,6 +87,22 @@ for versions 1 and 2. 2 records, both agreeing.
   internal Resource Manager routines at fixed addresses ($414250, $4141DA,
   $41487A, $4136B4): MacLoom runs no ROM code, so it stops there.
 
+## Launching, and returning from main
+
+- [[read out]] The Plus ROM's Segment Loader calls the program's first
+  jump-table entry, at its second word, by `JSR` ($40F6D6), D0 to D7 nought
+  and A0 to A2 $F80000. A program whose main returns by `RTS` goes back
+  into the ROM ($40F6D8), which sets the volume to `BootDrive` and
+  launches `FinderName`, as `ExitToShell` does -- not by the trap table.
+  BirthAlert, ZipIt Drop Box and Suitcase Launcher return so; MacLoom had
+  nothing pushed and jumped to 0.
+- [[measured]] Quitting and launching again take 6.83 ticks on the Plus
+  once the program is in the disk's cache -- 7 ticks five times in six,
+  then 6 -- for Suitcase Launcher, which opens a desk accessory and
+  returns: 450 launches, logged by the oracle's `LAUNCH_LOG` (each write
+  to `CurrentA5`). The first relaunch took 133. MacLoom charges each
+  relaunch the steady time and not the first's.
+
 ## Implementation
 
 `sys_environs` in `crates/macloom-toolbox/src/managers/trap_manager.rs`.

@@ -547,9 +547,13 @@ pub fn date_of(secs: u32) -> [u16; 7] {
 
 /// `SysBeep(duration)` (`$A9C8`): the speaker sounded -- there is no
 /// sound here, and nothing changes on the screen while the volume is not
-/// nought [documented: Inside Macintosh I-428].
+/// nought [documented: Inside Macintosh I-428] -- and the program kept
+/// waiting until it is done: its duration in ticks and three more, under
+/// System 6.0.8 on the Plus [measured: `beeptime`, 0 to 120 ticks, three
+/// times each]. A negative duration taken as nought, not measured.
 pub fn sys_beep(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
-    let _duration = args.word(mac);
+    let duration = args.signed(mac).max(0) as u32;
+    mac.idle(duration + 3)?;
     Ok(Answer::Nothing)
 }
 

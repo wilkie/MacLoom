@@ -48,6 +48,9 @@ const STACK: u32 = 0x2000;
 pub struct Launch {
     pub a5: u32,
     pub jump_table: JumpTable,
+    /// Where the program is on its volume, launched from one: what
+    /// `ExitToShell` launches again (`Mac::relaunch`).
+    pub path: Vec<u8>,
 }
 
 /// Why an application could not be launched.
@@ -67,8 +70,15 @@ pub enum LaunchError {
 /// volume mounted for the File Manager (`managers::disk`), the two forks
 /// open in the FCBs a booted Mac gives them.
 pub fn launch_from_disk(image: Vec<u8>, app_path: &[u8]) -> Result<Mac, LaunchError> {
-    use macloom_hfs::{Fork as HfsFork, Kind, Volume};
-    let volume = Volume::open(image).map_err(LaunchError::BadVolume)?;
+    let volume = macloom_hfs::Volume::open(image).map_err(LaunchError::BadVolume)?;
+    let mut mac = launch_from_volume(volume, app_path)?;
+    draw_welcome(&mut mac);
+    Ok(mac)
+}
+
+/// The program at `app_path` launched from the volume as it stands.
+fn launch_from_volume(volume: macloom_hfs::Volume, app_path: &[u8]) -> Result<Mac, LaunchError> {
+    use macloom_hfs::{Fork as HfsFork, Kind};
     let entry = volume
         .path(app_path)
         .ok_or(LaunchError::NoApplication)?
@@ -105,8 +115,43 @@ pub fn launch_from_disk(image: Vec<u8>, app_path: &[u8]) -> Result<Mac, LaunchEr
         mac.install_map(crate::managers::disk::SYSTEM_REFNUM, b);
     }
     mac.install_map(crate::managers::disk::APP_REFNUM, &app_bytes);
-    draw_welcome(&mut mac);
+    mac.launch.path = app_path.to_vec();
     Ok(mac)
+}
+
+impl Mac {
+    /// `ExitToShell`'s launch of the shell, `FinderName` -- on the oracle's
+    /// disk the program itself, "Probe" [measured: `lowmem`, $2E0] -- so
+    /// the program starts over from its volume as it now stands: a new
+    /// heap and A5 world, the screen as it was left (`Launch` draws
+    /// nothing), the clock, the mouse and the timeline going on [observed:
+    /// Cluster Works and Tic-Tac-Mac, which quit at once, again and
+    /// again]. False where it was not launched from a volume.
+    pub(crate) fn relaunch(&mut self) -> bool {
+        let Some(disk) = &self.disk else {
+            return false;
+        };
+        let Ok(mut new) = launch_from_volume(disk.volume.clone(), &self.launch.path) else {
+            return false;
+        };
+        let screen = self.bytes(BUF_PTR, RAM - BUF_PTR as usize);
+        new.set_bytes(BUF_PTR, &screen);
+        for at in [lowmem::TICKS, crate::devices::TIME, 0x828, 0x82C, 0x830] {
+            new.set_long(at, self.long(at));
+        }
+        new.cpu.cycles = self.cpu.cycles;
+        new.cpu.instructions = self.cpu.instructions;
+        new.bus.via = self.bus.via;
+        std::mem::swap(&mut new.input, &mut self.input);
+        let mut calls = std::mem::take(&mut self.calls);
+        calls.append(&mut new.calls);
+        new.calls = calls;
+        for (word, n) in std::mem::take(&mut self.stubbed) {
+            *new.stubbed.entry(word).or_default() += n;
+        }
+        *self = new;
+        true
+    }
 }
 
 /// "Welcome to Macintosh.": the startup alert the System draws as it boots
@@ -172,7 +217,11 @@ pub fn launch_with(app: Fork, name: &str, system: Option<Fork>) -> Result<Mac, L
         resources: BTreeMap::new(),
         calls: Vec::new(),
         stubbed: BTreeMap::new(),
-        launch: Launch { a5, jump_table },
+        launch: Launch {
+            a5,
+            jump_table,
+            path: Vec::new(),
+        },
         open_region: None,
         open_lines: Vec::new(),
         open_poly: None,

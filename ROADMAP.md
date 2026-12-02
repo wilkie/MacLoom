@@ -196,8 +196,11 @@ program's launch, and MacLoom run exactly as long (not the 600 ticks
 guessed: most had run some 1,290, Super Munchers 3,713) -- 42 of 53, the
 guess no longer hiding SimRabbit, which the Mac relaunches when it quits,
 and Super Munchers' attract screens, which go by the second of its clock.
-Next: a program relaunched after `ExitToShell`, as the oracle's disk
-does; the clock's seconds against its ticks (Super Munchers, Hexnake --
+A program relaunched after `ExitToShell`, as the oracle's disk's
+`FinderName` has it (Cluster Works, Tic-Tac-Mac quitting again and
+again, as on the Mac). Next: the time a floppy's reads and writes take
+(SimRabbit, which breeds files: 90 on the Mac by its screen, 65,536 on
+MacLoom, whose volume also never says it is full); the clock's seconds against its ticks (Super Munchers, Hexnake --
 whose snake's path a second's seed decides, not yet found); the time the
 ROM's routines take, which MacLoom answers in none; sound out; more of the collections, and playing them, not only
 starting them.

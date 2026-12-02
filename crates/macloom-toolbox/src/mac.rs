@@ -173,9 +173,14 @@ pub fn rom() -> Vec<u8> {
 impl Mac {
     /// Runs until the program stops, or `budget` cycles have passed.
     pub fn run(&mut self, budget: u64) -> Stop {
-        match self.run_until(budget, false) {
-            Ok(()) => Stop::Budget,
-            Err(stop) => stop,
+        let end = self.cpu.cycles.saturating_add(budget);
+        loop {
+            match self.run_until(end.saturating_sub(self.cpu.cycles), false) {
+                Ok(()) => return Stop::Budget,
+                // The shell launched: the program again (`relaunch`).
+                Err(Stop::ExitToShell) if self.relaunch() => {}
+                Err(stop) => return stop,
+            }
         }
     }
 

@@ -198,7 +198,9 @@ guess no longer hiding SimRabbit, which the Mac relaunches when it quits,
 and Super Munchers' attract screens, which go by the second of its clock.
 A program relaunched after `ExitToShell`, as the oracle's disk's
 `FinderName` has it (Cluster Works, Tic-Tac-Mac quitting again and
-again, as on the Mac). Next: the time a floppy's reads and writes take
+again, as on the Mac). AppleTalk's driver alone on its network
+(`mpp`), the ROM's Sound Driver opened (`sounddrv`) and `Pt2Rect`:
+NetTrek to its main screen. Next: NetTrek's logo, star map and ships; the time a floppy's reads and writes take
 (SimRabbit, which breeds files: 90 on the Mac by its screen, 65,536 on
 MacLoom, whose volume also never says it is full); the clock's seconds against its ticks (Super Munchers, Hexnake --
 whose snake's path a second's seed decides, not yet found); the time the

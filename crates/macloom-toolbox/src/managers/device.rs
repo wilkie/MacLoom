@@ -424,14 +424,50 @@ pub fn system_menu(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     Ok(Answer::Nothing)
 }
 
+/// The ROM's Sound Driver's reference number, unit 3: `Open` of
+/// `.Sound`, case aside, gives it, `noErr`, as often as asked [measured:
+/// `sounddrv`].
+pub const SOUND_REFNUM: i16 = -4;
+
+/// Whether a driver's name is the Sound Driver's.
+pub fn is_sound(name: &[u8]) -> bool {
+    name.eq_ignore_ascii_case(b".Sound")
+}
+
+/// A call to the Sound Driver: csCode 2, by `Control` or `Status`, is
+/// `noErr` [measured: `sounddrv`, as `NetTrek` makes it] -- on the Mac a
+/// `Control` of csCode 1 never comes back. Others MacLoom has not met.
+fn sound_call(mac: &Mac, pb: u32) -> Result<i16, Stop> {
+    match mac.word(pb + 26) {
+        2 => Ok(0),
+        code => Err(Stop::Unsupported(format!(
+            ".Sound: csCode {code} is not yet done"
+        ))),
+    }
+}
+
 /// `Control` (`$A004`) and `Status` (`$A005`): A0 a `CntrlParam` block, its
 /// `ioCRefNum` the driver; the driver's routine run on it where the driver
 /// is open, its answer in D0 and `ioResult`. MacLoom has none of the ROM's
 /// drivers (the disk, sound and serial ones): to those, as to any driver
 /// not open, `notOpenErr` (-28).
-fn control_or_status(mac: &mut Mac, which: u32) -> Result<(), Stop> {
+fn control_or_status(mac: &mut Mac, which: u32, flags: u8) -> Result<(), Stop> {
     let pb = mac.cpu.registers.a[0];
     let refnum = mac.word(pb + IO_CREF_NUM) as i16;
+    // AppleTalk's driver, MacLoom's own (`managers::appletalk`); the async
+    // flag, the trap's bit 10.
+    if refnum == crate::managers::appletalk::MPP_REFNUM && which == DRVR_CTL {
+        let err = mac.mpp_control(pb, flags & 2 != 0)?;
+        mac.set_word(pb + IO_RESULT, err as u16);
+        mac.cpu.registers.d[0] = if err > 0 { 0 } else { i32::from(err) as u32 };
+        return Ok(());
+    }
+    if refnum == SOUND_REFNUM {
+        let err = sound_call(mac, pb)?;
+        mac.set_word(pb + IO_RESULT, err as u16);
+        mac.cpu.registers.d[0] = i32::from(err) as u32;
+        return Ok(());
+    }
     let err = match mac.dce(refnum) {
         Some(dce) if mac.word(dce + DCTL_FLAGS) & D_OPENED != 0 => {
             mac.driver_routine(dce, which, pb)?
@@ -444,13 +480,13 @@ fn control_or_status(mac: &mut Mac, which: u32) -> Result<(), Stop> {
 }
 
 /// `Control` (`$A004`).
-pub fn control(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    control_or_status(mac, DRVR_CTL)
+pub fn control(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
+    control_or_status(mac, DRVR_CTL, flags)
 }
 
 /// `Status` (`$A005`).
-pub fn status(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    control_or_status(mac, DRVR_STATUS)
+pub fn status(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
+    control_or_status(mac, DRVR_STATUS, flags)
 }
 
 /// `KillIO` (`$A006`): a driver's pending calls stopped. MacLoom's calls

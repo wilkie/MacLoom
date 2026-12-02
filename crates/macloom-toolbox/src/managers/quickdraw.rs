@@ -412,6 +412,18 @@ pub fn union_rect(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     Ok(Answer::Nothing)
 }
 
+/// `Pt2Rect(pt1, pt2, VAR dstRect)` (`$A8AC`): the smallest rectangle
+/// that holds both points [documented: Inside Macintosh I-175].
+pub fn pt2_rect(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let (a, b, dst) = (args.long(mac), args.long(mac), args.long(mac));
+    let (av, ah, bv, bh) = ((a >> 16) as i16, a as i16, (b >> 16) as i16, b as i16);
+    mac.set_rect(
+        dst,
+        Rect::new(ah.min(bh), av.min(bv), ah.max(bh), av.max(bv)),
+    );
+    Ok(Answer::Nothing)
+}
+
 /// `EqualRect(rect1, rect2): Boolean` (`$A8A6`).
 pub fn equal_rect(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let (a, b) = (args.long(mac), args.long(mac));

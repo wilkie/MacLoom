@@ -47,6 +47,11 @@ const SLOW: &[&str] = &["shapes"];
 /// Recorded behaviour MacLoom is known not to reproduce, by
 /// `probe:function`, with the reason and count.
 const KNOWN_GAPS: &[(&str, &str)] = &[
+    // AppleTalk (`managers::appletalk`).
+    (
+        "mpp:lookupName",
+        "a lookup that finds no one takes its interval times its count, eight ticks each -- but the probe's first lookup (2,3) took 9 ticks more, and its (4,2) 8 more, which no rule yet found accounts for: 3 of 5 records",
+    ),
     // CopyBits' stretching (`managers::quickdraw::stretch_map`).
     (
         "stretch:cols",

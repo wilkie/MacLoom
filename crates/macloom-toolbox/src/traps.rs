@@ -287,6 +287,7 @@ pub static KEPT: &[Kept] = &[
     y(tb(0xA99A, "_CloseResFile", 2, 0)),
     // QuickDraw's rectangles (`quickdraw::rect`).
     y(tb(0xA8A6, "_EqualRect", 8, 2)),
+    y(tb(0xA8AC, "_Pt2Rect", 12, 0)),
     y(tb(0xA8A7, "_SetRect", 12, 0)),
     y(tb(0xA8A8, "_OffsetRect", 8, 0)),
     y(tb(0xA8A9, "_InsetRect", 8, 0)),

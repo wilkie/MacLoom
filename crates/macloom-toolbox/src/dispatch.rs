@@ -177,6 +177,7 @@ fn toolbox(number: u16) -> Option<Toolbox> {
         0x095 => trap_manager::shut_down,
         0x09F => trap_manager::unimplemented,
         0x0A6 => quickdraw::equal_rect,
+        0x0AC => quickdraw::pt2_rect,
         0x0A7 => quickdraw::set_rect,
         0x0A8 => quickdraw::offset_rect,
         0x0A9 => quickdraw::inset_rect,

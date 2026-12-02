@@ -10,7 +10,7 @@
     "host": "mame 0.264 (unknown), macplus",
     "ram": "4M",
     "keyboard": "M0110A (U.S.)",
-    "probeSha256": "3ee7dd572b0754f2da8b5bd89bfe0fca1a626353d887859786dfe4cf4961f01a"
+    "probeSha256": "ce009e4d1d2dbb333f42af3396c4dfae53e7ffd0075dfb21adce39d57c73a0ff"
   },
   "records": [
     {
@@ -142,6 +142,36 @@
       "function": "ptin",
       "args": "left-of",
       "result": "0,0:0:10:10"
+    },
+    {
+      "function": "pt2rect",
+      "args": "ordered",
+      "result": "0,1:2:30:40"
+    },
+    {
+      "function": "pt2rect",
+      "args": "reversed",
+      "result": "0,1:2:30:40"
+    },
+    {
+      "function": "pt2rect",
+      "args": "crossed",
+      "result": "0,1:2:30:40"
+    },
+    {
+      "function": "pt2rect",
+      "args": "same",
+      "result": "0,5:6:5:6"
+    },
+    {
+      "function": "pt2rect",
+      "args": "line",
+      "result": "0,5:6:5:60"
+    },
+    {
+      "function": "pt2rect",
+      "args": "negative",
+      "result": "0,-10:-20:10:20"
     }
   ]
 }

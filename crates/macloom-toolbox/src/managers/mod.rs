@@ -1,6 +1,7 @@
 //! The managers, each as much as the probes and programs run so far need,
 //! and each saying in its own words what it does not do yet.
 
+pub mod appletalk;
 pub mod control;
 pub mod device;
 pub mod dialog;

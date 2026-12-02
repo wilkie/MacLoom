@@ -80,6 +80,23 @@ pub fn create(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
 
 /// `_Open` (`$A000`).
 pub fn open(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
+    // A driver by its name: AppleTalk's (`managers::appletalk`).
+    let pb = mac.cpu.registers.a[0];
+    let name_ptr = mac.long(pb + 18);
+    if name_ptr != 0 {
+        let name = mac.pstring(name_ptr);
+        let refnum = if crate::managers::appletalk::is_mpp(&name) {
+            Some(mac.open_mpp()?)
+        } else if crate::managers::device::is_sound(&name) {
+            Some(crate::managers::device::SOUND_REFNUM)
+        } else {
+            None
+        };
+        if let Some(refnum) = refnum {
+            mac.set_word(pb + IO_REF_NUM, refnum as u16);
+            return done(mac, NO_ERR);
+        }
+    }
     if mac.disk.is_some() {
         return disk::open(mac, flags, Fork::Data);
     }

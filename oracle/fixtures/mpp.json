@@ -1,0 +1,102 @@
+{
+  "probe": "mpp",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "a784a6878a5f0b2c17d9d594abf70761e5e2b4b882f7ce2d5fe9cc5498dde589"
+  },
+  "records": [
+    {
+      "function": "portB",
+      "args": "before",
+      "result": "FF"
+    },
+    {
+      "function": "abus",
+      "args": "before",
+      "result": "1"
+    },
+    {
+      "function": "open",
+      "args": "first",
+      "result": "0 -10"
+    },
+    {
+      "function": "portB",
+      "args": "after",
+      "result": "11"
+    },
+    {
+      "function": "abus",
+      "args": "set",
+      "result": "1"
+    },
+    {
+      "function": "abus",
+      "args": "node",
+      "result": "1"
+    },
+    {
+      "function": "abus",
+      "args": "net",
+      "result": "0"
+    },
+    {
+      "function": "open",
+      "args": "again",
+      "result": "0 -10"
+    },
+    {
+      "function": "control",
+      "args": "loadNBP",
+      "result": "0"
+    },
+    {
+      "function": "lookupName",
+      "args": "2,3",
+      "result": "0 0 57"
+    },
+    {
+      "function": "lookupName",
+      "args": "1,1",
+      "result": "0 0 8"
+    },
+    {
+      "function": "lookupName",
+      "args": "1,4",
+      "result": "0 0 32"
+    },
+    {
+      "function": "lookupName",
+      "args": "4,2",
+      "result": "0 0 72"
+    },
+    {
+      "function": "lookupName",
+      "args": "8,5",
+      "result": "0 0 320"
+    },
+    {
+      "function": "async",
+      "args": "result",
+      "result": "0 1"
+    },
+    {
+      "function": "async",
+      "args": "done",
+      "result": "96 96"
+    },
+    {
+      "function": "async",
+      "args": "routine",
+      "result": "1 0"
+    }
+  ]
+}

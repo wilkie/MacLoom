@@ -15,6 +15,8 @@
  * * `offset`: moved, and moved past 32767.
  * * `equal`: the same, and two empty ones that differ.
  * * `ptin`: each corner, and just outside each edge.
+ * * `pt2rect`: `Pt2Rect` of two points in each order, the same point
+ *   twice, and two on a line (NetTrek).
  */
 
 #include "probe.h"
@@ -56,6 +58,19 @@ static void unite(const char *args, Rect a, Rect b)
 
     UnionRect(&a, &b, &out);
     result("union", args, 0, &out);
+}
+
+static void pt2(const char *args, short v1, short h1, short v2, short h2)
+{
+    Point a, b;
+    Rect out = make(7, 7, 7, 7);
+
+    a.v = v1;
+    a.h = h1;
+    b.v = v2;
+    b.h = h2;
+    Pt2Rect(a, b, &out);
+    result("pt2rect", args, 0, &out);
 }
 
 static void inset(const char *args, Rect r, short dh, short dv)
@@ -123,6 +138,12 @@ int main(void)
     ptin("right-edge", 5, 10);
     ptin("above", -1, 5);
     ptin("left-of", 5, -1);
+    pt2("ordered", 1, 2, 30, 40);
+    pt2("reversed", 30, 40, 1, 2);
+    pt2("crossed", 1, 40, 30, 2);
+    pt2("same", 5, 6, 5, 6);
+    pt2("line", 5, 6, 5, 60);
+    pt2("negative", -10, 20, 10, -20);
 
     probeEnd();
     return 0;

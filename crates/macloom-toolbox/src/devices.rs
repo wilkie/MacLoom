@@ -158,6 +158,7 @@ impl Mac {
             self.play_input();
             self.play_script(since);
             self.vertical_retrace()?;
+            self.io_done()?;
         }
         Ok(())
     }

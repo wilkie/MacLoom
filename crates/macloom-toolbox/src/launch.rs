@@ -229,6 +229,8 @@ pub fn launch_with(app: Fork, name: &str, system: Option<Fork>) -> Result<Mac, L
         pending: None,
         in_vbl: false,
         synth_channel: None,
+        appletalk: None,
+        io_pending: Vec::new(),
         events: crate::managers::event::Queue::new(),
         updating: crate::managers::event::Saved::new(),
         param_text: Default::default(),
@@ -302,6 +304,9 @@ pub fn launch_with(app: Fork, name: &str, system: Option<Fork>) -> Result<Mac, L
     // port in use (`portInUse`) where they are nought.
     mac.set_byte(0x290, 0xFF);
     mac.set_byte(0x291, 0xFF);
+    // `ABusVars`: no AppleTalk driver's variables yet [measured: `lowmem`,
+    // $FFFFFFFF] (`managers::appletalk`).
+    mac.set_long(0x2D8, 0xFFFF_FFFF);
     mac.set_long(lowmem::APPL_LIMIT, stack_base - STACK);
     mac.set_zone_end(FIRST_HEAP_END);
     mac.set_long(lowmem::CURRENT_A5, a5);

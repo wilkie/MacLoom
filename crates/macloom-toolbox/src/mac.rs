@@ -102,6 +102,11 @@ pub struct Mac {
     /// The sound channel with a synthesizer, if one is open
     /// (`managers::sound`).
     pub synth_channel: Option<u32>,
+    /// `.MPP`'s variables, once it is open (`managers::appletalk`).
+    pub appletalk: Option<u32>,
+    /// Asynchronous calls not yet finished: the tick each is due, its
+    /// block, its result (`Mac::io_done`).
+    pub io_pending: Vec<(u32, u32, i16)>,
     /// The event queue (`managers::event`).
     pub events: crate::managers::event::Queue,
     /// Windows between `BeginUpdate` and `EndUpdate`: their visible regions

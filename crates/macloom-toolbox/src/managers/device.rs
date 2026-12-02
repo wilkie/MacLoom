@@ -160,7 +160,7 @@ impl Mac {
         self.set_long(sp, RETURN_ADDRESS);
         self.cpu.registers.set_sp(sp);
         self.cpu.registers.pc = entry;
-        let outcome = self.run_until(50_000_000, true);
+        let outcome = self.run_until(500_000_000, true);
         let d0 = self.cpu.registers.d[0] as i16;
         self.cpu.registers = saved;
         outcome.map(|()| d0)

@@ -171,7 +171,7 @@ impl Mac {
         self.set_long(sp, RETURN_ADDRESS);
         self.cpu.registers.set_sp(sp);
         self.cpu.registers.pc = patch;
-        let outcome = self.run_until(50_000_000, true);
+        let outcome = self.run_until(500_000_000, true);
         let h = self.cpu.registers.a[0];
         self.cpu.registers = saved;
         Some(outcome.map(|()| {

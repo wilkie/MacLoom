@@ -50,7 +50,7 @@ fn main() {
         .skip_while(|a| a != "--ticks")
         .nth(1)
         .map(|t| t.parse::<u64>().expect("a number of ticks"));
-    let budget = ticks.map_or(50_000_000, |t| t * macloom_toolbox::devices::TICK);
+    let budget = ticks.map_or(500_000_000, |t| t * macloom_toolbox::devices::TICK);
     set_clock(&mut mac, ticks);
     // `--steps T,K,A,B;...`: a timeline played from the launch, as the
     // oracle plays a corpus program's (dump-records.lua's INPUT_STEPS).

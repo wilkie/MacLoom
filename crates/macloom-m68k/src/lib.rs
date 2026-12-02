@@ -265,6 +265,18 @@ impl Cpu {
     /// no interrupts itself; a host that makes them charges this.
     pub const INTERRUPT_CYCLES: u32 = 44;
 
+    /// Runs until `cycles` reaches `limit` -- the instruction that crosses
+    /// it completed -- or something stops it.
+    pub fn run_to(&mut self, bus: &mut impl Bus, limit: u64) -> Exit {
+        while self.cycles < limit {
+            if let Err(exit) = self.step(bus) {
+                return exit;
+            }
+            self.instructions += 1;
+        }
+        Exit::Budget
+    }
+
     /// Runs up to `budget` instructions.
     pub fn run(&mut self, bus: &mut impl Bus, budget: u64) -> Exit {
         for _ in 0..budget {

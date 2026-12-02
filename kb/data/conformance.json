@@ -836,7 +836,7 @@
   "timing": {
     "functions": {
       "loop": {
-        "agree": 0,
+        "agree": 9,
         "records": 9
       }
     },

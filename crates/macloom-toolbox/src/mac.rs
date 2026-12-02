@@ -42,7 +42,7 @@ pub enum Stop {
     SysError(i16),
     /// Something MacLoom cannot do yet, said in words.
     Unsupported(String),
-    /// The budget of instructions was spent.
+    /// The budget of cycles was spent.
     Budget,
     /// The core stopped otherwise: halted, stopped, an access to nothing.
     Core(Exit),
@@ -161,7 +161,7 @@ pub fn rom() -> Vec<u8> {
 }
 
 impl Mac {
-    /// Runs until the program stops, or `budget` instructions have run.
+    /// Runs until the program stops, or `budget` cycles have passed.
     pub fn run(&mut self, budget: u64) -> Stop {
         match self.run_until(budget, false) {
             Ok(()) => Stop::Budget,
@@ -172,29 +172,24 @@ impl Mac {
     /// The run loop: until something stops it, or -- for a call MacLoom
     /// made into the guest -- until that call returns to `RETURN_ADDRESS`.
     pub(crate) fn run_until(&mut self, budget: u64, returning: bool) -> Result<(), Stop> {
-        // The deadline counts every instruction, and every tick a native
-        // wait lets pass (`devices::Mac::idle`); a call into guest code keeps
-        // the run's.
-        let deadline = self.cpu.instructions.saturating_add(budget);
+        // Time is the 68000's cycles. The deadline counts every cycle, and
+        // every tick a native wait lets pass (`devices::Mac::idle`); a call
+        // into guest code keeps the run's.
+        let deadline = self.cpu.cycles.saturating_add(budget);
         if !returning || self.input.deadline == 0 {
             self.input.deadline = deadline;
         }
-        let mut left = budget;
-        while left > 0 && self.cpu.instructions < self.input.deadline {
-            // Each slice ends by the next tick, so the clock (`devices`)
-            // keeps time with the instructions; a trap counts as one.
-            let to_tick = self
-                .input
-                .next_tick
-                .saturating_sub(self.cpu.instructions)
-                .max(1);
-            let slice = left.min(to_tick);
-            let before = self.cpu.instructions;
-            let exit = self.cpu.run(&mut self.bus, slice);
-            left = left.saturating_sub(self.cpu.instructions - before);
+        let end = deadline.min(self.input.deadline);
+        while self.cpu.cycles < end {
+            // Each slice ends at the next tick, so the clock (`devices`)
+            // keeps time with the cycles. A trap MacLoom answers costs what
+            // the part's exception would -- not yet what the ROM's routine
+            // would.
+            let limit = self.input.next_tick.min(end);
+            let exit = self.cpu.run_to(&mut self.bus, limit.max(self.cpu.cycles + 1));
             if !matches!(exit, Exit::Budget) {
                 self.cpu.instructions += 1;
-                left = left.saturating_sub(1);
+                self.cpu.cycles += u64::from(Cpu::EXCEPTION_CYCLES);
             }
             self.clock()?;
             if let Some((from, to)) = self.cpu.wild_jump.take() {
@@ -251,7 +246,7 @@ impl Mac {
         self.set_long(sp, RETURN_ADDRESS);
         self.cpu.registers.set_sp(sp);
         self.cpu.registers.pc = address;
-        let outcome = self.run_until(50_000_000, true);
+        let outcome = self.run_until(500_000_000, true);
         let value = match result {
             2 => u32::from(self.word(result_at)),
             4 => self.long(result_at),

@@ -1,6 +1,6 @@
 //! The hardware a hand works: the mouse, its button and the keyboard, and
 //! the clock that makes the System see them -- `Ticks`, a sixtieth of a
-//! second, every `TICK` instructions.
+//! second, every `TICK` cycles.
 //!
 //! What moves them is a probe's input timeline (`oracle/probes/probe.h`),
 //! played as the oracle's recorder plays it on the real hardware
@@ -18,8 +18,15 @@ use macloom_machine::lowmem;
 use crate::dispatch::{Answer, Args};
 use crate::mac::{Mac, Stop};
 
-/// Instructions to a tick: a Plus runs some 780,000 a second.
-pub const TICK: u64 = 13_000;
+/// The 68000's cycles to a tick: 7.8336 MHz at the screen's 60.15 Hz
+/// [measured: the timing probe's loops, each its cycle count at that rate].
+pub const TICK: u64 = 130_240;
+
+/// The cycles each tick's interrupt takes from the program: the 68000's
+/// own 44 and the ROM's vertical retrace work, which MacLoom does natively
+/// [measured: the timing probe's loops, each about 1.07% slower than its
+/// cycles at `TICK` a tick: 1,390 a tick fits all nine].
+pub const INTERRUPT: u64 = 1_390;
 
 // Low memory.
 const MTEMP: u32 = 0x828;
@@ -137,8 +144,9 @@ impl Mac {
     /// The clock caught up with the instructions run: a tick for each
     /// `TICK` of them.
     pub(crate) fn clock(&mut self) -> Result<(), Stop> {
-        while self.cpu.instructions >= self.input.next_tick {
+        while self.cpu.cycles >= self.input.next_tick {
             self.input.next_tick += TICK;
+            self.cpu.cycles += INTERRUPT;
             let ticks = self.long(lowmem::TICKS).wrapping_add(1);
             self.set_long(lowmem::TICKS, ticks);
             let since = ticks.wrapping_sub(self.input.launch_ticks);
@@ -316,9 +324,9 @@ impl Mac {
     /// that moment wants.
     pub(crate) fn idle(&mut self, ticks: u32) -> Result<(), Stop> {
         for _ in 0..ticks {
-            self.cpu.instructions = self.cpu.instructions.max(self.input.next_tick);
+            self.cpu.cycles = self.cpu.cycles.max(self.input.next_tick);
             self.clock()?;
-            if self.cpu.instructions >= self.input.deadline {
+            if self.cpu.cycles >= self.input.deadline {
                 return Err(Stop::Budget);
             }
         }

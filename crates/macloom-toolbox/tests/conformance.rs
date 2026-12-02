@@ -10,6 +10,9 @@
 //! behaviour MacLoom should reproduce. A probe not built is said so and
 //! skipped. A full run writes `kb/data/conformance.json`.
 //!
+//! `CONFORMANCE_DETAIL=<probe>` prints that probe's every record, the Mac's
+//! and MacLoom's.
+//!
 //!   cargo test --release -p macloom-toolbox --test conformance -- --nocapture
 //!
 //! In the debug profile the fixtures `SLOW` names are skipped, and the
@@ -88,11 +91,6 @@ const KNOWN_GAPS: &[(&str, &str)] = &[
         "fsdata:fcbs",
         "the FCBs agree in every field but three the Mac's own running leaves: each fork's current position (fcbCrPs, where the Resource Manager last read), and the volume's B-trees' control block pointers (fcbBTCBPtr), and their clump sizes -- not yet followed: 0 of 1 records",
     ),
-    // The clock (`devices`).
-    (
-        "timing:loop",
-        "MacLoom's clock counts instructions, 13,000 to a tick; the Plus runs the 68000's own cycle counts at some 130,000 cycles a tick (NOP and DBRA 14, MOVE.L (A0),D2 and DBRA 22, MULU 64, DIVU 150): the loops' ticks agree only by chance: 0 of 9 records",
-    ),
     // SANE (`macloom-sane`, `managers::sane`).
     (
         "sane:d2b:ext",
@@ -162,7 +160,7 @@ fn replay(binary: &Path) -> Result<Vec<Record>, String> {
     } else {
         macloom_toolbox::launch_with(fork, "Probe", system).map_err(|e| format!("{e:?}"))?
     };
-    let stop = mac.run(200_000_000);
+    let stop = mac.run(2_000_000_000);
     // The records, where the probe told of them (`probe.h`): ApplScratch
     // holds 'PRBE', their address and their length.
     let scratch = lowmem::APPL_SCRATCH;
@@ -237,7 +235,19 @@ fn conformance() {
         };
         let mut functions: BTreeMap<String, Counts> = BTreeMap::new();
         let mut first = BTreeMap::new();
+        // `CONFORMANCE_DETAIL=<probe>`: every record of it, the Mac's and
+        // MacLoom's side by side.
+        let detail = std::env::var("CONFORMANCE_DETAIL").is_ok_and(|d| d == name);
         for (i, theirs) in fixture["records"].as_array().unwrap().iter().enumerate() {
+            if detail {
+                let mine = ours.get(i).map_or("nothing", |r| r.result.as_str());
+                println!(
+                    "{name} {} {}: Mac {}, MacLoom {mine}",
+                    theirs["function"].as_str().unwrap_or(""),
+                    theirs["args"].as_str().unwrap_or(""),
+                    theirs["result"].as_str().unwrap_or("")
+                );
+            }
             let function = theirs["function"].as_str().unwrap().to_string();
             let counts = functions.entry(function.clone()).or_default();
             counts.total += 1;

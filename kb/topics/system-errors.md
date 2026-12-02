@@ -79,6 +79,15 @@ Grounded by the corpus, the Mac Plus under System 6.0.8:
   them, channels real records in the program's memory. Silent: MacLoom
   makes no sound yet, so a sound is over as it begins, and a callback
   command calls its routine at once.
+- [[observed]] "Welcome to Macintosh." -- the startup alert, `DSAT` 0's
+  alert 40 (its text -20101, its icon -16396, the happy Mac) -- is still
+  on the screen as a program begins, until its `InitWindows` paints the
+  desktop: Cluster Works and Tic-Tac-Mac, which find the Plus wanting and
+  quit at once, leave it there on the Mac. MacLoom draws it at launch as
+  it draws the error alerts, and puts back all but the screen.
+- [[inferred]] After `ExitToShell` the cursor is hidden: on the oracle the
+  shell is the program again, relaunched, and its screen shows no arrow
+  where a launch leaves it showing.
 
 ## Implementation
 

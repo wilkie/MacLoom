@@ -178,7 +178,8 @@ SingleStepTests' tests), a tick 130,240 of them and its interrupt 1,390
 and `CheckLoad` patched, Kognix decompressing its own resources -- 28 of
 53; the zone's header, `PurgeSpace` and `SoundDispatch` (`snddispatch`),
 Carmageddon's three -- 31 of 53; `MaxMem` answering what is free, Space
-Quest III and IV -- 33 of 53. Next: the time the ROM's routines take, which MacLoom answers in
+Quest III and IV -- 33 of 53; "Welcome to Macintosh." left on the screen a
+program starts over, Cluster Works and Tic-Tac-Mac -- 35 of 53. Next: the time the ROM's routines take, which MacLoom answers in
 none; sound out; more of the collections, and playing them, not only
 starting them.
 

@@ -1,0 +1,307 @@
+{
+  "probe": "gestalt",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "c789512fc6500e4cae463e0f2c24b366f767138255a5142ebca25551c0a0b6c8"
+  },
+  "records": [
+    {
+      "function": "gestalt",
+      "args": "vers",
+      "result": "0 00000001"
+    },
+    {
+      "function": "gestalt",
+      "args": "sysv",
+      "result": "0 00000607"
+    },
+    {
+      "function": "gestalt",
+      "args": "mach",
+      "result": "0 00000004"
+    },
+    {
+      "function": "gestalt",
+      "args": "proc",
+      "result": "0 00000001"
+    },
+    {
+      "function": "gestalt",
+      "args": "fpu ",
+      "result": "0 00000000"
+    },
+    {
+      "function": "gestalt",
+      "args": "mmu ",
+      "result": "0 00000000"
+    },
+    {
+      "function": "gestalt",
+      "args": "qd  ",
+      "result": "0 00000000"
+    },
+    {
+      "function": "gestalt",
+      "args": "ram ",
+      "result": "0 00400000"
+    },
+    {
+      "function": "gestalt",
+      "args": "lram",
+      "result": "0 00400000"
+    },
+    {
+      "function": "gestalt",
+      "args": "kbd ",
+      "result": "0 00000003"
+    },
+    {
+      "function": "gestalt",
+      "args": "addr",
+      "result": "0 00000000"
+    },
+    {
+      "function": "gestalt",
+      "args": "alis",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "apple",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "atlk",
+      "result": "0 00000000"
+    },
+    {
+      "function": "gestalt",
+      "args": "bugz",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "dict",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "edtn",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "font",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "fs  ",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "hdwr",
+      "result": "0 00003891"
+    },
+    {
+      "function": "gestalt",
+      "args": "help",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "icmp",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "kbd ",
+      "result": "0 00000003"
+    },
+    {
+      "function": "gestalt",
+      "args": "lmgr",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "misc",
+      "result": "0 00000001"
+    },
+    {
+      "function": "gestalt",
+      "args": "nlsv",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "os  ",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "pmgr",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "ppc ",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "rsrc",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "scri",
+      "result": "0 00000230"
+    },
+    {
+      "function": "gestalt",
+      "args": "serd",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "snd ",
+      "result": "0 00000008"
+    },
+    {
+      "function": "gestalt",
+      "args": "stdf",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "tabl",
+      "result": "0 000184F8"
+    },
+    {
+      "function": "gestalt",
+      "args": "teat",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "tsmv",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "ugrp",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "vm  ",
+      "result": "0 00000000"
+    },
+    {
+      "function": "gestalt",
+      "args": "wma ",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "xttt",
+      "result": "0 00400806"
+    },
+    {
+      "function": "gestalt",
+      "args": "zzzz",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "cbon",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "qdrw",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "fxfr",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "te  ",
+      "result": "0 00000004"
+    },
+    {
+      "function": "gestalt",
+      "args": "sysa",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "tmgr",
+      "result": "0 00000003"
+    },
+    {
+      "function": "gestalt",
+      "args": "pcmc",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "ser ",
+      "result": "0 00000000"
+    },
+    {
+      "function": "gestalt",
+      "args": "fold",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "fndr",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "expm",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "cmnu",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "mbar",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "dlog",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "ctbx",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "evnt",
+      "result": "-5551 00006626"
+    }
+  ]
+}

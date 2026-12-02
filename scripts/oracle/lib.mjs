@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { deflateSync } from 'node:zlib';
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const oracle = join(root, 'oracle');
@@ -101,4 +102,61 @@ export function setBootName(volume, field, name) {
   volume.fill(0x20, at + 1, at + 16);
   volume[at] = name.length;
   volume.write(name, at + 1, 'latin1');
+}
+
+// A Mac Plus screen -- 342 rows of 64 bytes, a set bit black -- as a PNG,
+// grey, for people to look at.
+export function screenPng(screen, width = 512, height = 342) {
+  const raw = Buffer.alloc((width + 1) * height);
+  for (let y = 0; y < height; y++) {
+    raw[y * (width + 1)] = 0;
+    for (let x = 0; x < width; x++) {
+      const on = screen[y * (width / 8) + (x >> 3)] & (0x80 >> (x & 7));
+      raw[y * (width + 1) + 1 + x] = on ? 0 : 255;
+    }
+  }
+  const table = Array.from({ length: 256 }, (_, n) => {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    return c >>> 0;
+  });
+  const crc = (buf) => {
+    let c = 0xffffffff;
+    for (const b of buf) c = table[(c ^ b) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  };
+  const chunk = (type, data) => {
+    const len = Buffer.alloc(4);
+    len.writeUInt32BE(data.length);
+    const td = Buffer.concat([Buffer.from(type), data]);
+    const c = Buffer.alloc(4);
+    c.writeUInt32BE(crc(td));
+    return Buffer.concat([len, td, c]);
+  };
+  const header = Buffer.alloc(13);
+  header.writeUInt32BE(width, 0);
+  header.writeUInt32BE(height, 4);
+  header[8] = 8;
+  return Buffer.concat([
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+    chunk('IHDR', header),
+    chunk('IDAT', deflateSync(raw)),
+    chunk('IEND', Buffer.alloc(0)),
+  ]);
+}
+
+/** The HFS partition of a disk with Apple's partition map: its byte
+ * offset and length. */
+export function hfsPartition(disk) {
+  if (disk.readUInt16BE(0) !== 0x4552) throw new Error('no driver descriptor (ER) at block 0');
+  const count = disk.readUInt32BE(512 + 4);
+  for (let i = 0; i < count; i++) {
+    const at = 512 * (1 + i);
+    if (disk.readUInt16BE(at) !== 0x504d) break;
+    const type = disk.subarray(at + 48, at + 80).toString('latin1').replace(/\0.*$/s, '');
+    if (type === 'Apple_HFS') {
+      return { offset: disk.readUInt32BE(at + 8) * 512, length: disk.readUInt32BE(at + 12) * 512 };
+    }
+  }
+  throw new Error('no Apple_HFS partition');
 }

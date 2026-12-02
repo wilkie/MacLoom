@@ -1,0 +1,337 @@
+{
+  "probe": "regions",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "86b0356b0702ff1597a55ac9351bdbe125a69e7684f6c2355e5616122b58f066"
+  },
+  "records": [
+    {
+      "function": "rect",
+      "args": "new",
+      "result": "10:0:0:0:0:"
+    },
+    {
+      "function": "rect",
+      "args": "set",
+      "result": "10:10:20:30:40:"
+    },
+    {
+      "function": "rect",
+      "args": "flat",
+      "result": "10:0:0:0:0:"
+    },
+    {
+      "function": "rect",
+      "args": "inverted",
+      "result": "10:0:0:0:0:"
+    },
+    {
+      "function": "rect",
+      "args": "rectrgn",
+      "result": "10:6:5:8:7:"
+    },
+    {
+      "function": "rect",
+      "args": "setempty",
+      "result": "10:0:0:0:0:"
+    },
+    {
+      "function": "chain",
+      "args": "l",
+      "result": "36:0:0:100:60:0000000000147FFF00500014003C7FFF00640000003C7FFF7FFF"
+    },
+    {
+      "function": "chain",
+      "args": "l-holed",
+      "result": "52:0:0:100:60:0000000000147FFF00280005000F7FFF00320005000F7FFF00500014003C7FFF00640000003C7FFF7FFF"
+    },
+    {
+      "function": "chain",
+      "args": "l-holed-island",
+      "result": "68:0:0:100:60:0000000000147FFF000A001E00327FFF001E001E00327FFF00280005000F7FFF00320005000F7FFF00500014003C7FFF00640000003C7FFF7FFF"
+    },
+    {
+      "function": "union",
+      "args": "overlap",
+      "result": "44:10:10:70:70:000A000A00327FFF001E003200467FFF0032000A001E7FFF0046001E00467FFF7FFF"
+    },
+    {
+      "function": "union",
+      "args": "apart",
+      "result": "44:10:10:80:80:000A000A00327FFF0032000A00327FFF003C003C00507FFF0050003C00507FFF7FFF"
+    },
+    {
+      "function": "union",
+      "args": "touching",
+      "result": "10:10:10:50:90:"
+    },
+    {
+      "function": "union",
+      "args": "inside",
+      "result": "10:10:10:50:50:"
+    },
+    {
+      "function": "union",
+      "args": "itself",
+      "result": "10:10:10:50:50:"
+    },
+    {
+      "function": "union",
+      "args": "empty",
+      "result": "10:10:10:50:50:"
+    },
+    {
+      "function": "union",
+      "args": "l-shape",
+      "result": "52:0:0:100:60:0000000000147FFF000A001400327FFF0032001400327FFF00500014003C7FFF00640000003C7FFF7FFF"
+    },
+    {
+      "function": "sect",
+      "args": "overlap",
+      "result": "10:30:30:50:50:"
+    },
+    {
+      "function": "sect",
+      "args": "apart",
+      "result": "10:0:0:0:0:"
+    },
+    {
+      "function": "sect",
+      "args": "touching",
+      "result": "10:0:0:0:0:"
+    },
+    {
+      "function": "sect",
+      "args": "inside",
+      "result": "10:20:20:30:30:"
+    },
+    {
+      "function": "sect",
+      "args": "itself",
+      "result": "10:10:10:50:50:"
+    },
+    {
+      "function": "sect",
+      "args": "empty",
+      "result": "10:0:0:0:0:"
+    },
+    {
+      "function": "sect",
+      "args": "l-shape",
+      "result": "10:10:10:50:20:"
+    },
+    {
+      "function": "diff",
+      "args": "overlap",
+      "result": "36:10:10:50:50:000A000A00327FFF001E001E00327FFF0032000A001E7FFF7FFF"
+    },
+    {
+      "function": "diff",
+      "args": "apart",
+      "result": "10:10:10:50:50:"
+    },
+    {
+      "function": "diff",
+      "args": "touching",
+      "result": "10:10:10:50:50:"
+    },
+    {
+      "function": "diff",
+      "args": "inside",
+      "result": "44:10:10:50:50:000A000A00327FFF00140014001E7FFF001E0014001E7FFF0032000A00327FFF7FFF"
+    },
+    {
+      "function": "diff",
+      "args": "itself",
+      "result": "10:0:0:0:0:"
+    },
+    {
+      "function": "diff",
+      "args": "empty",
+      "result": "10:10:10:50:50:"
+    },
+    {
+      "function": "diff",
+      "args": "l-shape",
+      "result": "52:0:0:100:60:0000000000147FFF000A000A00147FFF0032000A00147FFF00500014003C7FFF00640000003C7FFF7FFF"
+    },
+    {
+      "function": "xor",
+      "args": "overlap",
+      "result": "44:10:10:70:70:000A000A00327FFF001E001E00467FFF0032000A00327FFF0046001E00467FFF7FFF"
+    },
+    {
+      "function": "xor",
+      "args": "apart",
+      "result": "44:10:10:80:80:000A000A00327FFF0032000A00327FFF003C003C00507FFF0050003C00507FFF7FFF"
+    },
+    {
+      "function": "xor",
+      "args": "touching",
+      "result": "10:10:10:50:90:"
+    },
+    {
+      "function": "xor",
+      "args": "inside",
+      "result": "44:10:10:50:50:000A000A00327FFF00140014001E7FFF001E0014001E7FFF0032000A00327FFF7FFF"
+    },
+    {
+      "function": "xor",
+      "args": "itself",
+      "result": "10:0:0:0:0:"
+    },
+    {
+      "function": "xor",
+      "args": "empty",
+      "result": "10:10:10:50:50:"
+    },
+    {
+      "function": "xor",
+      "args": "l-shape",
+      "result": "52:0:0:100:60:0000000000147FFF000A000A00327FFF0032000A00327FFF00500014003C7FFF00640000003C7FFF7FFF"
+    },
+    {
+      "function": "offset",
+      "args": "rect",
+      "result": "10:7:15:47:55:"
+    },
+    {
+      "function": "offset",
+      "args": "l",
+      "result": "36:20:-10:120:50:0014FFF6000A7FFF0064000A00327FFF0078FFF600327FFF7FFF"
+    },
+    {
+      "function": "inset",
+      "args": "rect",
+      "result": "10:20:15:40:45:"
+    },
+    {
+      "function": "inset",
+      "args": "rect-out",
+      "result": "10:0:5:60:55:"
+    },
+    {
+      "function": "inset",
+      "args": "rect-to-nothing",
+      "result": "10:0:0:0:0:"
+    },
+    {
+      "function": "inset",
+      "args": "rect-past-nothing",
+      "result": "10:0:0:0:0:"
+    },
+    {
+      "function": "inset",
+      "args": "l",
+      "result": "36:3:3:97:57:0003000300117FFF0053001100397FFF0061000300397FFF7FFF"
+    },
+    {
+      "function": "inset",
+      "args": "l-out",
+      "result": "36:-3:-3:103:63:FFFDFFFD00177FFF004D0017003F7FFF0067FFFD003F7FFF7FFF"
+    },
+    {
+      "function": "open",
+      "args": "one",
+      "result": "10:10:10:50:50:"
+    },
+    {
+      "function": "open",
+      "args": "overlap",
+      "result": "44:10:10:70:70:000A000A00327FFF001E001E00467FFF0032000A00327FFF0046001E00467FFF7FFF"
+    },
+    {
+      "function": "open",
+      "args": "apart",
+      "result": "44:10:10:50:50:000A000A00147FFF0014000A00147FFF0028002800327FFF0032002800327FFF7FFF"
+    },
+    {
+      "function": "copy",
+      "args": "l",
+      "result": "36:0:0:100:60:0000000000147FFF00500014003C7FFF00640000003C7FFF7FFF"
+    },
+    {
+      "function": "empty",
+      "args": "rect",
+      "result": "0"
+    },
+    {
+      "function": "empty",
+      "args": "empty",
+      "result": "1"
+    },
+    {
+      "function": "empty",
+      "args": "flat",
+      "result": "1"
+    },
+    {
+      "function": "equal",
+      "args": "same",
+      "result": "1"
+    },
+    {
+      "function": "equal",
+      "args": "differ",
+      "result": "0"
+    },
+    {
+      "function": "equal",
+      "args": "empties",
+      "result": "1"
+    },
+    {
+      "function": "ptin",
+      "args": "l-corner",
+      "result": "1"
+    },
+    {
+      "function": "ptin",
+      "args": "l-foot-end",
+      "result": "1"
+    },
+    {
+      "function": "ptin",
+      "args": "l-notch",
+      "result": "0"
+    },
+    {
+      "function": "ptin",
+      "args": "l-bottom-edge",
+      "result": "0"
+    },
+    {
+      "function": "ptin",
+      "args": "l-right-edge",
+      "result": "0"
+    },
+    {
+      "function": "rectin",
+      "args": "l-notch",
+      "result": "0"
+    },
+    {
+      "function": "rectin",
+      "args": "l-straddle",
+      "result": "1"
+    },
+    {
+      "function": "rectin",
+      "args": "l-beside-bbox",
+      "result": "0"
+    },
+    {
+      "function": "rectin",
+      "args": "l-touching-below",
+      "result": "0"
+    }
+  ]
+}

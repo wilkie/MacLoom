@@ -1,0 +1,117 @@
+{
+  "probe": "dlgte",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "b83dc5d6178d865cb6f7f48ba220d6d4c0aad91d33d008fbb14f18f224e4103f"
+  },
+  "records": [
+    {
+      "function": "te",
+      "args": "shown:new",
+      "result": "item3 7 80,63,96,437 80,63,96,250 1 16 12 0 0 0 0 0"
+    },
+    {
+      "function": "te",
+      "args": "shown:drawn",
+      "result": "item3 7 80,63,96,437 80,63,96,250 1 16 12 0 0 0 0 0"
+    },
+    {
+      "function": "te",
+      "args": "shown:set2",
+      "result": "item3 7 80,63,96,437 80,63,96,250 1 16 12 0 0 0 0 0"
+    },
+    {
+      "function": "te",
+      "args": "shown:set4",
+      "result": "item3 7 80,63,96,437 80,63,96,250 1 16 12 0 0 0 0 0"
+    },
+    {
+      "function": "te",
+      "args": "shown:cal",
+      "result": "item3 7 80,63,96,437 80,63,96,250 1 16 12 0 0 0 0 0"
+    },
+    {
+      "function": "te",
+      "args": "shown:sel3",
+      "result": "item3 7 80,63,96,437 80,63,96,250 1 16 12 0 3 0 0 0"
+    },
+    {
+      "function": "te",
+      "args": "shown:set5",
+      "result": "item3 7 80,63,96,437 80,63,96,250 1 16 12 0 3 0 0 0"
+    },
+    {
+      "function": "te",
+      "args": "shown:set3",
+      "result": "item3 13 80,63,96,437 80,63,96,250 1 16 12 0 3 0 0 0"
+    },
+    {
+      "function": "te",
+      "args": "hidden:new",
+      "result": "item3 7 80,63,96,437 80,63,96,250 1 16 12 0 0 0 0 0"
+    },
+    {
+      "function": "te",
+      "args": "hidden:set2",
+      "result": "item3 7 80,63,96,437 80,63,96,250 1 16 12 0 0 0 0 0"
+    },
+    {
+      "function": "te",
+      "args": "hidden:set4",
+      "result": "item3 7 80,63,96,437 80,63,96,250 1 16 12 0 0 0 0 0"
+    },
+    {
+      "function": "te",
+      "args": "hidden:cal",
+      "result": "item3 7 80,63,96,437 80,63,96,250 1 16 12 0 0 0 0 0"
+    },
+    {
+      "function": "te",
+      "args": "hidden:sel3",
+      "result": "item3 7 80,63,96,437 80,63,96,250 1 16 12 0 3 0 0 0"
+    },
+    {
+      "function": "te",
+      "args": "hidden:set5",
+      "result": "item3 7 80,63,96,437 80,63,96,250 1 16 12 0 3 0 0 0"
+    },
+    {
+      "function": "te",
+      "args": "hidden:set3",
+      "result": "item3 13 80,63,96,437 80,63,96,250 1 16 12 0 3 0 0 0"
+    },
+    {
+      "function": "te",
+      "args": "statics:new",
+      "result": "item1 0 0,0,140,480 0,0,140,480 0 16 12 0 0 0 0 0"
+    },
+    {
+      "function": "te",
+      "args": "statics:set2",
+      "result": "item1 0 0,0,140,480 0,0,140,480 0 16 12 0 0 0 0 0"
+    },
+    {
+      "function": "te",
+      "args": "statics:set3",
+      "result": "item1 0 0,0,140,480 0,0,140,480 0 16 12 0 0 0 0 0"
+    },
+    {
+      "function": "te",
+      "args": "statics:cal",
+      "result": "item1 43 0,0,140,480 0,0,140,480 1 16 12 0 0 0 0 0"
+    },
+    {
+      "function": "te",
+      "args": "edits:new",
+      "result": "item2 3 30,20,46,180 30,20,46,100 1 16 12 0 0 0 0 0"
+    }
+  ]
+}

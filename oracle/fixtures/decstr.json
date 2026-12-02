@@ -1,0 +1,3137 @@
+{
+  "probe": "decstr",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "fa66b08b8b175a54529a1bb96433b317ef455250ccf00bb91864f72180e9a6b6"
+  },
+  "records": [
+    {
+      "function": "str2dec",
+      "args": "0,1",
+      "result": "4 01 000000000331323331315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "0,3",
+      "result": "4 01 000000000133303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "0",
+      "result": "3 01 000000000331323331315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "1,1",
+      "result": "9 01 000000020331323531315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "1,3",
+      "result": "9 01 000000020331323531315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "1",
+      "result": "8 01 000000020331323531315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "2,1",
+      "result": "7 01 0100FFFD0131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "2,3",
+      "result": "7 01 0000FFFD0131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "2",
+      "result": "6 01 0100FFFD0131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "3,1",
+      "result": "6 01 0000FFFB0131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "3,3",
+      "result": "3 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "3",
+      "result": "5 01 0000FFFB0131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "4,1",
+      "result": "3 01 000000000131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "4,3",
+      "result": "3 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "4",
+      "result": "2 01 000000000131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "5,1",
+      "result": "3 01 0000FFFF0135303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "5,3",
+      "result": "3 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "5",
+      "result": "2 01 0000FFFF0135303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "6,1",
+      "result": "1 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "6,3",
+      "result": "3 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "6",
+      "result": "0 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "7,1",
+      "result": "1 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "7,3",
+      "result": "3 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "7",
+      "result": "0 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "8,1",
+      "result": "3 00 000000000231323031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "8,3",
+      "result": "3 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "8",
+      "result": "2 00 000000000231323031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "9,1",
+      "result": "4 01 000000000149303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "9,3",
+      "result": "3 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "9",
+      "result": "3 01 000000000149303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "10,1",
+      "result": "5 01 010000000149303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "10,3",
+      "result": "3 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "10",
+      "result": "4 01 010000000149303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "11,1",
+      "result": "4 01 00000000054E343030305A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "11,3",
+      "result": "3 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "11",
+      "result": "3 01 00000000054E343030305A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "12,1",
+      "result": "8 01 00000000054E343031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "12,3",
+      "result": "3 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "12",
+      "result": "7 01 00000000054E343031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "13,1",
+      "result": "4 01 00000000054E343030305A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "13,3",
+      "result": "3 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "13",
+      "result": "3 01 00000000054E343030305A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "14,1",
+      "result": "1 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "14,3",
+      "result": "3 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "14",
+      "result": "0 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "15,1",
+      "result": "1 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "15,3",
+      "result": "3 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "15",
+      "result": "0 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "16,1",
+      "result": "2 01 000000000131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "16,3",
+      "result": "3 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "16",
+      "result": "1 01 000000000131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "17,1",
+      "result": "2 01 000000000131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "17,3",
+      "result": "3 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "17",
+      "result": "1 01 000000000131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "18,1",
+      "result": "31 01 0000000B14313233343536373839303132333435363738393F5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "18,3",
+      "result": "31 01 0000000914333435363738393031323334353637383930313F5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "18",
+      "result": "30 01 0000000B14313233343536373839303132333435363738393F5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "19,1",
+      "result": "2 01 000000000130303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "19,3",
+      "result": "3 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "19",
+      "result": "1 01 000000000130303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "20,1",
+      "result": "3 01 010000000130303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "20,3",
+      "result": "3 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "20",
+      "result": "2 01 010000000130303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "21,1",
+      "result": "6 01 000000000130303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "21,3",
+      "result": "6 01 000000000130303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "21",
+      "result": "5 01 000000000130303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "22,1",
+      "result": "8 01 000003E60231353031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "22,3",
+      "result": "8 01 000003E70135303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "22",
+      "result": "7 01 000003E60231353031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "23,1",
+      "result": "1 00 01000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "23,3",
+      "result": "3 00 01000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "23",
+      "result": "0 00 01000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "24,1",
+      "result": "2 00 000000000131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "24,3",
+      "result": "6 01 000000000130303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "24",
+      "result": "1 00 000000000131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "25,1",
+      "result": "4 01 000000000231323031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "25,3",
+      "result": "4 01 000000000132303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "25",
+      "result": "3 01 000000000231323031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "26,1",
+      "result": "12 01 0000FFFE05313233343530305A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "26,3",
+      "result": "12 01 0000FFFE05313233343530305A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "26",
+      "result": "11 01 0000FFFE05313233343530305A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "27,1",
+      "result": "31 01 0000FFE40531323334355A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "27,3",
+      "result": "31 01 000000000531323334355A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "27",
+      "result": "30 01 0000FFE40531323334355A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "28,1",
+      "result": "9 01 0000E0000131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "28,3",
+      "result": "9 01 010000000539393939395A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "28",
+      "result": "8 01 0000E0000131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "29,1",
+      "result": "1 01 01000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "29,3",
+      "result": "3 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "29",
+      "result": "0 01 01000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "30,1",
+      "result": "1 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "30,3",
+      "result": "3 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "30",
+      "result": "0 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "31,1",
+      "result": "1 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "31,3",
+      "result": "3 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "31",
+      "result": "0 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "32,1",
+      "result": "6 00 0000FFFE0431323334315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "32,3",
+      "result": "6 00 0000FFFE0233343031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "32",
+      "result": "5 00 0000FFFE0431323334315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "33,1",
+      "result": "4 00 000000000149303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "33,3",
+      "result": "3 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "33",
+      "result": "3 00 000000000149303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "34,1",
+      "result": "9 01 00000000054E343046465A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "34,3",
+      "result": "3 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "34",
+      "result": "8 01 00000000054E343046465A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "35,1",
+      "result": "6 00 000000050131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "35,3",
+      "result": "6 00 000000000135303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "35",
+      "result": "5 00 000000050131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "36,1",
+      "result": "23 01 0000000114393939393939393939393939393939393939393D5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "36,3",
+      "result": "23 01 0000FFFF13393939393939393939393939393939393939355A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "36",
+      "result": "22 01 0000000114393939393939393939393939393939393939393D5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "37,1",
+      "result": "5 01 000000020231353030315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "37,3",
+      "result": "5 01 000000000130303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "37",
+      "result": "4 01 000000020231353030315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "38,1",
+      "result": "5 01 000000020131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "38,3",
+      "result": "5 01 000000000130303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "38",
+      "result": "4 01 000000020131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "39,1",
+      "result": "6 01 0000FFFF0331303130315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "39,3",
+      "result": "6 01 0000FFFF0131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "39",
+      "result": "5 01 0000FFFF0331303130315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "40,1",
+      "result": "8 01 000020000131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "40,3",
+      "result": "8 01 000000000539393939395A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "40",
+      "result": "7 01 000020000131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "41,1",
+      "result": "7 01 000020000131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "41,3",
+      "result": "7 01 000000030139303030315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "41",
+      "result": "6 01 000020000131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "42,1",
+      "result": "7 01 00001FFF0131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "42,3",
+      "result": "7 01 000000000438313931315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "42",
+      "result": "6 01 00001FFF0131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "43,1",
+      "result": "8 01 0000E0C00131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "43,3",
+      "result": "8 01 010000030138303030315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "43",
+      "result": "7 01 0000E0C00131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "44,1",
+      "result": "21 01 000000011331323334353637383930313233343536373839305A"
+    },
+    {
+      "function": "str2dec",
+      "args": "44,3",
+      "result": "21 01 00000001113334353637383930313233343536373839305A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "44",
+      "result": "20 01 000000011331323334353637383930313233343536373839305A"
+    },
+    {
+      "function": "str2dec",
+      "args": "45,1",
+      "result": "22 01 000000021431323334353637383930313233343536373839315A"
+    },
+    {
+      "function": "str2dec",
+      "args": "45,3",
+      "result": "22 01 0000000013333435363738393031323334353637383930315A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "45",
+      "result": "21 01 000000021431323334353637383930313233343536373839315A"
+    },
+    {
+      "function": "str2dec",
+      "args": "46,1",
+      "result": "22 01 000000001431323334353637383930313233343536373839355A"
+    },
+    {
+      "function": "str2dec",
+      "args": "46,3",
+      "result": "22 01 0000FFFF123334353637383930313233343536373839355A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "46",
+      "result": "21 01 000000001431323334353637383930313233343536373839355A"
+    },
+    {
+      "function": "str2dec",
+      "args": "47,1",
+      "result": "4 01 0100FFFF0135303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "47,3",
+      "result": "4 01 000000000135303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "47",
+      "result": "3 01 0100FFFF0135303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "48,1",
+      "result": "1 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "48,3",
+      "result": "3 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "48",
+      "result": "0 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "49,1",
+      "result": "4 01 00000000054E343030305A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "49,3",
+      "result": "3 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "49",
+      "result": "3 01 00000000054E343030305A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "50,1",
+      "result": "9 01 00000000054E343032435A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "50,3",
+      "result": "3 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "50",
+      "result": "8 01 00000000054E343032435A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "51,1",
+      "result": "4 00 000000000149303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "51,3",
+      "result": "3 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "51",
+      "result": "3 00 000000000149303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "52,1",
+      "result": "4 00 000000050131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "52,3",
+      "result": "6 01 0000FFFF0235353031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "52",
+      "result": "3 00 000000050131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "53,1",
+      "result": "1 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "53,3",
+      "result": "3 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "53",
+      "result": "0 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "54,1",
+      "result": "1 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "54,3",
+      "result": "3 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "54",
+      "result": "0 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "55,1",
+      "result": "1 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "55,3",
+      "result": "3 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "55",
+      "result": "0 00 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "56,1",
+      "result": "7 01 0000FFFC0135303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "56,3",
+      "result": "7 01 0000FFFD0135303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "56",
+      "result": "6 01 0000FFFC0135303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "57,1",
+      "result": "25 01 000000170131303030303030303030303030303030303030305A"
+    },
+    {
+      "function": "str2dec",
+      "args": "57,3",
+      "result": "25 01 000000000130303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "57",
+      "result": "24 01 000000170131303030303030303030303030303030303030305A"
+    },
+    {
+      "function": "str2dec",
+      "args": "58,1",
+      "result": "6 01 000000000130303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "58,3",
+      "result": "6 01 000000000130303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "58",
+      "result": "5 01 000000000130303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "59,1",
+      "result": "1 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "59,3",
+      "result": "3 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "59",
+      "result": "0 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "60,1",
+      "result": "1 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "60,3",
+      "result": "3 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "60",
+      "result": "0 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "61,1",
+      "result": "7 01 000000050131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "61,3",
+      "result": "7 01 000000000135303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "61",
+      "result": "6 01 000000050131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "62,1",
+      "result": "2 00 000000000131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "62,3",
+      "result": "3 01 00000000054E303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "62",
+      "result": "1 00 000000000131303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "63,1",
+      "result": "4 00 0000FFFF0231353031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "str2dec",
+      "args": "63,3",
+      "result": "4 00 000000000135303031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "cstr2dec",
+      "args": "63",
+      "result": "3 00 0000FFFF0231353031315A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+    },
+    {
+      "function": "dec2str",
+      "args": "0,0,0",
+      "result": "_1e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "0,0,1",
+      "result": "_1e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "0,0,3",
+      "result": "_1.00e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "0,0,6",
+      "result": "_1.00000e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "0,0,10",
+      "result": "_1.000000000e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "0,0,-2",
+      "result": "_1e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "0,0,25",
+      "result": "_1.000000000000000000000000e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "0,0,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "0,1,0",
+      "result": "1"
+    },
+    {
+      "function": "dec2str",
+      "args": "0,1,1",
+      "result": "1.0"
+    },
+    {
+      "function": "dec2str",
+      "args": "0,1,3",
+      "result": "1.000"
+    },
+    {
+      "function": "dec2str",
+      "args": "0,1,6",
+      "result": "1.000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "0,1,10",
+      "result": "1.0000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "0,1,-2",
+      "result": "1"
+    },
+    {
+      "function": "dec2str",
+      "args": "0,1,25",
+      "result": "1.0000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "0,1,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "1,0,0",
+      "result": "-1e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "1,0,1",
+      "result": "-1e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "1,0,3",
+      "result": "-1.00e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "1,0,6",
+      "result": "-1.00000e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "1,0,10",
+      "result": "-1.000000000e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "1,0,-2",
+      "result": "-1e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "1,0,25",
+      "result": "-1.000000000000000000000000e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "1,0,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "1,1,0",
+      "result": "-1"
+    },
+    {
+      "function": "dec2str",
+      "args": "1,1,1",
+      "result": "-1.0"
+    },
+    {
+      "function": "dec2str",
+      "args": "1,1,3",
+      "result": "-1.000"
+    },
+    {
+      "function": "dec2str",
+      "args": "1,1,6",
+      "result": "-1.000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "1,1,10",
+      "result": "-1.0000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "1,1,-2",
+      "result": "-1"
+    },
+    {
+      "function": "dec2str",
+      "args": "1,1,25",
+      "result": "-1.0000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "1,1,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "2,0,0",
+      "result": "_1.2345e+2"
+    },
+    {
+      "function": "dec2str",
+      "args": "2,0,1",
+      "result": "_1.2345e+2"
+    },
+    {
+      "function": "dec2str",
+      "args": "2,0,3",
+      "result": "_1.2345e+2"
+    },
+    {
+      "function": "dec2str",
+      "args": "2,0,6",
+      "result": "_1.23450e+2"
+    },
+    {
+      "function": "dec2str",
+      "args": "2,0,10",
+      "result": "_1.234500000e+2"
+    },
+    {
+      "function": "dec2str",
+      "args": "2,0,-2",
+      "result": "_1.2345e+2"
+    },
+    {
+      "function": "dec2str",
+      "args": "2,0,25",
+      "result": "_1.234500000000000000000000e+2"
+    },
+    {
+      "function": "dec2str",
+      "args": "2,0,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "2,1,0",
+      "result": "123.45"
+    },
+    {
+      "function": "dec2str",
+      "args": "2,1,1",
+      "result": "123.45"
+    },
+    {
+      "function": "dec2str",
+      "args": "2,1,3",
+      "result": "123.450"
+    },
+    {
+      "function": "dec2str",
+      "args": "2,1,6",
+      "result": "123.450000"
+    },
+    {
+      "function": "dec2str",
+      "args": "2,1,10",
+      "result": "123.4500000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "2,1,-2",
+      "result": "123.45"
+    },
+    {
+      "function": "dec2str",
+      "args": "2,1,25",
+      "result": "123.4500000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "2,1,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "3,0,0",
+      "result": "_2.5e+4"
+    },
+    {
+      "function": "dec2str",
+      "args": "3,0,1",
+      "result": "_2.5e+4"
+    },
+    {
+      "function": "dec2str",
+      "args": "3,0,3",
+      "result": "_2.50e+4"
+    },
+    {
+      "function": "dec2str",
+      "args": "3,0,6",
+      "result": "_2.50000e+4"
+    },
+    {
+      "function": "dec2str",
+      "args": "3,0,10",
+      "result": "_2.500000000e+4"
+    },
+    {
+      "function": "dec2str",
+      "args": "3,0,-2",
+      "result": "_2.5e+4"
+    },
+    {
+      "function": "dec2str",
+      "args": "3,0,25",
+      "result": "_2.500000000000000000000000e+4"
+    },
+    {
+      "function": "dec2str",
+      "args": "3,0,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "3,1,0",
+      "result": "25000"
+    },
+    {
+      "function": "dec2str",
+      "args": "3,1,1",
+      "result": "25000.0"
+    },
+    {
+      "function": "dec2str",
+      "args": "3,1,3",
+      "result": "25000.000"
+    },
+    {
+      "function": "dec2str",
+      "args": "3,1,6",
+      "result": "25000.000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "3,1,10",
+      "result": "25000.0000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "3,1,-2",
+      "result": "25000"
+    },
+    {
+      "function": "dec2str",
+      "args": "3,1,25",
+      "result": "25000.0000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "3,1,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "4,0,0",
+      "result": "-1e-5"
+    },
+    {
+      "function": "dec2str",
+      "args": "4,0,1",
+      "result": "-1e-5"
+    },
+    {
+      "function": "dec2str",
+      "args": "4,0,3",
+      "result": "-1.00e-5"
+    },
+    {
+      "function": "dec2str",
+      "args": "4,0,6",
+      "result": "-1.00000e-5"
+    },
+    {
+      "function": "dec2str",
+      "args": "4,0,10",
+      "result": "-1.000000000e-5"
+    },
+    {
+      "function": "dec2str",
+      "args": "4,0,-2",
+      "result": "-1e-5"
+    },
+    {
+      "function": "dec2str",
+      "args": "4,0,25",
+      "result": "-1.000000000000000000000000e-5"
+    },
+    {
+      "function": "dec2str",
+      "args": "4,0,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "4,1,0",
+      "result": "-0.00001"
+    },
+    {
+      "function": "dec2str",
+      "args": "4,1,1",
+      "result": "-0.00001"
+    },
+    {
+      "function": "dec2str",
+      "args": "4,1,3",
+      "result": "-0.00001"
+    },
+    {
+      "function": "dec2str",
+      "args": "4,1,6",
+      "result": "-0.000010"
+    },
+    {
+      "function": "dec2str",
+      "args": "4,1,10",
+      "result": "-0.0000100000"
+    },
+    {
+      "function": "dec2str",
+      "args": "4,1,-2",
+      "result": "-0.00001"
+    },
+    {
+      "function": "dec2str",
+      "args": "4,1,25",
+      "result": "-0.0000100000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "4,1,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "5,0,0",
+      "result": "_0e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "5,0,1",
+      "result": "_0e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "5,0,3",
+      "result": "_0.00e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "5,0,6",
+      "result": "_0.00000e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "5,0,10",
+      "result": "_0.000000000e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "5,0,-2",
+      "result": "_0e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "5,0,25",
+      "result": "_0.000000000000000000000000e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "5,0,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "5,1,0",
+      "result": "0"
+    },
+    {
+      "function": "dec2str",
+      "args": "5,1,1",
+      "result": "0.0"
+    },
+    {
+      "function": "dec2str",
+      "args": "5,1,3",
+      "result": "0.000"
+    },
+    {
+      "function": "dec2str",
+      "args": "5,1,6",
+      "result": "0.000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "5,1,10",
+      "result": "0.0000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "5,1,-2",
+      "result": "0"
+    },
+    {
+      "function": "dec2str",
+      "args": "5,1,25",
+      "result": "0.0000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "5,1,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "6,0,0",
+      "result": "-0e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "6,0,1",
+      "result": "-0e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "6,0,3",
+      "result": "-0.00e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "6,0,6",
+      "result": "-0.00000e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "6,0,10",
+      "result": "-0.000000000e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "6,0,-2",
+      "result": "-0e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "6,0,25",
+      "result": "-0.000000000000000000000000e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "6,0,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "6,1,0",
+      "result": "-0"
+    },
+    {
+      "function": "dec2str",
+      "args": "6,1,1",
+      "result": "-0.0"
+    },
+    {
+      "function": "dec2str",
+      "args": "6,1,3",
+      "result": "-0.000"
+    },
+    {
+      "function": "dec2str",
+      "args": "6,1,6",
+      "result": "-0.000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "6,1,10",
+      "result": "-0.0000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "6,1,-2",
+      "result": "-0"
+    },
+    {
+      "function": "dec2str",
+      "args": "6,1,25",
+      "result": "-0.0000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "6,1,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "7,0,0",
+      "result": "_INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "7,0,1",
+      "result": "_INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "7,0,3",
+      "result": "_INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "7,0,6",
+      "result": "_INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "7,0,10",
+      "result": "_INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "7,0,-2",
+      "result": "_INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "7,0,25",
+      "result": "_INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "7,0,79",
+      "result": "_INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "7,1,0",
+      "result": "INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "7,1,1",
+      "result": "INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "7,1,3",
+      "result": "INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "7,1,6",
+      "result": "INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "7,1,10",
+      "result": "INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "7,1,-2",
+      "result": "INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "7,1,25",
+      "result": "INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "7,1,79",
+      "result": "INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "8,0,0",
+      "result": "-INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "8,0,1",
+      "result": "-INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "8,0,3",
+      "result": "-INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "8,0,6",
+      "result": "-INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "8,0,10",
+      "result": "-INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "8,0,-2",
+      "result": "-INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "8,0,25",
+      "result": "-INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "8,0,79",
+      "result": "-INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "8,1,0",
+      "result": "-INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "8,1,1",
+      "result": "-INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "8,1,3",
+      "result": "-INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "8,1,6",
+      "result": "-INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "8,1,10",
+      "result": "-INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "8,1,-2",
+      "result": "-INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "8,1,25",
+      "result": "-INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "8,1,79",
+      "result": "-INF"
+    },
+    {
+      "function": "dec2str",
+      "args": "9,0,0",
+      "result": "_NAN(017)"
+    },
+    {
+      "function": "dec2str",
+      "args": "9,0,1",
+      "result": "_NAN(017)"
+    },
+    {
+      "function": "dec2str",
+      "args": "9,0,3",
+      "result": "_NAN(017)"
+    },
+    {
+      "function": "dec2str",
+      "args": "9,0,6",
+      "result": "_NAN(017)"
+    },
+    {
+      "function": "dec2str",
+      "args": "9,0,10",
+      "result": "_NAN(017)"
+    },
+    {
+      "function": "dec2str",
+      "args": "9,0,-2",
+      "result": "_NAN(017)"
+    },
+    {
+      "function": "dec2str",
+      "args": "9,0,25",
+      "result": "_NAN(017)"
+    },
+    {
+      "function": "dec2str",
+      "args": "9,0,79",
+      "result": "_NAN(017)"
+    },
+    {
+      "function": "dec2str",
+      "args": "9,1,0",
+      "result": "NAN(017)"
+    },
+    {
+      "function": "dec2str",
+      "args": "9,1,1",
+      "result": "NAN(017)"
+    },
+    {
+      "function": "dec2str",
+      "args": "9,1,3",
+      "result": "NAN(017)"
+    },
+    {
+      "function": "dec2str",
+      "args": "9,1,6",
+      "result": "NAN(017)"
+    },
+    {
+      "function": "dec2str",
+      "args": "9,1,10",
+      "result": "NAN(017)"
+    },
+    {
+      "function": "dec2str",
+      "args": "9,1,-2",
+      "result": "NAN(017)"
+    },
+    {
+      "function": "dec2str",
+      "args": "9,1,25",
+      "result": "NAN(017)"
+    },
+    {
+      "function": "dec2str",
+      "args": "9,1,79",
+      "result": "NAN(017)"
+    },
+    {
+      "function": "dec2str",
+      "args": "10,0,0",
+      "result": "_NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "10,0,1",
+      "result": "_NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "10,0,3",
+      "result": "_NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "10,0,6",
+      "result": "_NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "10,0,10",
+      "result": "_NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "10,0,-2",
+      "result": "_NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "10,0,25",
+      "result": "_NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "10,0,79",
+      "result": "_NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "10,1,0",
+      "result": "NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "10,1,1",
+      "result": "NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "10,1,3",
+      "result": "NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "10,1,6",
+      "result": "NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "10,1,10",
+      "result": "NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "10,1,-2",
+      "result": "NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "10,1,25",
+      "result": "NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "10,1,79",
+      "result": "NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "11,0,0",
+      "result": "_1.2345678901234567890e-1"
+    },
+    {
+      "function": "dec2str",
+      "args": "11,0,1",
+      "result": "_1.2345678901234567890e-1"
+    },
+    {
+      "function": "dec2str",
+      "args": "11,0,3",
+      "result": "_1.2345678901234567890e-1"
+    },
+    {
+      "function": "dec2str",
+      "args": "11,0,6",
+      "result": "_1.2345678901234567890e-1"
+    },
+    {
+      "function": "dec2str",
+      "args": "11,0,10",
+      "result": "_1.2345678901234567890e-1"
+    },
+    {
+      "function": "dec2str",
+      "args": "11,0,-2",
+      "result": "_1.2345678901234567890e-1"
+    },
+    {
+      "function": "dec2str",
+      "args": "11,0,25",
+      "result": "_1.234567890123456789000000e-1"
+    },
+    {
+      "function": "dec2str",
+      "args": "11,0,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "11,1,0",
+      "result": "0.12345678901234567890"
+    },
+    {
+      "function": "dec2str",
+      "args": "11,1,1",
+      "result": "0.12345678901234567890"
+    },
+    {
+      "function": "dec2str",
+      "args": "11,1,3",
+      "result": "0.12345678901234567890"
+    },
+    {
+      "function": "dec2str",
+      "args": "11,1,6",
+      "result": "0.12345678901234567890"
+    },
+    {
+      "function": "dec2str",
+      "args": "11,1,10",
+      "result": "0.12345678901234567890"
+    },
+    {
+      "function": "dec2str",
+      "args": "11,1,-2",
+      "result": "0.12345678901234567890"
+    },
+    {
+      "function": "dec2str",
+      "args": "11,1,25",
+      "result": "0.1234567890123456789000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "11,1,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "12,0,0",
+      "result": "_1.2345678901234567890e+39"
+    },
+    {
+      "function": "dec2str",
+      "args": "12,0,1",
+      "result": "_1.2345678901234567890e+39"
+    },
+    {
+      "function": "dec2str",
+      "args": "12,0,3",
+      "result": "_1.2345678901234567890e+39"
+    },
+    {
+      "function": "dec2str",
+      "args": "12,0,6",
+      "result": "_1.2345678901234567890e+39"
+    },
+    {
+      "function": "dec2str",
+      "args": "12,0,10",
+      "result": "_1.2345678901234567890e+39"
+    },
+    {
+      "function": "dec2str",
+      "args": "12,0,-2",
+      "result": "_1.2345678901234567890e+39"
+    },
+    {
+      "function": "dec2str",
+      "args": "12,0,25",
+      "result": "_1.234567890123456789000000e+39"
+    },
+    {
+      "function": "dec2str",
+      "args": "12,0,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "12,1,0",
+      "result": "1234567890123456789000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "12,1,1",
+      "result": "1234567890123456789000000000000000000000.0"
+    },
+    {
+      "function": "dec2str",
+      "args": "12,1,3",
+      "result": "1234567890123456789000000000000000000000.000"
+    },
+    {
+      "function": "dec2str",
+      "args": "12,1,6",
+      "result": "1234567890123456789000000000000000000000.000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "12,1,10",
+      "result": "1234567890123456789000000000000000000000.0000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "12,1,-2",
+      "result": "1234567890123456789000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "12,1,25",
+      "result": "1234567890123456789000000000000000000000.0000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "12,1,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "13,0,0",
+      "result": "_5e-1"
+    },
+    {
+      "function": "dec2str",
+      "args": "13,0,1",
+      "result": "_5e-1"
+    },
+    {
+      "function": "dec2str",
+      "args": "13,0,3",
+      "result": "_5.00e-1"
+    },
+    {
+      "function": "dec2str",
+      "args": "13,0,6",
+      "result": "_5.00000e-1"
+    },
+    {
+      "function": "dec2str",
+      "args": "13,0,10",
+      "result": "_5.000000000e-1"
+    },
+    {
+      "function": "dec2str",
+      "args": "13,0,-2",
+      "result": "_5e-1"
+    },
+    {
+      "function": "dec2str",
+      "args": "13,0,25",
+      "result": "_5.000000000000000000000000e-1"
+    },
+    {
+      "function": "dec2str",
+      "args": "13,0,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "13,1,0",
+      "result": "0.5"
+    },
+    {
+      "function": "dec2str",
+      "args": "13,1,1",
+      "result": "0.5"
+    },
+    {
+      "function": "dec2str",
+      "args": "13,1,3",
+      "result": "0.500"
+    },
+    {
+      "function": "dec2str",
+      "args": "13,1,6",
+      "result": "0.500000"
+    },
+    {
+      "function": "dec2str",
+      "args": "13,1,10",
+      "result": "0.5000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "13,1,-2",
+      "result": "0.5"
+    },
+    {
+      "function": "dec2str",
+      "args": "13,1,25",
+      "result": "0.5000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "13,1,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "14,0,0",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "14,0,1",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "14,0,3",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "14,0,6",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "14,0,10",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "14,0,-2",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "14,0,25",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "14,0,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "14,1,0",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "14,1,1",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "14,1,3",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "14,1,6",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "14,1,10",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "14,1,-2",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "14,1,25",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "14,1,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "15,0,0",
+      "result": "_7e+100"
+    },
+    {
+      "function": "dec2str",
+      "args": "15,0,1",
+      "result": "_7e+100"
+    },
+    {
+      "function": "dec2str",
+      "args": "15,0,3",
+      "result": "_7.00e+100"
+    },
+    {
+      "function": "dec2str",
+      "args": "15,0,6",
+      "result": "_7.00000e+100"
+    },
+    {
+      "function": "dec2str",
+      "args": "15,0,10",
+      "result": "_7.000000000e+100"
+    },
+    {
+      "function": "dec2str",
+      "args": "15,0,-2",
+      "result": "_7e+100"
+    },
+    {
+      "function": "dec2str",
+      "args": "15,0,25",
+      "result": "_7.000000000000000000000000e+100"
+    },
+    {
+      "function": "dec2str",
+      "args": "15,0,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "15,1,0",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "15,1,1",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "15,1,3",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "15,1,6",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "15,1,10",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "15,1,-2",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "15,1,25",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "15,1,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "16,0,0",
+      "result": "_7e+79"
+    },
+    {
+      "function": "dec2str",
+      "args": "16,0,1",
+      "result": "_7e+79"
+    },
+    {
+      "function": "dec2str",
+      "args": "16,0,3",
+      "result": "_7.00e+79"
+    },
+    {
+      "function": "dec2str",
+      "args": "16,0,6",
+      "result": "_7.00000e+79"
+    },
+    {
+      "function": "dec2str",
+      "args": "16,0,10",
+      "result": "_7.000000000e+79"
+    },
+    {
+      "function": "dec2str",
+      "args": "16,0,-2",
+      "result": "_7e+79"
+    },
+    {
+      "function": "dec2str",
+      "args": "16,0,25",
+      "result": "_7.000000000000000000000000e+79"
+    },
+    {
+      "function": "dec2str",
+      "args": "16,0,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "16,1,0",
+      "result": "7000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "16,1,1",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "16,1,3",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "16,1,6",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "16,1,10",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "16,1,-2",
+      "result": "7000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "16,1,25",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "16,1,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "17,0,0",
+      "result": "_7e+80"
+    },
+    {
+      "function": "dec2str",
+      "args": "17,0,1",
+      "result": "_7e+80"
+    },
+    {
+      "function": "dec2str",
+      "args": "17,0,3",
+      "result": "_7.00e+80"
+    },
+    {
+      "function": "dec2str",
+      "args": "17,0,6",
+      "result": "_7.00000e+80"
+    },
+    {
+      "function": "dec2str",
+      "args": "17,0,10",
+      "result": "_7.000000000e+80"
+    },
+    {
+      "function": "dec2str",
+      "args": "17,0,-2",
+      "result": "_7e+80"
+    },
+    {
+      "function": "dec2str",
+      "args": "17,0,25",
+      "result": "_7.000000000000000000000000e+80"
+    },
+    {
+      "function": "dec2str",
+      "args": "17,0,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "17,1,0",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "17,1,1",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "17,1,3",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "17,1,6",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "17,1,10",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "17,1,-2",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "17,1,25",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "17,1,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "18,0,0",
+      "result": "-7e+78"
+    },
+    {
+      "function": "dec2str",
+      "args": "18,0,1",
+      "result": "-7e+78"
+    },
+    {
+      "function": "dec2str",
+      "args": "18,0,3",
+      "result": "-7.00e+78"
+    },
+    {
+      "function": "dec2str",
+      "args": "18,0,6",
+      "result": "-7.00000e+78"
+    },
+    {
+      "function": "dec2str",
+      "args": "18,0,10",
+      "result": "-7.000000000e+78"
+    },
+    {
+      "function": "dec2str",
+      "args": "18,0,-2",
+      "result": "-7e+78"
+    },
+    {
+      "function": "dec2str",
+      "args": "18,0,25",
+      "result": "-7.000000000000000000000000e+78"
+    },
+    {
+      "function": "dec2str",
+      "args": "18,0,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "18,1,0",
+      "result": "-700000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "18,1,1",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "18,1,3",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "18,1,6",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "18,1,10",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "18,1,-2",
+      "result": "-700000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "18,1,25",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "18,1,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "19,0,0",
+      "result": "_0e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "19,0,1",
+      "result": "_0e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "19,0,3",
+      "result": "_0.00e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "19,0,6",
+      "result": "_0.00000e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "19,0,10",
+      "result": "_0.000000000e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "19,0,-2",
+      "result": "_0e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "19,0,25",
+      "result": "_0.000000000000000000000000e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "19,0,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "19,1,0",
+      "result": "0"
+    },
+    {
+      "function": "dec2str",
+      "args": "19,1,1",
+      "result": "0.0"
+    },
+    {
+      "function": "dec2str",
+      "args": "19,1,3",
+      "result": "0.000"
+    },
+    {
+      "function": "dec2str",
+      "args": "19,1,6",
+      "result": "0.000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "19,1,10",
+      "result": "0.0000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "19,1,-2",
+      "result": "0"
+    },
+    {
+      "function": "dec2str",
+      "args": "19,1,25",
+      "result": "0.0000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "19,1,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "20,0,0",
+      "result": "_0e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "20,0,1",
+      "result": "_0e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "20,0,3",
+      "result": "_0.00e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "20,0,6",
+      "result": "_0.00000e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "20,0,10",
+      "result": "_0.000000000e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "20,0,-2",
+      "result": "_0e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "20,0,25",
+      "result": "_0.000000000000000000000000e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "20,0,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "20,1,0",
+      "result": "0"
+    },
+    {
+      "function": "dec2str",
+      "args": "20,1,1",
+      "result": "0.0"
+    },
+    {
+      "function": "dec2str",
+      "args": "20,1,3",
+      "result": "0.000"
+    },
+    {
+      "function": "dec2str",
+      "args": "20,1,6",
+      "result": "0.000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "20,1,10",
+      "result": "0.0000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "20,1,-2",
+      "result": "0"
+    },
+    {
+      "function": "dec2str",
+      "args": "20,1,25",
+      "result": "0.0000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "20,1,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "21,0,0",
+      "result": "_7e-79"
+    },
+    {
+      "function": "dec2str",
+      "args": "21,0,1",
+      "result": "_7e-79"
+    },
+    {
+      "function": "dec2str",
+      "args": "21,0,3",
+      "result": "_7.00e-79"
+    },
+    {
+      "function": "dec2str",
+      "args": "21,0,6",
+      "result": "_7.00000e-79"
+    },
+    {
+      "function": "dec2str",
+      "args": "21,0,10",
+      "result": "_7.000000000e-79"
+    },
+    {
+      "function": "dec2str",
+      "args": "21,0,-2",
+      "result": "_7e-79"
+    },
+    {
+      "function": "dec2str",
+      "args": "21,0,25",
+      "result": "_7.000000000000000000000000e-79"
+    },
+    {
+      "function": "dec2str",
+      "args": "21,0,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "21,1,0",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "21,1,1",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "21,1,3",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "21,1,6",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "21,1,10",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "21,1,-2",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "21,1,25",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "21,1,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "22,0,0",
+      "result": "_7e-78"
+    },
+    {
+      "function": "dec2str",
+      "args": "22,0,1",
+      "result": "_7e-78"
+    },
+    {
+      "function": "dec2str",
+      "args": "22,0,3",
+      "result": "_7.00e-78"
+    },
+    {
+      "function": "dec2str",
+      "args": "22,0,6",
+      "result": "_7.00000e-78"
+    },
+    {
+      "function": "dec2str",
+      "args": "22,0,10",
+      "result": "_7.000000000e-78"
+    },
+    {
+      "function": "dec2str",
+      "args": "22,0,-2",
+      "result": "_7e-78"
+    },
+    {
+      "function": "dec2str",
+      "args": "22,0,25",
+      "result": "_7.000000000000000000000000e-78"
+    },
+    {
+      "function": "dec2str",
+      "args": "22,0,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "22,1,0",
+      "result": "0.00000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "22,1,1",
+      "result": "0.00000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "22,1,3",
+      "result": "0.00000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "22,1,6",
+      "result": "0.00000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "22,1,10",
+      "result": "0.00000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "22,1,-2",
+      "result": "0.00000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "22,1,25",
+      "result": "0.00000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "22,1,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "23,0,0",
+      "result": "_NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "23,0,1",
+      "result": "_NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "23,0,3",
+      "result": "_NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "23,0,6",
+      "result": "_NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "23,0,10",
+      "result": "_NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "23,0,-2",
+      "result": "_NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "23,0,25",
+      "result": "_NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "23,0,79",
+      "result": "_NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "23,1,0",
+      "result": "NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "23,1,1",
+      "result": "NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "23,1,3",
+      "result": "NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "23,1,6",
+      "result": "NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "23,1,10",
+      "result": "NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "23,1,-2",
+      "result": "NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "23,1,25",
+      "result": "NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "23,1,79",
+      "result": "NAN(000)"
+    },
+    {
+      "function": "dec2str",
+      "args": "24,0,0",
+      "result": "_NAN(018)"
+    },
+    {
+      "function": "dec2str",
+      "args": "24,0,1",
+      "result": "_NAN(018)"
+    },
+    {
+      "function": "dec2str",
+      "args": "24,0,3",
+      "result": "_NAN(018)"
+    },
+    {
+      "function": "dec2str",
+      "args": "24,0,6",
+      "result": "_NAN(018)"
+    },
+    {
+      "function": "dec2str",
+      "args": "24,0,10",
+      "result": "_NAN(018)"
+    },
+    {
+      "function": "dec2str",
+      "args": "24,0,-2",
+      "result": "_NAN(018)"
+    },
+    {
+      "function": "dec2str",
+      "args": "24,0,25",
+      "result": "_NAN(018)"
+    },
+    {
+      "function": "dec2str",
+      "args": "24,0,79",
+      "result": "_NAN(018)"
+    },
+    {
+      "function": "dec2str",
+      "args": "24,1,0",
+      "result": "NAN(018)"
+    },
+    {
+      "function": "dec2str",
+      "args": "24,1,1",
+      "result": "NAN(018)"
+    },
+    {
+      "function": "dec2str",
+      "args": "24,1,3",
+      "result": "NAN(018)"
+    },
+    {
+      "function": "dec2str",
+      "args": "24,1,6",
+      "result": "NAN(018)"
+    },
+    {
+      "function": "dec2str",
+      "args": "24,1,10",
+      "result": "NAN(018)"
+    },
+    {
+      "function": "dec2str",
+      "args": "24,1,-2",
+      "result": "NAN(018)"
+    },
+    {
+      "function": "dec2str",
+      "args": "24,1,25",
+      "result": "NAN(018)"
+    },
+    {
+      "function": "dec2str",
+      "args": "24,1,79",
+      "result": "NAN(018)"
+    },
+    {
+      "function": "dec2str",
+      "args": "25,0,0",
+      "result": "_1.2ae+2"
+    },
+    {
+      "function": "dec2str",
+      "args": "25,0,1",
+      "result": "_1.2ae+2"
+    },
+    {
+      "function": "dec2str",
+      "args": "25,0,3",
+      "result": "_1.2ae+2"
+    },
+    {
+      "function": "dec2str",
+      "args": "25,0,6",
+      "result": "_1.2a000e+2"
+    },
+    {
+      "function": "dec2str",
+      "args": "25,0,10",
+      "result": "_1.2a0000000e+2"
+    },
+    {
+      "function": "dec2str",
+      "args": "25,0,-2",
+      "result": "_1.2ae+2"
+    },
+    {
+      "function": "dec2str",
+      "args": "25,0,25",
+      "result": "_1.2a0000000000000000000000e+2"
+    },
+    {
+      "function": "dec2str",
+      "args": "25,0,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "25,1,0",
+      "result": "12a"
+    },
+    {
+      "function": "dec2str",
+      "args": "25,1,1",
+      "result": "12a.0"
+    },
+    {
+      "function": "dec2str",
+      "args": "25,1,3",
+      "result": "12a.000"
+    },
+    {
+      "function": "dec2str",
+      "args": "25,1,6",
+      "result": "12a.000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "25,1,10",
+      "result": "12a.0000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "25,1,-2",
+      "result": "12a"
+    },
+    {
+      "function": "dec2str",
+      "args": "25,1,25",
+      "result": "12a.0000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "25,1,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "26,0,0",
+      "result": "_0e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "26,0,1",
+      "result": "_0e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "26,0,3",
+      "result": "_0.00e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "26,0,6",
+      "result": "_0.00000e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "26,0,10",
+      "result": "_0.000000000e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "26,0,-2",
+      "result": "_0e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "26,0,25",
+      "result": "_0.000000000000000000000000e+0"
+    },
+    {
+      "function": "dec2str",
+      "args": "26,0,79",
+      "result": "?"
+    },
+    {
+      "function": "dec2str",
+      "args": "26,1,0",
+      "result": "0"
+    },
+    {
+      "function": "dec2str",
+      "args": "26,1,1",
+      "result": "0.0"
+    },
+    {
+      "function": "dec2str",
+      "args": "26,1,3",
+      "result": "0.000"
+    },
+    {
+      "function": "dec2str",
+      "args": "26,1,6",
+      "result": "0.000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "26,1,10",
+      "result": "0.0000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "26,1,-2",
+      "result": "0"
+    },
+    {
+      "function": "dec2str",
+      "args": "26,1,25",
+      "result": "0.0000000000000000000000000"
+    },
+    {
+      "function": "dec2str",
+      "args": "26,1,79",
+      "result": "?"
+    }
+  ]
+}

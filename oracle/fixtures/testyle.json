@@ -1,0 +1,367 @@
+{
+  "probe": "testyle",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "1a93f4648f44327b20cf4956b613bd3e113a8748ad1f0c9705bb573cf3f9d05f"
+  },
+  "records": [
+    {
+      "function": "height",
+      "args": "plain:1,1",
+      "result": "16"
+    },
+    {
+      "function": "height",
+      "args": "plain:2,1",
+      "result": "32"
+    },
+    {
+      "function": "height",
+      "args": "plain:3,1",
+      "result": "48"
+    },
+    {
+      "function": "height",
+      "args": "plain:0,0",
+      "result": "16"
+    },
+    {
+      "function": "height",
+      "args": "plain:9,1",
+      "result": "80"
+    },
+    {
+      "function": "height",
+      "args": "plain:1,3",
+      "result": "48"
+    },
+    {
+      "function": "height",
+      "args": "plain:4,2",
+      "result": "48"
+    },
+    {
+      "function": "height",
+      "args": "plain:2,2",
+      "result": "16"
+    },
+    {
+      "function": "point",
+      "args": "plain:0",
+      "result": "26,11"
+    },
+    {
+      "function": "point",
+      "args": "plain:1",
+      "result": "26,18"
+    },
+    {
+      "function": "point",
+      "args": "plain:5",
+      "result": "26,41"
+    },
+    {
+      "function": "point",
+      "args": "plain:8",
+      "result": "26,62"
+    },
+    {
+      "function": "point",
+      "args": "plain:9",
+      "result": "42,11"
+    },
+    {
+      "function": "point",
+      "args": "plain:10",
+      "result": "42,18"
+    },
+    {
+      "function": "point",
+      "args": "plain:20",
+      "result": "42,81"
+    },
+    {
+      "function": "point",
+      "args": "plain:30",
+      "result": "58,24"
+    },
+    {
+      "function": "point",
+      "args": "plain:49",
+      "result": "90,11"
+    },
+    {
+      "function": "point",
+      "args": "plain:50",
+      "result": "90,19"
+    },
+    {
+      "function": "point",
+      "args": "plain:54",
+      "result": "90,46"
+    },
+    {
+      "function": "point",
+      "args": "plain:60",
+      "result": "90,46"
+    },
+    {
+      "function": "insert",
+      "args": "plain",
+      "result": "57,7,7,5 LineXYZ one/Line two is longer than the box is wide/Three"
+    },
+    {
+      "function": "record",
+      "args": "styled",
+      "result": "-1,-1,1,1,-1,0"
+    },
+    {
+      "function": "style",
+      "args": "styled:new",
+      "result": "1,1 0:0 1:-1 00010010000C000100000000000000000000 "
+    },
+    {
+      "function": "style",
+      "args": "styled:text",
+      "result": "1,1 0:0 55:-1 00010010000C000100000000000000000000 "
+    },
+    {
+      "function": "height",
+      "args": "styled:1,1",
+      "result": "16"
+    },
+    {
+      "function": "height",
+      "args": "styled:2,1",
+      "result": "32"
+    },
+    {
+      "function": "height",
+      "args": "styled:3,1",
+      "result": "48"
+    },
+    {
+      "function": "height",
+      "args": "styled:0,0",
+      "result": "16"
+    },
+    {
+      "function": "height",
+      "args": "styled:9,1",
+      "result": "80"
+    },
+    {
+      "function": "height",
+      "args": "styled:1,3",
+      "result": "48"
+    },
+    {
+      "function": "height",
+      "args": "styled:4,2",
+      "result": "48"
+    },
+    {
+      "function": "height",
+      "args": "styled:2,2",
+      "result": "16"
+    },
+    {
+      "function": "point",
+      "args": "styled:0",
+      "result": "26,11"
+    },
+    {
+      "function": "point",
+      "args": "styled:1",
+      "result": "26,18"
+    },
+    {
+      "function": "point",
+      "args": "styled:5",
+      "result": "26,41"
+    },
+    {
+      "function": "point",
+      "args": "styled:8",
+      "result": "26,62"
+    },
+    {
+      "function": "point",
+      "args": "styled:9",
+      "result": "42,11"
+    },
+    {
+      "function": "point",
+      "args": "styled:10",
+      "result": "42,18"
+    },
+    {
+      "function": "point",
+      "args": "styled:20",
+      "result": "42,81"
+    },
+    {
+      "function": "point",
+      "args": "styled:30",
+      "result": "58,24"
+    },
+    {
+      "function": "point",
+      "args": "styled:49",
+      "result": "90,11"
+    },
+    {
+      "function": "point",
+      "args": "styled:50",
+      "result": "90,19"
+    },
+    {
+      "function": "point",
+      "args": "styled:54",
+      "result": "90,46"
+    },
+    {
+      "function": "point",
+      "args": "styled:60",
+      "result": "90,46"
+    },
+    {
+      "function": "insert",
+      "args": "styled",
+      "result": "57,-1,-1"
+    },
+    {
+      "function": "style",
+      "args": "styled:inserted",
+      "result": "3,2 0:0 2:1 5:0 58:-1 00020010000C000100000000000000000000 000100000000000301000009000000000000 "
+    },
+    {
+      "function": "height",
+      "args": "inserted:1,1",
+      "result": "16"
+    },
+    {
+      "function": "height",
+      "args": "inserted:2,1",
+      "result": "32"
+    },
+    {
+      "function": "height",
+      "args": "inserted:3,1",
+      "result": "48"
+    },
+    {
+      "function": "height",
+      "args": "inserted:0,0",
+      "result": "16"
+    },
+    {
+      "function": "height",
+      "args": "inserted:9,1",
+      "result": "80"
+    },
+    {
+      "function": "height",
+      "args": "inserted:1,3",
+      "result": "48"
+    },
+    {
+      "function": "height",
+      "args": "inserted:4,2",
+      "result": "48"
+    },
+    {
+      "function": "height",
+      "args": "inserted:2,2",
+      "result": "16"
+    },
+    {
+      "function": "point",
+      "args": "inserted:0",
+      "result": "26,11"
+    },
+    {
+      "function": "point",
+      "args": "inserted:1",
+      "result": "26,18"
+    },
+    {
+      "function": "point",
+      "args": "inserted:5",
+      "result": "26,41"
+    },
+    {
+      "function": "point",
+      "args": "inserted:8",
+      "result": "26,59"
+    },
+    {
+      "function": "point",
+      "args": "inserted:9",
+      "result": "26,66"
+    },
+    {
+      "function": "point",
+      "args": "inserted:10",
+      "result": "26,73"
+    },
+    {
+      "function": "point",
+      "args": "inserted:20",
+      "result": "42,65"
+    },
+    {
+      "function": "point",
+      "args": "inserted:30",
+      "result": "42,124"
+    },
+    {
+      "function": "point",
+      "args": "inserted:49",
+      "result": "74,27"
+    },
+    {
+      "function": "point",
+      "args": "inserted:50",
+      "result": "74,34"
+    },
+    {
+      "function": "point",
+      "args": "inserted:54",
+      "result": "90,26"
+    },
+    {
+      "function": "point",
+      "args": "inserted:60",
+      "result": "90,46"
+    },
+    {
+      "function": "style",
+      "args": "3-9",
+      "result": "1,1 0:0 1:-1 0001000C000A000300000009000000000000 "
+    },
+    {
+      "function": "style",
+      "args": "4-9",
+      "result": "1,1 0:0 1:-1 0001000B0009000400000009000000000000 "
+    },
+    {
+      "function": "style",
+      "args": "0-12",
+      "result": "1,1 0:0 1:-1 00010010000C00000000000C000000000000 "
+    },
+    {
+      "function": "style",
+      "args": "2-0",
+      "result": "1,1 0:0 1:-1 00010010000C000200000000000000000000 "
+    }
+  ]
+}

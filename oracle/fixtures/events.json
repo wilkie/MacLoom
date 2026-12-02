@@ -1,0 +1,252 @@
+{
+  "probe": "events",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "4195040bb6e7f84c10d161c8a2900cc214afdadb3a739267cdcb9aba70f9cc96"
+  },
+  "records": [
+    {
+      "function": "ev",
+      "args": "start:0",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "start:1",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "start:2",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "new:0",
+      "result": "1,8,w1,00F1,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "new:1",
+      "result": "1,6,w1,00F0,15:15"
+    },
+    {
+      "function": "update",
+      "args": "new:1",
+      "result": "10:50:40:190:240: | 10:0:0:140:200: | 10:0:0:0:0:"
+    },
+    {
+      "function": "ev",
+      "args": "new:2",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "new:3",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "inval:0",
+      "result": "1,6,w1,00F0,15:15"
+    },
+    {
+      "function": "update",
+      "args": "inval:0",
+      "result": "10:70:50:100:100: | 10:20:10:50:60: | 10:0:0:0:0:"
+    },
+    {
+      "function": "ev",
+      "args": "inval:1",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "inval:2",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "valid:0",
+      "result": "1,6,w1,00F0,15:15"
+    },
+    {
+      "function": "update",
+      "args": "valid:0",
+      "result": "10:50:90:150:140: | 10:0:50:100:100: | 10:0:0:0:0:"
+    },
+    {
+      "function": "ev",
+      "args": "valid:1",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "valid:2",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "second:0",
+      "result": "1,8,w1,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "second:1",
+      "result": "1,8,w2,00F1,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "second:2",
+      "result": "1,6,w2,00F0,15:15"
+    },
+    {
+      "function": "update",
+      "args": "second:2",
+      "result": "10:110:150:250:350: | 10:0:0:140:200: | 10:0:0:0:0:"
+    },
+    {
+      "function": "ev",
+      "args": "second:3",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "second:4",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "second:5",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "select:0",
+      "result": "1,8,w2,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "select:1",
+      "result": "1,8,w1,00F1,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "select:2",
+      "result": "1,6,w1,00F0,15:15"
+    },
+    {
+      "function": "update",
+      "args": "select:2",
+      "result": "10:91:149:190:240: | 10:41:109:140:200: | 10:0:0:0:0:"
+    },
+    {
+      "function": "ev",
+      "args": "select:3",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "select:4",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "select:5",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "avail",
+      "args": "post",
+      "result": "0,0"
+    },
+    {
+      "function": "avail",
+      "args": "everyEvent",
+      "result": "1,12,0000002A,00F0,15:15"
+    },
+    {
+      "function": "avail",
+      "args": "app2Mask",
+      "result": "1,13,0000002B,00F0,15:15"
+    },
+    {
+      "function": "avail",
+      "args": "mDownMask",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "post:0",
+      "result": "1,12,0000002A,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "post:1",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "post:2",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "flush:0",
+      "result": "1,13,00000002,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "flush:1",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "flush:2",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "dispose:0",
+      "result": "1,8,w2,00F1,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "dispose:1",
+      "result": "1,6,w2,00F0,15:15"
+    },
+    {
+      "function": "update",
+      "args": "dispose:1",
+      "result": "10:110:150:192:242: | 10:0:0:82:92: | 10:0:0:0:0:"
+    },
+    {
+      "function": "ev",
+      "args": "dispose:2",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "dispose:3",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "dispose:4",
+      "result": "0,0,00000000,00F0,15:15"
+    },
+    {
+      "function": "ev",
+      "args": "dispose:5",
+      "result": "0,0,00000000,00F0,15:15"
+    }
+  ]
+}

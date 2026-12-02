@@ -1,0 +1,9117 @@
+{
+  "probe": "tebreaks",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "f2b00c116522e66db31a4ee3aff5ddea80a97444a77cad607a03bdeb22739e9f"
+  },
+  "records": [
+    {
+      "function": "record",
+      "args": "0-12",
+      "result": "16,12,44,0,0,0,1,12,44,44,0,0"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:16",
+      "result": "2:0,2,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:18",
+      "result": "2:0,2,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:20",
+      "result": "2:0,3,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:22",
+      "result": "2:0,3,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:24",
+      "result": "2:0,4,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:26",
+      "result": "2:0,4,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:28",
+      "result": "2:0,4,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:30",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:32",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:34",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:36",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:38",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:40",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:42",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:44",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:46",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:48",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:50",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:52",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:54",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:56",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:58",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:60",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:62",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:64",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:66",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:68",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:70",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:72",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:74",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:76",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:78",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:80",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:82",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:84",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:86",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:88",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:90",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:92",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:94",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:96",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:98",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:100",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:102",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:104",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:106",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:108",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:110",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:112",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:114",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:116",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:118",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:120",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:122",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:124",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:126",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:128",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:130",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:132",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:134",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:136",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:138",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:140",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:142",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:144",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:146",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:148",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:150",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:152",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:154",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:156",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:158",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:160",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:162",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:164",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:166",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:168",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:170",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:172",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:174",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:176",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:178",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:180",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:182",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:184",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:186",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:188",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:190",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:192",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:194",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:196",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:198",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:200",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:202",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:204",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:206",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:208",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:210",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:212",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:214",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:0:216",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:16",
+      "result": "22:0,2,4,6,8,10,12,14,16,18,20,22,23,26,28,31,33,35,37,39,40,42,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:18",
+      "result": "21:0,2,4,6,9,10,12,14,16,18,20,22,24,26,28,31,33,35,38,40,42,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:20",
+      "result": "20:0,3,4,7,10,13,15,16,19,20,22,24,26,28,31,34,35,38,40,42,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:22",
+      "result": "18:0,3,4,7,10,13,16,19,20,23,26,29,31,34,35,38,40,43,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:24",
+      "result": "15:0,4,7,10,13,16,20,23,26,29,31,35,38,40,43,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:26",
+      "result": "15:0,4,8,10,13,16,20,23,26,29,31,35,39,40,43,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:28",
+      "result": "14:0,4,8,10,13,16,20,23,26,29,31,35,39,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:30",
+      "result": "12:0,4,8,10,14,16,20,23,26,30,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:32",
+      "result": "12:0,4,8,10,14,16,20,24,26,31,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:34",
+      "result": "12:0,4,9,10,14,16,20,24,26,31,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:36",
+      "result": "10:0,4,10,14,20,24,26,31,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:38",
+      "result": "10:0,4,10,14,20,24,26,31,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:40",
+      "result": "9:0,4,10,15,20,25,31,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:42",
+      "result": "9:0,4,10,15,20,26,31,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:44",
+      "result": "9:0,4,10,16,20,26,31,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:46",
+      "result": "9:0,4,10,16,20,26,31,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:48",
+      "result": "9:0,4,10,16,20,26,31,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:50",
+      "result": "9:0,4,10,16,20,26,31,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:52",
+      "result": "9:0,4,10,16,20,26,31,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:54",
+      "result": "9:0,4,10,16,20,26,31,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:56",
+      "result": "8:0,4,10,16,20,26,31,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:58",
+      "result": "8:0,4,10,16,20,26,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:60",
+      "result": "8:0,4,10,16,20,26,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:62",
+      "result": "6:0,10,16,20,26,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:64",
+      "result": "6:0,10,16,20,26,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:66",
+      "result": "6:0,10,16,20,26,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:68",
+      "result": "5:0,10,16,26,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:70",
+      "result": "5:0,10,20,26,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:72",
+      "result": "5:0,10,20,26,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:74",
+      "result": "5:0,10,20,26,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:76",
+      "result": "5:0,10,20,31,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:78",
+      "result": "5:0,10,20,31,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:80",
+      "result": "5:0,10,20,31,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:82",
+      "result": "5:0,10,20,31,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:84",
+      "result": "5:0,10,20,31,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:86",
+      "result": "5:0,10,20,31,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:88",
+      "result": "4:0,10,20,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:90",
+      "result": "4:0,10,20,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:92",
+      "result": "4:0,10,20,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:94",
+      "result": "4:0,10,20,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:96",
+      "result": "4:0,10,20,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:98",
+      "result": "4:0,10,20,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:100",
+      "result": "4:0,10,20,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:102",
+      "result": "4:0,10,20,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:104",
+      "result": "4:0,10,20,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:106",
+      "result": "4:0,10,20,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:108",
+      "result": "3:0,16,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:110",
+      "result": "3:0,16,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:112",
+      "result": "3:0,16,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:114",
+      "result": "3:0,16,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:116",
+      "result": "3:0,16,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:118",
+      "result": "3:0,16,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:120",
+      "result": "3:0,16,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:122",
+      "result": "3:0,16,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:124",
+      "result": "3:0,16,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:126",
+      "result": "3:0,16,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:128",
+      "result": "3:0,16,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:130",
+      "result": "3:0,16,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:132",
+      "result": "3:0,16,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:134",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:136",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:138",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:140",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:142",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:144",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:146",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:148",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:150",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:152",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:154",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:156",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:158",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:160",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:162",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:164",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:166",
+      "result": "2:0,20,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:168",
+      "result": "2:0,20,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:170",
+      "result": "2:0,20,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:172",
+      "result": "2:0,20,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:174",
+      "result": "2:0,20,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:176",
+      "result": "2:0,20,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:178",
+      "result": "2:0,20,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:180",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:182",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:184",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:186",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:188",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:190",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:192",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:194",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:196",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:198",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:200",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:202",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:204",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:206",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:208",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:210",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:212",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:214",
+      "result": "2:0,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:1:216",
+      "result": "2:0,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:16",
+      "result": "19:0,2,4,6,9,11,13,16,18,20,22,24,27,29,31,33,35,36,38,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:18",
+      "result": "15:0,2,4,6,9,12,15,18,21,23,26,29,32,35,37,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:20",
+      "result": "14:0,2,4,7,11,14,18,21,24,27,29,32,35,37,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:22",
+      "result": "13:0,3,6,10,13,17,20,23,27,30,33,35,37,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:24",
+      "result": "12:0,3,6,10,13,18,21,24,28,31,35,37,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:26",
+      "result": "12:0,3,6,10,14,19,22,26,30,34,35,38,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:28",
+      "result": "11:0,3,7,12,17,21,25,29,33,35,38,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:30",
+      "result": "10:0,4,9,13,19,23,28,32,35,38,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:32",
+      "result": "9:0,4,9,14,20,24,29,34,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:34",
+      "result": "8:0,4,10,16,21,26,31,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:36",
+      "result": "8:0,5,11,17,22,28,33,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:38",
+      "result": "8:0,5,11,17,22,28,33,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:40",
+      "result": "7:0,5,11,18,24,30,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:42",
+      "result": "6:0,6,13,21,28,34,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:44",
+      "result": "6:0,6,13,21,28,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:46",
+      "result": "6:0,6,13,21,28,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:48",
+      "result": "6:0,6,14,22,29,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:50",
+      "result": "6:0,7,16,23,31,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:52",
+      "result": "6:0,7,16,24,32,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:54",
+      "result": "5:0,7,17,25,33,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:56",
+      "result": "5:0,8,18,27,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:58",
+      "result": "5:0,8,18,27,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:60",
+      "result": "5:0,9,19,28,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:62",
+      "result": "5:0,9,20,29,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:64",
+      "result": "5:0,9,20,29,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:66",
+      "result": "4:0,10,21,31,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:68",
+      "result": "4:0,10,21,31,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:70",
+      "result": "4:0,10,21,32,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:72",
+      "result": "4:0,11,22,33,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:74",
+      "result": "4:0,11,23,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:76",
+      "result": "4:0,11,23,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:78",
+      "result": "4:0,12,25,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:80",
+      "result": "4:0,12,25,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:82",
+      "result": "4:0,12,25,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:84",
+      "result": "4:0,12,26,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:86",
+      "result": "3:0,13,28,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:88",
+      "result": "3:0,13,28,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:90",
+      "result": "3:0,13,28,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:92",
+      "result": "3:0,14,29,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:94",
+      "result": "3:0,14,29,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:96",
+      "result": "3:0,15,30,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:98",
+      "result": "3:0,15,30,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:100",
+      "result": "3:0,16,31,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:102",
+      "result": "3:0,16,32,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:104",
+      "result": "3:0,16,32,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:106",
+      "result": "3:0,17,33,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:108",
+      "result": "3:0,17,33,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:110",
+      "result": "3:0,17,34,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:112",
+      "result": "3:0,18,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:114",
+      "result": "3:0,18,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:116",
+      "result": "3:0,18,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:118",
+      "result": "3:0,19,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:120",
+      "result": "3:0,19,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:122",
+      "result": "3:0,20,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:124",
+      "result": "3:0,20,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:126",
+      "result": "3:0,20,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:128",
+      "result": "3:0,20,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:130",
+      "result": "2:0,21,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:132",
+      "result": "2:0,21,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:134",
+      "result": "2:0,21,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:136",
+      "result": "2:0,21,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:138",
+      "result": "2:0,22,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:140",
+      "result": "2:0,22,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:142",
+      "result": "2:0,22,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:144",
+      "result": "2:0,22,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:146",
+      "result": "2:0,23,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:148",
+      "result": "2:0,23,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:150",
+      "result": "2:0,23,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:152",
+      "result": "2:0,24,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:154",
+      "result": "2:0,24,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:156",
+      "result": "2:0,24,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:158",
+      "result": "2:0,25,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:160",
+      "result": "2:0,25,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:162",
+      "result": "2:0,25,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:164",
+      "result": "2:0,26,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:166",
+      "result": "2:0,26,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:168",
+      "result": "2:0,27,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:170",
+      "result": "2:0,27,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:172",
+      "result": "2:0,27,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:174",
+      "result": "2:0,28,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:176",
+      "result": "2:0,28,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:178",
+      "result": "2:0,28,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:180",
+      "result": "2:0,28,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:182",
+      "result": "2:0,29,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:184",
+      "result": "2:0,29,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:186",
+      "result": "2:0,29,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:188",
+      "result": "2:0,29,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:190",
+      "result": "2:0,30,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:192",
+      "result": "2:0,30,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:194",
+      "result": "2:0,30,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:196",
+      "result": "2:0,31,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:198",
+      "result": "2:0,31,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:200",
+      "result": "2:0,31,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:202",
+      "result": "2:0,32,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:204",
+      "result": "2:0,32,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:206",
+      "result": "2:0,32,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:208",
+      "result": "2:0,32,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:210",
+      "result": "2:0,33,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:212",
+      "result": "2:0,33,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:214",
+      "result": "2:0,33,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:2:216",
+      "result": "2:0,34,39"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:16",
+      "result": "9:0,2,5,7,9,14,16,21,23,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:18",
+      "result": "9:0,2,5,7,9,14,16,21,23,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:20",
+      "result": "9:0,2,5,7,9,14,16,21,24,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:22",
+      "result": "9:0,2,5,8,11,14,17,21,24,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:24",
+      "result": "8:0,3,5,8,14,17,21,24,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:26",
+      "result": "7:0,3,5,8,14,21,24,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:28",
+      "result": "5:0,5,9,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:30",
+      "result": "5:0,5,9,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:32",
+      "result": "5:0,5,9,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:34",
+      "result": "5:0,5,9,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:36",
+      "result": "5:0,5,10,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:38",
+      "result": "5:0,5,10,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:40",
+      "result": "5:0,5,10,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:42",
+      "result": "5:0,5,10,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:44",
+      "result": "4:0,5,11,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:46",
+      "result": "4:0,5,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:48",
+      "result": "4:0,5,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:50",
+      "result": "4:0,5,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:52",
+      "result": "4:0,5,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:54",
+      "result": "4:0,5,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:56",
+      "result": "4:0,5,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:58",
+      "result": "4:0,5,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:60",
+      "result": "4:0,5,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:62",
+      "result": "4:0,5,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:64",
+      "result": "4:0,5,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:66",
+      "result": "4:0,5,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:68",
+      "result": "4:0,5,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:70",
+      "result": "3:0,5,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:72",
+      "result": "3:0,5,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:74",
+      "result": "3:0,5,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:76",
+      "result": "3:0,5,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:78",
+      "result": "3:0,5,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:80",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:82",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:84",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:86",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:88",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:90",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:92",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:94",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:96",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:98",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:100",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:102",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:104",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:106",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:108",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:110",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:112",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:114",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:116",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:118",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:120",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:122",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:124",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:126",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:128",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:130",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:132",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:134",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:136",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:138",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:140",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:142",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:144",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:146",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:148",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:150",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:152",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:154",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:156",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:158",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:160",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:162",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:164",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:166",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:168",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:170",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:172",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:174",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:176",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:178",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:180",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:182",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:184",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:186",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:188",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:190",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:192",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:194",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:196",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:198",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:200",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:202",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:204",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:206",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:208",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:210",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:212",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:214",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:3:216",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:16",
+      "result": "18:0,2,4,5,7,9,11,13,14,16,18,19,21,23,25,27,29,31,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:18",
+      "result": "15:0,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:20",
+      "result": "14:0,3,5,7,9,12,14,16,18,19,22,25,27,30,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:22",
+      "result": "14:0,3,5,8,9,12,14,16,18,19,22,25,27,30,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:24",
+      "result": "14:0,3,5,8,9,12,14,17,18,19,22,25,27,30,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:26",
+      "result": "12:0,4,5,9,13,14,17,18,19,23,27,31,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:28",
+      "result": "9:0,5,9,14,18,19,23,27,31,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:30",
+      "result": "9:0,5,9,14,18,19,23,27,31,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:32",
+      "result": "9:0,5,9,14,18,19,23,27,31,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:34",
+      "result": "8:0,5,9,14,18,19,24,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:36",
+      "result": "8:0,5,9,14,18,19,25,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:38",
+      "result": "8:0,5,9,14,18,19,25,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:40",
+      "result": "8:0,5,9,14,18,19,25,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:42",
+      "result": "8:0,5,9,14,18,19,25,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:44",
+      "result": "8:0,5,9,14,18,19,25,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:46",
+      "result": "8:0,5,9,14,18,19,25,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:48",
+      "result": "7:0,5,9,14,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:50",
+      "result": "7:0,5,9,14,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:52",
+      "result": "7:0,5,9,14,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:54",
+      "result": "7:0,5,9,14,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:56",
+      "result": "6:0,9,14,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:58",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:60",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:62",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:64",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:66",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:68",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:70",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:72",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:74",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:76",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:78",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:80",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:82",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:84",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:86",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:88",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:90",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:92",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:94",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:96",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:98",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:100",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:102",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:104",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:106",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:108",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:110",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:112",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:114",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:116",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:118",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:120",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:122",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:124",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:126",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:128",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:130",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:132",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:134",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:136",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:138",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:140",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:142",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:144",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:146",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:148",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:150",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:152",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:154",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:156",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:158",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:160",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:162",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:164",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:166",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:168",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:170",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:172",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:174",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:176",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:178",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:180",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:182",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:184",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:186",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:188",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:190",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:192",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:194",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:196",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:198",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:200",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:202",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:204",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:206",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:208",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:210",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:212",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:214",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:4:216",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:16",
+      "result": "7:0,2,5,7,9,11,13,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:18",
+      "result": "6:0,3,7,9,11,13,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:20",
+      "result": "6:0,3,7,9,11,13,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:22",
+      "result": "6:0,3,7,9,12,15,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:24",
+      "result": "5:0,4,8,9,12,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:26",
+      "result": "4:0,4,9,12,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:28",
+      "result": "4:0,5,9,13,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:30",
+      "result": "4:0,5,9,13,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:32",
+      "result": "4:0,6,9,13,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:34",
+      "result": "4:0,6,9,13,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:36",
+      "result": "4:0,6,9,14,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:38",
+      "result": "4:0,7,9,14,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:40",
+      "result": "4:0,7,9,14,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:42",
+      "result": "4:0,7,9,14,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:44",
+      "result": "4:0,7,9,15,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:46",
+      "result": "3:0,8,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:48",
+      "result": "3:0,8,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:50",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:52",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:54",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:56",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:58",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:60",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:62",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:64",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:66",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:68",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:70",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:72",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:74",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:76",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:78",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:80",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:82",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:84",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:86",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:88",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:90",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:92",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:94",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:96",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:98",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:100",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:102",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:104",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:106",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:108",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:110",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:112",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:114",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:116",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:118",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:120",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:122",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:124",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:126",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:128",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:130",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:132",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:134",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:136",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:138",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:140",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:142",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:144",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:146",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:148",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:150",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:152",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:154",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:156",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:158",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:160",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:162",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:164",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:166",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:168",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:170",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:172",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:174",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:176",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:178",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:180",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:182",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:184",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:186",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:188",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:190",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:192",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:194",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:196",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:198",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:200",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:202",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:204",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:206",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:208",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:210",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:212",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:214",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:5:216",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:16",
+      "result": "42:0,1,3,5,6,8,11,14,17,19,21,23,25,27,28,31,32,34,37,40,41,43,45,47,48,50,52,53,56,58,61,63,65,67,70,73,76,78,81,83,85,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:18",
+      "result": "37:0,2,5,7,9,11,14,18,19,21,23,25,27,29,32,34,37,41,43,46,48,50,53,56,58,61,63,65,68,70,73,76,79,81,83,85,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:20",
+      "result": "35:0,2,5,7,10,14,19,22,23,25,27,29,32,34,37,41,43,46,48,50,53,56,59,61,64,65,68,70,73,76,79,81,83,85,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:22",
+      "result": "34:0,2,5,7,11,14,19,22,23,26,27,29,32,35,37,41,44,47,48,51,53,56,59,61,64,65,68,70,74,76,80,81,84,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:24",
+      "result": "31:0,2,5,7,11,14,19,23,26,27,30,32,35,37,41,44,47,48,51,53,56,59,61,65,69,70,74,76,81,85,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:26",
+      "result": "29:0,3,5,8,11,14,19,23,27,30,32,35,37,41,44,47,48,51,53,56,59,61,65,70,74,76,81,85,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:28",
+      "result": "25:0,3,5,8,11,14,19,23,27,31,32,36,41,45,48,51,56,60,65,70,74,76,81,85,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:30",
+      "result": "22:0,3,5,8,11,14,19,23,27,32,37,41,45,48,52,56,61,65,70,75,81,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:32",
+      "result": "21:0,3,5,9,14,19,23,27,32,37,41,45,48,52,56,61,65,70,76,81,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:34",
+      "result": "21:0,4,5,9,14,19,23,27,32,37,41,46,48,53,56,61,65,70,76,81,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:36",
+      "result": "21:0,4,5,9,14,19,23,27,32,37,41,46,48,53,56,61,65,70,76,81,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:38",
+      "result": "20:0,5,9,14,19,23,27,32,37,41,46,48,53,56,61,65,70,76,81,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:40",
+      "result": "20:0,5,10,14,19,23,27,32,37,41,46,48,53,56,61,65,70,76,81,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:42",
+      "result": "19:0,5,11,19,23,27,32,37,41,46,48,53,56,61,65,70,76,81,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:44",
+      "result": "18:0,5,11,19,23,27,32,37,41,47,53,56,61,65,70,76,81,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:46",
+      "result": "18:0,5,11,19,23,27,32,37,41,47,53,56,61,65,70,76,81,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:48",
+      "result": "17:0,5,11,19,23,27,32,37,41,47,53,61,65,70,76,81,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:50",
+      "result": "16:0,5,11,19,23,27,32,37,41,48,53,61,65,70,76,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:52",
+      "result": "13:0,5,11,19,27,32,41,48,56,61,70,76,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:54",
+      "result": "13:0,5,11,19,27,32,41,48,56,61,70,76,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:56",
+      "result": "13:0,5,11,19,27,32,41,48,56,65,70,76,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:58",
+      "result": "12:0,5,11,19,27,32,41,48,56,65,70,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:60",
+      "result": "11:0,5,14,23,32,41,48,56,65,70,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:62",
+      "result": "11:0,5,14,23,32,41,48,56,65,76,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:64",
+      "result": "11:0,5,14,23,32,41,48,56,65,76,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:66",
+      "result": "11:0,5,14,23,32,41,48,56,65,76,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:68",
+      "result": "11:0,5,14,23,32,41,48,56,65,76,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:70",
+      "result": "11:0,5,14,23,32,41,48,56,65,76,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:72",
+      "result": "11:0,5,14,23,32,41,48,56,65,76,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:74",
+      "result": "10:0,5,14,27,37,48,56,65,76,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:76",
+      "result": "10:0,5,14,27,37,48,56,65,76,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:78",
+      "result": "10:0,5,14,27,37,48,56,65,76,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:80",
+      "result": "10:0,5,14,27,37,48,56,65,76,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:82",
+      "result": "9:0,11,23,32,41,48,56,65,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:84",
+      "result": "9:0,11,23,32,41,48,61,70,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:86",
+      "result": "8:0,11,23,32,41,53,65,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:88",
+      "result": "8:0,11,23,32,41,53,65,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:90",
+      "result": "7:0,11,23,37,48,61,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:92",
+      "result": "7:0,11,27,41,53,65,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:94",
+      "result": "7:0,11,27,41,53,65,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:96",
+      "result": "7:0,11,27,41,53,65,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:98",
+      "result": "7:0,11,27,41,53,65,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:100",
+      "result": "7:0,14,27,41,53,65,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:102",
+      "result": "7:0,14,27,41,53,65,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:104",
+      "result": "7:0,14,27,41,56,70,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:106",
+      "result": "6:0,14,32,48,61,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:108",
+      "result": "6:0,14,32,48,61,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:110",
+      "result": "6:0,14,32,48,65,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:112",
+      "result": "6:0,14,32,48,65,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:114",
+      "result": "6:0,14,32,48,65,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:116",
+      "result": "6:0,14,32,48,65,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:118",
+      "result": "6:0,14,32,48,65,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:120",
+      "result": "6:0,14,32,48,65,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:122",
+      "result": "5:0,19,37,53,70,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:124",
+      "result": "5:0,19,37,53,70,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:126",
+      "result": "5:0,19,37,56,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:128",
+      "result": "5:0,19,37,56,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:130",
+      "result": "5:0,19,37,56,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:132",
+      "result": "5:0,19,37,56,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:134",
+      "result": "5:0,19,37,56,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:136",
+      "result": "5:0,19,37,56,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:138",
+      "result": "5:0,19,41,61,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:140",
+      "result": "5:0,19,41,61,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:142",
+      "result": "5:0,19,41,61,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:144",
+      "result": "5:0,19,41,61,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:146",
+      "result": "5:0,19,41,61,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:148",
+      "result": "5:0,23,41,61,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:150",
+      "result": "5:0,23,41,61,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:152",
+      "result": "5:0,23,41,61,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:154",
+      "result": "5:0,23,41,61,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:156",
+      "result": "5:0,23,41,61,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:158",
+      "result": "5:0,23,41,61,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:160",
+      "result": "5:0,23,41,61,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:162",
+      "result": "4:0,23,41,65,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:164",
+      "result": "4:0,23,48,70,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:166",
+      "result": "4:0,23,48,70,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:168",
+      "result": "4:0,23,48,70,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:170",
+      "result": "4:0,23,48,70,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:172",
+      "result": "4:0,23,48,70,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:174",
+      "result": "4:0,23,48,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:176",
+      "result": "4:0,27,53,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:178",
+      "result": "4:0,27,53,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:180",
+      "result": "4:0,27,53,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:182",
+      "result": "4:0,27,53,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:184",
+      "result": "4:0,27,53,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:186",
+      "result": "4:0,27,53,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:188",
+      "result": "4:0,27,53,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:190",
+      "result": "4:0,27,56,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:192",
+      "result": "4:0,27,56,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:194",
+      "result": "4:0,27,56,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:196",
+      "result": "4:0,27,56,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:198",
+      "result": "4:0,27,56,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:200",
+      "result": "4:0,27,56,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:202",
+      "result": "4:0,27,56,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:204",
+      "result": "3:0,27,56,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:206",
+      "result": "3:0,27,56,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:208",
+      "result": "3:0,32,61,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:210",
+      "result": "3:0,32,61,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:212",
+      "result": "3:0,32,61,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:214",
+      "result": "3:0,32,61,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:6:216",
+      "result": "3:0,32,65,90"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:16",
+      "result": "25:0,2,4,6,8,10,12,14,16,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:18",
+      "result": "23:0,2,4,6,8,10,12,14,18,20,24,26,28,30,32,34,38,40,42,44,46,48,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:20",
+      "result": "20:0,2,6,8,12,14,18,22,24,26,28,30,32,36,40,42,44,46,48,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:22",
+      "result": "15:0,4,8,12,16,20,24,26,30,34,38,42,44,46,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:24",
+      "result": "15:0,4,8,12,16,20,24,26,30,34,38,42,44,46,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:26",
+      "result": "13:0,4,8,12,16,20,24,28,32,36,40,44,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:28",
+      "result": "12:0,4,8,12,16,22,26,30,34,40,44,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:30",
+      "result": "12:0,4,8,12,18,24,28,32,38,42,46,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:32",
+      "result": "10:0,6,12,18,24,28,32,38,44,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:34",
+      "result": "10:0,6,12,18,24,28,34,40,44,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:36",
+      "result": "10:0,6,12,18,24,28,34,40,44,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:38",
+      "result": "9:0,6,12,18,24,30,36,42,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:40",
+      "result": "8:0,6,12,20,26,32,40,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:42",
+      "result": "8:0,6,12,20,26,32,40,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:44",
+      "result": "8:0,8,16,24,30,38,44,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:46",
+      "result": "8:0,8,16,24,30,38,44,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:48",
+      "result": "7:0,8,16,24,30,38,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:50",
+      "result": "7:0,8,16,24,32,40,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:52",
+      "result": "6:0,8,18,26,34,44,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:54",
+      "result": "6:0,8,18,26,34,44,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:56",
+      "result": "6:0,10,20,28,38,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:58",
+      "result": "6:0,10,20,30,40,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:60",
+      "result": "6:0,10,20,30,40,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:62",
+      "result": "5:0,10,22,32,42,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:64",
+      "result": "5:0,10,22,32,44,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:66",
+      "result": "5:0,12,24,34,44,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:68",
+      "result": "5:0,12,24,34,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:70",
+      "result": "5:0,12,24,34,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:72",
+      "result": "5:0,12,24,36,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:74",
+      "result": "5:0,12,24,36,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:76",
+      "result": "4:0,12,26,40,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:78",
+      "result": "4:0,14,28,42,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:80",
+      "result": "4:0,14,28,42,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:82",
+      "result": "4:0,14,28,42,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:84",
+      "result": "4:0,14,28,42,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:86",
+      "result": "4:0,14,28,42,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:88",
+      "result": "4:0,14,30,44,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:90",
+      "result": "4:0,16,32,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:92",
+      "result": "4:0,16,32,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:94",
+      "result": "4:0,16,32,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:96",
+      "result": "4:0,16,32,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:98",
+      "result": "4:0,18,34,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:100",
+      "result": "4:0,18,34,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:102",
+      "result": "3:0,18,36,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:104",
+      "result": "3:0,18,36,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:106",
+      "result": "3:0,18,36,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:108",
+      "result": "3:0,20,38,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:110",
+      "result": "3:0,20,38,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:112",
+      "result": "3:0,20,40,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:114",
+      "result": "3:0,20,40,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:116",
+      "result": "3:0,20,40,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:118",
+      "result": "3:0,20,40,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:120",
+      "result": "3:0,22,42,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:122",
+      "result": "3:0,22,42,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:124",
+      "result": "3:0,22,44,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:126",
+      "result": "3:0,22,44,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:128",
+      "result": "3:0,24,44,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:130",
+      "result": "3:0,24,44,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:132",
+      "result": "3:0,24,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:134",
+      "result": "3:0,24,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:136",
+      "result": "3:0,24,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:138",
+      "result": "3:0,24,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:140",
+      "result": "3:0,24,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:142",
+      "result": "3:0,24,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:144",
+      "result": "3:0,26,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:146",
+      "result": "3:0,26,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:148",
+      "result": "3:0,26,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:150",
+      "result": "3:0,26,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:152",
+      "result": "2:0,26,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:154",
+      "result": "2:0,26,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:156",
+      "result": "2:0,28,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:158",
+      "result": "2:0,28,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:160",
+      "result": "2:0,28,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:162",
+      "result": "2:0,28,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:164",
+      "result": "2:0,28,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:166",
+      "result": "2:0,28,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:168",
+      "result": "2:0,30,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:170",
+      "result": "2:0,30,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:172",
+      "result": "2:0,30,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:174",
+      "result": "2:0,30,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:176",
+      "result": "2:0,30,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:178",
+      "result": "2:0,30,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:180",
+      "result": "2:0,32,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:182",
+      "result": "2:0,32,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:184",
+      "result": "2:0,32,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:186",
+      "result": "2:0,32,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:188",
+      "result": "2:0,32,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:190",
+      "result": "2:0,32,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:192",
+      "result": "2:0,34,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:194",
+      "result": "2:0,34,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:196",
+      "result": "2:0,34,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:198",
+      "result": "2:0,34,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:200",
+      "result": "2:0,34,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:202",
+      "result": "2:0,36,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:204",
+      "result": "2:0,36,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:206",
+      "result": "2:0,36,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:208",
+      "result": "2:0,36,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:210",
+      "result": "2:0,36,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:212",
+      "result": "2:0,36,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:214",
+      "result": "2:0,38,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:7:216",
+      "result": "2:0,38,51"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:16",
+      "result": "42:0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,21,25,29,33,37,41,42,43,44,45,47,48,49,50,52,53,54,55,56,58,59,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:18",
+      "result": "41:0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,21,25,29,33,37,42,43,44,45,47,48,49,50,52,53,54,55,57,58,59,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:20",
+      "result": "26:0,2,4,6,8,10,12,14,16,18,20,21,26,31,36,41,42,44,46,48,50,52,54,56,58,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:22",
+      "result": "25:0,2,4,6,8,10,12,14,16,18,20,21,26,31,36,42,44,46,48,50,52,54,56,58,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:24",
+      "result": "24:0,2,4,6,8,10,12,14,16,18,20,21,27,33,39,42,44,46,49,51,54,56,58,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:26",
+      "result": "23:0,2,4,6,8,10,12,14,16,18,21,27,33,39,42,44,46,49,51,54,56,58,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:28",
+      "result": "21:0,2,4,6,8,10,12,14,16,18,21,28,35,42,44,47,49,52,54,56,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:30",
+      "result": "21:0,2,4,6,8,10,12,14,16,18,21,28,35,42,44,47,49,52,54,57,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:32",
+      "result": "17:0,3,6,9,12,15,18,21,29,37,42,45,48,51,54,57,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:34",
+      "result": "17:0,3,6,9,12,15,18,21,29,37,42,45,48,51,54,57,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:36",
+      "result": "16:0,3,6,9,12,15,18,21,30,39,42,45,49,53,56,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:38",
+      "result": "16:0,3,6,9,12,15,18,21,30,39,42,45,49,53,56,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:40",
+      "result": "16:0,3,6,9,12,15,18,21,31,41,42,45,49,53,56,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:42",
+      "result": "15:0,3,6,9,12,15,18,21,31,42,45,49,53,57,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:44",
+      "result": "13:0,4,8,12,16,20,21,32,42,46,50,54,58,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:46",
+      "result": "13:0,4,8,12,16,20,21,32,42,46,50,54,58,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:48",
+      "result": "13:0,4,8,12,16,20,21,33,42,46,51,56,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:50",
+      "result": "12:0,4,8,12,16,21,33,42,46,51,56,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:52",
+      "result": "11:0,4,8,12,16,21,34,42,47,52,56,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:54",
+      "result": "11:0,4,8,12,16,21,34,42,47,52,57,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:56",
+      "result": "11:0,5,10,15,20,21,35,42,47,52,57,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:58",
+      "result": "11:0,5,10,15,20,21,35,42,47,52,57,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:60",
+      "result": "11:0,5,10,15,20,21,36,42,48,54,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:62",
+      "result": "10:0,5,10,15,21,36,42,48,54,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:64",
+      "result": "10:0,5,10,15,21,37,42,48,54,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:66",
+      "result": "10:0,5,10,15,21,37,42,48,54,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:68",
+      "result": "10:0,6,12,18,21,38,42,48,54,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:70",
+      "result": "10:0,6,12,18,21,38,42,48,54,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:72",
+      "result": "9:0,6,12,18,21,39,42,49,56,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:74",
+      "result": "9:0,6,12,18,21,39,42,49,56,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:76",
+      "result": "9:0,6,12,18,21,40,42,49,56,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:78",
+      "result": "9:0,6,12,18,21,40,42,49,56,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:80",
+      "result": "8:0,7,14,21,41,42,49,56,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:82",
+      "result": "7:0,7,14,21,42,49,57,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:84",
+      "result": "7:0,7,14,21,42,50,58,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:86",
+      "result": "7:0,7,14,21,42,50,58,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:88",
+      "result": "7:0,7,14,21,42,50,58,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:90",
+      "result": "7:0,7,14,21,42,50,58,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:92",
+      "result": "7:0,8,16,21,42,50,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:94",
+      "result": "7:0,8,16,21,42,50,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:96",
+      "result": "7:0,8,16,21,42,51,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:98",
+      "result": "7:0,8,16,21,42,51,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:100",
+      "result": "7:0,8,16,21,42,51,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:102",
+      "result": "7:0,8,16,21,42,51,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:104",
+      "result": "6:0,9,18,21,42,52,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:106",
+      "result": "6:0,9,18,21,42,52,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:108",
+      "result": "6:0,9,18,21,42,52,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:110",
+      "result": "5:0,9,18,42,52,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:112",
+      "result": "5:0,9,18,42,53,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:114",
+      "result": "5:0,9,18,42,53,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:116",
+      "result": "5:0,10,20,42,53,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:118",
+      "result": "5:0,10,20,42,53,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:120",
+      "result": "5:0,10,20,42,53,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:122",
+      "result": "5:0,10,21,42,53,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:124",
+      "result": "5:0,10,21,42,54,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:126",
+      "result": "5:0,10,21,42,54,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:128",
+      "result": "5:0,11,21,42,54,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:130",
+      "result": "5:0,11,21,42,54,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:132",
+      "result": "5:0,11,21,42,54,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:134",
+      "result": "5:0,11,21,42,54,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:136",
+      "result": "5:0,11,21,42,55,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:138",
+      "result": "5:0,11,21,42,55,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:140",
+      "result": "5:0,12,21,42,55,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:142",
+      "result": "5:0,12,21,42,55,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:144",
+      "result": "5:0,12,21,42,55,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:146",
+      "result": "5:0,12,21,42,55,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:148",
+      "result": "5:0,12,21,42,56,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:150",
+      "result": "5:0,12,21,42,56,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:152",
+      "result": "5:0,13,21,42,56,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:154",
+      "result": "5:0,13,21,42,56,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:156",
+      "result": "5:0,13,21,42,56,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:158",
+      "result": "5:0,13,21,42,57,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:160",
+      "result": "5:0,13,21,42,57,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:162",
+      "result": "5:0,13,21,42,57,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:164",
+      "result": "4:0,14,42,57,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:166",
+      "result": "4:0,14,42,57,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:168",
+      "result": "4:0,14,42,58,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:170",
+      "result": "4:0,14,42,58,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:172",
+      "result": "4:0,14,42,58,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:174",
+      "result": "4:0,14,42,58,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:176",
+      "result": "4:0,15,42,58,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:178",
+      "result": "4:0,15,42,58,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:180",
+      "result": "4:0,15,42,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:182",
+      "result": "4:0,15,42,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:184",
+      "result": "4:0,15,42,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:186",
+      "result": "4:0,15,42,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:188",
+      "result": "4:0,16,42,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:190",
+      "result": "4:0,16,42,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:192",
+      "result": "4:0,16,42,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:194",
+      "result": "4:0,16,42,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:196",
+      "result": "4:0,16,42,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:198",
+      "result": "4:0,16,42,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:200",
+      "result": "4:0,17,42,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:202",
+      "result": "4:0,17,42,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:204",
+      "result": "3:0,17,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:206",
+      "result": "3:0,17,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:208",
+      "result": "3:0,17,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:210",
+      "result": "3:0,17,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:212",
+      "result": "3:0,18,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:214",
+      "result": "3:0,18,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "0-12:8:216",
+      "result": "3:0,18,42,61"
+    },
+    {
+      "function": "record",
+      "args": "3-9",
+      "result": "12,10,44,0,3,0,1,9,44,44,0,0"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:16",
+      "result": "2:0,3,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:18",
+      "result": "2:0,4,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:20",
+      "result": "2:0,4,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:22",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:24",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:26",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:28",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:30",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:32",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:34",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:36",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:38",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:40",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:42",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:44",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:46",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:48",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:50",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:52",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:54",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:56",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:58",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:60",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:62",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:64",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:66",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:68",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:70",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:72",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:74",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:76",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:78",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:80",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:82",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:84",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:86",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:88",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:90",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:92",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:94",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:96",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:98",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:100",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:102",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:104",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:106",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:108",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:110",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:112",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:114",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:116",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:118",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:120",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:122",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:124",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:126",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:128",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:130",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:132",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:134",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:136",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:138",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:140",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:142",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:144",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:146",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:148",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:150",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:152",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:154",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:156",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:158",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:160",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:162",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:164",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:166",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:168",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:170",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:172",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:174",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:176",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:178",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:180",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:182",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:184",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:186",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:188",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:190",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:192",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:194",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:196",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:198",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:200",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:202",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:204",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:206",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:208",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:210",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:212",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:214",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:0:216",
+      "result": "1:0,5"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:16",
+      "result": "16:0,3,4,7,10,13,16,20,23,26,29,31,35,38,40,43,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:18",
+      "result": "14:0,4,8,10,13,16,20,23,26,29,31,35,39,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:20",
+      "result": "12:0,4,8,10,13,16,20,23,26,30,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:22",
+      "result": "12:0,4,9,10,14,16,20,24,26,31,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:24",
+      "result": "10:0,4,10,14,20,24,26,31,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:26",
+      "result": "9:0,4,10,14,20,25,31,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:28",
+      "result": "9:0,4,10,15,20,26,31,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:30",
+      "result": "9:0,4,10,16,20,26,31,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:32",
+      "result": "9:0,4,10,16,20,26,31,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:34",
+      "result": "9:0,4,10,16,20,26,31,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:36",
+      "result": "9:0,4,10,16,20,26,31,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:38",
+      "result": "8:0,4,10,16,20,26,31,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:40",
+      "result": "8:0,4,10,16,20,26,35,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:42",
+      "result": "7:0,4,10,16,20,26,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:44",
+      "result": "6:0,10,16,20,26,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:46",
+      "result": "5:0,10,16,26,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:48",
+      "result": "5:0,10,20,26,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:50",
+      "result": "5:0,10,20,26,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:52",
+      "result": "5:0,10,20,31,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:54",
+      "result": "5:0,10,20,31,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:56",
+      "result": "5:0,10,20,31,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:58",
+      "result": "4:0,10,20,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:60",
+      "result": "4:0,10,20,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:62",
+      "result": "4:0,10,20,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:64",
+      "result": "4:0,10,20,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:66",
+      "result": "4:0,10,20,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:68",
+      "result": "4:0,10,20,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:70",
+      "result": "4:0,10,20,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:72",
+      "result": "4:0,10,20,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:74",
+      "result": "3:0,16,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:76",
+      "result": "3:0,16,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:78",
+      "result": "3:0,16,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:80",
+      "result": "3:0,16,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:82",
+      "result": "3:0,16,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:84",
+      "result": "3:0,16,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:86",
+      "result": "3:0,16,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:88",
+      "result": "3:0,16,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:90",
+      "result": "3:0,16,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:92",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:94",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:96",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:98",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:100",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:102",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:104",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:106",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:108",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:110",
+      "result": "3:0,20,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:112",
+      "result": "2:0,20,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:114",
+      "result": "2:0,20,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:116",
+      "result": "2:0,20,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:118",
+      "result": "2:0,20,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:120",
+      "result": "2:0,20,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:122",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:124",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:126",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:128",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:130",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:132",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:134",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:136",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:138",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:140",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:142",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:144",
+      "result": "2:0,26,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:146",
+      "result": "2:0,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:148",
+      "result": "2:0,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:150",
+      "result": "2:0,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:152",
+      "result": "2:0,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:154",
+      "result": "2:0,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:156",
+      "result": "2:0,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:158",
+      "result": "2:0,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:160",
+      "result": "2:0,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:162",
+      "result": "2:0,31,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:164",
+      "result": "2:0,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:166",
+      "result": "2:0,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:168",
+      "result": "2:0,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:170",
+      "result": "2:0,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:172",
+      "result": "2:0,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:174",
+      "result": "2:0,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:176",
+      "result": "2:0,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:178",
+      "result": "2:0,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:180",
+      "result": "2:0,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:182",
+      "result": "2:0,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:184",
+      "result": "2:0,35,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:186",
+      "result": "2:0,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:188",
+      "result": "2:0,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:190",
+      "result": "2:0,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:192",
+      "result": "2:0,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:194",
+      "result": "2:0,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:196",
+      "result": "2:0,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:198",
+      "result": "2:0,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:200",
+      "result": "2:0,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:202",
+      "result": "2:0,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:204",
+      "result": "2:0,40,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:206",
+      "result": "1:0,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:208",
+      "result": "1:0,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:210",
+      "result": "1:0,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:212",
+      "result": "1:0,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:214",
+      "result": "1:0,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:1:216",
+      "result": "1:0,44"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:16",
+      "result": "12:0,3,6,10,13,17,21,24,28,31,35,37,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:18",
+      "result": "12:0,3,6,10,14,19,22,26,30,34,35,38,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:20",
+      "result": "10:0,4,8,12,17,21,25,30,35,38,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:22",
+      "result": "9:0,4,9,14,20,24,29,34,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:24",
+      "result": "8:0,4,9,14,20,25,31,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:26",
+      "result": "8:0,5,11,17,22,28,33,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:28",
+      "result": "7:0,5,11,18,24,30,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:30",
+      "result": "6:0,6,13,21,28,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:32",
+      "result": "6:0,6,13,21,28,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:34",
+      "result": "6:0,6,14,22,30,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:36",
+      "result": "6:0,7,16,24,32,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:38",
+      "result": "5:0,7,17,25,34,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:40",
+      "result": "5:0,8,18,27,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:42",
+      "result": "5:0,9,19,28,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:44",
+      "result": "5:0,9,20,30,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:46",
+      "result": "4:0,10,21,31,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:48",
+      "result": "4:0,10,21,32,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:50",
+      "result": "4:0,11,22,33,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:52",
+      "result": "4:0,11,23,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:54",
+      "result": "4:0,11,23,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:56",
+      "result": "4:0,12,25,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:58",
+      "result": "4:0,12,26,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:60",
+      "result": "3:0,13,28,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:62",
+      "result": "3:0,13,28,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:64",
+      "result": "3:0,14,29,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:66",
+      "result": "3:0,14,29,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:68",
+      "result": "3:0,15,31,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:70",
+      "result": "3:0,16,32,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:72",
+      "result": "3:0,16,32,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:74",
+      "result": "3:0,17,34,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:76",
+      "result": "3:0,17,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:78",
+      "result": "3:0,17,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:80",
+      "result": "3:0,18,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:82",
+      "result": "3:0,19,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:84",
+      "result": "3:0,19,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:86",
+      "result": "3:0,20,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:88",
+      "result": "3:0,20,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:90",
+      "result": "2:0,20,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:92",
+      "result": "2:0,21,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:94",
+      "result": "2:0,21,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:96",
+      "result": "2:0,21,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:98",
+      "result": "2:0,22,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:100",
+      "result": "2:0,22,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:102",
+      "result": "2:0,23,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:104",
+      "result": "2:0,23,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:106",
+      "result": "2:0,24,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:108",
+      "result": "2:0,24,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:110",
+      "result": "2:0,25,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:112",
+      "result": "2:0,25,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:114",
+      "result": "2:0,26,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:116",
+      "result": "2:0,26,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:118",
+      "result": "2:0,27,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:120",
+      "result": "2:0,27,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:122",
+      "result": "2:0,28,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:124",
+      "result": "2:0,28,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:126",
+      "result": "2:0,29,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:128",
+      "result": "2:0,29,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:130",
+      "result": "2:0,29,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:132",
+      "result": "2:0,30,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:134",
+      "result": "2:0,30,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:136",
+      "result": "2:0,31,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:138",
+      "result": "2:0,31,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:140",
+      "result": "2:0,32,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:142",
+      "result": "2:0,32,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:144",
+      "result": "2:0,33,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:146",
+      "result": "2:0,33,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:148",
+      "result": "2:0,33,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:150",
+      "result": "2:0,34,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:152",
+      "result": "2:0,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:154",
+      "result": "2:0,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:156",
+      "result": "2:0,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:158",
+      "result": "2:0,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:160",
+      "result": "2:0,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:162",
+      "result": "2:0,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:164",
+      "result": "2:0,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:166",
+      "result": "2:0,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:168",
+      "result": "2:0,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:170",
+      "result": "2:0,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:172",
+      "result": "2:0,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:174",
+      "result": "2:0,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:176",
+      "result": "2:0,35,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:178",
+      "result": "1:0,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:180",
+      "result": "1:0,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:182",
+      "result": "1:0,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:184",
+      "result": "1:0,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:186",
+      "result": "1:0,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:188",
+      "result": "1:0,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:190",
+      "result": "1:0,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:192",
+      "result": "1:0,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:194",
+      "result": "1:0,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:196",
+      "result": "1:0,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:198",
+      "result": "1:0,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:200",
+      "result": "1:0,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:202",
+      "result": "1:0,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:204",
+      "result": "1:0,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:206",
+      "result": "1:0,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:208",
+      "result": "1:0,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:210",
+      "result": "1:0,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:212",
+      "result": "1:0,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:214",
+      "result": "1:0,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:2:216",
+      "result": "1:0,39"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:16",
+      "result": "7:0,2,5,8,14,21,24,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:18",
+      "result": "6:0,3,5,8,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:20",
+      "result": "5:0,5,9,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:22",
+      "result": "5:0,5,9,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:24",
+      "result": "5:0,5,10,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:26",
+      "result": "5:0,5,10,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:28",
+      "result": "5:0,5,10,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:30",
+      "result": "4:0,5,11,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:32",
+      "result": "4:0,5,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:34",
+      "result": "4:0,5,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:36",
+      "result": "4:0,5,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:38",
+      "result": "4:0,5,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:40",
+      "result": "4:0,5,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:42",
+      "result": "4:0,5,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:44",
+      "result": "4:0,5,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:46",
+      "result": "4:0,5,14,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:48",
+      "result": "3:0,5,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:50",
+      "result": "3:0,5,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:52",
+      "result": "3:0,5,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:54",
+      "result": "3:0,5,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:56",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:58",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:60",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:62",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:64",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:66",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:68",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:70",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:72",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:74",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:76",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:78",
+      "result": "2:0,14,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:80",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:82",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:84",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:86",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:88",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:90",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:92",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:94",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:96",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:98",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:100",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:102",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:104",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:106",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:108",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:110",
+      "result": "2:0,21,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:112",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:114",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:116",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:118",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:120",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:122",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:124",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:126",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:128",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:130",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:132",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:134",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:136",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:138",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:140",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:142",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:144",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:146",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:148",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:150",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:152",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:154",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:156",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:158",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:160",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:162",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:164",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:166",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:168",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:170",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:172",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:174",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:176",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:178",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:180",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:182",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:184",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:186",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:188",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:190",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:192",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:194",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:196",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:198",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:200",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:202",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:204",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:206",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:208",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:210",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:212",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:214",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:3:216",
+      "result": "1:0,25"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:16",
+      "result": "13:0,3,5,9,12,14,17,18,19,22,25,27,30,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:18",
+      "result": "12:0,4,5,9,13,14,18,19,22,25,27,31,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:20",
+      "result": "9:0,5,9,14,18,19,23,27,31,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:22",
+      "result": "8:0,5,9,14,18,19,23,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:24",
+      "result": "8:0,5,9,14,18,19,24,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:26",
+      "result": "8:0,5,9,14,18,19,25,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:28",
+      "result": "8:0,5,9,14,18,19,25,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:30",
+      "result": "8:0,5,9,14,18,19,25,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:32",
+      "result": "7:0,5,9,14,18,19,25,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:34",
+      "result": "7:0,5,9,14,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:36",
+      "result": "7:0,5,9,14,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:38",
+      "result": "6:0,9,14,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:40",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:42",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:44",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:46",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:48",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:50",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:52",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:54",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:56",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:58",
+      "result": "5:0,9,18,19,27,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:60",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:62",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:64",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:66",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:68",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:70",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:72",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:74",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:76",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:78",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:80",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:82",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:84",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:86",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:88",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:90",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:92",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:94",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:96",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:98",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:100",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:102",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:104",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:106",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:108",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:110",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:112",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:114",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:116",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:118",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:120",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:122",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:124",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:126",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:128",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:130",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:132",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:134",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:136",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:138",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:140",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:142",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:144",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:146",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:148",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:150",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:152",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:154",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:156",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:158",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:160",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:162",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:164",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:166",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:168",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:170",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:172",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:174",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:176",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:178",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:180",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:182",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:184",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:186",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:188",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:190",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:192",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:194",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:196",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:198",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:200",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:202",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:204",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:206",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:208",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:210",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:212",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:214",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:4:216",
+      "result": "4:0,9,18,19,32"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:16",
+      "result": "5:0,3,7,9,12,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:18",
+      "result": "5:0,3,8,9,12,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:20",
+      "result": "4:0,4,9,13,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:22",
+      "result": "4:0,5,9,13,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:24",
+      "result": "4:0,5,9,14,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:26",
+      "result": "4:0,6,9,14,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:28",
+      "result": "4:0,6,9,14,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:30",
+      "result": "4:0,7,9,15,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:32",
+      "result": "3:0,7,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:34",
+      "result": "2:0,8,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:36",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:38",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:40",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:42",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:44",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:46",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:48",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:50",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:52",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:54",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:56",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:58",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:60",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:62",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:64",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:66",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:68",
+      "result": "2:0,9,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:70",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:72",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:74",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:76",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:78",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:80",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:82",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:84",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:86",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:88",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:90",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:92",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:94",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:96",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:98",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:100",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:102",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:104",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:106",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:108",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:110",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:112",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:114",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:116",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:118",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:120",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:122",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:124",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:126",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:128",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:130",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:132",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:134",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:136",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:138",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:140",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:142",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:144",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:146",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:148",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:150",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:152",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:154",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:156",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:158",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:160",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:162",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:164",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:166",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:168",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:170",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:172",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:174",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:176",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:178",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:180",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:182",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:184",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:186",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:188",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:190",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:192",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:194",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:196",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:198",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:200",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:202",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:204",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:206",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:208",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:210",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:212",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:214",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:5:216",
+      "result": "1:0,20"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:16",
+      "result": "31:0,2,5,7,11,14,19,23,26,27,30,32,35,37,41,44,47,48,51,53,56,59,61,65,68,70,74,76,81,85,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:18",
+      "result": "27:0,3,5,8,11,14,19,23,27,30,32,35,37,41,45,48,51,53,56,60,65,70,74,76,81,85,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:20",
+      "result": "22:0,3,5,8,11,14,19,23,27,32,37,41,45,48,52,56,61,65,70,75,81,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:22",
+      "result": "21:0,3,5,9,14,19,23,27,32,37,41,46,48,53,56,61,65,70,76,81,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:24",
+      "result": "21:0,4,5,9,14,19,23,27,32,37,41,46,48,53,56,61,65,70,76,81,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:26",
+      "result": "20:0,5,9,14,19,23,27,32,37,41,46,48,53,56,61,65,70,76,81,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:28",
+      "result": "20:0,5,10,14,19,23,27,32,37,41,46,48,53,56,61,65,70,76,81,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:30",
+      "result": "18:0,5,11,19,23,27,32,37,41,47,53,56,61,65,70,76,81,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:32",
+      "result": "17:0,5,11,19,23,27,32,37,41,48,53,61,65,70,76,81,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:34",
+      "result": "15:0,5,11,19,27,32,37,41,48,56,61,65,70,76,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:36",
+      "result": "13:0,5,11,19,27,32,41,48,56,65,70,76,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:38",
+      "result": "13:0,5,11,19,27,32,41,48,56,65,70,76,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:40",
+      "result": "12:0,5,11,19,27,32,41,48,56,65,70,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:42",
+      "result": "11:0,5,14,23,32,41,48,56,65,76,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:44",
+      "result": "11:0,5,14,23,32,41,48,56,65,76,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:46",
+      "result": "11:0,5,14,23,32,41,48,56,65,76,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:48",
+      "result": "11:0,5,14,23,32,41,48,56,65,76,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:50",
+      "result": "10:0,5,14,27,37,48,56,65,76,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:52",
+      "result": "10:0,5,14,27,37,48,56,65,76,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:54",
+      "result": "10:0,5,14,27,37,48,56,65,76,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:56",
+      "result": "8:0,11,23,32,41,53,65,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:58",
+      "result": "8:0,11,23,32,41,53,65,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:60",
+      "result": "8:0,11,23,32,41,53,65,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:62",
+      "result": "7:0,11,27,41,53,65,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:64",
+      "result": "7:0,11,27,41,53,65,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:66",
+      "result": "7:0,11,27,41,53,65,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:68",
+      "result": "7:0,14,27,41,56,70,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:70",
+      "result": "7:0,14,27,41,56,70,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:72",
+      "result": "6:0,14,32,48,65,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:74",
+      "result": "6:0,14,32,48,65,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:76",
+      "result": "6:0,14,32,48,65,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:78",
+      "result": "6:0,14,32,48,65,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:80",
+      "result": "6:0,14,32,48,65,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:82",
+      "result": "6:0,14,32,48,65,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:84",
+      "result": "5:0,19,37,56,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:86",
+      "result": "5:0,19,37,56,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:88",
+      "result": "5:0,19,37,56,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:90",
+      "result": "5:0,19,37,56,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:92",
+      "result": "5:0,19,37,56,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:94",
+      "result": "5:0,19,41,61,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:96",
+      "result": "5:0,19,41,61,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:98",
+      "result": "5:0,19,41,61,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:100",
+      "result": "5:0,19,41,61,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:102",
+      "result": "5:0,23,41,61,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:104",
+      "result": "5:0,23,41,61,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:106",
+      "result": "4:0,23,41,65,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:108",
+      "result": "4:0,23,41,65,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:110",
+      "result": "4:0,23,48,70,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:112",
+      "result": "4:0,23,48,70,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:114",
+      "result": "4:0,23,48,70,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:116",
+      "result": "4:0,23,48,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:118",
+      "result": "4:0,23,48,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:120",
+      "result": "4:0,27,53,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:122",
+      "result": "4:0,27,53,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:124",
+      "result": "4:0,27,53,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:126",
+      "result": "4:0,27,53,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:128",
+      "result": "4:0,27,56,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:130",
+      "result": "4:0,27,56,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:132",
+      "result": "4:0,27,56,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:134",
+      "result": "4:0,27,56,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:136",
+      "result": "4:0,27,56,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:138",
+      "result": "3:0,27,56,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:140",
+      "result": "3:0,27,56,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:142",
+      "result": "3:0,32,61,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:144",
+      "result": "3:0,32,65,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:146",
+      "result": "3:0,32,65,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:148",
+      "result": "3:0,32,65,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:150",
+      "result": "3:0,32,65,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:152",
+      "result": "3:0,32,65,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:154",
+      "result": "3:0,32,65,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:156",
+      "result": "3:0,32,65,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:158",
+      "result": "3:0,32,65,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:160",
+      "result": "3:0,32,65,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:162",
+      "result": "3:0,32,65,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:164",
+      "result": "3:0,37,70,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:166",
+      "result": "3:0,37,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:168",
+      "result": "3:0,37,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:170",
+      "result": "3:0,37,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:172",
+      "result": "3:0,37,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:174",
+      "result": "3:0,37,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:176",
+      "result": "3:0,37,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:178",
+      "result": "3:0,37,76,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:180",
+      "result": "3:0,41,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:182",
+      "result": "3:0,41,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:184",
+      "result": "3:0,41,81,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:186",
+      "result": "3:0,41,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:188",
+      "result": "3:0,41,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:190",
+      "result": "3:0,41,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:192",
+      "result": "3:0,41,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:194",
+      "result": "3:0,41,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:196",
+      "result": "3:0,41,85,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:198",
+      "result": "3:0,41,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:200",
+      "result": "3:0,41,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:202",
+      "result": "3:0,41,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:204",
+      "result": "3:0,41,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:206",
+      "result": "3:0,41,88,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:208",
+      "result": "2:0,41,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:210",
+      "result": "2:0,41,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:212",
+      "result": "2:0,41,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:214",
+      "result": "2:0,48,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:6:216",
+      "result": "2:0,48,90"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:16",
+      "result": "15:0,4,8,12,16,20,24,26,30,34,38,42,44,46,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:18",
+      "result": "13:0,4,8,12,16,20,24,28,32,36,40,44,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:20",
+      "result": "12:0,4,8,12,18,24,28,32,36,40,44,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:22",
+      "result": "10:0,6,12,18,24,28,34,40,44,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:24",
+      "result": "10:0,6,12,18,24,28,34,40,44,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:26",
+      "result": "9:0,6,12,18,24,30,36,42,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:28",
+      "result": "9:0,6,12,20,26,32,38,44,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:30",
+      "result": "8:0,8,16,24,30,38,44,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:32",
+      "result": "8:0,8,16,24,30,38,44,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:34",
+      "result": "7:0,8,16,24,32,40,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:36",
+      "result": "7:0,8,18,26,34,42,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:38",
+      "result": "6:0,10,20,28,38,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:40",
+      "result": "6:0,10,20,30,40,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:42",
+      "result": "6:0,10,22,32,42,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:44",
+      "result": "5:0,10,22,32,42,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:46",
+      "result": "5:0,12,24,34,44,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:48",
+      "result": "5:0,12,24,34,44,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:50",
+      "result": "5:0,12,24,36,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:52",
+      "result": "5:0,12,26,38,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:54",
+      "result": "4:0,14,28,42,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:56",
+      "result": "4:0,14,28,42,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:58",
+      "result": "4:0,14,28,42,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:60",
+      "result": "4:0,14,30,44,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:62",
+      "result": "4:0,16,32,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:64",
+      "result": "4:0,16,32,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:66",
+      "result": "4:0,16,32,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:68",
+      "result": "4:0,18,34,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:70",
+      "result": "3:0,18,36,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:72",
+      "result": "3:0,18,36,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:74",
+      "result": "3:0,20,38,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:76",
+      "result": "3:0,20,38,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:78",
+      "result": "3:0,20,40,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:80",
+      "result": "3:0,20,40,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:82",
+      "result": "3:0,22,42,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:84",
+      "result": "3:0,22,42,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:86",
+      "result": "3:0,22,42,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:88",
+      "result": "3:0,24,44,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:90",
+      "result": "3:0,24,44,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:92",
+      "result": "3:0,24,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:94",
+      "result": "3:0,24,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:96",
+      "result": "3:0,24,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:98",
+      "result": "3:0,24,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:100",
+      "result": "3:0,26,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:102",
+      "result": "3:0,26,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:104",
+      "result": "3:0,26,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:106",
+      "result": "3:0,26,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:108",
+      "result": "2:0,28,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:110",
+      "result": "2:0,28,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:112",
+      "result": "2:0,28,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:114",
+      "result": "2:0,28,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:116",
+      "result": "2:0,30,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:118",
+      "result": "2:0,30,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:120",
+      "result": "2:0,30,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:122",
+      "result": "2:0,30,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:124",
+      "result": "2:0,32,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:126",
+      "result": "2:0,32,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:128",
+      "result": "2:0,32,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:130",
+      "result": "2:0,32,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:132",
+      "result": "2:0,34,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:134",
+      "result": "2:0,34,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:136",
+      "result": "2:0,34,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:138",
+      "result": "2:0,34,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:140",
+      "result": "2:0,36,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:142",
+      "result": "2:0,36,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:144",
+      "result": "2:0,36,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:146",
+      "result": "2:0,36,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:148",
+      "result": "2:0,38,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:150",
+      "result": "2:0,38,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:152",
+      "result": "2:0,38,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:154",
+      "result": "2:0,40,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:156",
+      "result": "2:0,40,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:158",
+      "result": "2:0,40,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:160",
+      "result": "2:0,40,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:162",
+      "result": "2:0,42,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:164",
+      "result": "2:0,42,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:166",
+      "result": "2:0,42,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:168",
+      "result": "2:0,42,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:170",
+      "result": "2:0,42,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:172",
+      "result": "2:0,44,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:174",
+      "result": "2:0,44,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:176",
+      "result": "2:0,44,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:178",
+      "result": "2:0,44,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:180",
+      "result": "2:0,44,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:182",
+      "result": "2:0,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:184",
+      "result": "2:0,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:186",
+      "result": "2:0,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:188",
+      "result": "2:0,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:190",
+      "result": "2:0,46,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:192",
+      "result": "2:0,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:194",
+      "result": "2:0,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:196",
+      "result": "2:0,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:198",
+      "result": "2:0,48,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:200",
+      "result": "2:0,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:202",
+      "result": "2:0,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:204",
+      "result": "2:0,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:206",
+      "result": "2:0,50,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:208",
+      "result": "1:0,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:210",
+      "result": "1:0,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:212",
+      "result": "1:0,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:214",
+      "result": "1:0,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:7:216",
+      "result": "1:0,51"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:16",
+      "result": "25:0,2,4,6,8,10,12,14,16,18,20,21,26,31,36,42,44,46,48,50,52,54,56,58,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:18",
+      "result": "23:0,2,4,6,8,10,12,14,16,18,21,27,33,39,42,44,46,49,51,54,56,58,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:20",
+      "result": "22:0,2,4,6,8,10,12,14,16,18,21,27,33,39,42,44,47,49,52,54,57,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:22",
+      "result": "17:0,3,6,9,12,15,18,21,28,35,42,45,48,51,54,57,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:24",
+      "result": "17:0,3,6,9,12,15,18,21,29,37,42,45,48,51,54,57,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:26",
+      "result": "16:0,3,6,9,12,15,18,21,29,37,42,45,49,53,56,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:28",
+      "result": "16:0,3,6,9,12,15,18,21,30,39,42,45,49,53,57,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:30",
+      "result": "14:0,4,8,12,16,20,21,31,41,42,46,50,54,58,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:32",
+      "result": "13:0,4,8,12,16,20,21,31,42,46,50,54,58,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:34",
+      "result": "12:0,4,8,12,16,21,32,42,46,51,56,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:36",
+      "result": "11:0,4,8,12,16,21,33,42,47,52,57,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:38",
+      "result": "11:0,5,10,15,20,21,33,42,47,52,57,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:40",
+      "result": "11:0,5,10,15,20,21,34,42,47,52,57,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:42",
+      "result": "10:0,5,10,15,21,35,42,48,54,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:44",
+      "result": "10:0,5,10,15,21,35,42,48,54,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:46",
+      "result": "10:0,6,12,18,21,36,42,48,54,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:48",
+      "result": "10:0,6,12,18,21,37,42,48,54,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:50",
+      "result": "9:0,6,12,18,21,37,42,49,56,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:52",
+      "result": "9:0,6,12,18,21,38,42,49,56,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:54",
+      "result": "8:0,7,14,21,39,42,49,56,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:56",
+      "result": "8:0,7,14,21,39,42,49,57,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:58",
+      "result": "8:0,7,14,21,40,42,50,58,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:60",
+      "result": "8:0,7,14,21,41,42,50,58,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:62",
+      "result": "7:0,8,16,21,42,50,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:64",
+      "result": "7:0,8,16,21,42,50,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:66",
+      "result": "7:0,8,16,21,42,51,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:68",
+      "result": "7:0,8,16,21,42,51,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:70",
+      "result": "6:0,9,18,21,42,51,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:72",
+      "result": "6:0,9,18,21,42,52,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:74",
+      "result": "6:0,9,18,21,42,52,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:76",
+      "result": "6:0,9,18,21,42,52,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:78",
+      "result": "5:0,10,20,42,53,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:80",
+      "result": "5:0,10,20,42,53,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:82",
+      "result": "5:0,10,21,42,53,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:84",
+      "result": "5:0,10,21,42,53,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:86",
+      "result": "5:0,11,21,42,54,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:88",
+      "result": "5:0,11,21,42,54,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:90",
+      "result": "5:0,11,21,42,54,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:92",
+      "result": "5:0,11,21,42,54,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:94",
+      "result": "5:0,12,21,42,55,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:96",
+      "result": "5:0,12,21,42,55,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:98",
+      "result": "5:0,12,21,42,55,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:100",
+      "result": "5:0,12,21,42,55,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:102",
+      "result": "5:0,13,21,42,56,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:104",
+      "result": "5:0,13,21,42,56,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:106",
+      "result": "5:0,13,21,42,56,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:108",
+      "result": "5:0,13,21,42,57,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:110",
+      "result": "5:0,14,21,42,57,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:112",
+      "result": "4:0,14,42,57,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:114",
+      "result": "4:0,14,42,58,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:116",
+      "result": "4:0,14,42,58,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:118",
+      "result": "4:0,15,42,58,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:120",
+      "result": "4:0,15,42,58,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:122",
+      "result": "4:0,15,42,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:124",
+      "result": "4:0,15,42,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:126",
+      "result": "4:0,16,42,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:128",
+      "result": "4:0,16,42,59,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:130",
+      "result": "4:0,16,42,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:132",
+      "result": "4:0,16,42,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:134",
+      "result": "4:0,17,42,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:136",
+      "result": "4:0,17,42,60,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:138",
+      "result": "3:0,17,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:140",
+      "result": "3:0,17,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:142",
+      "result": "3:0,18,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:144",
+      "result": "3:0,18,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:146",
+      "result": "3:0,18,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:148",
+      "result": "3:0,18,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:150",
+      "result": "3:0,19,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:152",
+      "result": "3:0,19,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:154",
+      "result": "3:0,19,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:156",
+      "result": "3:0,19,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:158",
+      "result": "3:0,20,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:160",
+      "result": "3:0,20,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:162",
+      "result": "3:0,21,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:164",
+      "result": "3:0,21,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:166",
+      "result": "3:0,21,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:168",
+      "result": "3:0,21,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:170",
+      "result": "3:0,21,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:172",
+      "result": "3:0,21,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:174",
+      "result": "3:0,21,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:176",
+      "result": "3:0,21,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:178",
+      "result": "3:0,21,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:180",
+      "result": "3:0,21,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:182",
+      "result": "3:0,21,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:184",
+      "result": "3:0,21,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:186",
+      "result": "3:0,21,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:188",
+      "result": "3:0,21,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:190",
+      "result": "3:0,21,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:192",
+      "result": "3:0,21,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:194",
+      "result": "3:0,21,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:196",
+      "result": "3:0,21,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:198",
+      "result": "3:0,21,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:200",
+      "result": "3:0,21,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:202",
+      "result": "3:0,21,42,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:204",
+      "result": "2:0,21,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:206",
+      "result": "2:0,21,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:208",
+      "result": "2:0,21,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:210",
+      "result": "2:0,21,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:212",
+      "result": "2:0,21,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:214",
+      "result": "2:0,21,61"
+    },
+    {
+      "function": "lines",
+      "args": "3-9:8:216",
+      "result": "2:0,21,61"
+    }
+  ]
+}

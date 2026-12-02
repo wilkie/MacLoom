@@ -1,0 +1,82 @@
+{
+  "probe": "input",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "0d4dfff7568fbf8a45c5da7badac4c80f9a24e83d966c6055ed60738a641aaae"
+  },
+  "records": [
+    {
+      "function": "ev",
+      "args": "0",
+      "result": "1,00000000,0000,100:200"
+    },
+    {
+      "function": "ev",
+      "args": "1",
+      "result": "2,00000000,0080,100:200"
+    },
+    {
+      "function": "ev",
+      "args": "2",
+      "result": "1,00000000,0000,150:250"
+    },
+    {
+      "function": "ev",
+      "args": "3",
+      "result": "2,00000000,0080,150:250"
+    },
+    {
+      "function": "ev",
+      "args": "4",
+      "result": "3,00000061,0080,150:250"
+    },
+    {
+      "function": "ev",
+      "args": "5",
+      "result": "3,0000240D,0080,150:250"
+    },
+    {
+      "function": "ev",
+      "args": "6",
+      "result": "3,00000041,0280,150:250"
+    },
+    {
+      "function": "ev",
+      "args": "7",
+      "result": "3,00000C71,0180,150:250"
+    },
+    {
+      "function": "ev",
+      "args": "8",
+      "result": "3,00001231,0080,150:250"
+    },
+    {
+      "function": "ev",
+      "args": "9",
+      "result": "3,00003120,0080,150:250"
+    },
+    {
+      "function": "ev",
+      "args": "10",
+      "result": "1,00000000,0000,150:250"
+    },
+    {
+      "function": "ev",
+      "args": "11",
+      "result": "2,00000000,0080,160:260"
+    },
+    {
+      "function": "after",
+      "args": "",
+      "result": "40:30,0,FFEF"
+    }
+  ]
+}

@@ -20,7 +20,7 @@
 //
 //   node scripts/oracle/install-system.mjs [--machine plus] [--system 6.0.8]
 
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { build, cache, fromDc42, oracle, readJson } from './lib.mjs';
 import { hfs } from './hfs.mjs';
@@ -67,6 +67,13 @@ try {
   const path = join(build, `${machine}-${version}.dsk`);
   writeFileSync(path, out);
   console.log(`${path}: ${files.join(', ')}`);
+
+  // The System file alone, as MacBinary, for MacLoom: the replay and the
+  // run example take its fonts and its other resources from it, as WinLoom
+  // takes Windows' fonts from an installation. Apple's; never committed.
+  const systemBin = join(build, `system-${version}.bin`);
+  copyFileSync(join(work, 'System.bin'), systemBin);
+  console.log(systemBin);
 } finally {
   rmSync(work, { recursive: true, force: true });
 }

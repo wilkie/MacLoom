@@ -1,0 +1,87 @@
+{
+  "probe": "qdglobals",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "95839fb5be15008a65332249fe4a8e361344e41f10f5c5afa78a56f9ebb9d33a"
+  },
+  "records": [
+    {
+      "function": "globals",
+      "args": "thePort",
+      "result": "nil"
+    },
+    {
+      "function": "globals",
+      "args": "randSeed",
+      "result": "00000001"
+    },
+    {
+      "function": "globals",
+      "args": "screenBits",
+      "result": "003FA70000400000000001560200"
+    },
+    {
+      "function": "globals",
+      "args": "arrow",
+      "result": "000040006000700078007C007E007F007F807C006C0046000600030003000000C000E000F000F800FC00FE00FF00FF80FFC0FFE0FE00EF00CF0087800780038000010001"
+    },
+    {
+      "function": "globals",
+      "args": "dkGray",
+      "result": "77DD77DD77DD77DD"
+    },
+    {
+      "function": "globals",
+      "args": "ltGray",
+      "result": "8822882288228822"
+    },
+    {
+      "function": "globals",
+      "args": "gray",
+      "result": "AA55AA55AA55AA55"
+    },
+    {
+      "function": "globals",
+      "args": "black",
+      "result": "FFFFFFFFFFFFFFFF"
+    },
+    {
+      "function": "globals",
+      "args": "white",
+      "result": "0000000000000000"
+    },
+    {
+      "function": "port",
+      "args": "bytes",
+      "result": "0000003FA700004000000000015602000000000001560200................0000000000000000FFFFFFFFFFFFFFFF00000000000100010008FFFFFFFFFFFFFFFF0000000000000001000000000000000000210000001E0000000000000000000000000000000000000000"
+    },
+    {
+      "function": "port",
+      "args": "visRgn",
+      "result": "10:0:0:342:512:"
+    },
+    {
+      "function": "port",
+      "args": "clipRgn",
+      "result": "10:-32767:-32767:32767:32767:"
+    },
+    {
+      "function": "port",
+      "args": "thePort",
+      "result": "port"
+    },
+    {
+      "function": "started",
+      "args": "thePort",
+      "result": "other"
+    }
+  ]
+}

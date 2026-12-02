@@ -1,0 +1,52 @@
+{
+  "probe": "random",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "ef8b4e3098520958f0a11ccbc982f0e27f6834b1b64f5cb71a0fb623b5a265ad"
+  },
+  "records": [
+    {
+      "function": "random",
+      "args": "00000001",
+      "result": "41A7 3AF1 ACD9 0C2A B782 DAC8 8ED8 09FE 2F43 044D 9898 3C55 128C DBE2 D4B3 3747 3917 4111 C398 4954 088E4954"
+    },
+    {
+      "function": "random",
+      "args": "00000002",
+      "result": "834E 75E2 59B3 1854 6F05 B590 1DB0 13FD 5E87 089B 3130 78AB 2519 B7C4 A966 6E8F 722F 8222 8730 92A8 111C92A8"
+    },
+    {
+      "function": "random",
+      "args": "00003039",
+      "result": "EE2F 5600 50C0 AB78 55A3 4117 505C FA4A 36AC 9237 8C56 77F9 893E 56FC EE6E B85A 267C AD28 1F55 16ED 156E16ED"
+    },
+    {
+      "function": "random",
+      "args": "7FFFFFFE",
+      "result": "BE58 C50E 5326 F3D5 487D 2537 7127 F601 D0BC FBB2 6767 C3AA ED73 241D 2B4C C8B8 C6E8 BEEE 3C67 B6AB 7771B6AB"
+    },
+    {
+      "function": "random",
+      "args": "00000000",
+      "result": "0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 00000000"
+    },
+    {
+      "function": "random",
+      "args": "FFFFFFFF",
+      "result": "41A7 3AF1 ACD9 0C2A B782 DAC8 8ED8 09FE 2F43 044D 9898 3C55 128C DBE2 D4B3 3747 3917 4111 C398 4954 088E4954"
+    },
+    {
+      "function": "random",
+      "args": "41C64E6D",
+      "result": "F7D7 663F D38D DE16 A43A FE08 C8CB 93C2 BCFA EFFD CF3C ADBE 9A2B 9DFD 4E48 6C49 55A4 8216 A9AF 5358 0E4A5358"
+    }
+  ]
+}

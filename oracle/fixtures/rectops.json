@@ -10,7 +10,7 @@
     "host": "mame 0.264 (unknown), macplus",
     "ram": "4M",
     "keyboard": "M0110A (U.S.)",
-    "probeSha256": "89cdc82fe7ea76ccd12e16c394e781854bc25c796dfddcfc2af7b6ca43b0617e"
+    "probeSha256": "3ee7dd572b0754f2da8b5bd89bfe0fca1a626353d887859786dfe4cf4961f01a"
   },
   "records": [
     {

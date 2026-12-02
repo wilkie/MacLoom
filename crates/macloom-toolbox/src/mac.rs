@@ -146,9 +146,16 @@ pub const RETURN_ADDRESS: u32 = STUBS + 4 * STUB_COUNT;
 pub const EXCEPTION_WORD: u16 = 0xFFFD;
 pub const EXCEPTION_ADDRESS: u32 = RETURN_ADDRESS + 2;
 
+/// The Plus ROM's version word, at `ROMBase` + 8.
+pub const ROM_VERSION: u16 = 0x0075;
+
 /// MacLoom's ROM: the stubs, then the return word.
 pub fn rom() -> Vec<u8> {
     let mut rom = vec![0; (STUBS - ROM_BASE + 4 * STUB_COUNT + 4) as usize];
+    // The ROM's version, in its header, which programs read to know the
+    // machine: the Plus's $0075 [read out: the Plus ROM's bytes 8 and 9;
+    // Trivia Bingo runs only on the ROMs it knows]. A number, not code.
+    rom[8..10].copy_from_slice(&ROM_VERSION.to_be_bytes());
     let at = (RETURN_ADDRESS - ROM_BASE) as usize;
     rom[at..at + 2].copy_from_slice(&RETURN_WORD.to_be_bytes());
     rom[at + 2..at + 4].copy_from_slice(&EXCEPTION_WORD.to_be_bytes());

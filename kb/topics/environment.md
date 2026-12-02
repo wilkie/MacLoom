@@ -80,6 +80,12 @@ for versions 1 and 2. 2 records, both agreeing.
 - [[documented]] `MountVol` on the mounted drive answers `volOnLinErr`
   (Inside Macintosh II-103); the empty drive's `offLinErr` is
   [[inferred]], not yet probed.
+- [[read-out]] The ROM's version word, at `ROMBase` + 8, is $0075 on the
+  Plus (the ROM's bytes 8 and 9); MacLoom's ROM space carries it, the one
+  word of its header. Trivia Bingo looks for it, then patches `CheckLoad`
+  to decompress its own resources (`dcmp` 128) by calling the Plus ROM's
+  internal Resource Manager routines at fixed addresses ($414250, $4141DA,
+  $41487A, $4136B4): MacLoom runs no ROM code, so it stops there.
 
 ## Implementation
 

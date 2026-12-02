@@ -1,0 +1,119 @@
+---
+kind: topic
+name: Dialogs
+probes: [dialogs]
+source: crates/macloom-toolbox/src/managers/dialog.rs
+---
+
+Dialogs and alerts made from their `DLOG`, `ALRT` and `DITL` resources:
+their items drawn, `ModalDialog`'s loop, and an alert's icon and outline.
+
+## Observed behaviour
+
+On a Mac Plus under System 6.0.8, [[probe:dialogs]]: a dialog of every
+kind of item -- two buttons, static text with `^0` to `^2`, two edit texts,
+a check box, a radio button, an icon, a user item -- drawn; an item's text
+set; the screen from inside `ModalDialog`, by its filter; a Return key
+posted; a stop alert, from inside by its filter. 42 records: every screen,
+item, event and answer agreeing.
+
+- [[measured]] `GetNewDialog`: no edit item current (`editField` -1), the
+  default item 1, the TE record empty. `SelIText` makes an edit item
+  current and selects the range, held to its text (0 to 32767 of "Edit
+  me" is 0 to 7).
+- [[measured]] `GetDItem`: a disabled item's type is 128 more; buttons 4,
+  check boxes 5, radio buttons 6, static text 8, edit text 16, icons 32,
+  user items 0.
+- [[measured]] Drawn: controls by their `CDEF`s; static text as `TextBox`
+  draws it, left justified, with `ParamText`'s strings in for `^0` to `^3`;
+  edit text in a frame three pixels out, its text as `TextBox`, the current
+  one's selection inverted to the item's right edge; icons copied in
+  32 by 32. All in the dialog's port, the system font.
+- [[measured]] `SetIText` draws the item again at once.
+- [[measured]] `ModalDialog` gives its filter the dialog's activate event,
+  then its update -- the dialog drawn on it -- then a null; `ModalDialog`
+  draws nothing more. Return gives the default item.
+- [[measured]] `StopAlert`: the stop icon (`ICON` 0) at (20, 10), the
+  default button outlined by a round rect three pixels thick, four out;
+  its filter sees activate, update, null, as `ModalDialog`'s.
+- [[inferred]] `editOpen` reads 339 on the Mac: an internal field left as
+  the heap left it, since `GetNewDialog` without storage takes an uncleared
+  block. Not copied (`KNOWN_GAPS` `dialogs:dlg`).
+
+## Clicks and keys
+
+On the same System, [[probe:dialogclick]]: one timeline through
+`ModalDialog` after `ModalDialog` -- a check box clicked, the empty edit
+field clicked into, a, q, 1, Backspace and Space typed, Tab, Shift-a, OK.
+8 records, every one agreeing, the screen too.
+
+- [[measured]] Every click and key answers an item: the check box 3 (its
+  value the application's to change), the edit field 5 on the click and on
+  each key typed into it, 4 on Tab, 4 on the key after, OK 1.
+- [[measured]] Typing replaces the selection; Backspace takes the character
+  before the caret: "aq1", Backspace, Space leaves "aq ".
+- [[measured]] Tab makes the next edit item current with all its text
+  selected, so the next key replaces it: "Edit me" becomes "A", the caret
+  after it (selStart and selEnd 1).
+- [[measured]] `SelIText` draws the item again with its selection.
+- [[inferred]] A click in an edit item puts the caret at the boundary
+  nearest it, a character's own if left of its middle (the probe's click
+  falls in an empty field).
+
+- [[measured]] `ModalDialog`'s loop lets time pass -- a tick -- on every
+  event it does not take, not only on null events: an update for a window
+  behind the dialog comes again and again until it is drawn, and the
+  Mac's clock and input go on meanwhile [corpus: `battlemac`].
+
+## Modeless dialogs
+
+Grounded by the corpus (the Chooser and Find File, desk accessories built
+on dialogs):
+
+- [[measured]] A new dialog's port is given `DlgFont`'s font ($AFA): the
+  Chooser sets it to the application font around its `GetNewDialog`, and
+  its text is Geneva [corpus: `teachtext-da-chooser`]. `InitDialogs` sets
+  it to the system font [documented: Inside Macintosh I-411].
+- [[measured]] `DialogSelect` draws a dialog's update and takes a press or
+  a key as `ModalDialog` does; a desk accessory's dialog has its own
+  `windowKind` (its reference number), so a dialog is known by its record,
+  not by `dialogKind` [corpus: `teachtext-da-findfile`, the same every
+  pixel]. Not yet: an activate event's edit text, the caret's blink.
+
+## The dialog's TextEdit record
+
+Probed by [[probe:dlgte]]:
+
+- [[measured]] A new dialog's record (`textH`) holds its first edit item
+  from the start, shown or hidden: the item's own handle as its text,
+  its rect as the view, its destination as wide again to the right
+  (63..250 makes 63..437), its lines worked out. `SetIText` of that
+  handle sets its length; of another, nothing. `SelIText` moves the
+  record to the item chosen the same way. Programs read it: Apple's
+  Campus Installer measures an edit item's text by `nLines` after
+  `TECalText`, then makes the item static text that tall [corpus:
+  `apple-campus-installer-...`, the same every pixel].
+- [[measured]] With no edit item the record's view and destination are
+  the port's rect, and its text a handle the Dialog Manager gave up --
+  whose master pointer the next item's control took. Known gap
+  (`dlgte:te`): MacLoom's heap does not reuse master pointers.
+- [[documented]] `ParamText` keeps its strings as handles in `DAStrings`
+  ($AA0), where programs read them (the Campus Installer substitutes
+  `^0` itself) [Inside Macintosh I-421]. `HideDItem` and `ShowDItem` add
+  and take away 16384 from an item's left and right, erasing and updating
+  its place, a control hidden or shown with it [IV-59]. `ErrorSound` keeps
+  its procedure in `DABeeper` ($A9C) [I-411]; MacLoom's alerts do not yet
+  call it.
+- [[observed]] `DrawDialog` draws the window's other controls, made by
+  `NewControl` (500 Supreme's scroll bar), as `DrawControls` does; `CNTL`
+  items are made from their resource, `PICT` items drawn by
+  `DrawPicture` (Big Race USA's patcher) [corpus: the same every pixel].
+
+## Implementation
+
+`crates/macloom-toolbox/src/managers/dialog.rs`. An alert's stage comes
+from `ANumber` and `ACount` and its `ALRT`'s stage nibbles (the first in
+the low four bits [inferred: every stage in the probe's alert is the
+same]). Not yet: the mouse in a dialog, typing into edit text, user item
+procedures, alert sounds; `ModalDialog` stops the
+run, saying so, when nothing would ever end it.

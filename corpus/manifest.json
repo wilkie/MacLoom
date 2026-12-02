@@ -1,1 +1,1800 @@
-[]
+[
+ {
+  "id": "teachtext",
+  "title": "TeachText 1.2",
+  "source": {
+   "systemDisk": "6.0.8/System Startup",
+   "path": ":TeachText"
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "menus",
+   "window",
+   "textedit",
+   "scroll-bar",
+   "scrap",
+   "printing"
+  ]
+ },
+ {
+  "id": "teachtext-open",
+  "title": "TeachText 1.2, File > Open",
+  "source": {
+   "systemDisk": "6.0.8/System Startup",
+   "path": ":TeachText"
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "documents": [
+   {
+    "file": "corpus/documents/notes.txt",
+    "name": "Notes",
+    "type": "TEXT",
+    "creator": "ttxt"
+   }
+  ],
+  "input": "300,4,5,0;310,4,14,0;320,5,14,0;330,5,5,0;400,4,5,0;410,4,11,0;420,5,11,0;430,5,5,0",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "standard-file",
+   "list-manager",
+   "packages",
+   "file-manager"
+  ]
+ },
+ {
+  "id": "teachtext-menu",
+  "title": "TeachText 1.2, its File menu held down",
+  "source": {
+   "systemDisk": "6.0.8/System Startup",
+   "path": ":TeachText"
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "input": "300,1,10,45;305,2,0,0;315,1,44,45;3000,3,0,0",
+  "screen": {
+   "seconds": 50,
+   "ticks": 690,
+   "mouse": "44,45"
+  },
+  "exercises": [
+   "menuselect",
+   "mdef",
+   "disabled-items"
+  ]
+ },
+ {
+  "id": "teachtext-notes",
+  "title": "TeachText 1.2, Notes opened through Standard File",
+  "source": {
+   "systemDisk": "6.0.8/System Startup",
+   "path": ":TeachText"
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "documents": [
+   {
+    "file": "corpus/documents/notes.txt",
+    "name": "Notes",
+    "type": "TEXT",
+    "creator": "ttxt"
+   }
+  ],
+  "input": "300,4,5,0;310,4,14,0;320,5,14,0;330,5,5,0;400,4,5,0;410,4,11,0;420,5,11,0;430,5,5,0;500,4,3,0;506,5,3,0;600,4,3,0;606,5,3,0",
+  "screen": {
+   "seconds": 60,
+   "ticks": 1294,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "standard-file",
+   "list-manager",
+   "file-manager",
+   "textedit",
+   "document"
+  ]
+ },
+ {
+  "id": "teachtext-save",
+  "title": "TeachText 1.2, a new document saved as \"n\"",
+  "source": {
+   "systemDisk": "6.0.8/System Startup",
+   "path": ":TeachText"
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "input": "300,4,1,0;306,5,1,0;320,4,7,0;326,5,7,0;340,4,1,0;346,5,1,0;400,4,5,0;410,4,13,0;420,5,13,0;430,5,5,0;600,4,12,0;606,5,12,0;700,4,3,0;706,5,3,0",
+  "screen": {
+   "seconds": 60,
+   "ticks": 1294,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "sfputfile",
+   "textedit-typing",
+   "file-manager-writing"
+  ],
+  "files": [
+   ":n"
+  ]
+ },
+ {
+  "id": "teachtext-apple",
+  "title": "TeachText 1.2, its Apple menu held down: the desk accessories",
+  "source": {
+   "systemDisk": "6.0.8/System Startup",
+   "path": ":TeachText"
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "input": "300,1,10,20;305,2,0,0;3000,3,0,0",
+  "screen": {
+   "seconds": 50,
+   "ticks": 690,
+   "mouse": "10,20"
+  },
+  "exercises": [
+   "addresmenu",
+   "desk-accessories"
+  ]
+ },
+ {
+  "id": "teachtext-calculator",
+  "title": "TeachText 1.2, the Calculator opened from the Apple menu",
+  "source": {
+   "systemDisk": "6.0.8/System Startup",
+   "path": ":TeachText"
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "input": "300,1,10,20;305,2,0,0;315,1,91,60;330,3,0,0;340,1,330,500",
+  "screen": {
+   "seconds": 60,
+   "ticks": 1294,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "opendeskacc",
+   "device-manager",
+   "desk-accessories",
+   "systemtask"
+  ]
+ },
+ {
+  "id": "teachtext-calculate",
+  "title": "TeachText 1.2, the Calculator: 7 + 8 =",
+  "source": {
+   "systemDisk": "6.0.8/System Startup",
+   "path": ":TeachText"
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "input": "300,1,10,20;305,2,0,0;315,1,91,60;330,3,0,0;400,1,139,221;405,2,0,0;410,3,0,0;450,1,161,286;455,2,0,0;460,3,0,0;500,1,139,242;505,2,0,0;510,3,0,0;550,1,193,286;555,2,0,0;560,3,0,0;600,1,330,500",
+  "screen": {
+   "seconds": 60,
+   "ticks": 1294,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "systemclick",
+   "desk-accessories",
+   "accevent"
+  ]
+ },
+ {
+  "id": "teachtext-calculator-close",
+  "title": "TeachText 1.2, the Calculator closed by its close box",
+  "source": {
+   "systemDisk": "6.0.8/System Startup",
+   "path": ":TeachText"
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "input": "300,1,10,20;305,2,0,0;315,1,91,60;330,3,0,0;400,1,68,217;405,2,0,0;415,3,0,0;430,1,330,500",
+  "screen": {
+   "seconds": 60,
+   "ticks": 1294,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "trackgoaway",
+   "closedeskacc",
+   "systemclick"
+  ]
+ },
+ {
+  "id": "teachtext-calculator-drag",
+  "title": "TeachText 1.2, the Calculator dragged by its title",
+  "source": {
+   "systemDisk": "6.0.8/System Startup",
+   "path": ":TeachText"
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "input": "300,1,10,20;305,2,0,0;315,1,91,60;330,3,0,0;400,1,68,260;405,2,0,0;415,1,100,300;425,1,150,350;440,3,0,0;460,1,330,500",
+  "screen": {
+   "seconds": 60,
+   "ticks": 1294,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "dragwindow",
+   "draggrayrgn",
+   "systemclick"
+  ]
+ },
+ {
+  "id": "teachtext-calculator-dragging",
+  "title": "TeachText 1.2, the Calculator being dragged: its outline (the press well after it opens: the real Mac reads it from its floppy)",
+  "source": {
+   "systemDisk": "6.0.8/System Startup",
+   "path": ":TeachText"
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "input": "300,1,10,20;305,2,0,0;315,1,91,60;330,3,0,0;600,1,68,260;605,2,0,0;615,1,100,300;625,1,150,350;3000,3,0,0",
+  "screen": {
+   "seconds": 60,
+   "ticks": 1294,
+   "mouse": "150,350"
+  },
+  "exercises": [
+   "draggrayrgn"
+  ]
+ },
+ {
+  "id": "teachtext-da-alarm",
+  "title": "TeachText 1.2, Alarm Clock opened from the Apple menu",
+  "source": {
+   "systemDisk": "6.0.8/System Startup",
+   "path": ":TeachText"
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "input": "300,1,10,20;305,2,0,0;315,1,59,60;330,3,0,0;340,1,330,500",
+  "screen": {
+   "seconds": 60,
+   "ticks": 1294,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "desk-accessories"
+  ]
+ },
+ {
+  "id": "teachtext-da-battery",
+  "title": "TeachText 1.2, Battery opened from the Apple menu",
+  "source": {
+   "systemDisk": "6.0.8/System Startup",
+   "path": ":TeachText"
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "input": "300,1,10,20;305,2,0,0;315,1,75,60;330,3,0,0;340,1,330,500",
+  "screen": {
+   "seconds": 60,
+   "ticks": 1294,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "desk-accessories"
+  ]
+ },
+ {
+  "id": "teachtext-da-chooser",
+  "title": "TeachText 1.2, Chooser opened from the Apple menu",
+  "source": {
+   "systemDisk": "6.0.8/System Startup",
+   "path": ":TeachText"
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "input": "300,1,10,20;305,2,0,0;315,1,107,60;330,3,0,0;340,1,330,500",
+  "screen": {
+   "seconds": 60,
+   "ticks": 1294,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "desk-accessories"
+  ]
+ },
+ {
+  "id": "teachtext-da-control",
+  "title": "TeachText 1.2, Control Panel opened from the Apple menu",
+  "source": {
+   "systemDisk": "6.0.8/System Startup",
+   "path": ":TeachText"
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "input": "300,1,10,20;305,2,0,0;315,1,123,60;330,3,0,0;340,1,330,500",
+  "screen": {
+   "seconds": 60,
+   "ticks": 1294,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "desk-accessories"
+  ]
+ },
+ {
+  "id": "teachtext-da-findfile",
+  "title": "TeachText 1.2, Find File opened from the Apple menu",
+  "source": {
+   "systemDisk": "6.0.8/System Startup",
+   "path": ":TeachText"
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "input": "300,1,10,20;305,2,0,0;315,1,139,60;330,3,0,0;340,1,330,500",
+  "screen": {
+   "seconds": 60,
+   "ticks": 1294,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "desk-accessories"
+  ]
+ },
+ {
+  "id": "teachtext-da-keycaps",
+  "title": "TeachText 1.2, Key Caps opened from the Apple menu",
+  "source": {
+   "systemDisk": "6.0.8/System Startup",
+   "path": ":TeachText"
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "input": "300,1,10,20;305,2,0,0;315,1,155,60;330,3,0,0;340,1,330,500",
+  "screen": {
+   "seconds": 60,
+   "ticks": 1294,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "desk-accessories"
+  ]
+ },
+ {
+  "id": "teachtext-da-scrapbook",
+  "title": "TeachText 1.2, Scrapbook opened from the Apple menu",
+  "source": {
+   "systemDisk": "6.0.8/System Startup",
+   "path": ":TeachText"
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "input": "300,1,10,20;305,2,0,0;315,1,171,60;330,3,0,0;340,1,330,500",
+  "screen": {
+   "seconds": 60,
+   "ticks": 1294,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "desk-accessories"
+  ]
+ },
+ {
+  "id": "centipede",
+  "title": "Centipede (1987), its first screen",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_C",
+    "file": "centipede.dsk_.zip",
+    "sha256": "516b1aa91ec3f77e2db186b817c10db3ecc4133ee53e8c10355ea9f200375c25",
+    "member": "centipede.dsk"
+   },
+   "path": ":Centipede "
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "game"
+  ]
+ },
+ {
+  "id": "battlemac",
+  "title": "BattleMac (1991), its first screen",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_B",
+    "file": "battlemac.dsk_.zip",
+    "sha256": "eeb3738fb7b05a41993fa1d33862ef23a1c60530146ba6b1d033cd3b818e1131",
+    "member": "battlemac.dsk"
+   },
+   "path": ":BattleMac"
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "game"
+  ]
+ },
+ {
+  "id": "banzai",
+  "title": "Banzai!, its first screen",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_B",
+    "file": "Banzai.SIT",
+    "sha256": "d19f89ab87c150e5d52d65cfc63588de3e0fbeac3fed2f7df3d118d7b4b261b7",
+    "sit": "Banzai!:Banzai!"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "stuffit"
+  ]
+ },
+ {
+  "id": "crystalraider",
+  "title": "CrystalRaider, its first screen",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_C",
+    "file": "CrystalRaider.sit",
+    "sha256": "9cafc48e74a222cc420246143a33a87a3c2a8e84fc687551410489ceaf2bce49",
+    "sit": "CrystalRaider"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "stuffit"
+  ]
+ },
+ {
+  "id": "aspirin",
+  "title": "Aspirin 1.0, its first screen",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_A",
+    "file": "aspirin.sit",
+    "sha256": "d7edd7514207496a0f0ff4ebfd0e744d59054089cc65f81a42b894ffe8925fb8",
+    "sit": "Aspirin 1.0:Aspirin 1.0"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "stuffit"
+  ]
+ },
+ {
+  "id": "500cards",
+  "title": "500 - Cards 1.0.1, its first screen",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_0",
+    "file": "500-Cards-v101.sit",
+    "sha256": "898d57f7ea5761dbbbec57d9a0f2758b7accecfe708601c9e690935d71f1176d",
+    "sit": "500 - Cards v1.0.1:500 - Cards v1.0.1"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "stuffit"
+  ]
+ },
+ {
+  "id": "deserttrek",
+  "title": "Desert Trek, its first screen (325K: from the hard disk)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_D",
+    "file": "Desert_Trek.sit",
+    "sha256": "e3257c6f1d8eeed7e9ec5a50bb70c77c079de30e08d20d9b91c314f7960e6f72",
+    "sit": "Desert Trek"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "stuffit",
+   "hard-disk"
+  ]
+ },
+ {
+  "id": "3wiz24-bw-1990-3wiz-b-w",
+  "title": "1990-3Wiz! (b/w), its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_0",
+    "file": "3Wiz24_bw.sit",
+    "sha256": "9762a94bff92fd859a8f3dc640ccfd2286a870f9239d63bde297689f2f5bbc06",
+    "sit": "3Wiz! 2.4 b/w:1990-3Wiz! (b/w)"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ],
+  "disk": "hd"
+ },
+ {
+  "id": "500-supreme-500-supreme-1-0",
+  "title": "500 Supreme 1.0, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_0",
+    "file": "500_Supreme.sit",
+    "sha256": "caefcba5a1b5472bac6bb7afba05f28777515ebd5b06926411c861b01c299946",
+    "sit": "500 Supreme ?:500 Supreme 1.0"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "500-supreme-register-1-1-5",
+  "title": "Register 1.1.5, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_0",
+    "file": "500_Supreme.sit",
+    "sha256": "caefcba5a1b5472bac6bb7afba05f28777515ebd5b06926411c861b01c299946",
+    "sit": "500 Supreme ?:Register 1.1.5"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "applefield-applefield",
+  "title": "AppleField, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_A",
+    "file": "AppleField.sit",
+    "sha256": "4ded8ab456b48b1f4bba544611d1755dad3ad97879bd2adbf3e5a7b52cfbe0b1",
+    "sit": "AppleField ??:AppleField"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "adventure-island-adventure-island",
+  "title": "Adventure Island, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_A",
+    "file": "adventure_island.sit",
+    "sha256": "55e717665065507065be94ef14a50cc82e92796060242e122d113063ef7564d8",
+    "sit": "Adventure Island:Adventure Island"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "apple-campus-installer-apple-campus-inst",
+  "title": "Apple Campus Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_A",
+    "file": "apple_campus_installer.sit",
+    "sha256": "2fb672a59eb3207be72f878114a2d6134ac427eb41b167919500322069fdf92f",
+    "sit": "Apple Campus Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "big-race-usa-no-cd-patch-big-race-usa-pa",
+  "title": "Big Race USA patch, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_B",
+    "file": "Big_Race_USA_No-CD_patch.sit",
+    "sha256": "db7137c405561e8c7ac89ddab33f04465c37490144054ace824b267a7c99727d",
+    "sit": "Big Race USA patch"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "blockade-blockade",
+  "title": "Blockade, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_B",
+    "file": "Blockade.sit",
+    "sha256": "12177149400c651636cb7bcd95709103d36641ffa4a458147a21e5e51b730cd5",
+    "sit": "Blockade ??:Blockade"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "carmageddon-2-3dfx-k-carmageddon-2-3dfx-",
+  "title": "Carmageddon 2 3dfx [k] patch, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_C",
+    "file": "Carmageddon_2_3dfx_k.sit",
+    "sha256": "f694b6178bb2e2f3fc72a0eedc3494792a9655aa0eb91ccb827bfd86d9c4760e",
+    "sit": "Carmageddon 2 3dfx [k] patch"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ],
+  "disk": "hd"
+ },
+ {
+  "id": "carmageddon-2-lores-k-carmageddon-2-lore",
+  "title": "Carmageddon 2 Lores [k] patch, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_C",
+    "file": "Carmageddon_2_Lores_k.sit",
+    "sha256": "7db1837976bfb4527ef38b5ff4cb269e248267223e9e54f25cf3d6645b26e221",
+    "sit": "Carmageddon 2 Lores [k] patch"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ],
+  "disk": "hd"
+ },
+ {
+  "id": "carmageddon-2-rave-k-carmageddon-2-rave-",
+  "title": "Carmageddon 2 Rave [k] patch, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_C",
+    "file": "Carmageddon_2_Rave_k.sit",
+    "sha256": "51cdfcda315a00fd44aea125302d5acb33e8aca05e3e321958505d4c745f6e96",
+    "sit": "Carmageddon 2 Rave [k] patch"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ],
+  "disk": "hd"
+ },
+ {
+  "id": "christminster-christminster",
+  "title": "Christminster, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_C",
+    "file": "Christminster.sit",
+    "sha256": "0884cf2f7861af51edeb29d1319f2c860bea7b311316dedb5a3d9758ddf42460",
+    "sit": "Christminster"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "cluster-works-1-0-2-clusterworks-1-0-2",
+  "title": "ClusterWorks 1.0.2, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_C",
+    "file": "Cluster_Works_1.0.2.sit",
+    "sha256": "e7fe9e7572c75e92fde45dd9a1befea46631133120b386a56a5d76215fe1d3df",
+    "sit": "ClusterWorks 1.0.2:ClusterWorks 1.0.2"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "consecutive-four-0-7-consecutive-4",
+  "title": "Consecutive 4, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_C",
+    "file": "Consecutive_Four_0.7.sit",
+    "sha256": "31e74376ebd1f5296e41f03a23807a07581a77ff384d5a2471106366d6356ee3",
+    "sit": "Consecutive Four ??:Consecutive 4"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ],
+  "disk": "hd"
+ },
+ {
+  "id": "country-house-country-house-1-0",
+  "title": "Country House 1.0, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_C",
+    "file": "country_house.sit",
+    "sha256": "aab8ade9b821c7a61d833438a84a7ae65d80b4d2583b75f18601f9385b4b8a5d",
+    "sit": "Country House 1.0:Country House 1.0"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "hexnake-1-0-hexnake-1-0",
+  "title": "Hexnake 1.0, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_H",
+    "file": "Hexnake_1.0.sit",
+    "sha256": "47afbc14c3c1b615f8cbc133be0aefb2e5d13ef6a78771f015469edf98b87664",
+    "sit": "Hexnake 1.0:Hexnake 1.0"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "horse-race-horse-race",
+  "title": "Horse Race, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_H",
+    "file": "Horse_Race.sit",
+    "sha256": "cb032f27cb21348ce4706f43dd6242cf8ae0c4044569961b95c743e9eaa1853f",
+    "sit": "Horse Race"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "humpback-humpback",
+  "title": "HumpBack, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_H",
+    "file": "HumpBack.sit",
+    "sha256": "145b9a8a0def8f247964b9e313ddf10e3e489125b89f7a7db63fc3b45ab92ff3",
+    "sit": "HumpBack"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "ifdropfile-310-ifdropfile",
+  "title": "IFDropFile, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_I",
+    "file": "IFDropFile-310.sit",
+    "sha256": "31a715dac02d5abb05c3cc36f0c80c438e830ba0525a73a41265e033fc8105fb",
+    "sit": "IFDropFile"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "ipuzzle-v1-0-ipuzzle-v1-0-68k",
+  "title": "iPuzzle v1.0 68k, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_I",
+    "file": "iPuzzle_v1.0.sit",
+    "sha256": "57bde4ee7652614ea0427868270dc8f81fa8fb839b84990bb3f0394294f57ae2",
+    "sit": "iPuzzle v1.0 68k:iPuzzle v1.0 68k"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "indyppc11-indy-ppc",
+  "title": "Indy??? PPC, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_I",
+    "file": "indyppc11.sit",
+    "sha256": "18ffcaab68a5db62ff5eea78ec8d6826c8e8f727de8006ae8d25be5577ca0027",
+    "sit": "Indy??? for PPC 1.1:Indy??? PPC"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "kye-kye",
+  "title": "kye, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_K",
+    "file": "KYE.sit",
+    "sha256": "9b88d6bbba71f4c98ec9b4a4c6370908d11195ef5bc80feaeb19fbc40f263721",
+    "sit": "KYE:kye"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "kazs-checkers-kaz-s-checkers",
+  "title": "Kaz's Checkers, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_K",
+    "file": "kazs_checkers.sit",
+    "sha256": "d59607cd03b092b06ccbb721955383f3ddaabb5949466df5a6e00dc2148cd17b",
+    "sit": "Kaz's Checkers:Kaz's Checkers"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "labyrinth-labyrinth",
+  "title": "Labyrinth, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_L",
+    "file": "Labyrinth.sit",
+    "sha256": "fec8b0c5f1daf4c990623da298c20898a047c2c9e784d6b5630ab359c40d7c97",
+    "sit": "Labyrinth ??:Labyrinth"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "labyrinth-labyrinth-read-me",
+  "title": "LABYRINTH Read Me, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_L",
+    "file": "Labyrinth.sit",
+    "sha256": "fec8b0c5f1daf4c990623da298c20898a047c2c9e784d6b5630ab359c40d7c97",
+    "sit": "Labyrinth ??:LABYRINTH Read Me"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "macbrickout-2-0-4-f-macbrickout-2-0-4",
+  "title": "MacBrickOut 2.0.4, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_M",
+    "file": "MacBrickOut_2.0.4_f.sit",
+    "sha256": "bc2116b819d388adffc2f8850b41666e50ae9c5b691b23df014fa3fc61cc621f",
+    "sit": "MacBrickOut 2.0.4 ??:MacBrickOut 2.0.4"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "megasimpsonhomer-megasimpsonhomer",
+  "title": "MegaSimpsonHomer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_M",
+    "file": "MegaSimpsonHomer.sit",
+    "sha256": "f6292b130d8a65ac84c8e04d975f65e2cf8dc50e01ba12da95f778d3fe213be5",
+    "sit": "MegaSimpsonHomer ??:MegaSimpsonHomer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "mystery-box-2-0-2-f-mystery-box-2-0-2",
+  "title": "Mystery Box 2.0.2, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_M",
+    "file": "Mystery_Box_2.0.2_f.sit",
+    "sha256": "b61f2935a2c0982bbeb00f60faa536893fbffda07d95756dd321d058b8f308f3",
+    "sit": "Mystery Box 2.0.2 ??:Mystery Box 2.0.2"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "mystery-box-2-0-2-f-mystery-box-docs",
+  "title": "Mystery Box Docs, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_M",
+    "file": "Mystery_Box_2.0.2_f.sit",
+    "sha256": "b61f2935a2c0982bbeb00f60faa536893fbffda07d95756dd321d058b8f308f3",
+    "sit": "Mystery Box 2.0.2 ??:Mystery Box Docs"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "minesweep-2-01-minesweep-2-01",
+  "title": "minesweep 2.01, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_M",
+    "file": "minesweep_2.01.sit",
+    "sha256": "c51b1003e3b38dca5e881aca4c82222ea4325a2a198710ad8c8bb3669c2e7043",
+    "sit": "minesweep 2.01"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "simrabbit-simfox",
+  "title": "SimFox, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_S",
+    "file": "SimRabbit.sit",
+    "sha256": "281010f749880a87e3acabeefc0054a2777bac2c74483c9a1ab73fe5103d7eb6",
+    "sit": "SimRabbit ??:SimFox"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "simrabbit-simrabbit",
+  "title": "SimRabbit, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_S",
+    "file": "SimRabbit.sit",
+    "sha256": "281010f749880a87e3acabeefc0054a2777bac2c74483c9a1ab73fe5103d7eb6",
+    "sit": "SimRabbit ??:SimRabbit"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "sq3-ppc-1-sq3-p1",
+  "title": "SQ3 p1, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_S",
+    "file": "sq3_ppc_1.sit",
+    "sha256": "28e3f1496793494ca19e82efa60a41097ba27463383001082428b9a704a0ade9",
+    "sit": "SQ3 patch1:SQ3 p1"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "sq4-ppc-space-quest-iv-p1",
+  "title": "Space Quest IV p1, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_S",
+    "file": "sq4_ppc.sit",
+    "sha256": "547964cdc1e156388ef5c94d3d3fdecdeac735a8f98d0ba9b53ec35bb2497cc8",
+    "sit": "SQ4 patch1:Space Quest IV p1"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "star-wars-racer-nocd-star-wars-racer-no-",
+  "title": "Star Wars Racer No CD.smi, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_S",
+    "file": "star_wars_racer_nocd.sit",
+    "sha256": "68a752e5dab56a3447e6e91bf234849f195e58160b60b80c185cac241b4b06d2",
+    "sit": "Star Wars Racer No CD.smi"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "tictacmac20-tic-tac-mac-2-0",
+  "title": "Tic Tac Mac 2.0, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_T",
+    "file": "TicTacMac20.sit",
+    "sha256": "8ac5211a8b1ff8f84a44fbd5c2d556329f9b9a323b44dcc5f4fb5aeff2417158",
+    "sit": "Tic Tac Mac 2.0:Tic Tac Mac 2.0"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "that-tree-program-that-tree-program",
+  "title": "\"That Tree Program\", its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_T",
+    "file": "that_tree_program.sit",
+    "sha256": "254514be9ec71ca3717cd43c1cb2ce6211e37bbd9a841714ca0e7fec17f3c424",
+    "sit": "\"That Tree Program\""
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "virtual-pool-1-8-8-k-virtual-pool-1-8-8-",
+  "title": "Virtual Pool 1.8.8 [k], its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_V",
+    "file": "Virtual_Pool_1.8.8_k.sit",
+    "sha256": "ca96ed3d7ee70f902e81ae66f9fd0eacfc1dce7d1421256a3707cb0455ce2174",
+    "sit": "Virtual Pool 1.8.8 [k]"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "dark-castle-0-0-dark-castle",
+  "title": "Dark Castle, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_D",
+    "file": "Dark_Castle_0_0.sit",
+    "sha256": "ec2bb8b201ea498eff13dc9064c3a3f09041df08dbe412ded0b66bcd378c4eaf",
+    "sit": "Dark Castle:Dark Castle"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "fallout-character-editor-fallout-charact",
+  "title": "Fallout Character Editor, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_F",
+    "file": "Fallout_Character_Editor.sit",
+    "sha256": "2155caea789cc6810280672899d5926fe00de3f8d08f566eabaae43a66daffdd",
+    "sit": "Fallout Character Editor:Fallout Character Editor"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "kognix-1-5-kognix-1-5",
+  "title": "Kognix 1.5, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_K",
+    "file": "Kognix_1.5.sit",
+    "sha256": "5bfcfe1be285a9a759da1948db0a079c85ef31117ce5f570322e878c6fdb8a71",
+    "sit": "Kognix 1.5"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "mechanical-anarchy-mechanical-anarchy",
+  "title": "Mechanical Anarchy???, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_M",
+    "file": "Mechanical_Anarchy.sit",
+    "sha256": "1d85bcab638b7576921dc11384ebb385c634838ce1e3bf1ed49aa4263f584ad2",
+    "sit": "Mechanical Anarchy ??:Mechanical Anarchy???"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "marathon-infinity-v15-patch-marathon-1-2",
+  "title": "Marathon ? 1.2 - > 1.5 patch, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_M",
+    "file": "marathon_infinity_v15_patch.sit",
+    "sha256": "025cd3e24942c8949b3683fccc954e26a930cefb83cea814c4f34401a69af295",
+    "sit": "Marathon ? 1.2 -> 1.5:Marathon ? 1.2 - > 1.5 patch"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "nettrek-shareware-nettrek-2-0",
+  "title": "NetTrek 2.0, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_N",
+    "file": "nettrek_shareware.sit",
+    "sha256": "b7c7f808a949a742cfa7fc669391d1b43161429b4060ff8c4fabda4a46b4956c",
+    "sit": "NetTrek:NetTrek 2.0"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "richards-curling-game-richard-s-curling-",
+  "title": "Richard's Curling Game  1.1, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_R",
+    "file": "richards_curling_game.sit",
+    "sha256": "0ffe63a83afd64df0dcc6cb1a387332971d09e229e9828d460df323cef4fa8ce",
+    "sit": "Richard's Curling Game:Richard's Curling Game  1.1"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "spherules-2-1-a-spherules-2-1",
+  "title": "Spherules 2.1, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_S",
+    "file": "Spherules_2.1_A.sit",
+    "sha256": "e212b70d3fd4eae70bee483db94c5cb6c95d12d22532d1a24ce1a383db056ac0",
+    "sit": "Spherules 2.1 ??:Spherules 2.1"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "super-munchers-demo-1-0-super-munchers",
+  "title": "Super Munchers, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_S",
+    "file": "Super_Munchers_Demo_1.0.sit",
+    "sha256": "ad57a72fc20e01394e40b9c41b0322a82ed34f00c401794b4e9ca0102b191889",
+    "sit": "Super Munchers Demo 1.0:Super Munchers"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "slippy-v110-english-slippy-e",
+  "title": "Slippy(E), its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_S",
+    "file": "slippy_v110_english.sit",
+    "sha256": "6a6950424b792f31606ff1266ff97722a708f10d08aba7a09a454d975014df61",
+    "sit": "Slippy(E) 1.1.0 folder:Slippy(E)"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "trivia-bingo-trivia-bingo-3-0",
+  "title": "Trivia Bingo 3.0, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_T",
+    "file": "Trivia_Bingo.sit",
+    "sha256": "20262336f1e2528a2af8b86760dffca90b5cd6085b38f5fa730e00370a1d37ed",
+    "sit": "Trivia Bingo:Trivia Bingo 3.0"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "trivia-bingo-trivia-bingo-manual",
+  "title": "Trivia Bingo manual, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_T",
+    "file": "Trivia_Bingo.sit",
+    "sha256": "20262336f1e2528a2af8b86760dffca90b5cd6085b38f5fa730e00370a1d37ed",
+    "sit": "Trivia Bingo:Trivia Bingo manual"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "trivia-bingo-trivia-bingo-readme",
+  "title": "Trivia Bingo ReadMe, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_T",
+    "file": "Trivia_Bingo.sit",
+    "sha256": "20262336f1e2528a2af8b86760dffca90b5cd6085b38f5fa730e00370a1d37ed",
+    "sit": "Trivia Bingo:Trivia Bingo ReadMe"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "tara-tara",
+  "title": "TARA!, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_T",
+    "file": "tara.sit",
+    "sha256": "819426cf2156da197dfc0b21768d484bf13ddc06ef877b3f4a0b6057cfdd5659",
+    "sit": "TARA!:TARA!"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "unicycle-1-3-unicycle",
+  "title": "Unicycle!, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Games_Collection_U",
+    "file": "Unicycle-1-3.sit",
+    "sha256": "e7c4d99b229485a9da08f397c4758447e5f8e0d8a27997909903240fa61efe32",
+    "sit": "Unicycle 1.3:Unicycle!"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ }
+]

@@ -1,0 +1,72 @@
+---
+kind: topic
+name: The environment
+probes: [environs]
+source: crates/macloom-toolbox/src/managers/trap_manager.rs
+---
+
+What a program is told of the machine and System it runs on.
+
+## Observed behaviour
+
+On a Mac Plus under System 6.0.8, [[probe:environs]]: `SysEnvirons` asked
+for versions 1 and 2. 2 records, both agreeing.
+
+- [[measured]] The record: the version asked for, back; machine type 2
+  (`envMacPlus`); System version $0607 -- 6.0.8 reports itself as 6.0.7;
+  processor 1 (68000); no FPU; no Color QuickDraw; keyboard type 3 (the
+  Plus's); no AppleTalk driver (0); the System's folder as working
+  directory $8023. The result is `noErr`.
+
+## Gestalt, and the machine at launch
+
+- [[measured]] `Gestalt` on the Plus under 6.0.8 [[probe:gestalt]]: `sysv`
+  $0607 (6.0.8 says 6.0.7), `mach` 4, `proc` 1, no FPU or MMU, `qd` 0,
+  `ram` 4 MB, `kbd` 3, `hdwr` $3891; an unknown selector -5551, A0 $6626.
+  `tabl` and `xttt` are the Mac's own table addresses (a known gap);
+  `te  ` 4 (styled TextEdit, which Big Race USA's patcher then uses),
+  `tmgr` 3, `ser ` 0; `sysa`, `pcmc`, `fold`, `fndr`, `expm`, `cmnu`,
+  `mbar`, `dlog`, `ctbx`, `evnt` unknown.
+- [[measured]] `Random` is Park and Miller's: the seed times 16807 modulo
+  2^31 - 1, read unsigned; the low word answered [[probe:random]].
+- [[inferred]] A launch leaves `Ticks` at 2400 (a Plus has counted forty
+  seconds by then) and `Time` a date (1 January 1990): never nought, which
+  a program seeding `Random` from them takes for ever (500 - Cards).
+  `WWExist` and `QDExist` $FF [measured: `lowmem`].
+
+- [[documented]] The Memory Manager's smaller calls, each as Inside
+  Macintosh II gives it: `MaxMem`, `GetZone`, `HandleZone` (always the
+  application's zone, where MacLoom keeps every block), `SetGrowZone` (kept,
+  not yet called), `NewEmptyHandle`, `ReallocHandle`, `EmptyHandle`.
+  MacLoom's heap gives blocks from its end while there is room, then from
+  the first gap disposed blocks left -- a program that makes and disposes
+  regions all its life (the Labyrinth readme) runs on. `UnloadSeg` makes a
+  segment's jump table entries unloaded again; `LoadSeg` returns six bytes
+  before its return, which is a jump table entry's `JMP` -- or wherever a
+  program's own segment loader pushed it (Labyrinth's).
+- [[documented]] The Resource Manager's indexed calls: `CountResources`,
+  `GetIndResource`, `CountTypes`, `GetIndType`, and their `1` forms for the
+  current file alone [Inside Macintosh I-118, IV-15]: the files from the
+  current one down, each file's resources in its map's order. `RealFont`:
+  whether the family has the size itself. `GetAppParms`, and
+  `AppParmHandle` made at launch: message 0, no files. `CmpString` and
+  `UprString`, folding ASCII only, not yet probed. `NewString` and
+  `SetString`. `GetWVariant`: a window's variation code, the high byte of
+  its `windowDefProc`.
+- [[measured]] `FSFCBLen` ($3F6) is 94 [[probe:lowmem]]: runtimes divide
+  a reference number by it (Mechanical Anarchy's divided by nought).
+  `StackSpace` is the room from the stack pointer down to the heap's top;
+  `SetZone` sets `TheZone`; `InitResources` answers the System file.
+- [[measured]] `Lo3Bytes` ($31A) is $00FFFFFF [[probe:lowmem]]: programs
+  strip addresses with it (Labyrinth, whose mask was nought until MacLoom
+  set it, and its windows' definition handles with it). `GetOSEvent` and
+  `OSEventAvail` take from the event queue alone.
+- [[documented]] `Munger` (`$A9E0`) searches a handle's bytes for a
+  target and replaces the first found, its special cases (no target: the
+  bytes at the offset; no replacement: where it was found) as Inside
+  Macintosh I-468 gives them; not yet probed.
+
+## Implementation
+
+`sys_environs` in `crates/macloom-toolbox/src/managers/trap_manager.rs`.
+TeachText asks it first thing.

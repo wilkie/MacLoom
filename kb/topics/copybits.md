@@ -1,0 +1,53 @@
+---
+kind: topic
+name: CopyBits
+probes: [copybits, stretch]
+source: crates/macloom-toolbox/src/managers/quickdraw.rs
+---
+
+QuickDraw's bit transfer: how windows are updated, scrolled and drawn off
+screen.
+
+## Observed behaviour
+
+On a Mac Plus under System 6.0.8, [[probe:copybits]] (29 records, 27
+agreeing) and [[probe:stretch]] (104 records, 103 agreeing):
+
+- [[measured]] The eight source modes are what their names say, at any bit
+  alignment of source and destination.
+- [[measured]] The destination is clipped to its bitmap and to `maskRgn`,
+  and to the port's `visRgn` and `clipRgn` only where it is the current
+  port's own bitmap: copied into another bitmap, the port's clip does not
+  apply.
+- [[measured]] A copy within one bitmap that overlaps itself comes out
+  whole, moved down, up, left or right.
+- [[measured]] The source is read by address: a source rectangle past its
+  bitmap's bottom or right reads the memory after it (white, in the probe);
+  one above or left of it reads white throughout -- the part over the real
+  source too -- its start reckoned unsigned, far past memory.
+- [[measured]] Stretching, in 16.16 with each ratio truncated: a stretched
+  pixel takes the source pixel its centre falls in, `floor((d + ½)·src/dst)`;
+  shrinking, every source pixel lands on one destination pixel and those
+  that land together are OR'd (black wins) -- a column where its centre
+  falls, `floor((s + ½)·dst/src)`, a row at `round(s·dst/src)`, a half down.
+  Every height from 1 to 40, every width from 1 to 64 but one.
+- [[measured]] The one: a stretch to exactly half again (32 to 48) rounds
+  its ties up, where every other width whose ties fall exactly rounds them
+  down. A special case, perhaps, not yet read.
+- [[refused]] The same rules with exact ratios: 34 of 64 widths. Sampling
+  every axis at the top-left: 2 of 7 `copybits` stretches. Drawing the map
+  as one of QuickDraw's own lines: 3 of 64 widths.
+
+## The bottleneck and masks
+
+- [[documented]] `StdBits` is `CopyBits` into the current port's bits
+  [Inside Macintosh I-198]. `CalcMask` makes the mask of what paint poured
+  in from every edge cannot reach, `SeedFill` of where paint poured at a
+  point spreads [IV-24]; paint spreads to the four neighbours -- not yet
+  probed.
+
+## Implementation
+
+`copy_bits` and `stretch_map` in
+`crates/macloom-toolbox/src/managers/quickdraw.rs`; the width-48 stretch a
+known gap (`stretch:cols`, `copybits:scale`).

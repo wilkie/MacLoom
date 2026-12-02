@@ -1,0 +1,56 @@
+---
+kind: topic
+name: Fonts and text
+probes: [fonts]
+source: crates/macloom-toolbox/src/quickdraw/font.rs
+---
+
+The Font Manager's choice of font, and QuickDraw's text drawn from it,
+plain style.
+
+## Observed behaviour
+
+On a Mac Plus under System 6.0.8, whose System file has Chicago 12; Geneva
+9, 10, 12, 14, 18, 20 and 24; Monaco 9 and 12; and Times, Helvetica, Courier
+and Symbol 10 and 12. [[probe:fonts]]: 189 records -- `GetFontInfo` and
+every `CharWidth` for nine families at nine sizes, and 27 drawings.
+
+- [[measured]] Font 0 is Chicago; font 1, the application font, is Geneva;
+  a family the System lacks (New York, 2) is drawn in Geneva.
+- [[measured]] A size the family has is used as it is. Otherwise: half the
+  size, doubled, where the family has it (Times 20 from 10, though 12 is
+  nearer; Monaco 18 from 9); else the nearest size, a tie to the larger
+  (Monaco 10 from 9, Monaco 11 from 12, Times 11 from 12).
+- [[measured]] A scaled font's metrics are its made size's times the ratio
+  in 16.16, rounded to the nearest as `FixRatio` rounds, then a half
+  rounded up: Chicago 10's descent, 3 x 10/12, is 2; Chicago 14's, 3 x
+  14/12, is 4. All 81 families and sizes.
+- [[measured]] Its widths are the made size's times that ratio, the
+  fraction dropped: Chicago 9's `!`, 6 x 3/4, is 4. Every width of every
+  scaled size but four, Geneva 16's 18-wide glyphs (16 on the Mac, 15 by
+  that ratio).
+- [[refused]] Widths as whole numbers, `w x asked / made`: wrong in 10
+  sizes. A truncated ratio: wrong in 18.
+- [[measured]] Text in a size the System has is each glyph drawn from the
+  strike, `kernMax` and its offset from the pen, the pen moved by its
+  advance: every pixel of all 18 such drawings, and of New York's.
+- [[inferred]] Text in a scaled size is drawn at the size made, then
+  stretched as `CopyBits` stretches; the pen moves by the whole line's width
+  scaled, the fraction dropped once at the end -- not by the scaled widths
+  added up (Chicago 9: 263, where they add to 254). The doubled sizes agree
+  in every pixel; the rest agree in their pens but for three lines, and
+  nearly in their pixels: how the stretch is placed is not yet found.
+
+- [[measured]] Text in `srcCopy` is drawn as `StdText` draws it, the line
+  made in a buffer and copied whole: its box, the pen's start to its end
+  and the ascent to the descent, the glyphs' white over what was there --
+  the Alarm Clock draws each second's digits so over the last [corpus:
+  `teachtext-da-alarm`]. In `srcOr`, `srcXor` and `srcBic` the glyphs'
+  black alone.
+
+## Implementation
+
+`crates/macloom-toolbox/src/quickdraw/font.rs` (the `FONT` resource and the
+choice), `crates/macloom-toolbox/src/managers/text.rs` (the traps). Geneva
+9's resource stops two bytes short of its table's end, and is read as if the
+missing -1 were there. Known gaps: `fonts:widths`, `fonts:draw`.

@@ -51,13 +51,39 @@ A draft. What exists:
   ROM and System 6.0.8 under MAME, probes built by Retro68;
 - the first fixture, `oracle/fixtures/rectops.json`, QuickDraw's rectangle
   arithmetic at its edges, 26 records, and MacLoom's rules held to it
-  (`crates/macloom-toolbox/tests/rectops.rs`): all agree.
+  (`crates/macloom-toolbox/tests/rectops.rs`): all agree;
+- the survey of the trap tables and low memory (`trapsurv`, `lowmem`);
+- the 68000 core, every one of SingleStepTests/m68000's 317,500 vectors
+  passing (`ARCHITECTURE.md`, "CPU accuracy");
+- the engine running a probe: real trap tables and their dispatcher, the
+  launch, and the start of the Memory, Resource, File and Segment managers --
+  `rectops`' own binary replayed, all 26 of its records agreeing with the Mac
+  Plus's (`cargo run -p macloom-toolbox --example run -- APP.bin` runs any
+  application as far as MacLoom goes, and says where it stopped);
+- 1-bit QuickDraw begun: regions byte for byte, ports, rectangles, patterns
+  and modes, clipping, frames, lines, `CopyBits` and plain text, every
+  record agreeing but a few, each a known gap (`kb/topics/`); text in every
+  style, bold to shadow, alone and together, every pixel;
+- the Window Manager begun, the System's own `WDEF`s run as guest code:
+  the desktop and every kind of window, whole screens, every pixel; the
+  Event Manager's order of events; the Menu Manager, the System's `MBDF` and
+  `MDEF` drawing the bar and each menu, every pixel; the Control Manager,
+  the System's `CDEF`s drawing every kind of control; TextEdit's line
+  breaking and `TextBox`, every break and every pixel; the Dialog Manager,
+  dialogs and alerts from their resources; the mouse and keyboard, played on
+  a timeline on the real hardware and MacLoom's clock alike;
+- **TeachText, from System 6.0.8's disk, runs to its first screen, the same
+  as the real Plus's every pixel** (`scripts/corpus/screen.mjs teachtext`).
+  Text takes
+  its fonts from the System file, `oracle/build/system-6.0.8.bin`, made from
+  Apple's disks by `install-system.mjs` and never committed; the run
+  example takes one with `--system`.
 
 ## WinLoom and MacLoom, side by side
 
 | WinLoom                                          | MacLoom                                                                 |
 | ------------------------------------------------ | ----------------------------------------------------------------------- |
-| x86 (286/386) core, SingleStepTests 80286/80386  | 68000 core (68020/030 later), SingleStepTests 68000                     |
+| x86 (286/386) core, SingleStepTests 80286/80386  | 68000 core (68020/030 later), SingleStepTests 68000 (MAME-generated)    |
 | `INT 80h` in a module's stub segment             | The A-line trap itself; MacLoom's stubs behind real trap tables         |
 | NE executables, segments and relocations         | Resource forks: `CODE` 0's jump table, `CODE` segments, the A5 world    |
 | KERNEL, USER, GDI, MMSYSTEM…                     | Memory, Resource, File, Segment managers; QuickDraw; Window, Menu, Control, Dialog managers; TextEdit; the Event Manager… |
@@ -81,6 +107,8 @@ Rust, pinned in `rust-toolchain.toml`:
 ```shell
 cargo test --workspace
 cargo clippy --workspace --all-targets
+node scripts/fetch-cpu-tests.mjs        # the 68000's vectors, about 130 MiB, once
+cargo test --release -p macloom-m68k --test conformance -- --nocapture
 ```
 
 The page (TypeScript, Vite, pnpm) and the oracle's scripts (Node) come with

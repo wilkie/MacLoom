@@ -1,0 +1,930 @@
+{
+  "controls": {
+    "functions": {
+      "ctl": {
+        "agree": 60,
+        "records": 60
+      },
+      "find": {
+        "agree": 7,
+        "records": 7
+      },
+      "screen": {
+        "agree": 20,
+        "records": 20
+      },
+      "test": {
+        "agree": 77,
+        "records": 77
+      }
+    },
+    "machine": "plus",
+    "probe": "controls",
+    "system": "System 6.0.8"
+  },
+  "copybits": {
+    "functions": {
+      "align": {
+        "agree": 3,
+        "records": 3
+      },
+      "clip": {
+        "agree": 3,
+        "records": 3
+      },
+      "edge": {
+        "agree": 4,
+        "records": 4
+      },
+      "mode": {
+        "agree": 8,
+        "records": 8
+      },
+      "overlap": {
+        "agree": 4,
+        "records": 4
+      },
+      "scale": {
+        "agree": 5,
+        "records": 7
+      }
+    },
+    "machine": "plus",
+    "probe": "copybits",
+    "system": "System 6.0.8"
+  },
+  "decstr": {
+    "functions": {
+      "cstr2dec": {
+        "agree": 64,
+        "records": 64
+      },
+      "dec2str": {
+        "agree": 432,
+        "records": 432
+      },
+      "str2dec": {
+        "agree": 128,
+        "records": 128
+      }
+    },
+    "machine": "plus",
+    "probe": "decstr",
+    "system": "System 6.0.8"
+  },
+  "dialogclick": {
+    "functions": {
+      "hits": {
+        "agree": 1,
+        "records": 1
+      },
+      "screen": {
+        "agree": 4,
+        "records": 4
+      },
+      "state": {
+        "agree": 1,
+        "records": 1
+      },
+      "text": {
+        "agree": 2,
+        "records": 2
+      }
+    },
+    "machine": "plus",
+    "probe": "dialogclick",
+    "system": "System 6.0.8"
+  },
+  "dialogs": {
+    "functions": {
+      "dlg": {
+        "agree": 0,
+        "records": 3
+      },
+      "events": {
+        "agree": 2,
+        "records": 2
+      },
+      "hit": {
+        "agree": 3,
+        "records": 3
+      },
+      "item": {
+        "agree": 10,
+        "records": 10
+      },
+      "screen": {
+        "agree": 24,
+        "records": 24
+      }
+    },
+    "machine": "plus",
+    "probe": "dialogs",
+    "system": "System 6.0.8"
+  },
+  "dlgte": {
+    "functions": {
+      "te": {
+        "agree": 16,
+        "records": 20
+      }
+    },
+    "machine": "plus",
+    "probe": "dlgte",
+    "system": "System 6.0.8"
+  },
+  "drawing": {
+    "functions": {
+      "clip": {
+        "agree": 1,
+        "records": 1
+      },
+      "fill": {
+        "agree": 4,
+        "records": 4
+      },
+      "line": {
+        "agree": 13,
+        "records": 13
+      },
+      "mode": {
+        "agree": 8,
+        "records": 8
+      },
+      "origin": {
+        "agree": 2,
+        "records": 2
+      },
+      "oval": {
+        "agree": 6,
+        "records": 6
+      },
+      "rect": {
+        "agree": 7,
+        "records": 7
+      },
+      "rgn": {
+        "agree": 3,
+        "records": 3
+      }
+    },
+    "machine": "plus",
+    "probe": "drawing",
+    "system": "System 6.0.8"
+  },
+  "elems": {
+    "functions": {
+      "annuity": {
+        "agree": 81,
+        "records": 81
+      },
+      "compound": {
+        "agree": 81,
+        "records": 81
+      },
+      "random": {
+        "agree": 21,
+        "records": 21
+      },
+      "un:atan": {
+        "agree": 50,
+        "records": 50
+      },
+      "un:cos": {
+        "agree": 50,
+        "records": 50
+      },
+      "un:exp": {
+        "agree": 50,
+        "records": 50
+      },
+      "un:exp1": {
+        "agree": 50,
+        "records": 50
+      },
+      "un:exp2": {
+        "agree": 50,
+        "records": 50
+      },
+      "un:exp21": {
+        "agree": 50,
+        "records": 50
+      },
+      "un:ln": {
+        "agree": 50,
+        "records": 50
+      },
+      "un:ln1": {
+        "agree": 50,
+        "records": 50
+      },
+      "un:log2": {
+        "agree": 50,
+        "records": 50
+      },
+      "un:log21": {
+        "agree": 50,
+        "records": 50
+      },
+      "un:sin": {
+        "agree": 50,
+        "records": 50
+      },
+      "un:tan": {
+        "agree": 50,
+        "records": 50
+      },
+      "xpwri": {
+        "agree": 180,
+        "records": 180
+      },
+      "xpwry": {
+        "agree": 225,
+        "records": 225
+      }
+    },
+    "machine": "plus",
+    "probe": "elems",
+    "system": "System 6.0.8"
+  },
+  "environs": {
+    "functions": {
+      "sysenvirons": {
+        "agree": 2,
+        "records": 2
+      }
+    },
+    "machine": "plus",
+    "probe": "environs",
+    "system": "System 6.0.8"
+  },
+  "events": {
+    "functions": {
+      "avail": {
+        "agree": 4,
+        "records": 4
+      },
+      "ev": {
+        "agree": 37,
+        "records": 37
+      },
+      "update": {
+        "agree": 6,
+        "records": 6
+      }
+    },
+    "machine": "plus",
+    "probe": "events",
+    "system": "System 6.0.8"
+  },
+  "files": {
+    "functions": {
+      "cat": {
+        "agree": 13,
+        "records": 13
+      },
+      "getvol": {
+        "agree": 1,
+        "records": 1
+      },
+      "read": {
+        "agree": 11,
+        "records": 11
+      },
+      "vinfo": {
+        "agree": 1,
+        "records": 5
+      },
+      "wdinfo": {
+        "agree": 1,
+        "records": 1
+      }
+    },
+    "machine": "plus",
+    "probe": "files",
+    "system": "System 6.0.8"
+  },
+  "fonts": {
+    "functions": {
+      "draw": {
+        "agree": 21,
+        "records": 27
+      },
+      "info": {
+        "agree": 81,
+        "records": 81
+      },
+      "widths": {
+        "agree": 78,
+        "records": 81
+      }
+    },
+    "machine": "plus",
+    "probe": "fonts",
+    "system": "System 6.0.8"
+  },
+  "fsdata": {
+    "functions": {
+      "drive": {
+        "agree": 2,
+        "records": 2
+      },
+      "fcbs": {
+        "agree": 0,
+        "records": 1
+      },
+      "lowmem": {
+        "agree": 0,
+        "records": 1
+      },
+      "vcb": {
+        "agree": 1,
+        "records": 1
+      },
+      "wdcbs": {
+        "agree": 1,
+        "records": 1
+      }
+    },
+    "machine": "plus",
+    "probe": "fsdata",
+    "system": "System 6.0.8"
+  },
+  "gestalt": {
+    "functions": {
+      "gestalt": {
+        "agree": 56,
+        "records": 58
+      }
+    },
+    "machine": "plus",
+    "probe": "gestalt",
+    "system": "System 6.0.8"
+  },
+  "input": {
+    "functions": {
+      "after": {
+        "agree": 1,
+        "records": 1
+      },
+      "ev": {
+        "agree": 12,
+        "records": 12
+      }
+    },
+    "machine": "plus",
+    "probe": "input",
+    "system": "System 6.0.8"
+  },
+  "menus": {
+    "functions": {
+      "bar": {
+        "agree": 6,
+        "records": 6
+      },
+      "draw": {
+        "agree": 4,
+        "records": 4
+      },
+      "key": {
+        "agree": 6,
+        "records": 6
+      },
+      "list": {
+        "agree": 1,
+        "records": 1
+      },
+      "menu": {
+        "agree": 4,
+        "records": 4
+      }
+    },
+    "machine": "plus",
+    "probe": "menus",
+    "system": "System 6.0.8"
+  },
+  "menuselect": {
+    "functions": {
+      "bar": {
+        "agree": 7,
+        "records": 7
+      },
+      "find": {
+        "agree": 10,
+        "records": 10
+      },
+      "screen": {
+        "agree": 8,
+        "records": 8
+      },
+      "select": {
+        "agree": 7,
+        "records": 7
+      }
+    },
+    "machine": "plus",
+    "probe": "menuselect",
+    "system": "System 6.0.8"
+  },
+  "qdglobals": {
+    "functions": {
+      "globals": {
+        "agree": 9,
+        "records": 9
+      },
+      "port": {
+        "agree": 4,
+        "records": 4
+      },
+      "started": {
+        "agree": 1,
+        "records": 1
+      }
+    },
+    "machine": "plus",
+    "probe": "qdglobals",
+    "system": "System 6.0.8"
+  },
+  "random": {
+    "functions": {
+      "random": {
+        "agree": 7,
+        "records": 7
+      }
+    },
+    "machine": "plus",
+    "probe": "random",
+    "system": "System 6.0.8"
+  },
+  "rectops": {
+    "functions": {
+      "empty": {
+        "agree": 3,
+        "records": 3
+      },
+      "equal": {
+        "agree": 2,
+        "records": 2
+      },
+      "inset": {
+        "agree": 5,
+        "records": 5
+      },
+      "offset": {
+        "agree": 2,
+        "records": 2
+      },
+      "ptin": {
+        "agree": 6,
+        "records": 6
+      },
+      "sect": {
+        "agree": 5,
+        "records": 5
+      },
+      "union": {
+        "agree": 3,
+        "records": 3
+      }
+    },
+    "machine": "plus",
+    "probe": "rectops",
+    "system": "System 6.0.8"
+  },
+  "regions": {
+    "functions": {
+      "chain": {
+        "agree": 3,
+        "records": 3
+      },
+      "copy": {
+        "agree": 1,
+        "records": 1
+      },
+      "diff": {
+        "agree": 7,
+        "records": 7
+      },
+      "empty": {
+        "agree": 3,
+        "records": 3
+      },
+      "equal": {
+        "agree": 3,
+        "records": 3
+      },
+      "inset": {
+        "agree": 6,
+        "records": 6
+      },
+      "offset": {
+        "agree": 2,
+        "records": 2
+      },
+      "open": {
+        "agree": 3,
+        "records": 3
+      },
+      "ptin": {
+        "agree": 5,
+        "records": 5
+      },
+      "rect": {
+        "agree": 6,
+        "records": 6
+      },
+      "rectin": {
+        "agree": 4,
+        "records": 4
+      },
+      "sect": {
+        "agree": 7,
+        "records": 7
+      },
+      "union": {
+        "agree": 7,
+        "records": 7
+      },
+      "xor": {
+        "agree": 7,
+        "records": 7
+      }
+    },
+    "machine": "plus",
+    "probe": "regions",
+    "system": "System 6.0.8"
+  },
+  "rgnlines": {
+    "functions": {
+      "path": {
+        "agree": 14,
+        "records": 15
+      }
+    },
+    "machine": "plus",
+    "probe": "rgnlines",
+    "system": "System 6.0.8"
+  },
+  "sane": {
+    "functions": {
+      "b2d": {
+        "agree": 260,
+        "records": 260
+      },
+      "bin:add": {
+        "agree": 400,
+        "records": 400
+      },
+      "bin:cmp": {
+        "agree": 400,
+        "records": 400
+      },
+      "bin:cpx": {
+        "agree": 400,
+        "records": 400
+      },
+      "bin:cpysgn": {
+        "agree": 400,
+        "records": 400
+      },
+      "bin:div": {
+        "agree": 400,
+        "records": 400
+      },
+      "bin:mul": {
+        "agree": 400,
+        "records": 400
+      },
+      "bin:next": {
+        "agree": 400,
+        "records": 400
+      },
+      "bin:rem": {
+        "agree": 400,
+        "records": 400
+      },
+      "bin:sub": {
+        "agree": 400,
+        "records": 400
+      },
+      "d2b:dbl": {
+        "agree": 88,
+        "records": 88
+      },
+      "d2b:ext": {
+        "agree": 83,
+        "records": 88
+      },
+      "round:add": {
+        "agree": 132,
+        "records": 132
+      },
+      "round:div": {
+        "agree": 132,
+        "records": 132
+      },
+      "round:mul": {
+        "agree": 132,
+        "records": 132
+      },
+      "round:sub": {
+        "agree": 132,
+        "records": 132
+      },
+      "scalb": {
+        "agree": 180,
+        "records": 180
+      },
+      "src": {
+        "agree": 800,
+        "records": 800
+      },
+      "un:abs": {
+        "agree": 20,
+        "records": 20
+      },
+      "un:class": {
+        "agree": 20,
+        "records": 20
+      },
+      "un:logb": {
+        "agree": 20,
+        "records": 20
+      },
+      "un:neg": {
+        "agree": 20,
+        "records": 20
+      },
+      "un:rti": {
+        "agree": 20,
+        "records": 20
+      },
+      "un:sqrt": {
+        "agree": 20,
+        "records": 20
+      },
+      "un:tti": {
+        "agree": 20,
+        "records": 20
+      },
+      "x2z:comp": {
+        "agree": 80,
+        "records": 80
+      },
+      "x2z:dbl": {
+        "agree": 80,
+        "records": 80
+      },
+      "x2z:int": {
+        "agree": 80,
+        "records": 80
+      },
+      "x2z:lng": {
+        "agree": 80,
+        "records": 80
+      },
+      "x2z:sgl": {
+        "agree": 80,
+        "records": 80
+      },
+      "z2x:comp": {
+        "agree": 6,
+        "records": 6
+      },
+      "z2x:dbl": {
+        "agree": 10,
+        "records": 10
+      },
+      "z2x:int": {
+        "agree": 5,
+        "records": 5
+      },
+      "z2x:lng": {
+        "agree": 5,
+        "records": 5
+      },
+      "z2x:sgl": {
+        "agree": 8,
+        "records": 8
+      }
+    },
+    "machine": "plus",
+    "probe": "sane",
+    "system": "System 6.0.8"
+  },
+  "shapes": {
+    "functions": {
+      "line": {
+        "agree": 366,
+        "records": 366
+      },
+      "oval": {
+        "agree": 575,
+        "records": 590
+      }
+    },
+    "machine": "plus",
+    "probe": "shapes",
+    "system": "System 6.0.8"
+  },
+  "stretch": {
+    "functions": {
+      "cols": {
+        "agree": 63,
+        "records": 64
+      },
+      "rows": {
+        "agree": 40,
+        "records": 40
+      }
+    },
+    "machine": "plus",
+    "probe": "stretch",
+    "system": "System 6.0.8"
+  },
+  "styles": {
+    "functions": {
+      "draw": {
+        "agree": 100,
+        "records": 100
+      },
+      "face": {
+        "agree": 100,
+        "records": 100
+      },
+      "info": {
+        "agree": 100,
+        "records": 100
+      },
+      "widths": {
+        "agree": 100,
+        "records": 100
+      }
+    },
+    "machine": "plus",
+    "probe": "styles",
+    "system": "System 6.0.8"
+  },
+  "tebreaks": {
+    "functions": {
+      "lines": {
+        "agree": 1818,
+        "records": 1818
+      },
+      "record": {
+        "agree": 2,
+        "records": 2
+      }
+    },
+    "machine": "plus",
+    "probe": "tebreaks",
+    "system": "System 6.0.8"
+  },
+  "tedisplay": {
+    "functions": {
+      "screen": {
+        "agree": 11,
+        "records": 11
+      },
+      "te": {
+        "agree": 11,
+        "records": 11
+      }
+    },
+    "machine": "plus",
+    "probe": "tedisplay",
+    "system": "System 6.0.8"
+  },
+  "testyle": {
+    "functions": {
+      "height": {
+        "agree": 24,
+        "records": 24
+      },
+      "insert": {
+        "agree": 2,
+        "records": 2
+      },
+      "point": {
+        "agree": 36,
+        "records": 36
+      },
+      "record": {
+        "agree": 1,
+        "records": 1
+      },
+      "style": {
+        "agree": 7,
+        "records": 7
+      }
+    },
+    "machine": "plus",
+    "probe": "testyle",
+    "system": "System 6.0.8"
+  },
+  "textbox": {
+    "functions": {
+      "box": {
+        "agree": 144,
+        "records": 144
+      }
+    },
+    "machine": "plus",
+    "probe": "textbox",
+    "system": "System 6.0.8"
+  },
+  "trackcontrol": {
+    "functions": {
+      "screen": {
+        "agree": 8,
+        "records": 8
+      },
+      "track": {
+        "agree": 8,
+        "records": 8
+      }
+    },
+    "machine": "plus",
+    "probe": "trackcontrol",
+    "system": "System 6.0.8"
+  },
+  "volparms": {
+    "functions": {
+      "selector": {
+        "agree": 4,
+        "records": 4
+      },
+      "volparms": {
+        "agree": 3,
+        "records": 3
+      }
+    },
+    "machine": "plus",
+    "probe": "volparms",
+    "system": "System 6.0.8"
+  },
+  "wincalls": {
+    "functions": {
+      "screen": {
+        "agree": 44,
+        "records": 44
+      },
+      "state": {
+        "agree": 19,
+        "records": 19
+      },
+      "title": {
+        "agree": 1,
+        "records": 1
+      }
+    },
+    "machine": "plus",
+    "probe": "wincalls",
+    "system": "System 6.0.8"
+  },
+  "windows": {
+    "functions": {
+      "port": {
+        "agree": 11,
+        "records": 11
+      },
+      "regions": {
+        "agree": 11,
+        "records": 11
+      },
+      "screen": {
+        "agree": 68,
+        "records": 68
+      }
+    },
+    "machine": "plus",
+    "probe": "windows",
+    "system": "System 6.0.8"
+  },
+  "wmglobals": {
+    "functions": {
+      "pattern": {
+        "agree": 2,
+        "records": 2
+      }
+    },
+    "machine": "plus",
+    "probe": "wmglobals",
+    "system": "System 6.0.8"
+  },
+  "writes": {
+    "functions": {
+      "info": {
+        "agree": 12,
+        "records": 12
+      },
+      "op": {
+        "agree": 24,
+        "records": 24
+      }
+    },
+    "machine": "plus",
+    "probe": "writes",
+    "system": "System 6.0.8"
+  }
+}

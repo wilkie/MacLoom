@@ -1,0 +1,5654 @@
+{
+ "comment": "Written by scripts/kb/traps.mjs from oracle/fixtures/trapsurv.json; do not edit.",
+ "machine": "plus",
+ "system": "System 6.0.8",
+ "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+ "unimplemented": "$00400806",
+ "toolboxEntries": 512,
+ "summary": {
+  "os": {
+   "rom": 103,
+   "ram": 57,
+   "unimplemented": 96
+  },
+  "toolbox": {
+   "rom": 372,
+   "ram": 124,
+   "unimplemented": 16
+  }
+ },
+ "traps": {
+  "$A000": {
+   "address": "$004021F4",
+   "kind": "rom"
+  },
+  "$A001": {
+   "address": "$00402386",
+   "kind": "rom"
+  },
+  "$A002": {
+   "address": "$0000AAE2",
+   "kind": "ram"
+  },
+  "$A003": {
+   "address": "$0040242E",
+   "kind": "rom"
+  },
+  "$A004": {
+   "address": "$00402442",
+   "kind": "rom"
+  },
+  "$A005": {
+   "address": "$00402450",
+   "kind": "rom"
+  },
+  "$A006": {
+   "address": "$00402476",
+   "kind": "rom"
+  },
+  "$A007": {
+   "address": "$00403824",
+   "kind": "rom"
+  },
+  "$A008": {
+   "address": "$004041E2",
+   "kind": "rom"
+  },
+  "$A009": {
+   "address": "$0040440C",
+   "kind": "rom"
+  },
+  "$A00A": {
+   "address": "$0040401A",
+   "kind": "rom"
+  },
+  "$A00B": {
+   "address": "$00008F8A",
+   "kind": "ram"
+  },
+  "$A00C": {
+   "address": "$00404AE2",
+   "kind": "rom"
+  },
+  "$A00D": {
+   "address": "$004048D6",
+   "kind": "rom"
+  },
+  "$A00E": {
+   "address": "$0000AE50",
+   "kind": "ram"
+  },
+  "$A00F": {
+   "address": "$00402DF8",
+   "kind": "rom"
+  },
+  "$A010": {
+   "address": "$0040548E",
+   "kind": "rom"
+  },
+  "$A011": {
+   "address": "$00405340",
+   "kind": "rom"
+  },
+  "$A012": {
+   "address": "$004054C0",
+   "kind": "rom"
+  },
+  "$A013": {
+   "address": "$004035FC",
+   "kind": "rom"
+  },
+  "$A014": {
+   "address": "$000088D8",
+   "kind": "ram"
+  },
+  "$A015": {
+   "address": "$00403ADA",
+   "kind": "rom"
+  },
+  "$A016": {
+   "address": "$00402A6C",
+   "kind": "rom"
+  },
+  "$A017": {
+   "address": "$004034E0",
+   "kind": "rom"
+  },
+  "$A018": {
+   "address": "$00404F10",
+   "kind": "rom"
+  },
+  "$A019": {
+   "address": "$00008F20",
+   "kind": "ram"
+  },
+  "$A01A": {
+   "address": "$0040FFA4",
+   "kind": "rom"
+  },
+  "$A01B": {
+   "address": "$0040FFAA",
+   "kind": "rom"
+  },
+  "$A01C": {
+   "address": "$00410014",
+   "kind": "rom"
+  },
+  "$A01D": {
+   "address": "$0041003C",
+   "kind": "rom"
+  },
+  "$A01E": {
+   "address": "$004100D6",
+   "kind": "rom"
+  },
+  "$A01F": {
+   "address": "$004100F2",
+   "kind": "rom"
+  },
+  "$A020": {
+   "address": "$00410112",
+   "kind": "rom"
+  },
+  "$A021": {
+   "address": "$00410108",
+   "kind": "rom"
+  },
+  "$A022": {
+   "address": "$000089BE",
+   "kind": "ram"
+  },
+  "$A023": {
+   "address": "$0000B10A",
+   "kind": "ram"
+  },
+  "$A024": {
+   "address": "$0041019C",
+   "kind": "rom"
+  },
+  "$A025": {
+   "address": "$00410190",
+   "kind": "rom"
+  },
+  "$A026": {
+   "address": "$00008A1E",
+   "kind": "ram"
+  },
+  "$A027": {
+   "address": "$00008A26",
+   "kind": "ram"
+  },
+  "$A028": {
+   "address": "$00008A16",
+   "kind": "ram"
+  },
+  "$A029": {
+   "address": "$00410230",
+   "kind": "rom"
+  },
+  "$A02A": {
+   "address": "$0041023A",
+   "kind": "rom"
+  },
+  "$A02B": {
+   "address": "$004101DC",
+   "kind": "rom"
+  },
+  "$A02C": {
+   "address": "$00018C98",
+   "kind": "ram"
+  },
+  "$A02D": {
+   "address": "$0041007A",
+   "kind": "rom"
+  },
+  "$A02E": {
+   "address": "$00410CC0",
+   "kind": "rom"
+  },
+  "$A02F": {
+   "address": "$004026EC",
+   "kind": "rom"
+  },
+  "$A030": {
+   "address": "$00402764",
+   "kind": "rom"
+  },
+  "$A031": {
+   "address": "$00018EC8",
+   "kind": "ram"
+  },
+  "$A032": {
+   "address": "$0040280A",
+   "kind": "rom"
+  },
+  "$A033": {
+   "address": "$00008A60",
+   "kind": "ram"
+  },
+  "$A034": {
+   "address": "$00008C18",
+   "kind": "ram"
+  },
+  "$A035": {
+   "address": "$0040343A",
+   "kind": "rom"
+  },
+  "$A036": {
+   "address": "$00410274",
+   "kind": "rom"
+  },
+  "$A037": {
+   "address": "$0040F790",
+   "kind": "rom"
+  },
+  "$A038": {
+   "address": "$0040F7AA",
+   "kind": "rom"
+  },
+  "$A039": {
+   "address": "$0040F7CA",
+   "kind": "rom"
+  },
+  "$A03A": {
+   "address": "$0040F7D4",
+   "kind": "rom"
+  },
+  "$A03B": {
+   "address": "$0040F7DC",
+   "kind": "rom"
+  },
+  "$A03C": {
+   "address": "$0040F7EE",
+   "kind": "rom"
+  },
+  "$A03D": {
+   "address": "$004024CA",
+   "kind": "rom"
+  },
+  "$A03E": {
+   "address": "$00402528",
+   "kind": "rom"
+  },
+  "$A03F": {
+   "address": "$0040FCC2",
+   "kind": "rom"
+  },
+  "$A040": {
+   "address": "$00008FEA",
+   "kind": "ram"
+  },
+  "$A041": {
+   "address": "$0040488A",
+   "kind": "rom"
+  },
+  "$A042": {
+   "address": "$00404894",
+   "kind": "rom"
+  },
+  "$A043": {
+   "address": "$00404852",
+   "kind": "rom"
+  },
+  "$A044": {
+   "address": "$00404F14",
+   "kind": "rom"
+  },
+  "$A045": {
+   "address": "$00405144",
+   "kind": "rom"
+  },
+  "$A046": {
+   "address": "$0040200A",
+   "kind": "rom"
+  },
+  "$A047": {
+   "address": "$00401FBA",
+   "kind": "rom"
+  },
+  "$A048": {
+   "address": "$0041011C",
+   "kind": "rom"
+  },
+  "$A049": {
+   "address": "$00410244",
+   "kind": "rom"
+  },
+  "$A04A": {
+   "address": "$0041024E",
+   "kind": "rom"
+  },
+  "$A04B": {
+   "address": "$00410070",
+   "kind": "rom"
+  },
+  "$A04C": {
+   "address": "$0000AB0A",
+   "kind": "ram"
+  },
+  "$A04D": {
+   "address": "$0040FFEE",
+   "kind": "rom"
+  },
+  "$A04E": {
+   "address": "$00402558",
+   "kind": "rom"
+  },
+  "$A04F": {
+   "address": "$00008780",
+   "kind": "ram"
+  },
+  "$A050": {
+   "address": "$0040F804",
+   "kind": "rom"
+  },
+  "$A051": {
+   "address": "$0040FE18",
+   "kind": "rom"
+  },
+  "$A052": {
+   "address": "$0040FE22",
+   "kind": "rom"
+  },
+  "$A053": {
+   "address": "$004001F8",
+   "kind": "rom"
+  },
+  "$A054": {
+   "address": "$0040F878",
+   "kind": "rom"
+  },
+  "$A055": {
+   "address": "$0000976C",
+   "kind": "ram"
+  },
+  "$A056": {
+   "address": "$0001C83C",
+   "kind": "ram"
+  },
+  "$A057": {
+   "address": "$0040FE76",
+   "kind": "rom"
+  },
+  "$A058": {
+   "address": "$0000947C",
+   "kind": "ram"
+  },
+  "$A059": {
+   "address": "$00009420",
+   "kind": "ram"
+  },
+  "$A05A": {
+   "address": "$000094D4",
+   "kind": "ram"
+  },
+  "$A05B": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A05C": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A05D": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A05E": {
+   "address": "$000139E0",
+   "kind": "ram"
+  },
+  "$A05F": {
+   "address": "$000139EA",
+   "kind": "ram"
+  },
+  "$A060": {
+   "address": "$000087B4",
+   "kind": "ram"
+  },
+  "$A061": {
+   "address": "$00008DA0",
+   "kind": "ram"
+  },
+  "$A062": {
+   "address": "$0041000A",
+   "kind": "rom"
+  },
+  "$A063": {
+   "address": "$004100AE",
+   "kind": "rom"
+  },
+  "$A064": {
+   "address": "$00008E4E",
+   "kind": "ram"
+  },
+  "$A065": {
+   "address": "$0000AECE",
+   "kind": "ram"
+  },
+  "$A066": {
+   "address": "$0041013A",
+   "kind": "rom"
+  },
+  "$A067": {
+   "address": "$00008E08",
+   "kind": "ram"
+  },
+  "$A068": {
+   "address": "$00008E16",
+   "kind": "ram"
+  },
+  "$A069": {
+   "address": "$00008E2E",
+   "kind": "ram"
+  },
+  "$A06A": {
+   "address": "$00008E40",
+   "kind": "ram"
+  },
+  "$A06B": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A06C": {
+   "address": "$00400C7A",
+   "kind": "rom"
+  },
+  "$A06D": {
+   "address": "$00400D4C",
+   "kind": "rom"
+  },
+  "$A06E": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A06F": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A070": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A071": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A072": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A073": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A074": {
+   "address": "$0000B13E",
+   "kind": "ram"
+  },
+  "$A075": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A076": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A077": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A078": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A079": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A07A": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A07B": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A07C": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A07D": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A07E": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A07F": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A080": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A081": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A082": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A083": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A084": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A085": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A086": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A087": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A088": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A089": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A08A": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A08B": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A08C": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A08D": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A08E": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A08F": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A090": {
+   "address": "$0000AD18",
+   "kind": "ram"
+  },
+  "$A091": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A092": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A093": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A094": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A095": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A096": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A097": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A098": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A099": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A09A": {
+   "address": "$000158FC",
+   "kind": "ram"
+  },
+  "$A09B": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A09C": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A09D": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A09E": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A09F": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0A0": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0A1": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0A2": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0A3": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0A4": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0A5": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0A6": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0A7": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0A8": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0A9": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0AA": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0AB": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0AC": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0AD": {
+   "address": "$0000CF20",
+   "kind": "ram"
+  },
+  "$A0AE": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0AF": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0B0": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0B1": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0B2": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0B3": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0B4": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0B5": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0B6": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0B7": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0B8": {
+   "address": "$0001451C",
+   "kind": "ram"
+  },
+  "$A0B9": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0BA": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0BB": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0BC": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0BD": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0BE": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0BF": {
+   "address": "$0000AC98",
+   "kind": "ram"
+  },
+  "$A0C0": {
+   "address": "$004076CC",
+   "kind": "rom"
+  },
+  "$A0C1": {
+   "address": "$004077B6",
+   "kind": "rom"
+  },
+  "$A0C2": {
+   "address": "$004079FA",
+   "kind": "rom"
+  },
+  "$A0C3": {
+   "address": "$000088AA",
+   "kind": "ram"
+  },
+  "$A0C4": {
+   "address": "$00407AE8",
+   "kind": "rom"
+  },
+  "$A0C5": {
+   "address": "$00407A62",
+   "kind": "rom"
+  },
+  "$A0C6": {
+   "address": "$00407B5C",
+   "kind": "rom"
+  },
+  "$A0C7": {
+   "address": "$00407B30",
+   "kind": "rom"
+  },
+  "$A0C8": {
+   "address": "$0000911C",
+   "kind": "ram"
+  },
+  "$A0C9": {
+   "address": "$00407C92",
+   "kind": "rom"
+  },
+  "$A0CA": {
+   "address": "$00407CE0",
+   "kind": "rom"
+  },
+  "$A0CB": {
+   "address": "$00407CF2",
+   "kind": "rom"
+  },
+  "$A0CC": {
+   "address": "$0000907E",
+   "kind": "ram"
+  },
+  "$A0CD": {
+   "address": "$00406722",
+   "kind": "rom"
+  },
+  "$A0CE": {
+   "address": "$00009086",
+   "kind": "ram"
+  },
+  "$A0CF": {
+   "address": "$0040692E",
+   "kind": "rom"
+  },
+  "$A0D0": {
+   "address": "$004069F0",
+   "kind": "rom"
+  },
+  "$A0D1": {
+   "address": "$00406C90",
+   "kind": "rom"
+  },
+  "$A0D2": {
+   "address": "$00406D50",
+   "kind": "rom"
+  },
+  "$A0D3": {
+   "address": "$00406DDC",
+   "kind": "rom"
+  },
+  "$A0D4": {
+   "address": "$00008888",
+   "kind": "ram"
+  },
+  "$A0D5": {
+   "address": "$004075D6",
+   "kind": "rom"
+  },
+  "$A0D6": {
+   "address": "$00406E3E",
+   "kind": "rom"
+  },
+  "$A0D7": {
+   "address": "$00008856",
+   "kind": "ram"
+  },
+  "$A0D8": {
+   "address": "$00008E6E",
+   "kind": "ram"
+  },
+  "$A0D9": {
+   "address": "$00405AAE",
+   "kind": "rom"
+  },
+  "$A0DA": {
+   "address": "$0000882C",
+   "kind": "ram"
+  },
+  "$A0DB": {
+   "address": "$00405D9E",
+   "kind": "rom"
+  },
+  "$A0DC": {
+   "address": "$00008C64",
+   "kind": "ram"
+  },
+  "$A0DD": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0DE": {
+   "address": "$00403656",
+   "kind": "rom"
+  },
+  "$A0DF": {
+   "address": "$004057DC",
+   "kind": "rom"
+  },
+  "$A0E0": {
+   "address": "$00405938",
+   "kind": "rom"
+  },
+  "$A0E1": {
+   "address": "$0040402A",
+   "kind": "rom"
+  },
+  "$A0E2": {
+   "address": "$00404172",
+   "kind": "rom"
+  },
+  "$A0E3": {
+   "address": "$000087FC",
+   "kind": "ram"
+  },
+  "$A0E4": {
+   "address": "$00009108",
+   "kind": "ram"
+  },
+  "$A0E5": {
+   "address": "$00405536",
+   "kind": "rom"
+  },
+  "$A0E6": {
+   "address": "$0000DCC8",
+   "kind": "ram"
+  },
+  "$A0E7": {
+   "address": "$0000F15E",
+   "kind": "ram"
+  },
+  "$A0E8": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0E9": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0EA": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0EB": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0EC": {
+   "address": "$000158CC",
+   "kind": "ram"
+  },
+  "$A0ED": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0EE": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0EF": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0F0": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0F1": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0F2": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0F3": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0F4": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0F5": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0F6": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0F7": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A0F8": {
+   "address": "$0001C31E",
+   "kind": "ram"
+  },
+  "$A0F9": {
+   "address": "$004134D4",
+   "kind": "rom"
+  },
+  "$A0FA": {
+   "address": "$00008928",
+   "kind": "ram"
+  },
+  "$A0FB": {
+   "address": "$00413618",
+   "kind": "rom"
+  },
+  "$A0FC": {
+   "address": "$00414136",
+   "kind": "rom"
+  },
+  "$A0FD": {
+   "address": "$0000EFA4",
+   "kind": "ram"
+  },
+  "$A0FE": {
+   "address": "$0000F854",
+   "kind": "ram"
+  },
+  "$A0FF": {
+   "address": "$0000FA7A",
+   "kind": "ram"
+  },
+  "$A800": {
+   "address": "$00015C0E",
+   "kind": "ram"
+  },
+  "$A801": {
+   "address": "$00014896",
+   "kind": "ram"
+  },
+  "$A802": {
+   "address": "$00014C9E",
+   "kind": "ram"
+  },
+  "$A803": {
+   "address": "$00014584",
+   "kind": "ram"
+  },
+  "$A804": {
+   "address": "$00014632",
+   "kind": "ram"
+  },
+  "$A805": {
+   "address": "$00014928",
+   "kind": "ram"
+  },
+  "$A806": {
+   "address": "$00014B94",
+   "kind": "ram"
+  },
+  "$A807": {
+   "address": "$000146B0",
+   "kind": "ram"
+  },
+  "$A808": {
+   "address": "$00011AF6",
+   "kind": "ram"
+  },
+  "$A809": {
+   "address": "$0000968E",
+   "kind": "ram"
+  },
+  "$A80A": {
+   "address": "$00009680",
+   "kind": "ram"
+  },
+  "$A80B": {
+   "address": "$00011FAE",
+   "kind": "ram"
+  },
+  "$A80C": {
+   "address": "$0000AAB6",
+   "kind": "ram"
+  },
+  "$A80D": {
+   "address": "$00413C76",
+   "kind": "rom"
+  },
+  "$A80E": {
+   "address": "$00413CA0",
+   "kind": "rom"
+  },
+  "$A80F": {
+   "address": "$00413D86",
+   "kind": "rom"
+  },
+  "$A810": {
+   "address": "$00413DAC",
+   "kind": "rom"
+  },
+  "$A811": {
+   "address": "$00010E98",
+   "kind": "ram"
+  },
+  "$A812": {
+   "address": "$00010E10",
+   "kind": "ram"
+  },
+  "$A813": {
+   "address": "$0000B2CC",
+   "kind": "ram"
+  },
+  "$A814": {
+   "address": "$00008296",
+   "kind": "ram"
+  },
+  "$A815": {
+   "address": "$0000B43E",
+   "kind": "ram"
+  },
+  "$A816": {
+   "address": "$00417042",
+   "kind": "rom"
+  },
+  "$A817": {
+   "address": "$0040CAF0",
+   "kind": "rom"
+  },
+  "$A818": {
+   "address": "$00415A56",
+   "kind": "rom"
+  },
+  "$A819": {
+   "address": "$004155B6",
+   "kind": "rom"
+  },
+  "$A81A": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A81B": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A81C": {
+   "address": "$00413D3C",
+   "kind": "rom"
+  },
+  "$A81D": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A81E": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A81F": {
+   "address": "$00413DEA",
+   "kind": "rom"
+  },
+  "$A820": {
+   "address": "$00413E2E",
+   "kind": "rom"
+  },
+  "$A821": {
+   "address": "$00414886",
+   "kind": "rom"
+  },
+  "$A822": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A823": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A824": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A825": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A826": {
+   "address": "$00012888",
+   "kind": "ram"
+  },
+  "$A827": {
+   "address": "$00414F92",
+   "kind": "rom"
+  },
+  "$A828": {
+   "address": "$00414FF0",
+   "kind": "rom"
+  },
+  "$A829": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A82A": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A82B": {
+   "address": "$00417044",
+   "kind": "rom"
+  },
+  "$A82C": {
+   "address": "$00417046",
+   "kind": "rom"
+  },
+  "$A82D": {
+   "address": "$00417048",
+   "kind": "rom"
+  },
+  "$A82E": {
+   "address": "$0041704A",
+   "kind": "rom"
+  },
+  "$A82F": {
+   "address": "$0041704C",
+   "kind": "rom"
+  },
+  "$A830": {
+   "address": "$0041704E",
+   "kind": "rom"
+  },
+  "$A831": {
+   "address": "$00417050",
+   "kind": "rom"
+  },
+  "$A832": {
+   "address": "$0040280A",
+   "kind": "rom"
+  },
+  "$A833": {
+   "address": "$00401E72",
+   "kind": "rom"
+  },
+  "$A834": {
+   "address": "$00008288",
+   "kind": "ram"
+  },
+  "$A835": {
+   "address": "$0000829E",
+   "kind": "ram"
+  },
+  "$A836": {
+   "address": "$0040840E",
+   "kind": "rom"
+  },
+  "$A837": {
+   "address": "$0000871C",
+   "kind": "ram"
+  },
+  "$A838": {
+   "address": "$0040CD38",
+   "kind": "rom"
+  },
+  "$A839": {
+   "address": "$0040CD30",
+   "kind": "rom"
+  },
+  "$A83A": {
+   "address": "$00411B18",
+   "kind": "rom"
+  },
+  "$A83B": {
+   "address": "$00411B86",
+   "kind": "rom"
+  },
+  "$A83C": {
+   "address": "$00011648",
+   "kind": "ram"
+  },
+  "$A83D": {
+   "address": "$0000F510",
+   "kind": "ram"
+  },
+  "$A83E": {
+   "address": "$0000D9DE",
+   "kind": "ram"
+  },
+  "$A83F": {
+   "address": "$00415BCC",
+   "kind": "rom"
+  },
+  "$A840": {
+   "address": "$000096E0",
+   "kind": "ram"
+  },
+  "$A841": {
+   "address": "$00415BD0",
+   "kind": "rom"
+  },
+  "$A842": {
+   "address": "$000096E4",
+   "kind": "ram"
+  },
+  "$A843": {
+   "address": "$00415B18",
+   "kind": "rom"
+  },
+  "$A844": {
+   "address": "$00415B4A",
+   "kind": "rom"
+  },
+  "$A845": {
+   "address": "$00415B1E",
+   "kind": "rom"
+  },
+  "$A846": {
+   "address": "$00415B50",
+   "kind": "rom"
+  },
+  "$A847": {
+   "address": "$004159A6",
+   "kind": "rom"
+  },
+  "$A848": {
+   "address": "$004159AE",
+   "kind": "rom"
+  },
+  "$A849": {
+   "address": "$00415900",
+   "kind": "rom"
+  },
+  "$A84A": {
+   "address": "$004157DE",
+   "kind": "rom"
+  },
+  "$A84B": {
+   "address": "$00009702",
+   "kind": "ram"
+  },
+  "$A84C": {
+   "address": "$00015ADC",
+   "kind": "ram"
+  },
+  "$A84D": {
+   "address": "$0000970C",
+   "kind": "ram"
+  },
+  "$A84E": {
+   "address": "$0001261A",
+   "kind": "ram"
+  },
+  "$A84F": {
+   "address": "$0001261E",
+   "kind": "ram"
+  },
+  "$A850": {
+   "address": "$004082C6",
+   "kind": "rom"
+  },
+  "$A851": {
+   "address": "$004082D6",
+   "kind": "rom"
+  },
+  "$A852": {
+   "address": "$004082F2",
+   "kind": "rom"
+  },
+  "$A853": {
+   "address": "$004082F8",
+   "kind": "rom"
+  },
+  "$A854": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A855": {
+   "address": "$004082FE",
+   "kind": "rom"
+  },
+  "$A856": {
+   "address": "$0040832E",
+   "kind": "rom"
+  },
+  "$A857": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A858": {
+   "address": "$0040833C",
+   "kind": "rom"
+  },
+  "$A859": {
+   "address": "$00408344",
+   "kind": "rom"
+  },
+  "$A85A": {
+   "address": "$00408334",
+   "kind": "rom"
+  },
+  "$A85B": {
+   "address": "$0040834E",
+   "kind": "rom"
+  },
+  "$A85C": {
+   "address": "$00408356",
+   "kind": "rom"
+  },
+  "$A85D": {
+   "address": "$0040836C",
+   "kind": "rom"
+  },
+  "$A85E": {
+   "address": "$0040837A",
+   "kind": "rom"
+  },
+  "$A85F": {
+   "address": "$00408384",
+   "kind": "rom"
+  },
+  "$A860": {
+   "address": "$0000AF42",
+   "kind": "ram"
+  },
+  "$A861": {
+   "address": "$0040839C",
+   "kind": "rom"
+  },
+  "$A862": {
+   "address": "$004083EE",
+   "kind": "rom"
+  },
+  "$A863": {
+   "address": "$004083F2",
+   "kind": "rom"
+  },
+  "$A864": {
+   "address": "$00408400",
+   "kind": "rom"
+  },
+  "$A865": {
+   "address": "$004085D4",
+   "kind": "rom"
+  },
+  "$A866": {
+   "address": "$00408608",
+   "kind": "rom"
+  },
+  "$A867": {
+   "address": "$004157B2",
+   "kind": "rom"
+  },
+  "$A868": {
+   "address": "$004157E6",
+   "kind": "rom"
+  },
+  "$A869": {
+   "address": "$0041593A",
+   "kind": "rom"
+  },
+  "$A86A": {
+   "address": "$0041597C",
+   "kind": "rom"
+  },
+  "$A86B": {
+   "address": "$00415974",
+   "kind": "rom"
+  },
+  "$A86C": {
+   "address": "$000096C6",
+   "kind": "ram"
+  },
+  "$A86D": {
+   "address": "$00408884",
+   "kind": "rom"
+  },
+  "$A86E": {
+   "address": "$004087A6",
+   "kind": "rom"
+  },
+  "$A86F": {
+   "address": "$0040886C",
+   "kind": "rom"
+  },
+  "$A870": {
+   "address": "$00408956",
+   "kind": "rom"
+  },
+  "$A871": {
+   "address": "$0040895E",
+   "kind": "rom"
+  },
+  "$A872": {
+   "address": "$004089C2",
+   "kind": "rom"
+  },
+  "$A873": {
+   "address": "$004089B0",
+   "kind": "rom"
+  },
+  "$A874": {
+   "address": "$004089B8",
+   "kind": "rom"
+  },
+  "$A875": {
+   "address": "$004089C8",
+   "kind": "rom"
+  },
+  "$A876": {
+   "address": "$004089EE",
+   "kind": "rom"
+  },
+  "$A877": {
+   "address": "$00408A0E",
+   "kind": "rom"
+  },
+  "$A878": {
+   "address": "$00408A3A",
+   "kind": "rom"
+  },
+  "$A879": {
+   "address": "$00408A80",
+   "kind": "rom"
+  },
+  "$A87A": {
+   "address": "$00408A8C",
+   "kind": "rom"
+  },
+  "$A87B": {
+   "address": "$00408A6E",
+   "kind": "rom"
+  },
+  "$A87C": {
+   "address": "$004089E0",
+   "kind": "rom"
+  },
+  "$A87D": {
+   "address": "$00408904",
+   "kind": "rom"
+  },
+  "$A87E": {
+   "address": "$0040898A",
+   "kind": "rom"
+  },
+  "$A87F": {
+   "address": "$00408992",
+   "kind": "rom"
+  },
+  "$A880": {
+   "address": "$00408AA0",
+   "kind": "rom"
+  },
+  "$A881": {
+   "address": "$00408AAA",
+   "kind": "rom"
+  },
+  "$A882": {
+   "address": "$00408AB6",
+   "kind": "rom"
+  },
+  "$A883": {
+   "address": "$00408C6E",
+   "kind": "rom"
+  },
+  "$A884": {
+   "address": "$00408CAE",
+   "kind": "rom"
+  },
+  "$A885": {
+   "address": "$00408CC0",
+   "kind": "rom"
+  },
+  "$A886": {
+   "address": "$00408CE8",
+   "kind": "rom"
+  },
+  "$A887": {
+   "address": "$00408C94",
+   "kind": "rom"
+  },
+  "$A888": {
+   "address": "$00408C62",
+   "kind": "rom"
+  },
+  "$A889": {
+   "address": "$00408C98",
+   "kind": "rom"
+  },
+  "$A88A": {
+   "address": "$00408C9C",
+   "kind": "rom"
+  },
+  "$A88B": {
+   "address": "$00408E84",
+   "kind": "rom"
+  },
+  "$A88C": {
+   "address": "$00408CD8",
+   "kind": "rom"
+  },
+  "$A88D": {
+   "address": "$00408C7C",
+   "kind": "rom"
+  },
+  "$A88E": {
+   "address": "$00408CA2",
+   "kind": "rom"
+  },
+  "$A88F": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A890": {
+   "address": "$00409668",
+   "kind": "rom"
+  },
+  "$A891": {
+   "address": "$004096FA",
+   "kind": "rom"
+  },
+  "$A892": {
+   "address": "$00409710",
+   "kind": "rom"
+  },
+  "$A893": {
+   "address": "$00409728",
+   "kind": "rom"
+  },
+  "$A894": {
+   "address": "$00409734",
+   "kind": "rom"
+  },
+  "$A895": {
+   "address": "$00006168",
+   "kind": "ram"
+  },
+  "$A896": {
+   "address": "$004097C0",
+   "kind": "rom"
+  },
+  "$A897": {
+   "address": "$004097C4",
+   "kind": "rom"
+  },
+  "$A898": {
+   "address": "$004097D0",
+   "kind": "rom"
+  },
+  "$A899": {
+   "address": "$004097D4",
+   "kind": "rom"
+  },
+  "$A89A": {
+   "address": "$004097F6",
+   "kind": "rom"
+  },
+  "$A89B": {
+   "address": "$00409806",
+   "kind": "rom"
+  },
+  "$A89C": {
+   "address": "$00409814",
+   "kind": "rom"
+  },
+  "$A89D": {
+   "address": "$0040981A",
+   "kind": "rom"
+  },
+  "$A89E": {
+   "address": "$0040982E",
+   "kind": "rom"
+  },
+  "$A89F": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A8A0": {
+   "address": "$00409E7E",
+   "kind": "rom"
+  },
+  "$A8A1": {
+   "address": "$00409F28",
+   "kind": "rom"
+  },
+  "$A8A2": {
+   "address": "$00409F2C",
+   "kind": "rom"
+  },
+  "$A8A3": {
+   "address": "$00409F30",
+   "kind": "rom"
+  },
+  "$A8A4": {
+   "address": "$00409F34",
+   "kind": "rom"
+  },
+  "$A8A5": {
+   "address": "$00409F12",
+   "kind": "rom"
+  },
+  "$A8A6": {
+   "address": "$0040A090",
+   "kind": "rom"
+  },
+  "$A8A7": {
+   "address": "$0040A082",
+   "kind": "rom"
+  },
+  "$A8A8": {
+   "address": "$0040A0C4",
+   "kind": "rom"
+  },
+  "$A8A9": {
+   "address": "$0040A0D6",
+   "kind": "rom"
+  },
+  "$A8AA": {
+   "address": "$00008D18",
+   "kind": "ram"
+  },
+  "$A8AB": {
+   "address": "$0040A184",
+   "kind": "rom"
+  },
+  "$A8AC": {
+   "address": "$0040A1C2",
+   "kind": "rom"
+  },
+  "$A8AD": {
+   "address": "$0040A1F8",
+   "kind": "rom"
+  },
+  "$A8AE": {
+   "address": "$0040A0AA",
+   "kind": "rom"
+  },
+  "$A8AF": {
+   "address": "$0040AC70",
+   "kind": "rom"
+  },
+  "$A8B0": {
+   "address": "$0040AD02",
+   "kind": "rom"
+  },
+  "$A8B1": {
+   "address": "$0040AD06",
+   "kind": "rom"
+  },
+  "$A8B2": {
+   "address": "$0040AD0A",
+   "kind": "rom"
+  },
+  "$A8B3": {
+   "address": "$0040AD0E",
+   "kind": "rom"
+  },
+  "$A8B4": {
+   "address": "$0040AD12",
+   "kind": "rom"
+  },
+  "$A8B5": {
+   "address": "$0000652A",
+   "kind": "ram"
+  },
+  "$A8B6": {
+   "address": "$0040AD4C",
+   "kind": "rom"
+  },
+  "$A8B7": {
+   "address": "$0040ADD4",
+   "kind": "rom"
+  },
+  "$A8B8": {
+   "address": "$0040ADD8",
+   "kind": "rom"
+  },
+  "$A8B9": {
+   "address": "$0040ADDC",
+   "kind": "rom"
+  },
+  "$A8BA": {
+   "address": "$0040ADE0",
+   "kind": "rom"
+  },
+  "$A8BB": {
+   "address": "$0040ADE4",
+   "kind": "rom"
+  },
+  "$A8BC": {
+   "address": "$0040B7CE",
+   "kind": "rom"
+  },
+  "$A8BD": {
+   "address": "$0040AF58",
+   "kind": "rom"
+  },
+  "$A8BE": {
+   "address": "$0040AFD6",
+   "kind": "rom"
+  },
+  "$A8BF": {
+   "address": "$0040AFDA",
+   "kind": "rom"
+  },
+  "$A8C0": {
+   "address": "$0040AFDE",
+   "kind": "rom"
+  },
+  "$A8C1": {
+   "address": "$0040AFE2",
+   "kind": "rom"
+  },
+  "$A8C2": {
+   "address": "$0040AFE6",
+   "kind": "rom"
+  },
+  "$A8C3": {
+   "address": "$0040B8F2",
+   "kind": "rom"
+  },
+  "$A8C4": {
+   "address": "$0040B790",
+   "kind": "rom"
+  },
+  "$A8C5": {
+   "address": "$0000AA00",
+   "kind": "ram"
+  },
+  "$A8C6": {
+   "address": "$0040B9F8",
+   "kind": "rom"
+  },
+  "$A8C7": {
+   "address": "$0040B9FC",
+   "kind": "rom"
+  },
+  "$A8C8": {
+   "address": "$0040BA00",
+   "kind": "rom"
+  },
+  "$A8C9": {
+   "address": "$0040BA04",
+   "kind": "rom"
+  },
+  "$A8CA": {
+   "address": "$0040BA08",
+   "kind": "rom"
+  },
+  "$A8CB": {
+   "address": "$0040BA3E",
+   "kind": "rom"
+  },
+  "$A8CC": {
+   "address": "$0040BA72",
+   "kind": "rom"
+  },
+  "$A8CD": {
+   "address": "$0040BAE0",
+   "kind": "rom"
+  },
+  "$A8CE": {
+   "address": "$0040BAE8",
+   "kind": "rom"
+  },
+  "$A8CF": {
+   "address": "$0000AA84",
+   "kind": "ram"
+  },
+  "$A8D0": {
+   "address": "$0040D01C",
+   "kind": "rom"
+  },
+  "$A8D1": {
+   "address": "$0040BBF6",
+   "kind": "rom"
+  },
+  "$A8D2": {
+   "address": "$0040BC5C",
+   "kind": "rom"
+  },
+  "$A8D3": {
+   "address": "$0040BC60",
+   "kind": "rom"
+  },
+  "$A8D4": {
+   "address": "$0040BC64",
+   "kind": "rom"
+  },
+  "$A8D5": {
+   "address": "$0040BC68",
+   "kind": "rom"
+  },
+  "$A8D6": {
+   "address": "$0040BC6C",
+   "kind": "rom"
+  },
+  "$A8D7": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A8D8": {
+   "address": "$0040BD4E",
+   "kind": "rom"
+  },
+  "$A8D9": {
+   "address": "$0040BD72",
+   "kind": "rom"
+  },
+  "$A8DA": {
+   "address": "$0040BD7A",
+   "kind": "rom"
+  },
+  "$A8DB": {
+   "address": "$0040BDA8",
+   "kind": "rom"
+  },
+  "$A8DC": {
+   "address": "$0040BDFE",
+   "kind": "rom"
+  },
+  "$A8DD": {
+   "address": "$0040BE4C",
+   "kind": "rom"
+  },
+  "$A8DE": {
+   "address": "$0040BE58",
+   "kind": "rom"
+  },
+  "$A8DF": {
+   "address": "$0040BEB4",
+   "kind": "rom"
+  },
+  "$A8E0": {
+   "address": "$0040BEC2",
+   "kind": "rom"
+  },
+  "$A8E1": {
+   "address": "$0040BEF4",
+   "kind": "rom"
+  },
+  "$A8E2": {
+   "address": "$0040BF90",
+   "kind": "rom"
+  },
+  "$A8E3": {
+   "address": "$0040BFA0",
+   "kind": "rom"
+  },
+  "$A8E4": {
+   "address": "$0040BFDE",
+   "kind": "rom"
+  },
+  "$A8E5": {
+   "address": "$0040BFE2",
+   "kind": "rom"
+  },
+  "$A8E6": {
+   "address": "$0040BFE6",
+   "kind": "rom"
+  },
+  "$A8E7": {
+   "address": "$0040BFEA",
+   "kind": "rom"
+  },
+  "$A8E8": {
+   "address": "$0040C0D4",
+   "kind": "rom"
+  },
+  "$A8E9": {
+   "address": "$0040C134",
+   "kind": "rom"
+  },
+  "$A8EA": {
+   "address": "$0040891C",
+   "kind": "rom"
+  },
+  "$A8EB": {
+   "address": "$0000AFBA",
+   "kind": "ram"
+  },
+  "$A8EC": {
+   "address": "$0040CA4A",
+   "kind": "rom"
+  },
+  "$A8ED": {
+   "address": "$0000845A",
+   "kind": "ram"
+  },
+  "$A8EE": {
+   "address": "$00009772",
+   "kind": "ram"
+  },
+  "$A8EF": {
+   "address": "$0040CE8E",
+   "kind": "rom"
+  },
+  "$A8F0": {
+   "address": "$0040D956",
+   "kind": "rom"
+  },
+  "$A8F1": {
+   "address": "$0040D8D0",
+   "kind": "rom"
+  },
+  "$A8F2": {
+   "address": "$0040D9D6",
+   "kind": "rom"
+  },
+  "$A8F3": {
+   "address": "$0040D9EC",
+   "kind": "rom"
+  },
+  "$A8F4": {
+   "address": "$0040DAA8",
+   "kind": "rom"
+  },
+  "$A8F5": {
+   "address": "$0040DAE4",
+   "kind": "rom"
+  },
+  "$A8F6": {
+   "address": "$00009792",
+   "kind": "ram"
+  },
+  "$A8F7": {
+   "address": "$00400806",
+   "kind": "unimplemented"
+  },
+  "$A8F8": {
+   "address": "$0040E512",
+   "kind": "rom"
+  },
+  "$A8F9": {
+   "address": "$0040E56A",
+   "kind": "rom"
+  },
+  "$A8FA": {
+   "address": "$0040E5CC",
+   "kind": "rom"
+  },
+  "$A8FB": {
+   "address": "$0040C218",
+   "kind": "rom"
+  },
+  "$A8FC": {
+   "address": "$0040BB04",
+   "kind": "rom"
+  },
+  "$A8FD": {
+   "address": "$00009190",
+   "kind": "ram"
+  },
+  "$A8FE": {
+   "address": "$00018E4E",
+   "kind": "ram"
+  },
+  "$A8FF": {
+   "address": "$000081AC",
+   "kind": "ram"
+  },
+  "$A900": {
+   "address": "$0040F166",
+   "kind": "rom"
+  },
+  "$A901": {
+   "address": "$00007720",
+   "kind": "ram"
+  },
+  "$A902": {
+   "address": "$00008208",
+   "kind": "ram"
+  },
+  "$A903": {
+   "address": "$00008260",
+   "kind": "ram"
+  },
+  "$A904": {
+   "address": "$0041217A",
+   "kind": "rom"
+  },
+  "$A905": {
+   "address": "$00008D30",
+   "kind": "ram"
+  },
+  "$A906": {
+   "address": "$004111AC",
+   "kind": "rom"
+  },
+  "$A907": {
+   "address": "$004111C4",
+   "kind": "rom"
+  },
+  "$A908": {
+   "address": "$0041149C",
+   "kind": "rom"
+  },
+  "$A909": {
+   "address": "$00411238",
+   "kind": "rom"
+  },
+  "$A90A": {
+   "address": "$00411290",
+   "kind": "rom"
+  },
+  "$A90B": {
+   "address": "$004112D4",
+   "kind": "rom"
+  },
+  "$A90C": {
+   "address": "$004112F8",
+   "kind": "rom"
+  },
+  "$A90D": {
+   "address": "$004113A2",
+   "kind": "rom"
+  },
+  "$A90E": {
+   "address": "$0041140E",
+   "kind": "rom"
+  },
+  "$A90F": {
+   "address": "$0041143C",
+   "kind": "rom"
+  },
+  "$A910": {
+   "address": "$004114DE",
+   "kind": "rom"
+  },
+  "$A911": {
+   "address": "$004114E8",
+   "kind": "rom"
+  },
+  "$A912": {
+   "address": "$00018C80",
+   "kind": "ram"
+  },
+  "$A913": {
+   "address": "$00411642",
+   "kind": "rom"
+  },
+  "$A914": {
+   "address": "$00411804",
+   "kind": "rom"
+  },
+  "$A915": {
+   "address": "$00411812",
+   "kind": "rom"
+  },
+  "$A916": {
+   "address": "$0041183A",
+   "kind": "rom"
+  },
+  "$A917": {
+   "address": "$00411864",
+   "kind": "rom"
+  },
+  "$A918": {
+   "address": "$00411872",
+   "kind": "rom"
+  },
+  "$A919": {
+   "address": "$0041188E",
+   "kind": "rom"
+  },
+  "$A91A": {
+   "address": "$004118A6",
+   "kind": "rom"
+  },
+  "$A91B": {
+   "address": "$00411974",
+   "kind": "rom"
+  },
+  "$A91C": {
+   "address": "$00411A84",
+   "kind": "rom"
+  },
+  "$A91D": {
+   "address": "$00411AC4",
+   "kind": "rom"
+  },
+  "$A91E": {
+   "address": "$00411B7E",
+   "kind": "rom"
+  },
+  "$A91F": {
+   "address": "$00411BF4",
+   "kind": "rom"
+  },
+  "$A920": {
+   "address": "$00411C24",
+   "kind": "rom"
+  },
+  "$A921": {
+   "address": "$00411CC0",
+   "kind": "rom"
+  },
+  "$A922": {
+   "address": "$00411D16",
+   "kind": "rom"
+  },
+  "$A923": {
+   "address": "$00411D50",
+   "kind": "rom"
+  },
+  "$A924": {
+   "address": "$00411D72",
+   "kind": "rom"
+  },
+  "$A925": {
+   "address": "$00411D9C",
+   "kind": "rom"
+  },
+  "$A926": {
+   "address": "$00008D3C",
+   "kind": "ram"
+  },
+  "$A927": {
+   "address": "$00411F8E",
+   "kind": "rom"
+  },
+  "$A928": {
+   "address": "$00411FCE",
+   "kind": "rom"
+  },
+  "$A929": {
+   "address": "$00411FEC",
+   "kind": "rom"
+  },
+  "$A92A": {
+   "address": "$0000AC86",
+   "kind": "ram"
+  },
+  "$A92B": {
+   "address": "$00411FF4",
+   "kind": "rom"
+  },
+  "$A92C": {
+   "address": "$0000AB94",
+   "kind": "ram"
+  },
+  "$A92D": {
+   "address": "$00411776",
+   "kind": "rom"
+  },
+  "$A92E": {
+   "address": "$00411882",
+   "kind": "rom"
+  },
+  "$A92F": {
+   "address": "$00411888",
+   "kind": "rom"
+  },
+  "$A930": {
+   "address": "$00018E06",
+   "kind": "ram"
+  },
+  "$A931": {
+   "address": "$0001282E",
+   "kind": "ram"
+  },
+  "$A932": {
+   "address": "$000124EE",
+   "kind": "ram"
+  },
+  "$A933": {
+   "address": "$00012880",
+   "kind": "ram"
+  },
+  "$A934": {
+   "address": "$00011C08",
+   "kind": "ram"
+  },
+  "$A935": {
+   "address": "$00011C20",
+   "kind": "ram"
+  },
+  "$A936": {
+   "address": "$00011D1C",
+   "kind": "ram"
+  },
+  "$A937": {
+   "address": "$00018CC6",
+   "kind": "ram"
+  },
+  "$A938": {
+   "address": "$00011DA6",
+   "kind": "ram"
+  },
+  "$A939": {
+   "address": "$00011DF8",
+   "kind": "ram"
+  },
+  "$A93A": {
+   "address": "$00011E1A",
+   "kind": "ram"
+  },
+  "$A93B": {
+   "address": "$000124BC",
+   "kind": "ram"
+  },
+  "$A93C": {
+   "address": "$000124D6",
+   "kind": "ram"
+  },
+  "$A93D": {
+   "address": "$00011E60",
+   "kind": "ram"
+  },
+  "$A93E": {
+   "address": "$00012652",
+   "kind": "ram"
+  },
+  "$A93F": {
+   "address": "$00012612",
+   "kind": "ram"
+  },
+  "$A940": {
+   "address": "$00012616",
+   "kind": "ram"
+  },
+  "$A941": {
+   "address": "$00012622",
+   "kind": "ram"
+  },
+  "$A942": {
+   "address": "$00012626",
+   "kind": "ram"
+  },
+  "$A943": {
+   "address": "$0001262A",
+   "kind": "ram"
+  },
+  "$A944": {
+   "address": "$0001262E",
+   "kind": "ram"
+  },
+  "$A945": {
+   "address": "$00012632",
+   "kind": "ram"
+  },
+  "$A946": {
+   "address": "$0001279E",
+   "kind": "ram"
+  },
+  "$A947": {
+   "address": "$00012A7A",
+   "kind": "ram"
+  },
+  "$A948": {
+   "address": "$000127F4",
+   "kind": "ram"
+  },
+  "$A949": {
+   "address": "$00012A1A",
+   "kind": "ram"
+  },
+  "$A94A": {
+   "address": "$00012AC0",
+   "kind": "ram"
+  },
+  "$A94B": {
+   "address": "$00012C4C",
+   "kind": "ram"
+  },
+  "$A94C": {
+   "address": "$00012506",
+   "kind": "ram"
+  },
+  "$A94D": {
+   "address": "$00012ACA",
+   "kind": "ram"
+  },
+  "$A94E": {
+   "address": "$00401F38",
+   "kind": "rom"
+  },
+  "$A94F": {
+   "address": "$00411924",
+   "kind": "rom"
+  },
+  "$A950": {
+   "address": "$00012C30",
+   "kind": "ram"
+  },
+  "$A951": {
+   "address": "$00012AD2",
+   "kind": "ram"
+  },
+  "$A952": {
+   "address": "$00012A42",
+   "kind": "ram"
+  },
+  "$A953": {
+   "address": "$0041324E",
+   "kind": "rom"
+  },
+  "$A954": {
+   "address": "$00412D54",
+   "kind": "rom"
+  },
+  "$A955": {
+   "address": "$00412E96",
+   "kind": "rom"
+  },
+  "$A956": {
+   "address": "$00412EBA",
+   "kind": "rom"
+  },
+  "$A957": {
+   "address": "$00412ED6",
+   "kind": "rom"
+  },
+  "$A958": {
+   "address": "$00412EF4",
+   "kind": "rom"
+  },
+  "$A959": {
+   "address": "$00412F0E",
+   "kind": "rom"
+  },
+  "$A95A": {
+   "address": "$00412F4C",
+   "kind": "rom"
+  },
+  "$A95B": {
+   "address": "$00412F5A",
+   "kind": "rom"
+  },
+  "$A95C": {
+   "address": "$00412F72",
+   "kind": "rom"
+  },
+  "$A95D": {
+   "address": "$00412F9A",
+   "kind": "rom"
+  },
+  "$A95E": {
+   "address": "$00412FC6",
+   "kind": "rom"
+  },
+  "$A95F": {
+   "address": "$00412FDE",
+   "kind": "rom"
+  },
+  "$A960": {
+   "address": "$00413020",
+   "kind": "rom"
+  },
+  "$A961": {
+   "address": "$0041302E",
+   "kind": "rom"
+  },
+  "$A962": {
+   "address": "$00413032",
+   "kind": "rom"
+  },
+  "$A963": {
+   "address": "$00413036",
+   "kind": "rom"
+  },
+  "$A964": {
+   "address": "$00413078",
+   "kind": "rom"
+  },
+  "$A965": {
+   "address": "$0041307C",
+   "kind": "rom"
+  },
+  "$A966": {
+   "address": "$00413080",
+   "kind": "rom"
+  },
+  "$A967": {
+   "address": "$004130AE",
+   "kind": "rom"
+  },
+  "$A968": {
+   "address": "$00015B34",
+   "kind": "ram"
+  },
+  "$A969": {
+   "address": "$0041325E",
+   "kind": "rom"
+  },
+  "$A96A": {
+   "address": "$00412F6A",
+   "kind": "rom"
+  },
+  "$A96B": {
+   "address": "$00412F6E",
+   "kind": "rom"
+  },
+  "$A96C": {
+   "address": "$004132E6",
+   "kind": "rom"
+  },
+  "$A96D": {
+   "address": "$00412ECC",
+   "kind": "rom"
+  },
+  "$A96E": {
+   "address": "$004019F0",
+   "kind": "rom"
+  },
+  "$A96F": {
+   "address": "$004019CA",
+   "kind": "rom"
+  },
+  "$A970": {
+   "address": "$00411000",
+   "kind": "rom"
+  },
+  "$A971": {
+   "address": "$00410FFC",
+   "kind": "rom"
+  },
+  "$A972": {
+   "address": "$00410FA0",
+   "kind": "rom"
+  },
+  "$A973": {
+   "address": "$00410FB6",
+   "kind": "rom"
+  },
+  "$A974": {
+   "address": "$00410F4C",
+   "kind": "rom"
+  },
+  "$A975": {
+   "address": "$00410F5E",
+   "kind": "rom"
+  },
+  "$A976": {
+   "address": "$00410F30",
+   "kind": "rom"
+  },
+  "$A977": {
+   "address": "$00410FDE",
+   "kind": "rom"
+  },
+  "$A978": {
+   "address": "$00414C80",
+   "kind": "rom"
+  },
+  "$A979": {
+   "address": "$00414D5A",
+   "kind": "rom"
+  },
+  "$A97A": {
+   "address": "$00414DB4",
+   "kind": "rom"
+  },
+  "$A97B": {
+   "address": "$004148B2",
+   "kind": "rom"
+  },
+  "$A97C": {
+   "address": "$00414A90",
+   "kind": "rom"
+  },
+  "$A97D": {
+   "address": "$00414AC8",
+   "kind": "rom"
+  },
+  "$A97E": {
+   "address": "$00414F38",
+   "kind": "rom"
+  },
+  "$A97F": {
+   "address": "$00414B60",
+   "kind": "rom"
+  },
+  "$A980": {
+   "address": "$00414B9A",
+   "kind": "rom"
+  },
+  "$A981": {
+   "address": "$00414C68",
+   "kind": "rom"
+  },
+  "$A982": {
+   "address": "$00414C9E",
+   "kind": "rom"
+  },
+  "$A983": {
+   "address": "$00414D24",
+   "kind": "rom"
+  },
+  "$A984": {
+   "address": "$00415064",
+   "kind": "rom"
+  },
+  "$A985": {
+   "address": "$00414974",
+   "kind": "rom"
+  },
+  "$A986": {
+   "address": "$00414968",
+   "kind": "rom"
+  },
+  "$A987": {
+   "address": "$0041496C",
+   "kind": "rom"
+  },
+  "$A988": {
+   "address": "$00414970",
+   "kind": "rom"
+  },
+  "$A989": {
+   "address": "$00414D68",
+   "kind": "rom"
+  },
+  "$A98A": {
+   "address": "$00414DC2",
+   "kind": "rom"
+  },
+  "$A98B": {
+   "address": "$00414E0E",
+   "kind": "rom"
+  },
+  "$A98C": {
+   "address": "$00414E32",
+   "kind": "rom"
+  },
+  "$A98D": {
+   "address": "$00414E3A",
+   "kind": "rom"
+  },
+  "$A98E": {
+   "address": "$00414E80",
+   "kind": "rom"
+  },
+  "$A98F": {
+   "address": "$00414ED6",
+   "kind": "rom"
+  },
+  "$A990": {
+   "address": "$00414EB6",
+   "kind": "rom"
+  },
+  "$A991": {
+   "address": "$00414BDA",
+   "kind": "rom"
+  },
+  "$A992": {
+   "address": "$00414434",
+   "kind": "rom"
+  },
+  "$A993": {
+   "address": "$004144E4",
+   "kind": "rom"
+  },
+  "$A994": {
+   "address": "$0041450E",
+   "kind": "rom"
+  },
+  "$A995": {
+   "address": "$00018CBA",
+   "kind": "ram"
+  },
+  "$A996": {
+   "address": "$00413708",
+   "kind": "rom"
+  },
+  "$A997": {
+   "address": "$00005FB4",
+   "kind": "ram"
+  },
+  "$A998": {
+   "address": "$0041382E",
+   "kind": "rom"
+  },
+  "$A999": {
+   "address": "$00413910",
+   "kind": "rom"
+  },
+  "$A99A": {
+   "address": "$0000AEC2",
+   "kind": "ram"
+  },
+  "$A99B": {
+   "address": "$00414504",
+   "kind": "rom"
+  },
+  "$A99C": {
+   "address": "$00413C7A",
+   "kind": "rom"
+  },
+  "$A99D": {
+   "address": "$00413CA4",
+   "kind": "rom"
+  },
+  "$A99E": {
+   "address": "$00413D40",
+   "kind": "rom"
+  },
+  "$A99F": {
+   "address": "$00413D8A",
+   "kind": "rom"
+  },
+  "$A9A0": {
+   "address": "$000090A6",
+   "kind": "ram"
+  },
+  "$A9A1": {
+   "address": "$00413E32",
+   "kind": "rom"
+  },
+  "$A9A2": {
+   "address": "$004143CC",
+   "kind": "rom"
+  },
+  "$A9A3": {
+   "address": "$0041440A",
+   "kind": "rom"
+  },
+  "$A9A4": {
+   "address": "$004144BC",
+   "kind": "rom"
+  },
+  "$A9A5": {
+   "address": "$00414864",
+   "kind": "rom"
+  },
+  "$A9A6": {
+   "address": "$00414538",
+   "kind": "rom"
+  },
+  "$A9A7": {
+   "address": "$0041454C",
+   "kind": "rom"
+  },
+  "$A9A8": {
+   "address": "$0041457E",
+   "kind": "rom"
+  },
+  "$A9A9": {
+   "address": "$004145C4",
+   "kind": "rom"
+  },
+  "$A9AA": {
+   "address": "$0041444C",
+   "kind": "rom"
+  },
+  "$A9AB": {
+   "address": "$0041460E",
+   "kind": "rom"
+  },
+  "$A9AC": {
+   "address": "$0041451E",
+   "kind": "rom"
+  },
+  "$A9AD": {
+   "address": "$004146E8",
+   "kind": "rom"
+  },
+  "$A9AE": {
+   "address": "$0041452E",
+   "kind": "rom"
+  },
+  "$A9AF": {
+   "address": "$00414516",
+   "kind": "rom"
+  },
+  "$A9B0": {
+   "address": "$00414482",
+   "kind": "rom"
+  },
+  "$A9B1": {
+   "address": "$004137A6",
+   "kind": "rom"
+  },
+  "$A9B2": {
+   "address": "$000074E6",
+   "kind": "ram"
+  },
+  "$A9B3": {
+   "address": "$00415CA0",
+   "kind": "rom"
+  },
+  "$A9B4": {
+   "address": "$000139D4",
+   "kind": "ram"
+  },
+  "$A9B5": {
+   "address": "$00415DEE",
+   "kind": "rom"
+  },
+  "$A9B6": {
+   "address": "$00415E64",
+   "kind": "rom"
+  },
+  "$A9B7": {
+   "address": "$00415EB2",
+   "kind": "rom"
+  },
+  "$A9B8": {
+   "address": "$00415ECC",
+   "kind": "rom"
+  },
+  "$A9B9": {
+   "address": "$00415EE6",
+   "kind": "rom"
+  },
+  "$A9BA": {
+   "address": "$00415EEE",
+   "kind": "rom"
+  },
+  "$A9BB": {
+   "address": "$00415EF6",
+   "kind": "rom"
+  },
+  "$A9BC": {
+   "address": "$00415EFE",
+   "kind": "rom"
+  },
+  "$A9BD": {
+   "address": "$00415F06",
+   "kind": "rom"
+  },
+  "$A9BE": {
+   "address": "$00415F5C",
+   "kind": "rom"
+  },
+  "$A9BF": {
+   "address": "$00415FAC",
+   "kind": "rom"
+  },
+  "$A9C0": {
+   "address": "$0041602A",
+   "kind": "rom"
+  },
+  "$A9C1": {
+   "address": "$00413DB0",
+   "kind": "rom"
+  },
+  "$A9C2": {
+   "address": "$00415E36",
+   "kind": "rom"
+  },
+  "$A9C3": {
+   "address": "$000064B6",
+   "kind": "ram"
+  },
+  "$A9C4": {
+   "address": "$0041381A",
+   "kind": "rom"
+  },
+  "$A9C5": {
+   "address": "$0041489A",
+   "kind": "rom"
+  },
+  "$A9C6": {
+   "address": "$00417052",
+   "kind": "rom"
+  },
+  "$A9C7": {
+   "address": "$004170CA",
+   "kind": "rom"
+  },
+  "$A9C8": {
+   "address": "$00015324",
+   "kind": "ram"
+  },
+  "$A9C9": {
+   "address": "$00401142",
+   "kind": "rom"
+  },
+  "$A9CA": {
+   "address": "$00400EC4",
+   "kind": "rom"
+  },
+  "$A9CB": {
+   "address": "$0000D5CA",
+   "kind": "ram"
+  },
+  "$A9CC": {
+   "address": "$0000D520",
+   "kind": "ram"
+  },
+  "$A9CD": {
+   "address": "$0000D5D6",
+   "kind": "ram"
+  },
+  "$A9CE": {
+   "address": "$0000D634",
+   "kind": "ram"
+  },
+  "$A9CF": {
+   "address": "$0000D714",
+   "kind": "ram"
+  },
+  "$A9D0": {
+   "address": "$0000D83A",
+   "kind": "ram"
+  },
+  "$A9D1": {
+   "address": "$0000D8AC",
+   "kind": "ram"
+  },
+  "$A9D2": {
+   "address": "$0000D8FA",
+   "kind": "ram"
+  },
+  "$A9D3": {
+   "address": "$0000DAF8",
+   "kind": "ram"
+  },
+  "$A9D4": {
+   "address": "$0000DB88",
+   "kind": "ram"
+  },
+  "$A9D5": {
+   "address": "$0000F528",
+   "kind": "ram"
+  },
+  "$A9D6": {
+   "address": "$0000F600",
+   "kind": "ram"
+  },
+  "$A9D7": {
+   "address": "$0000F610",
+   "kind": "ram"
+  },
+  "$A9D8": {
+   "address": "$0001005E",
+   "kind": "ram"
+  },
+  "$A9D9": {
+   "address": "$0001009A",
+   "kind": "ram"
+  },
+  "$A9DA": {
+   "address": "$000101CC",
+   "kind": "ram"
+  },
+  "$A9DB": {
+   "address": "$000101F6",
+   "kind": "ram"
+  },
+  "$A9DC": {
+   "address": "$000105A2",
+   "kind": "ram"
+  },
+  "$A9DD": {
+   "address": "$00010DBA",
+   "kind": "ram"
+  },
+  "$A9DE": {
+   "address": "$00010574",
+   "kind": "ram"
+  },
+  "$A9DF": {
+   "address": "$00010D92",
+   "kind": "ram"
+  },
+  "$A9E0": {
+   "address": "$00415588",
+   "kind": "rom"
+  },
+  "$A9E1": {
+   "address": "$004156EC",
+   "kind": "rom"
+  },
+  "$A9E2": {
+   "address": "$0041570A",
+   "kind": "rom"
+  },
+  "$A9E3": {
+   "address": "$00415712",
+   "kind": "rom"
+  },
+  "$A9E4": {
+   "address": "$0041572C",
+   "kind": "rom"
+  },
+  "$A9E5": {
+   "address": "$00416F90",
+   "kind": "rom"
+  },
+  "$A9E6": {
+   "address": "$00017A82",
+   "kind": "ram"
+  },
+  "$A9E7": {
+   "address": "$00417032",
+   "kind": "rom"
+  },
+  "$A9E8": {
+   "address": "$00417034",
+   "kind": "rom"
+  },
+  "$A9E9": {
+   "address": "$00417036",
+   "kind": "rom"
+  },
+  "$A9EA": {
+   "address": "$00417038",
+   "kind": "rom"
+  },
+  "$A9EB": {
+   "address": "$0041703A",
+   "kind": "rom"
+  },
+  "$A9EC": {
+   "address": "$0041703C",
+   "kind": "rom"
+  },
+  "$A9ED": {
+   "address": "$0041703E",
+   "kind": "rom"
+  },
+  "$A9EE": {
+   "address": "$00417040",
+   "kind": "rom"
+  },
+  "$A9EF": {
+   "address": "$00415750",
+   "kind": "rom"
+  },
+  "$A9F0": {
+   "address": "$00026398",
+   "kind": "ram"
+  },
+  "$A9F1": {
+   "address": "$00025CAC",
+   "kind": "ram"
+  },
+  "$A9F2": {
+   "address": "$00025ED6",
+   "kind": "ram"
+  },
+  "$A9F3": {
+   "address": "$00025DEA",
+   "kind": "ram"
+  },
+  "$A9F4": {
+   "address": "$00025E80",
+   "kind": "ram"
+  },
+  "$A9F5": {
+   "address": "$0040F710",
+   "kind": "rom"
+  },
+  "$A9F6": {
+   "address": "$00413838",
+   "kind": "rom"
+  },
+  "$A9F7": {
+   "address": "$00413844",
+   "kind": "rom"
+  },
+  "$A9F8": {
+   "address": "$00415760",
+   "kind": "rom"
+  },
+  "$A9F9": {
+   "address": "$00416DAC",
+   "kind": "rom"
+  },
+  "$A9FA": {
+   "address": "$00416E26",
+   "kind": "rom"
+  },
+  "$A9FB": {
+   "address": "$00416E5A",
+   "kind": "rom"
+  },
+  "$A9FC": {
+   "address": "$00416E8E",
+   "kind": "rom"
+  },
+  "$A9FD": {
+   "address": "$00416EDA",
+   "kind": "rom"
+  },
+  "$A9FE": {
+   "address": "$00416F4A",
+   "kind": "rom"
+  },
+  "$A9FF": {
+   "address": "$0000AEB2",
+   "kind": "ram"
+  },
+  "$AA00": {
+   "address": "$00015C0E",
+   "kind": "ram",
+   "same": "$A800"
+  },
+  "$AA01": {
+   "address": "$00014896",
+   "kind": "ram",
+   "same": "$A801"
+  },
+  "$AA02": {
+   "address": "$00014C9E",
+   "kind": "ram",
+   "same": "$A802"
+  },
+  "$AA03": {
+   "address": "$00014584",
+   "kind": "ram",
+   "same": "$A803"
+  },
+  "$AA04": {
+   "address": "$00014632",
+   "kind": "ram",
+   "same": "$A804"
+  },
+  "$AA05": {
+   "address": "$00014928",
+   "kind": "ram",
+   "same": "$A805"
+  },
+  "$AA06": {
+   "address": "$00014B94",
+   "kind": "ram",
+   "same": "$A806"
+  },
+  "$AA07": {
+   "address": "$000146B0",
+   "kind": "ram",
+   "same": "$A807"
+  },
+  "$AA08": {
+   "address": "$00011AF6",
+   "kind": "ram",
+   "same": "$A808"
+  },
+  "$AA09": {
+   "address": "$0000968E",
+   "kind": "ram",
+   "same": "$A809"
+  },
+  "$AA0A": {
+   "address": "$00009680",
+   "kind": "ram",
+   "same": "$A80A"
+  },
+  "$AA0B": {
+   "address": "$00011FAE",
+   "kind": "ram",
+   "same": "$A80B"
+  },
+  "$AA0C": {
+   "address": "$0000AAB6",
+   "kind": "ram",
+   "same": "$A80C"
+  },
+  "$AA0D": {
+   "address": "$00413C76",
+   "kind": "rom",
+   "same": "$A80D"
+  },
+  "$AA0E": {
+   "address": "$00413CA0",
+   "kind": "rom",
+   "same": "$A80E"
+  },
+  "$AA0F": {
+   "address": "$00413D86",
+   "kind": "rom",
+   "same": "$A80F"
+  },
+  "$AA10": {
+   "address": "$00413DAC",
+   "kind": "rom",
+   "same": "$A810"
+  },
+  "$AA11": {
+   "address": "$00010E98",
+   "kind": "ram",
+   "same": "$A811"
+  },
+  "$AA12": {
+   "address": "$00010E10",
+   "kind": "ram",
+   "same": "$A812"
+  },
+  "$AA13": {
+   "address": "$0000B2CC",
+   "kind": "ram",
+   "same": "$A813"
+  },
+  "$AA14": {
+   "address": "$00008296",
+   "kind": "ram",
+   "same": "$A814"
+  },
+  "$AA15": {
+   "address": "$0000B43E",
+   "kind": "ram",
+   "same": "$A815"
+  },
+  "$AA16": {
+   "address": "$00417042",
+   "kind": "rom",
+   "same": "$A816"
+  },
+  "$AA17": {
+   "address": "$0040CAF0",
+   "kind": "rom",
+   "same": "$A817"
+  },
+  "$AA18": {
+   "address": "$00415A56",
+   "kind": "rom",
+   "same": "$A818"
+  },
+  "$AA19": {
+   "address": "$004155B6",
+   "kind": "rom",
+   "same": "$A819"
+  },
+  "$AA1A": {
+   "address": "$00400806",
+   "kind": "unimplemented",
+   "same": "$A81A"
+  },
+  "$AA1B": {
+   "address": "$00400806",
+   "kind": "unimplemented",
+   "same": "$A81B"
+  },
+  "$AA1C": {
+   "address": "$00413D3C",
+   "kind": "rom",
+   "same": "$A81C"
+  },
+  "$AA1D": {
+   "address": "$00400806",
+   "kind": "unimplemented",
+   "same": "$A81D"
+  },
+  "$AA1E": {
+   "address": "$00400806",
+   "kind": "unimplemented",
+   "same": "$A81E"
+  },
+  "$AA1F": {
+   "address": "$00413DEA",
+   "kind": "rom",
+   "same": "$A81F"
+  },
+  "$AA20": {
+   "address": "$00413E2E",
+   "kind": "rom",
+   "same": "$A820"
+  },
+  "$AA21": {
+   "address": "$00414886",
+   "kind": "rom",
+   "same": "$A821"
+  },
+  "$AA22": {
+   "address": "$00400806",
+   "kind": "unimplemented",
+   "same": "$A822"
+  },
+  "$AA23": {
+   "address": "$00400806",
+   "kind": "unimplemented",
+   "same": "$A823"
+  },
+  "$AA24": {
+   "address": "$00400806",
+   "kind": "unimplemented",
+   "same": "$A824"
+  },
+  "$AA25": {
+   "address": "$00400806",
+   "kind": "unimplemented",
+   "same": "$A825"
+  },
+  "$AA26": {
+   "address": "$00012888",
+   "kind": "ram",
+   "same": "$A826"
+  },
+  "$AA27": {
+   "address": "$00414F92",
+   "kind": "rom",
+   "same": "$A827"
+  },
+  "$AA28": {
+   "address": "$00414FF0",
+   "kind": "rom",
+   "same": "$A828"
+  },
+  "$AA29": {
+   "address": "$00400806",
+   "kind": "unimplemented",
+   "same": "$A829"
+  },
+  "$AA2A": {
+   "address": "$00400806",
+   "kind": "unimplemented",
+   "same": "$A82A"
+  },
+  "$AA2B": {
+   "address": "$00417044",
+   "kind": "rom",
+   "same": "$A82B"
+  },
+  "$AA2C": {
+   "address": "$00417046",
+   "kind": "rom",
+   "same": "$A82C"
+  },
+  "$AA2D": {
+   "address": "$00417048",
+   "kind": "rom",
+   "same": "$A82D"
+  },
+  "$AA2E": {
+   "address": "$0041704A",
+   "kind": "rom",
+   "same": "$A82E"
+  },
+  "$AA2F": {
+   "address": "$0041704C",
+   "kind": "rom",
+   "same": "$A82F"
+  },
+  "$AA30": {
+   "address": "$0041704E",
+   "kind": "rom",
+   "same": "$A830"
+  },
+  "$AA31": {
+   "address": "$00417050",
+   "kind": "rom",
+   "same": "$A831"
+  },
+  "$AA32": {
+   "address": "$0040280A",
+   "kind": "rom",
+   "same": "$A832"
+  },
+  "$AA33": {
+   "address": "$00401E72",
+   "kind": "rom",
+   "same": "$A833"
+  },
+  "$AA34": {
+   "address": "$00008288",
+   "kind": "ram",
+   "same": "$A834"
+  },
+  "$AA35": {
+   "address": "$0000829E",
+   "kind": "ram",
+   "same": "$A835"
+  },
+  "$AA36": {
+   "address": "$0040840E",
+   "kind": "rom",
+   "same": "$A836"
+  },
+  "$AA37": {
+   "address": "$0000871C",
+   "kind": "ram",
+   "same": "$A837"
+  },
+  "$AA38": {
+   "address": "$0040CD38",
+   "kind": "rom",
+   "same": "$A838"
+  },
+  "$AA39": {
+   "address": "$0040CD30",
+   "kind": "rom",
+   "same": "$A839"
+  },
+  "$AA3A": {
+   "address": "$00411B18",
+   "kind": "rom",
+   "same": "$A83A"
+  },
+  "$AA3B": {
+   "address": "$00411B86",
+   "kind": "rom",
+   "same": "$A83B"
+  },
+  "$AA3C": {
+   "address": "$00011648",
+   "kind": "ram",
+   "same": "$A83C"
+  },
+  "$AA3D": {
+   "address": "$0000F510",
+   "kind": "ram",
+   "same": "$A83D"
+  },
+  "$AA3E": {
+   "address": "$0000D9DE",
+   "kind": "ram",
+   "same": "$A83E"
+  },
+  "$AA3F": {
+   "address": "$00415BCC",
+   "kind": "rom",
+   "same": "$A83F"
+  },
+  "$AA40": {
+   "address": "$000096E0",
+   "kind": "ram",
+   "same": "$A840"
+  },
+  "$AA41": {
+   "address": "$00415BD0",
+   "kind": "rom",
+   "same": "$A841"
+  },
+  "$AA42": {
+   "address": "$000096E4",
+   "kind": "ram",
+   "same": "$A842"
+  },
+  "$AA43": {
+   "address": "$00415B18",
+   "kind": "rom",
+   "same": "$A843"
+  },
+  "$AA44": {
+   "address": "$00415B4A",
+   "kind": "rom",
+   "same": "$A844"
+  },
+  "$AA45": {
+   "address": "$00415B1E",
+   "kind": "rom",
+   "same": "$A845"
+  },
+  "$AA46": {
+   "address": "$00415B50",
+   "kind": "rom",
+   "same": "$A846"
+  },
+  "$AA47": {
+   "address": "$004159A6",
+   "kind": "rom",
+   "same": "$A847"
+  },
+  "$AA48": {
+   "address": "$004159AE",
+   "kind": "rom",
+   "same": "$A848"
+  },
+  "$AA49": {
+   "address": "$00415900",
+   "kind": "rom",
+   "same": "$A849"
+  },
+  "$AA4A": {
+   "address": "$004157DE",
+   "kind": "rom",
+   "same": "$A84A"
+  },
+  "$AA4B": {
+   "address": "$00009702",
+   "kind": "ram",
+   "same": "$A84B"
+  },
+  "$AA4C": {
+   "address": "$00015ADC",
+   "kind": "ram",
+   "same": "$A84C"
+  },
+  "$AA4D": {
+   "address": "$0000970C",
+   "kind": "ram",
+   "same": "$A84D"
+  },
+  "$AA4E": {
+   "address": "$0001261A",
+   "kind": "ram",
+   "same": "$A84E"
+  },
+  "$AA4F": {
+   "address": "$0001261E",
+   "kind": "ram",
+   "same": "$A84F"
+  },
+  "$AA50": {
+   "address": "$004082C6",
+   "kind": "rom",
+   "same": "$A850"
+  },
+  "$AA51": {
+   "address": "$004082D6",
+   "kind": "rom",
+   "same": "$A851"
+  },
+  "$AA52": {
+   "address": "$004082F2",
+   "kind": "rom",
+   "same": "$A852"
+  },
+  "$AA53": {
+   "address": "$004082F8",
+   "kind": "rom",
+   "same": "$A853"
+  },
+  "$AA54": {
+   "address": "$00400806",
+   "kind": "unimplemented",
+   "same": "$A854"
+  },
+  "$AA55": {
+   "address": "$004082FE",
+   "kind": "rom",
+   "same": "$A855"
+  },
+  "$AA56": {
+   "address": "$0040832E",
+   "kind": "rom",
+   "same": "$A856"
+  },
+  "$AA57": {
+   "address": "$00400806",
+   "kind": "unimplemented",
+   "same": "$A857"
+  },
+  "$AA58": {
+   "address": "$0040833C",
+   "kind": "rom",
+   "same": "$A858"
+  },
+  "$AA59": {
+   "address": "$00408344",
+   "kind": "rom",
+   "same": "$A859"
+  },
+  "$AA5A": {
+   "address": "$00408334",
+   "kind": "rom",
+   "same": "$A85A"
+  },
+  "$AA5B": {
+   "address": "$0040834E",
+   "kind": "rom",
+   "same": "$A85B"
+  },
+  "$AA5C": {
+   "address": "$00408356",
+   "kind": "rom",
+   "same": "$A85C"
+  },
+  "$AA5D": {
+   "address": "$0040836C",
+   "kind": "rom",
+   "same": "$A85D"
+  },
+  "$AA5E": {
+   "address": "$0040837A",
+   "kind": "rom",
+   "same": "$A85E"
+  },
+  "$AA5F": {
+   "address": "$00408384",
+   "kind": "rom",
+   "same": "$A85F"
+  },
+  "$AA60": {
+   "address": "$0000AF42",
+   "kind": "ram",
+   "same": "$A860"
+  },
+  "$AA61": {
+   "address": "$0040839C",
+   "kind": "rom",
+   "same": "$A861"
+  },
+  "$AA62": {
+   "address": "$004083EE",
+   "kind": "rom",
+   "same": "$A862"
+  },
+  "$AA63": {
+   "address": "$004083F2",
+   "kind": "rom",
+   "same": "$A863"
+  },
+  "$AA64": {
+   "address": "$00408400",
+   "kind": "rom",
+   "same": "$A864"
+  },
+  "$AA65": {
+   "address": "$004085D4",
+   "kind": "rom",
+   "same": "$A865"
+  },
+  "$AA66": {
+   "address": "$00408608",
+   "kind": "rom",
+   "same": "$A866"
+  },
+  "$AA67": {
+   "address": "$004157B2",
+   "kind": "rom",
+   "same": "$A867"
+  },
+  "$AA68": {
+   "address": "$004157E6",
+   "kind": "rom",
+   "same": "$A868"
+  },
+  "$AA69": {
+   "address": "$0041593A",
+   "kind": "rom",
+   "same": "$A869"
+  },
+  "$AA6A": {
+   "address": "$0041597C",
+   "kind": "rom",
+   "same": "$A86A"
+  },
+  "$AA6B": {
+   "address": "$00415974",
+   "kind": "rom",
+   "same": "$A86B"
+  },
+  "$AA6C": {
+   "address": "$000096C6",
+   "kind": "ram",
+   "same": "$A86C"
+  },
+  "$AA6D": {
+   "address": "$00408884",
+   "kind": "rom",
+   "same": "$A86D"
+  },
+  "$AA6E": {
+   "address": "$004087A6",
+   "kind": "rom",
+   "same": "$A86E"
+  },
+  "$AA6F": {
+   "address": "$0040886C",
+   "kind": "rom",
+   "same": "$A86F"
+  },
+  "$AA70": {
+   "address": "$00408956",
+   "kind": "rom",
+   "same": "$A870"
+  },
+  "$AA71": {
+   "address": "$0040895E",
+   "kind": "rom",
+   "same": "$A871"
+  },
+  "$AA72": {
+   "address": "$004089C2",
+   "kind": "rom",
+   "same": "$A872"
+  },
+  "$AA73": {
+   "address": "$004089B0",
+   "kind": "rom",
+   "same": "$A873"
+  },
+  "$AA74": {
+   "address": "$004089B8",
+   "kind": "rom",
+   "same": "$A874"
+  },
+  "$AA75": {
+   "address": "$004089C8",
+   "kind": "rom",
+   "same": "$A875"
+  },
+  "$AA76": {
+   "address": "$004089EE",
+   "kind": "rom",
+   "same": "$A876"
+  },
+  "$AA77": {
+   "address": "$00408A0E",
+   "kind": "rom",
+   "same": "$A877"
+  },
+  "$AA78": {
+   "address": "$00408A3A",
+   "kind": "rom",
+   "same": "$A878"
+  },
+  "$AA79": {
+   "address": "$00408A80",
+   "kind": "rom",
+   "same": "$A879"
+  },
+  "$AA7A": {
+   "address": "$00408A8C",
+   "kind": "rom",
+   "same": "$A87A"
+  },
+  "$AA7B": {
+   "address": "$00408A6E",
+   "kind": "rom",
+   "same": "$A87B"
+  },
+  "$AA7C": {
+   "address": "$004089E0",
+   "kind": "rom",
+   "same": "$A87C"
+  },
+  "$AA7D": {
+   "address": "$00408904",
+   "kind": "rom",
+   "same": "$A87D"
+  },
+  "$AA7E": {
+   "address": "$0040898A",
+   "kind": "rom",
+   "same": "$A87E"
+  },
+  "$AA7F": {
+   "address": "$00408992",
+   "kind": "rom",
+   "same": "$A87F"
+  },
+  "$AA80": {
+   "address": "$00408AA0",
+   "kind": "rom",
+   "same": "$A880"
+  },
+  "$AA81": {
+   "address": "$00408AAA",
+   "kind": "rom",
+   "same": "$A881"
+  },
+  "$AA82": {
+   "address": "$00408AB6",
+   "kind": "rom",
+   "same": "$A882"
+  },
+  "$AA83": {
+   "address": "$00408C6E",
+   "kind": "rom",
+   "same": "$A883"
+  },
+  "$AA84": {
+   "address": "$00408CAE",
+   "kind": "rom",
+   "same": "$A884"
+  },
+  "$AA85": {
+   "address": "$00408CC0",
+   "kind": "rom",
+   "same": "$A885"
+  },
+  "$AA86": {
+   "address": "$00408CE8",
+   "kind": "rom",
+   "same": "$A886"
+  },
+  "$AA87": {
+   "address": "$00408C94",
+   "kind": "rom",
+   "same": "$A887"
+  },
+  "$AA88": {
+   "address": "$00408C62",
+   "kind": "rom",
+   "same": "$A888"
+  },
+  "$AA89": {
+   "address": "$00408C98",
+   "kind": "rom",
+   "same": "$A889"
+  },
+  "$AA8A": {
+   "address": "$00408C9C",
+   "kind": "rom",
+   "same": "$A88A"
+  },
+  "$AA8B": {
+   "address": "$00408E84",
+   "kind": "rom",
+   "same": "$A88B"
+  },
+  "$AA8C": {
+   "address": "$00408CD8",
+   "kind": "rom",
+   "same": "$A88C"
+  },
+  "$AA8D": {
+   "address": "$00408C7C",
+   "kind": "rom",
+   "same": "$A88D"
+  },
+  "$AA8E": {
+   "address": "$00408CA2",
+   "kind": "rom",
+   "same": "$A88E"
+  },
+  "$AA8F": {
+   "address": "$00400806",
+   "kind": "unimplemented",
+   "same": "$A88F"
+  },
+  "$AA90": {
+   "address": "$00409668",
+   "kind": "rom",
+   "same": "$A890"
+  },
+  "$AA91": {
+   "address": "$004096FA",
+   "kind": "rom",
+   "same": "$A891"
+  },
+  "$AA92": {
+   "address": "$00409710",
+   "kind": "rom",
+   "same": "$A892"
+  },
+  "$AA93": {
+   "address": "$00409728",
+   "kind": "rom",
+   "same": "$A893"
+  },
+  "$AA94": {
+   "address": "$00409734",
+   "kind": "rom",
+   "same": "$A894"
+  },
+  "$AA95": {
+   "address": "$00006168",
+   "kind": "ram",
+   "same": "$A895"
+  },
+  "$AA96": {
+   "address": "$004097C0",
+   "kind": "rom",
+   "same": "$A896"
+  },
+  "$AA97": {
+   "address": "$004097C4",
+   "kind": "rom",
+   "same": "$A897"
+  },
+  "$AA98": {
+   "address": "$004097D0",
+   "kind": "rom",
+   "same": "$A898"
+  },
+  "$AA99": {
+   "address": "$004097D4",
+   "kind": "rom",
+   "same": "$A899"
+  },
+  "$AA9A": {
+   "address": "$004097F6",
+   "kind": "rom",
+   "same": "$A89A"
+  },
+  "$AA9B": {
+   "address": "$00409806",
+   "kind": "rom",
+   "same": "$A89B"
+  },
+  "$AA9C": {
+   "address": "$00409814",
+   "kind": "rom",
+   "same": "$A89C"
+  },
+  "$AA9D": {
+   "address": "$0040981A",
+   "kind": "rom",
+   "same": "$A89D"
+  },
+  "$AA9E": {
+   "address": "$0040982E",
+   "kind": "rom",
+   "same": "$A89E"
+  },
+  "$AA9F": {
+   "address": "$00400806",
+   "kind": "unimplemented",
+   "same": "$A89F"
+  },
+  "$AAA0": {
+   "address": "$00409E7E",
+   "kind": "rom",
+   "same": "$A8A0"
+  },
+  "$AAA1": {
+   "address": "$00409F28",
+   "kind": "rom",
+   "same": "$A8A1"
+  },
+  "$AAA2": {
+   "address": "$00409F2C",
+   "kind": "rom",
+   "same": "$A8A2"
+  },
+  "$AAA3": {
+   "address": "$00409F30",
+   "kind": "rom",
+   "same": "$A8A3"
+  },
+  "$AAA4": {
+   "address": "$00409F34",
+   "kind": "rom",
+   "same": "$A8A4"
+  },
+  "$AAA5": {
+   "address": "$00409F12",
+   "kind": "rom",
+   "same": "$A8A5"
+  },
+  "$AAA6": {
+   "address": "$0040A090",
+   "kind": "rom",
+   "same": "$A8A6"
+  },
+  "$AAA7": {
+   "address": "$0040A082",
+   "kind": "rom",
+   "same": "$A8A7"
+  },
+  "$AAA8": {
+   "address": "$0040A0C4",
+   "kind": "rom",
+   "same": "$A8A8"
+  },
+  "$AAA9": {
+   "address": "$0040A0D6",
+   "kind": "rom",
+   "same": "$A8A9"
+  },
+  "$AAAA": {
+   "address": "$00008D18",
+   "kind": "ram",
+   "same": "$A8AA"
+  },
+  "$AAAB": {
+   "address": "$0040A184",
+   "kind": "rom",
+   "same": "$A8AB"
+  },
+  "$AAAC": {
+   "address": "$0040A1C2",
+   "kind": "rom",
+   "same": "$A8AC"
+  },
+  "$AAAD": {
+   "address": "$0040A1F8",
+   "kind": "rom",
+   "same": "$A8AD"
+  },
+  "$AAAE": {
+   "address": "$0040A0AA",
+   "kind": "rom",
+   "same": "$A8AE"
+  },
+  "$AAAF": {
+   "address": "$0040AC70",
+   "kind": "rom",
+   "same": "$A8AF"
+  },
+  "$AAB0": {
+   "address": "$0040AD02",
+   "kind": "rom",
+   "same": "$A8B0"
+  },
+  "$AAB1": {
+   "address": "$0040AD06",
+   "kind": "rom",
+   "same": "$A8B1"
+  },
+  "$AAB2": {
+   "address": "$0040AD0A",
+   "kind": "rom",
+   "same": "$A8B2"
+  },
+  "$AAB3": {
+   "address": "$0040AD0E",
+   "kind": "rom",
+   "same": "$A8B3"
+  },
+  "$AAB4": {
+   "address": "$0040AD12",
+   "kind": "rom",
+   "same": "$A8B4"
+  },
+  "$AAB5": {
+   "address": "$0000652A",
+   "kind": "ram",
+   "same": "$A8B5"
+  },
+  "$AAB6": {
+   "address": "$0040AD4C",
+   "kind": "rom",
+   "same": "$A8B6"
+  },
+  "$AAB7": {
+   "address": "$0040ADD4",
+   "kind": "rom",
+   "same": "$A8B7"
+  },
+  "$AAB8": {
+   "address": "$0040ADD8",
+   "kind": "rom",
+   "same": "$A8B8"
+  },
+  "$AAB9": {
+   "address": "$0040ADDC",
+   "kind": "rom",
+   "same": "$A8B9"
+  },
+  "$AABA": {
+   "address": "$0040ADE0",
+   "kind": "rom",
+   "same": "$A8BA"
+  },
+  "$AABB": {
+   "address": "$0040ADE4",
+   "kind": "rom",
+   "same": "$A8BB"
+  },
+  "$AABC": {
+   "address": "$0040B7CE",
+   "kind": "rom",
+   "same": "$A8BC"
+  },
+  "$AABD": {
+   "address": "$0040AF58",
+   "kind": "rom",
+   "same": "$A8BD"
+  },
+  "$AABE": {
+   "address": "$0040AFD6",
+   "kind": "rom",
+   "same": "$A8BE"
+  },
+  "$AABF": {
+   "address": "$0040AFDA",
+   "kind": "rom",
+   "same": "$A8BF"
+  },
+  "$AAC0": {
+   "address": "$0040AFDE",
+   "kind": "rom",
+   "same": "$A8C0"
+  },
+  "$AAC1": {
+   "address": "$0040AFE2",
+   "kind": "rom",
+   "same": "$A8C1"
+  },
+  "$AAC2": {
+   "address": "$0040AFE6",
+   "kind": "rom",
+   "same": "$A8C2"
+  },
+  "$AAC3": {
+   "address": "$0040B8F2",
+   "kind": "rom",
+   "same": "$A8C3"
+  },
+  "$AAC4": {
+   "address": "$0040B790",
+   "kind": "rom",
+   "same": "$A8C4"
+  },
+  "$AAC5": {
+   "address": "$0000AA00",
+   "kind": "ram",
+   "same": "$A8C5"
+  },
+  "$AAC6": {
+   "address": "$0040B9F8",
+   "kind": "rom",
+   "same": "$A8C6"
+  },
+  "$AAC7": {
+   "address": "$0040B9FC",
+   "kind": "rom",
+   "same": "$A8C7"
+  },
+  "$AAC8": {
+   "address": "$0040BA00",
+   "kind": "rom",
+   "same": "$A8C8"
+  },
+  "$AAC9": {
+   "address": "$0040BA04",
+   "kind": "rom",
+   "same": "$A8C9"
+  },
+  "$AACA": {
+   "address": "$0040BA08",
+   "kind": "rom",
+   "same": "$A8CA"
+  },
+  "$AACB": {
+   "address": "$0040BA3E",
+   "kind": "rom",
+   "same": "$A8CB"
+  },
+  "$AACC": {
+   "address": "$0040BA72",
+   "kind": "rom",
+   "same": "$A8CC"
+  },
+  "$AACD": {
+   "address": "$0040BAE0",
+   "kind": "rom",
+   "same": "$A8CD"
+  },
+  "$AACE": {
+   "address": "$0040BAE8",
+   "kind": "rom",
+   "same": "$A8CE"
+  },
+  "$AACF": {
+   "address": "$0000AA84",
+   "kind": "ram",
+   "same": "$A8CF"
+  },
+  "$AAD0": {
+   "address": "$0040D01C",
+   "kind": "rom",
+   "same": "$A8D0"
+  },
+  "$AAD1": {
+   "address": "$0040BBF6",
+   "kind": "rom",
+   "same": "$A8D1"
+  },
+  "$AAD2": {
+   "address": "$0040BC5C",
+   "kind": "rom",
+   "same": "$A8D2"
+  },
+  "$AAD3": {
+   "address": "$0040BC60",
+   "kind": "rom",
+   "same": "$A8D3"
+  },
+  "$AAD4": {
+   "address": "$0040BC64",
+   "kind": "rom",
+   "same": "$A8D4"
+  },
+  "$AAD5": {
+   "address": "$0040BC68",
+   "kind": "rom",
+   "same": "$A8D5"
+  },
+  "$AAD6": {
+   "address": "$0040BC6C",
+   "kind": "rom",
+   "same": "$A8D6"
+  },
+  "$AAD7": {
+   "address": "$00400806",
+   "kind": "unimplemented",
+   "same": "$A8D7"
+  },
+  "$AAD8": {
+   "address": "$0040BD4E",
+   "kind": "rom",
+   "same": "$A8D8"
+  },
+  "$AAD9": {
+   "address": "$0040BD72",
+   "kind": "rom",
+   "same": "$A8D9"
+  },
+  "$AADA": {
+   "address": "$0040BD7A",
+   "kind": "rom",
+   "same": "$A8DA"
+  },
+  "$AADB": {
+   "address": "$0040BDA8",
+   "kind": "rom",
+   "same": "$A8DB"
+  },
+  "$AADC": {
+   "address": "$0040BDFE",
+   "kind": "rom",
+   "same": "$A8DC"
+  },
+  "$AADD": {
+   "address": "$0040BE4C",
+   "kind": "rom",
+   "same": "$A8DD"
+  },
+  "$AADE": {
+   "address": "$0040BE58",
+   "kind": "rom",
+   "same": "$A8DE"
+  },
+  "$AADF": {
+   "address": "$0040BEB4",
+   "kind": "rom",
+   "same": "$A8DF"
+  },
+  "$AAE0": {
+   "address": "$0040BEC2",
+   "kind": "rom",
+   "same": "$A8E0"
+  },
+  "$AAE1": {
+   "address": "$0040BEF4",
+   "kind": "rom",
+   "same": "$A8E1"
+  },
+  "$AAE2": {
+   "address": "$0040BF90",
+   "kind": "rom",
+   "same": "$A8E2"
+  },
+  "$AAE3": {
+   "address": "$0040BFA0",
+   "kind": "rom",
+   "same": "$A8E3"
+  },
+  "$AAE4": {
+   "address": "$0040BFDE",
+   "kind": "rom",
+   "same": "$A8E4"
+  },
+  "$AAE5": {
+   "address": "$0040BFE2",
+   "kind": "rom",
+   "same": "$A8E5"
+  },
+  "$AAE6": {
+   "address": "$0040BFE6",
+   "kind": "rom",
+   "same": "$A8E6"
+  },
+  "$AAE7": {
+   "address": "$0040BFEA",
+   "kind": "rom",
+   "same": "$A8E7"
+  },
+  "$AAE8": {
+   "address": "$0040C0D4",
+   "kind": "rom",
+   "same": "$A8E8"
+  },
+  "$AAE9": {
+   "address": "$0040C134",
+   "kind": "rom",
+   "same": "$A8E9"
+  },
+  "$AAEA": {
+   "address": "$0040891C",
+   "kind": "rom",
+   "same": "$A8EA"
+  },
+  "$AAEB": {
+   "address": "$0000AFBA",
+   "kind": "ram",
+   "same": "$A8EB"
+  },
+  "$AAEC": {
+   "address": "$0040CA4A",
+   "kind": "rom",
+   "same": "$A8EC"
+  },
+  "$AAED": {
+   "address": "$0000845A",
+   "kind": "ram",
+   "same": "$A8ED"
+  },
+  "$AAEE": {
+   "address": "$00009772",
+   "kind": "ram",
+   "same": "$A8EE"
+  },
+  "$AAEF": {
+   "address": "$0040CE8E",
+   "kind": "rom",
+   "same": "$A8EF"
+  },
+  "$AAF0": {
+   "address": "$0040D956",
+   "kind": "rom",
+   "same": "$A8F0"
+  },
+  "$AAF1": {
+   "address": "$0040D8D0",
+   "kind": "rom",
+   "same": "$A8F1"
+  },
+  "$AAF2": {
+   "address": "$0040D9D6",
+   "kind": "rom",
+   "same": "$A8F2"
+  },
+  "$AAF3": {
+   "address": "$0040D9EC",
+   "kind": "rom",
+   "same": "$A8F3"
+  },
+  "$AAF4": {
+   "address": "$0040DAA8",
+   "kind": "rom",
+   "same": "$A8F4"
+  },
+  "$AAF5": {
+   "address": "$0040DAE4",
+   "kind": "rom",
+   "same": "$A8F5"
+  },
+  "$AAF6": {
+   "address": "$00009792",
+   "kind": "ram",
+   "same": "$A8F6"
+  },
+  "$AAF7": {
+   "address": "$00400806",
+   "kind": "unimplemented",
+   "same": "$A8F7"
+  },
+  "$AAF8": {
+   "address": "$0040E512",
+   "kind": "rom",
+   "same": "$A8F8"
+  },
+  "$AAF9": {
+   "address": "$0040E56A",
+   "kind": "rom",
+   "same": "$A8F9"
+  },
+  "$AAFA": {
+   "address": "$0040E5CC",
+   "kind": "rom",
+   "same": "$A8FA"
+  },
+  "$AAFB": {
+   "address": "$0040C218",
+   "kind": "rom",
+   "same": "$A8FB"
+  },
+  "$AAFC": {
+   "address": "$0040BB04",
+   "kind": "rom",
+   "same": "$A8FC"
+  },
+  "$AAFD": {
+   "address": "$00009190",
+   "kind": "ram",
+   "same": "$A8FD"
+  },
+  "$AAFE": {
+   "address": "$00018E4E",
+   "kind": "ram",
+   "same": "$A8FE"
+  },
+  "$AAFF": {
+   "address": "$000081AC",
+   "kind": "ram",
+   "same": "$A8FF"
+  },
+  "$AB00": {
+   "address": "$0040F166",
+   "kind": "rom",
+   "same": "$A900"
+  },
+  "$AB01": {
+   "address": "$00007720",
+   "kind": "ram",
+   "same": "$A901"
+  },
+  "$AB02": {
+   "address": "$00008208",
+   "kind": "ram",
+   "same": "$A902"
+  },
+  "$AB03": {
+   "address": "$00008260",
+   "kind": "ram",
+   "same": "$A903"
+  },
+  "$AB04": {
+   "address": "$0041217A",
+   "kind": "rom",
+   "same": "$A904"
+  },
+  "$AB05": {
+   "address": "$00008D30",
+   "kind": "ram",
+   "same": "$A905"
+  },
+  "$AB06": {
+   "address": "$004111AC",
+   "kind": "rom",
+   "same": "$A906"
+  },
+  "$AB07": {
+   "address": "$004111C4",
+   "kind": "rom",
+   "same": "$A907"
+  },
+  "$AB08": {
+   "address": "$0041149C",
+   "kind": "rom",
+   "same": "$A908"
+  },
+  "$AB09": {
+   "address": "$00411238",
+   "kind": "rom",
+   "same": "$A909"
+  },
+  "$AB0A": {
+   "address": "$00411290",
+   "kind": "rom",
+   "same": "$A90A"
+  },
+  "$AB0B": {
+   "address": "$004112D4",
+   "kind": "rom",
+   "same": "$A90B"
+  },
+  "$AB0C": {
+   "address": "$004112F8",
+   "kind": "rom",
+   "same": "$A90C"
+  },
+  "$AB0D": {
+   "address": "$004113A2",
+   "kind": "rom",
+   "same": "$A90D"
+  },
+  "$AB0E": {
+   "address": "$0041140E",
+   "kind": "rom",
+   "same": "$A90E"
+  },
+  "$AB0F": {
+   "address": "$0041143C",
+   "kind": "rom",
+   "same": "$A90F"
+  },
+  "$AB10": {
+   "address": "$004114DE",
+   "kind": "rom",
+   "same": "$A910"
+  },
+  "$AB11": {
+   "address": "$004114E8",
+   "kind": "rom",
+   "same": "$A911"
+  },
+  "$AB12": {
+   "address": "$00018C80",
+   "kind": "ram",
+   "same": "$A912"
+  },
+  "$AB13": {
+   "address": "$00411642",
+   "kind": "rom",
+   "same": "$A913"
+  },
+  "$AB14": {
+   "address": "$00411804",
+   "kind": "rom",
+   "same": "$A914"
+  },
+  "$AB15": {
+   "address": "$00411812",
+   "kind": "rom",
+   "same": "$A915"
+  },
+  "$AB16": {
+   "address": "$0041183A",
+   "kind": "rom",
+   "same": "$A916"
+  },
+  "$AB17": {
+   "address": "$00411864",
+   "kind": "rom",
+   "same": "$A917"
+  },
+  "$AB18": {
+   "address": "$00411872",
+   "kind": "rom",
+   "same": "$A918"
+  },
+  "$AB19": {
+   "address": "$0041188E",
+   "kind": "rom",
+   "same": "$A919"
+  },
+  "$AB1A": {
+   "address": "$004118A6",
+   "kind": "rom",
+   "same": "$A91A"
+  },
+  "$AB1B": {
+   "address": "$00411974",
+   "kind": "rom",
+   "same": "$A91B"
+  },
+  "$AB1C": {
+   "address": "$00411A84",
+   "kind": "rom",
+   "same": "$A91C"
+  },
+  "$AB1D": {
+   "address": "$00411AC4",
+   "kind": "rom",
+   "same": "$A91D"
+  },
+  "$AB1E": {
+   "address": "$00411B7E",
+   "kind": "rom",
+   "same": "$A91E"
+  },
+  "$AB1F": {
+   "address": "$00411BF4",
+   "kind": "rom",
+   "same": "$A91F"
+  },
+  "$AB20": {
+   "address": "$00411C24",
+   "kind": "rom",
+   "same": "$A920"
+  },
+  "$AB21": {
+   "address": "$00411CC0",
+   "kind": "rom",
+   "same": "$A921"
+  },
+  "$AB22": {
+   "address": "$00411D16",
+   "kind": "rom",
+   "same": "$A922"
+  },
+  "$AB23": {
+   "address": "$00411D50",
+   "kind": "rom",
+   "same": "$A923"
+  },
+  "$AB24": {
+   "address": "$00411D72",
+   "kind": "rom",
+   "same": "$A924"
+  },
+  "$AB25": {
+   "address": "$00411D9C",
+   "kind": "rom",
+   "same": "$A925"
+  },
+  "$AB26": {
+   "address": "$00008D3C",
+   "kind": "ram",
+   "same": "$A926"
+  },
+  "$AB27": {
+   "address": "$00411F8E",
+   "kind": "rom",
+   "same": "$A927"
+  },
+  "$AB28": {
+   "address": "$00411FCE",
+   "kind": "rom",
+   "same": "$A928"
+  },
+  "$AB29": {
+   "address": "$00411FEC",
+   "kind": "rom",
+   "same": "$A929"
+  },
+  "$AB2A": {
+   "address": "$0000AC86",
+   "kind": "ram",
+   "same": "$A92A"
+  },
+  "$AB2B": {
+   "address": "$00411FF4",
+   "kind": "rom",
+   "same": "$A92B"
+  },
+  "$AB2C": {
+   "address": "$0000AB94",
+   "kind": "ram",
+   "same": "$A92C"
+  },
+  "$AB2D": {
+   "address": "$00411776",
+   "kind": "rom",
+   "same": "$A92D"
+  },
+  "$AB2E": {
+   "address": "$00411882",
+   "kind": "rom",
+   "same": "$A92E"
+  },
+  "$AB2F": {
+   "address": "$00411888",
+   "kind": "rom",
+   "same": "$A92F"
+  },
+  "$AB30": {
+   "address": "$00018E06",
+   "kind": "ram",
+   "same": "$A930"
+  },
+  "$AB31": {
+   "address": "$0001282E",
+   "kind": "ram",
+   "same": "$A931"
+  },
+  "$AB32": {
+   "address": "$000124EE",
+   "kind": "ram",
+   "same": "$A932"
+  },
+  "$AB33": {
+   "address": "$00012880",
+   "kind": "ram",
+   "same": "$A933"
+  },
+  "$AB34": {
+   "address": "$00011C08",
+   "kind": "ram",
+   "same": "$A934"
+  },
+  "$AB35": {
+   "address": "$00011C20",
+   "kind": "ram",
+   "same": "$A935"
+  },
+  "$AB36": {
+   "address": "$00011D1C",
+   "kind": "ram",
+   "same": "$A936"
+  },
+  "$AB37": {
+   "address": "$00018CC6",
+   "kind": "ram",
+   "same": "$A937"
+  },
+  "$AB38": {
+   "address": "$00011DA6",
+   "kind": "ram",
+   "same": "$A938"
+  },
+  "$AB39": {
+   "address": "$00011DF8",
+   "kind": "ram",
+   "same": "$A939"
+  },
+  "$AB3A": {
+   "address": "$00011E1A",
+   "kind": "ram",
+   "same": "$A93A"
+  },
+  "$AB3B": {
+   "address": "$000124BC",
+   "kind": "ram",
+   "same": "$A93B"
+  },
+  "$AB3C": {
+   "address": "$000124D6",
+   "kind": "ram",
+   "same": "$A93C"
+  },
+  "$AB3D": {
+   "address": "$00011E60",
+   "kind": "ram",
+   "same": "$A93D"
+  },
+  "$AB3E": {
+   "address": "$00012652",
+   "kind": "ram",
+   "same": "$A93E"
+  },
+  "$AB3F": {
+   "address": "$00012612",
+   "kind": "ram",
+   "same": "$A93F"
+  },
+  "$AB40": {
+   "address": "$00012616",
+   "kind": "ram",
+   "same": "$A940"
+  },
+  "$AB41": {
+   "address": "$00012622",
+   "kind": "ram",
+   "same": "$A941"
+  },
+  "$AB42": {
+   "address": "$00012626",
+   "kind": "ram",
+   "same": "$A942"
+  },
+  "$AB43": {
+   "address": "$0001262A",
+   "kind": "ram",
+   "same": "$A943"
+  },
+  "$AB44": {
+   "address": "$0001262E",
+   "kind": "ram",
+   "same": "$A944"
+  },
+  "$AB45": {
+   "address": "$00012632",
+   "kind": "ram",
+   "same": "$A945"
+  },
+  "$AB46": {
+   "address": "$0001279E",
+   "kind": "ram",
+   "same": "$A946"
+  },
+  "$AB47": {
+   "address": "$00012A7A",
+   "kind": "ram",
+   "same": "$A947"
+  },
+  "$AB48": {
+   "address": "$000127F4",
+   "kind": "ram",
+   "same": "$A948"
+  },
+  "$AB49": {
+   "address": "$00012A1A",
+   "kind": "ram",
+   "same": "$A949"
+  },
+  "$AB4A": {
+   "address": "$00012AC0",
+   "kind": "ram",
+   "same": "$A94A"
+  },
+  "$AB4B": {
+   "address": "$00012C4C",
+   "kind": "ram",
+   "same": "$A94B"
+  },
+  "$AB4C": {
+   "address": "$00012506",
+   "kind": "ram",
+   "same": "$A94C"
+  },
+  "$AB4D": {
+   "address": "$00012ACA",
+   "kind": "ram",
+   "same": "$A94D"
+  },
+  "$AB4E": {
+   "address": "$00401F38",
+   "kind": "rom",
+   "same": "$A94E"
+  },
+  "$AB4F": {
+   "address": "$00411924",
+   "kind": "rom",
+   "same": "$A94F"
+  },
+  "$AB50": {
+   "address": "$00012C30",
+   "kind": "ram",
+   "same": "$A950"
+  },
+  "$AB51": {
+   "address": "$00012AD2",
+   "kind": "ram",
+   "same": "$A951"
+  },
+  "$AB52": {
+   "address": "$00012A42",
+   "kind": "ram",
+   "same": "$A952"
+  },
+  "$AB53": {
+   "address": "$0041324E",
+   "kind": "rom",
+   "same": "$A953"
+  },
+  "$AB54": {
+   "address": "$00412D54",
+   "kind": "rom",
+   "same": "$A954"
+  },
+  "$AB55": {
+   "address": "$00412E96",
+   "kind": "rom",
+   "same": "$A955"
+  },
+  "$AB56": {
+   "address": "$00412EBA",
+   "kind": "rom",
+   "same": "$A956"
+  },
+  "$AB57": {
+   "address": "$00412ED6",
+   "kind": "rom",
+   "same": "$A957"
+  },
+  "$AB58": {
+   "address": "$00412EF4",
+   "kind": "rom",
+   "same": "$A958"
+  },
+  "$AB59": {
+   "address": "$00412F0E",
+   "kind": "rom",
+   "same": "$A959"
+  },
+  "$AB5A": {
+   "address": "$00412F4C",
+   "kind": "rom",
+   "same": "$A95A"
+  },
+  "$AB5B": {
+   "address": "$00412F5A",
+   "kind": "rom",
+   "same": "$A95B"
+  },
+  "$AB5C": {
+   "address": "$00412F72",
+   "kind": "rom",
+   "same": "$A95C"
+  },
+  "$AB5D": {
+   "address": "$00412F9A",
+   "kind": "rom",
+   "same": "$A95D"
+  },
+  "$AB5E": {
+   "address": "$00412FC6",
+   "kind": "rom",
+   "same": "$A95E"
+  },
+  "$AB5F": {
+   "address": "$00412FDE",
+   "kind": "rom",
+   "same": "$A95F"
+  },
+  "$AB60": {
+   "address": "$00413020",
+   "kind": "rom",
+   "same": "$A960"
+  },
+  "$AB61": {
+   "address": "$0041302E",
+   "kind": "rom",
+   "same": "$A961"
+  },
+  "$AB62": {
+   "address": "$00413032",
+   "kind": "rom",
+   "same": "$A962"
+  },
+  "$AB63": {
+   "address": "$00413036",
+   "kind": "rom",
+   "same": "$A963"
+  },
+  "$AB64": {
+   "address": "$00413078",
+   "kind": "rom",
+   "same": "$A964"
+  },
+  "$AB65": {
+   "address": "$0041307C",
+   "kind": "rom",
+   "same": "$A965"
+  },
+  "$AB66": {
+   "address": "$00413080",
+   "kind": "rom",
+   "same": "$A966"
+  },
+  "$AB67": {
+   "address": "$004130AE",
+   "kind": "rom",
+   "same": "$A967"
+  },
+  "$AB68": {
+   "address": "$00015B34",
+   "kind": "ram",
+   "same": "$A968"
+  },
+  "$AB69": {
+   "address": "$0041325E",
+   "kind": "rom",
+   "same": "$A969"
+  },
+  "$AB6A": {
+   "address": "$00412F6A",
+   "kind": "rom",
+   "same": "$A96A"
+  },
+  "$AB6B": {
+   "address": "$00412F6E",
+   "kind": "rom",
+   "same": "$A96B"
+  },
+  "$AB6C": {
+   "address": "$004132E6",
+   "kind": "rom",
+   "same": "$A96C"
+  },
+  "$AB6D": {
+   "address": "$00412ECC",
+   "kind": "rom",
+   "same": "$A96D"
+  },
+  "$AB6E": {
+   "address": "$004019F0",
+   "kind": "rom",
+   "same": "$A96E"
+  },
+  "$AB6F": {
+   "address": "$004019CA",
+   "kind": "rom",
+   "same": "$A96F"
+  },
+  "$AB70": {
+   "address": "$00411000",
+   "kind": "rom",
+   "same": "$A970"
+  },
+  "$AB71": {
+   "address": "$00410FFC",
+   "kind": "rom",
+   "same": "$A971"
+  },
+  "$AB72": {
+   "address": "$00410FA0",
+   "kind": "rom",
+   "same": "$A972"
+  },
+  "$AB73": {
+   "address": "$00410FB6",
+   "kind": "rom",
+   "same": "$A973"
+  },
+  "$AB74": {
+   "address": "$00410F4C",
+   "kind": "rom",
+   "same": "$A974"
+  },
+  "$AB75": {
+   "address": "$00410F5E",
+   "kind": "rom",
+   "same": "$A975"
+  },
+  "$AB76": {
+   "address": "$00410F30",
+   "kind": "rom",
+   "same": "$A976"
+  },
+  "$AB77": {
+   "address": "$00410FDE",
+   "kind": "rom",
+   "same": "$A977"
+  },
+  "$AB78": {
+   "address": "$00414C80",
+   "kind": "rom",
+   "same": "$A978"
+  },
+  "$AB79": {
+   "address": "$00414D5A",
+   "kind": "rom",
+   "same": "$A979"
+  },
+  "$AB7A": {
+   "address": "$00414DB4",
+   "kind": "rom",
+   "same": "$A97A"
+  },
+  "$AB7B": {
+   "address": "$004148B2",
+   "kind": "rom",
+   "same": "$A97B"
+  },
+  "$AB7C": {
+   "address": "$00414A90",
+   "kind": "rom",
+   "same": "$A97C"
+  },
+  "$AB7D": {
+   "address": "$00414AC8",
+   "kind": "rom",
+   "same": "$A97D"
+  },
+  "$AB7E": {
+   "address": "$00414F38",
+   "kind": "rom",
+   "same": "$A97E"
+  },
+  "$AB7F": {
+   "address": "$00414B60",
+   "kind": "rom",
+   "same": "$A97F"
+  },
+  "$AB80": {
+   "address": "$00414B9A",
+   "kind": "rom",
+   "same": "$A980"
+  },
+  "$AB81": {
+   "address": "$00414C68",
+   "kind": "rom",
+   "same": "$A981"
+  },
+  "$AB82": {
+   "address": "$00414C9E",
+   "kind": "rom",
+   "same": "$A982"
+  },
+  "$AB83": {
+   "address": "$00414D24",
+   "kind": "rom",
+   "same": "$A983"
+  },
+  "$AB84": {
+   "address": "$00415064",
+   "kind": "rom",
+   "same": "$A984"
+  },
+  "$AB85": {
+   "address": "$00414974",
+   "kind": "rom",
+   "same": "$A985"
+  },
+  "$AB86": {
+   "address": "$00414968",
+   "kind": "rom",
+   "same": "$A986"
+  },
+  "$AB87": {
+   "address": "$0041496C",
+   "kind": "rom",
+   "same": "$A987"
+  },
+  "$AB88": {
+   "address": "$00414970",
+   "kind": "rom",
+   "same": "$A988"
+  },
+  "$AB89": {
+   "address": "$00414D68",
+   "kind": "rom",
+   "same": "$A989"
+  },
+  "$AB8A": {
+   "address": "$00414DC2",
+   "kind": "rom",
+   "same": "$A98A"
+  },
+  "$AB8B": {
+   "address": "$00414E0E",
+   "kind": "rom",
+   "same": "$A98B"
+  },
+  "$AB8C": {
+   "address": "$00414E32",
+   "kind": "rom",
+   "same": "$A98C"
+  },
+  "$AB8D": {
+   "address": "$00414E3A",
+   "kind": "rom",
+   "same": "$A98D"
+  },
+  "$AB8E": {
+   "address": "$00414E80",
+   "kind": "rom",
+   "same": "$A98E"
+  },
+  "$AB8F": {
+   "address": "$00414ED6",
+   "kind": "rom",
+   "same": "$A98F"
+  },
+  "$AB90": {
+   "address": "$00414EB6",
+   "kind": "rom",
+   "same": "$A990"
+  },
+  "$AB91": {
+   "address": "$00414BDA",
+   "kind": "rom",
+   "same": "$A991"
+  },
+  "$AB92": {
+   "address": "$00414434",
+   "kind": "rom",
+   "same": "$A992"
+  },
+  "$AB93": {
+   "address": "$004144E4",
+   "kind": "rom",
+   "same": "$A993"
+  },
+  "$AB94": {
+   "address": "$0041450E",
+   "kind": "rom",
+   "same": "$A994"
+  },
+  "$AB95": {
+   "address": "$00018CBA",
+   "kind": "ram",
+   "same": "$A995"
+  },
+  "$AB96": {
+   "address": "$00413708",
+   "kind": "rom",
+   "same": "$A996"
+  },
+  "$AB97": {
+   "address": "$00005FB4",
+   "kind": "ram",
+   "same": "$A997"
+  },
+  "$AB98": {
+   "address": "$0041382E",
+   "kind": "rom",
+   "same": "$A998"
+  },
+  "$AB99": {
+   "address": "$00413910",
+   "kind": "rom",
+   "same": "$A999"
+  },
+  "$AB9A": {
+   "address": "$0000AEC2",
+   "kind": "ram",
+   "same": "$A99A"
+  },
+  "$AB9B": {
+   "address": "$00414504",
+   "kind": "rom",
+   "same": "$A99B"
+  },
+  "$AB9C": {
+   "address": "$00413C7A",
+   "kind": "rom",
+   "same": "$A99C"
+  },
+  "$AB9D": {
+   "address": "$00413CA4",
+   "kind": "rom",
+   "same": "$A99D"
+  },
+  "$AB9E": {
+   "address": "$00413D40",
+   "kind": "rom",
+   "same": "$A99E"
+  },
+  "$AB9F": {
+   "address": "$00413D8A",
+   "kind": "rom",
+   "same": "$A99F"
+  },
+  "$ABA0": {
+   "address": "$000090A6",
+   "kind": "ram",
+   "same": "$A9A0"
+  },
+  "$ABA1": {
+   "address": "$00413E32",
+   "kind": "rom",
+   "same": "$A9A1"
+  },
+  "$ABA2": {
+   "address": "$004143CC",
+   "kind": "rom",
+   "same": "$A9A2"
+  },
+  "$ABA3": {
+   "address": "$0041440A",
+   "kind": "rom",
+   "same": "$A9A3"
+  },
+  "$ABA4": {
+   "address": "$004144BC",
+   "kind": "rom",
+   "same": "$A9A4"
+  },
+  "$ABA5": {
+   "address": "$00414864",
+   "kind": "rom",
+   "same": "$A9A5"
+  },
+  "$ABA6": {
+   "address": "$00414538",
+   "kind": "rom",
+   "same": "$A9A6"
+  },
+  "$ABA7": {
+   "address": "$0041454C",
+   "kind": "rom",
+   "same": "$A9A7"
+  },
+  "$ABA8": {
+   "address": "$0041457E",
+   "kind": "rom",
+   "same": "$A9A8"
+  },
+  "$ABA9": {
+   "address": "$004145C4",
+   "kind": "rom",
+   "same": "$A9A9"
+  },
+  "$ABAA": {
+   "address": "$0041444C",
+   "kind": "rom",
+   "same": "$A9AA"
+  },
+  "$ABAB": {
+   "address": "$0041460E",
+   "kind": "rom",
+   "same": "$A9AB"
+  },
+  "$ABAC": {
+   "address": "$0041451E",
+   "kind": "rom",
+   "same": "$A9AC"
+  },
+  "$ABAD": {
+   "address": "$004146E8",
+   "kind": "rom",
+   "same": "$A9AD"
+  },
+  "$ABAE": {
+   "address": "$0041452E",
+   "kind": "rom",
+   "same": "$A9AE"
+  },
+  "$ABAF": {
+   "address": "$00414516",
+   "kind": "rom",
+   "same": "$A9AF"
+  },
+  "$ABB0": {
+   "address": "$00414482",
+   "kind": "rom",
+   "same": "$A9B0"
+  },
+  "$ABB1": {
+   "address": "$004137A6",
+   "kind": "rom",
+   "same": "$A9B1"
+  },
+  "$ABB2": {
+   "address": "$000074E6",
+   "kind": "ram",
+   "same": "$A9B2"
+  },
+  "$ABB3": {
+   "address": "$00415CA0",
+   "kind": "rom",
+   "same": "$A9B3"
+  },
+  "$ABB4": {
+   "address": "$000139D4",
+   "kind": "ram",
+   "same": "$A9B4"
+  },
+  "$ABB5": {
+   "address": "$00415DEE",
+   "kind": "rom",
+   "same": "$A9B5"
+  },
+  "$ABB6": {
+   "address": "$00415E64",
+   "kind": "rom",
+   "same": "$A9B6"
+  },
+  "$ABB7": {
+   "address": "$00415EB2",
+   "kind": "rom",
+   "same": "$A9B7"
+  },
+  "$ABB8": {
+   "address": "$00415ECC",
+   "kind": "rom",
+   "same": "$A9B8"
+  },
+  "$ABB9": {
+   "address": "$00415EE6",
+   "kind": "rom",
+   "same": "$A9B9"
+  },
+  "$ABBA": {
+   "address": "$00415EEE",
+   "kind": "rom",
+   "same": "$A9BA"
+  },
+  "$ABBB": {
+   "address": "$00415EF6",
+   "kind": "rom",
+   "same": "$A9BB"
+  },
+  "$ABBC": {
+   "address": "$00415EFE",
+   "kind": "rom",
+   "same": "$A9BC"
+  },
+  "$ABBD": {
+   "address": "$00415F06",
+   "kind": "rom",
+   "same": "$A9BD"
+  },
+  "$ABBE": {
+   "address": "$00415F5C",
+   "kind": "rom",
+   "same": "$A9BE"
+  },
+  "$ABBF": {
+   "address": "$00415FAC",
+   "kind": "rom",
+   "same": "$A9BF"
+  },
+  "$ABC0": {
+   "address": "$0041602A",
+   "kind": "rom",
+   "same": "$A9C0"
+  },
+  "$ABC1": {
+   "address": "$00413DB0",
+   "kind": "rom",
+   "same": "$A9C1"
+  },
+  "$ABC2": {
+   "address": "$00415E36",
+   "kind": "rom",
+   "same": "$A9C2"
+  },
+  "$ABC3": {
+   "address": "$000064B6",
+   "kind": "ram",
+   "same": "$A9C3"
+  },
+  "$ABC4": {
+   "address": "$0041381A",
+   "kind": "rom",
+   "same": "$A9C4"
+  },
+  "$ABC5": {
+   "address": "$0041489A",
+   "kind": "rom",
+   "same": "$A9C5"
+  },
+  "$ABC6": {
+   "address": "$00417052",
+   "kind": "rom",
+   "same": "$A9C6"
+  },
+  "$ABC7": {
+   "address": "$004170CA",
+   "kind": "rom",
+   "same": "$A9C7"
+  },
+  "$ABC8": {
+   "address": "$00015324",
+   "kind": "ram",
+   "same": "$A9C8"
+  },
+  "$ABC9": {
+   "address": "$00401142",
+   "kind": "rom",
+   "same": "$A9C9"
+  },
+  "$ABCA": {
+   "address": "$00400EC4",
+   "kind": "rom",
+   "same": "$A9CA"
+  },
+  "$ABCB": {
+   "address": "$0000D5CA",
+   "kind": "ram",
+   "same": "$A9CB"
+  },
+  "$ABCC": {
+   "address": "$0000D520",
+   "kind": "ram",
+   "same": "$A9CC"
+  },
+  "$ABCD": {
+   "address": "$0000D5D6",
+   "kind": "ram",
+   "same": "$A9CD"
+  },
+  "$ABCE": {
+   "address": "$0000D634",
+   "kind": "ram",
+   "same": "$A9CE"
+  },
+  "$ABCF": {
+   "address": "$0000D714",
+   "kind": "ram",
+   "same": "$A9CF"
+  },
+  "$ABD0": {
+   "address": "$0000D83A",
+   "kind": "ram",
+   "same": "$A9D0"
+  },
+  "$ABD1": {
+   "address": "$0000D8AC",
+   "kind": "ram",
+   "same": "$A9D1"
+  },
+  "$ABD2": {
+   "address": "$0000D8FA",
+   "kind": "ram",
+   "same": "$A9D2"
+  },
+  "$ABD3": {
+   "address": "$0000DAF8",
+   "kind": "ram",
+   "same": "$A9D3"
+  },
+  "$ABD4": {
+   "address": "$0000DB88",
+   "kind": "ram",
+   "same": "$A9D4"
+  },
+  "$ABD5": {
+   "address": "$0000F528",
+   "kind": "ram",
+   "same": "$A9D5"
+  },
+  "$ABD6": {
+   "address": "$0000F600",
+   "kind": "ram",
+   "same": "$A9D6"
+  },
+  "$ABD7": {
+   "address": "$0000F610",
+   "kind": "ram",
+   "same": "$A9D7"
+  },
+  "$ABD8": {
+   "address": "$0001005E",
+   "kind": "ram",
+   "same": "$A9D8"
+  },
+  "$ABD9": {
+   "address": "$0001009A",
+   "kind": "ram",
+   "same": "$A9D9"
+  },
+  "$ABDA": {
+   "address": "$000101CC",
+   "kind": "ram",
+   "same": "$A9DA"
+  },
+  "$ABDB": {
+   "address": "$000101F6",
+   "kind": "ram",
+   "same": "$A9DB"
+  },
+  "$ABDC": {
+   "address": "$000105A2",
+   "kind": "ram",
+   "same": "$A9DC"
+  },
+  "$ABDD": {
+   "address": "$00010DBA",
+   "kind": "ram",
+   "same": "$A9DD"
+  },
+  "$ABDE": {
+   "address": "$00010574",
+   "kind": "ram",
+   "same": "$A9DE"
+  },
+  "$ABDF": {
+   "address": "$00010D92",
+   "kind": "ram",
+   "same": "$A9DF"
+  },
+  "$ABE0": {
+   "address": "$00415588",
+   "kind": "rom",
+   "same": "$A9E0"
+  },
+  "$ABE1": {
+   "address": "$004156EC",
+   "kind": "rom",
+   "same": "$A9E1"
+  },
+  "$ABE2": {
+   "address": "$0041570A",
+   "kind": "rom",
+   "same": "$A9E2"
+  },
+  "$ABE3": {
+   "address": "$00415712",
+   "kind": "rom",
+   "same": "$A9E3"
+  },
+  "$ABE4": {
+   "address": "$0041572C",
+   "kind": "rom",
+   "same": "$A9E4"
+  },
+  "$ABE5": {
+   "address": "$00416F90",
+   "kind": "rom",
+   "same": "$A9E5"
+  },
+  "$ABE6": {
+   "address": "$00017A82",
+   "kind": "ram",
+   "same": "$A9E6"
+  },
+  "$ABE7": {
+   "address": "$00417032",
+   "kind": "rom",
+   "same": "$A9E7"
+  },
+  "$ABE8": {
+   "address": "$00417034",
+   "kind": "rom",
+   "same": "$A9E8"
+  },
+  "$ABE9": {
+   "address": "$00417036",
+   "kind": "rom",
+   "same": "$A9E9"
+  },
+  "$ABEA": {
+   "address": "$00417038",
+   "kind": "rom",
+   "same": "$A9EA"
+  },
+  "$ABEB": {
+   "address": "$0041703A",
+   "kind": "rom",
+   "same": "$A9EB"
+  },
+  "$ABEC": {
+   "address": "$0041703C",
+   "kind": "rom",
+   "same": "$A9EC"
+  },
+  "$ABED": {
+   "address": "$0041703E",
+   "kind": "rom",
+   "same": "$A9ED"
+  },
+  "$ABEE": {
+   "address": "$00417040",
+   "kind": "rom",
+   "same": "$A9EE"
+  },
+  "$ABEF": {
+   "address": "$00415750",
+   "kind": "rom",
+   "same": "$A9EF"
+  },
+  "$ABF0": {
+   "address": "$00026398",
+   "kind": "ram",
+   "same": "$A9F0"
+  },
+  "$ABF1": {
+   "address": "$00025CAC",
+   "kind": "ram",
+   "same": "$A9F1"
+  },
+  "$ABF2": {
+   "address": "$00025ED6",
+   "kind": "ram",
+   "same": "$A9F2"
+  },
+  "$ABF3": {
+   "address": "$00025DEA",
+   "kind": "ram",
+   "same": "$A9F3"
+  },
+  "$ABF4": {
+   "address": "$00025E80",
+   "kind": "ram",
+   "same": "$A9F4"
+  },
+  "$ABF5": {
+   "address": "$0040F710",
+   "kind": "rom",
+   "same": "$A9F5"
+  },
+  "$ABF6": {
+   "address": "$00413838",
+   "kind": "rom",
+   "same": "$A9F6"
+  },
+  "$ABF7": {
+   "address": "$00413844",
+   "kind": "rom",
+   "same": "$A9F7"
+  },
+  "$ABF8": {
+   "address": "$00415760",
+   "kind": "rom",
+   "same": "$A9F8"
+  },
+  "$ABF9": {
+   "address": "$00416DAC",
+   "kind": "rom",
+   "same": "$A9F9"
+  },
+  "$ABFA": {
+   "address": "$00416E26",
+   "kind": "rom",
+   "same": "$A9FA"
+  },
+  "$ABFB": {
+   "address": "$00416E5A",
+   "kind": "rom",
+   "same": "$A9FB"
+  },
+  "$ABFC": {
+   "address": "$00416E8E",
+   "kind": "rom",
+   "same": "$A9FC"
+  },
+  "$ABFD": {
+   "address": "$00416EDA",
+   "kind": "rom",
+   "same": "$A9FD"
+  },
+  "$ABFE": {
+   "address": "$00416F4A",
+   "kind": "rom",
+   "same": "$A9FE"
+  },
+  "$ABFF": {
+   "address": "$0000AEB2",
+   "kind": "ram",
+   "same": "$A9FF"
+  }
+ }
+}

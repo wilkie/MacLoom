@@ -1,0 +1,86 @@
+---
+kind: topic
+name: System errors, retrace tasks and sound
+probes: []
+source: crates/macloom-toolbox/src/managers/syserror.rs
+---
+
+What happens to a program between its traps: the System Error Handler's
+alert, the 68000's exceptions that lead to it, the tasks the retrace
+interrupt runs, and the Sound Manager's channels.
+
+## The system error alert
+
+Grounded by the corpus, the Mac Plus under System 6.0.8:
+
+- [[observed]] A trap the Plus lacks (`_Unimplemented`, `SysError` 12)
+  shows "Sorry, a system error occurred." and, below it, "unimplemented
+  trap", a bomb and a Restart button, and the Mac waits there
+  [corpus: `macbrickout-...`, `megasimpsonhomer-...`, the same every pixel].
+- [[read out]] The alert comes from the System file's `DSAT` 2: records of
+  an ID, a length and data -- alerts (by error, $7FFF any other: two texts,
+  an icon, a procedure, buttons), texts (where they begin, a C string, `/`
+  a new line), icons (a rectangle and 32 by 32 bits), procedures (68000
+  code) and buttons (a count; each a title's record, a rectangle, a
+  procedure). The procedure the generic alert names reads `DSErrCode`
+  ($AF0) and draws the error's name from its own table at (130, 122):
+  1 bus error, 2 address error, 3 illegal instruction, 4 divide by zero,
+  5 CHK error, 6 numeric overflow, 10 coprocessor not installed, 12
+  unimplemented trap, ... -- "error type" and the number otherwise.
+- [[measured]] The box is `DSAlertRect`, (64, 32, 190, 480): erased,
+  framed, framed again three pixels in with a pen two square. A button is
+  framed round (16 by 16), its title centred a pixel to the left and its
+  line centred down [observed: one button, "Restart"].
+- MacLoom draws the box, texts, icon and buttons itself, and runs the
+  System's procedure as guest code (no ROM code). The run ends at the
+  alert. Not yet: a text's further lines' spacing (16 pixels, inferred).
+- [[observed]] The handler draws though the program has no QuickDraw yet,
+  with globals of its own (the Fallout character editor's address error,
+  before its `InitGraf`), over the screen as the boot left it: the desktop
+  pattern inside the screen's rounded rectangle, black outside, no menu
+  bar, the arrow cursor showing -- which MacLoom now paints at launch.
+- [[observed]] A package the System has not (`_Pack8`, Apple events, on
+  6.0.8) is the handler's error 17 and the package's number: 25, whose
+  text is "out of memory" (Slippy). MacLoom answers 4, 5 and 7 itself, as
+  the Plus keeps them in ROM.
+
+## The 68000's exceptions
+
+- [[observed]] A Plus shows the alert for an exception, its error the
+  vector's number less one: "address error" (Kye, Adventure Island,
+  Country House), "coprocessor not installed" for an F-line instruction
+  (Consecutive Four, an FPU instruction on a Plus). MacLoom's vectors 2 to
+  9 lead to the alert, and an F-line word that is not one of its stubs is
+  error 10.
+- On a Plus a trap from $AA00 up (Color QuickDraw's) wraps into the
+  512-entry table and runs the trap there with the wrong parameters; what
+  follows (the address errors above) MacLoom does not reproduce: it stops
+  at the trap.
+
+- A program's own runtime may call `SysError` as Pascal would, its error
+  pushed where the trap takes D0 (Kognix's installer, MPW's start-up code
+  unpacking its jump table, takes that branch in MacLoom and not on the
+  Mac: something it reads differs, not yet found).
+
+## Vertical retrace tasks
+
+- [[documented]] `VInstall` and `VRemove` keep tasks in `VBLQueue` ($160);
+  each tick every task's `vblCount` not nought is counted down, and one
+  reaching nought runs, A0 the task -- again only if it sets its count
+  again [Inside Macintosh II-349]. MacLoom runs them at the tick between
+  the guest's instructions, not while interrupts are masked or a task is
+  running. Labyrinth's game runs on them, the same as the Mac every pixel.
+
+## Sound
+
+- [[documented]] The Sound Manager's calls (`SndNewChannel`,
+  `SndDoCommand`, `SndDoImmediate`, `SndPlay`, `SndControl`,
+  `SndAddModifier`, `SndDisposeChannel`) as Inside Macintosh V-473 gives
+  them, channels real records in the program's memory. Silent: MacLoom
+  makes no sound yet, so a sound is over as it begins, and a callback
+  command calls its routine at once.
+
+## Implementation
+
+`managers/syserror.rs`, `managers/vbl.rs`, `managers/sound.rs`; the
+exception vectors and their F-line word in `mac.rs` and `launch.rs`.

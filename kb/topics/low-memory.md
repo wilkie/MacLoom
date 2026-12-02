@@ -1,0 +1,44 @@
+---
+kind: topic
+name: Low memory
+probes: [lowmem]
+source: crates/macloom-machine/src/lowmem.rs
+---
+
+Below the System heap lie the exception vectors, the system globals and the
+trap tables, which programs read and write by address.
+
+## Observed behaviour
+
+On a Mac Plus (ROM v3, 4 MiB) under System 6.0.8, as an application's `main`
+begins:
+
+- [[measured]] Low memory is `$0000`-`$13FF`: `SysZone`, the System heap, is
+  `$00001400`. [[probe:lowmem]] keeps every byte of it, twice -- as `main`
+  begins and after the Toolbox is started -- and every byte repeats from one
+  recording to the next but `Time`'s (`$020C`), which comes from the host's
+  clock under MAME.
+- [[measured]] `MemTop` `$00400000` (4 MiB), `ROMBase` `$00400000`, `ROM85`
+  `$7FFF`, `ScrnBase` `$003FA700`, `CurrentA5` `$003FA6C8`, `ApplZone` and
+  `TheZone` `$00023A4C`, `CurApName` and `FinderName` "Probe". Each global's
+  value is in `crates/macloom-machine/src/lowmem.rs`.
+- [[measured]] `WindowList` is `$FFFFFFFF` before `InitWindows`, not nil, and
+  0 after; `MenuList` is 0 before `InitMenus`.
+- [[measured]] `Ticks` is 795 as `main` begins and 837 once the Toolbox is
+  started: the emulated machine's own count.
+- [[refused]] `MemTop` as "the size of the application's stack": written
+  first from memory; its value, 4 MiB, is the end of RAM.
+
+## Nuances
+
+- What a probe finds as `main` begins is not quite what the Segment Loader
+  left: Retro68's start-up code runs first, and what it changes is not yet
+  known.
+
+## Inside the ROM
+
+Not yet read.
+
+## Implementation
+
+`crates/macloom-machine/src/lowmem.rs`.

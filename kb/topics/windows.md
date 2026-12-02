@@ -1,0 +1,107 @@
+---
+kind: topic
+name: Windows
+probes: [windows]
+source: crates/macloom-toolbox/src/managers/window.rs
+---
+
+The desktop, the window list, and windows drawn by the System's own window
+definition procedures run as guest code.
+
+## Observed behaviour
+
+On a Mac Plus under System 6.0.8, [[probe:windows]]: the whole screen after
+the `Init` calls; a window of each kind -- document (0), dialog box (1),
+plain box (2), alternate box (3), document without grow box (4), with zoom
+box (8), rounded (16) -- with a title and a close box, and the screen after
+each is disposed of; two document windows overlapping, before and after
+`SelectWindow` of the one behind. 21 screens and 22 records of regions and
+ports, every one agreeing.
+
+- [[measured]] The desktop: the screen a rectangle rounded 16 by 16, black
+  outside it; the menu bar its top 20 rows, white, the last row black; the
+  rest filled with the System's `PAT` 16, aligned to the screen.
+- [[read out]] `WDEF` 0 sizes its frame from `GetFontInfo` of the Window
+  Manager's port: the title bar is ascent + descent + 4, made odd, and no
+  less than 19. It insets the frame by the ROM's low-memory constants
+  `OneOne` ($A02) and `MinusOne` ($A06), so they must hold $00010001 and
+  -1 [measured: `lowmem`] -- with nought there every structure region came
+  out a pixel short.
+- [[read out]] QuickDraw keeps a private pattern alignment, a Point 168
+  bytes below `thePort`: patterns start there, not at (0, 0). `WDEF` 0 sets
+  it to its title bar's corner, mod 8, to fill the stripes, and clears it
+  after. Every title bar agrees with it.
+- [[measured]] Regions are global. A window's structure is its content
+  grown by a pixel, and its drop shadow a pixel more right and down; its
+  update region, its content, as nothing has drawn it yet; its visible
+  region, in its own coordinates, its content less the windows in front.
+- [[measured]] `hilited`: 1 for a window `NewWindow` makes the front one;
+  $FF after `SelectWindow`. `visible` and `goAwayFlag` are $FF.
+- [[measured]] `titleWidth` is the title's width in the system font.
+- [[measured]] A window disposed of leaves the desktop as it was, every
+  pixel.
+- [[measured]] Activation and update events as windows come and go:
+  `kb/topics/events.md`.
+- [[measured]] [[probe:wincalls]], two windows taken through the calls a
+  program makes beyond `NewWindow`, 64 records, every one agreeing:
+  - a window made invisible has empty structure and content regions until
+    `ShowWindow`, which makes them and sets `visible` to 1 (`NewWindow` makes
+    it $FF); `HideWindow` empties them again, keeping the update region;
+  - `SizeWindow` and `MoveWindow` draw only what is new: the update region
+    moves with the window, the bits of the content that showed are copied
+    to the new place, only what was not in view is erased and added to the
+    update region, and what the window left is repainted -- so a line drawn
+    in the content stays where it is;
+  - `MoveWindow`'s `front` brings the window forward and activates it, as
+    `SelectWindow` does, but leaves `hilited` 1, not $FF;
+  - `SetWTitle` measures the title anew; `DrawGrowIcon` draws through the
+    `WDEF` (message 6).
+- [[measured]] Every Boolean argument is its word's high byte: the low byte
+  is whatever the caller's `MOVE.B` left, and a `false` read as the whole
+  word kept an invisible window visible.
+- [[measured]] `FindWindow` [[probe:menuselect]]: the menu bar above
+  `MBarHeight`; a window's part by its `WDEF`'s `wHit`, given back two
+  more (content 3, drag 4 -- the frame's corner too -- grow 5, go-away 6);
+  the drop shadow's corner is the desk (0), no window.
+
+## A new window's port
+
+- [[measured]] Its text is in the application font, family 1 -- Geneva,
+  by `ApFontID` ($984, 3) -- not `OpenPort`'s system font [probe:
+  `testyle`: `TEStylNew` in a new window keeps font 1, and its text
+  measures as Geneva 12's].
+
+## Dragging and closing
+
+Grounded by the corpus (the Calculator, from TeachText) and
+[[probe:wmglobals]]:
+
+- [[measured]] `DragWindow` follows the mouse with the window's outline --
+  its structure region less itself inset by one, as `FrameRgn` draws it --
+  XOR'd in gray over the whole desktop, windows and all; let go, the window
+  is moved there [corpus: `teachtext-calculator-dragging`, the outline
+  held; `teachtext-calculator-drag`, let go: the same every pixel].
+- [[measured]] That gray is `DragGrayRgn`'s own: its dots where x + y is
+  odd on the screen, the other phase from `qd.gray`. `DragPattern` ($A34)
+  is black after `InitWindows` -- `DragTheRgn`'s pattern, not this one's
+  [probe: `wmglobals`]; `DeskPattern` is gray, `AA 55`.
+- [[measured]] The close box pressed and let go in it: `TrackGoAway` true,
+  the desk accessory closed, the window behind active again [corpus:
+  `teachtext-calculator-close`].
+- [[documented]] `DragGrayRgn`'s limit and slop rectangles and axis, and
+  the Command key keeping a dragged window where it is in the list: Inside
+  Macintosh I-289, I-294; not yet probed.
+
+## Implementation
+
+`crates/macloom-toolbox/src/managers/window.rs`. A definition procedure is
+called by `Mac::call_guest`: its arguments pushed as Pascal pushes them, its
+return address an F-line word in MacLoom's ROM where the run loop stops.
+The `WDEF` draws in the Window Manager's port, clipped to what of the window
+shows. `DragGrayRgn`, `DragWindow` and `TrackGoAway` follow the mouse
+tick by tick, as `TrackControl` does. `ShowHide` shows or hides a window
+as they do, no highlighting changed and none activated [documented:
+Inside Macintosh I-285]. Not yet: update events, `BeginUpdate`, growing,
+`ShowWindow` and `HideWindow`, the window's controls and picture, the
+`WDEF`s' hit testing (`wHit`), and Color QuickDraw's auxiliary windows --
+the `WDEF` skips them when `ROM85` says there is no Color QuickDraw.

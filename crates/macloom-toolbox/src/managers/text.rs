@@ -525,10 +525,13 @@ pub fn get_font_name(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 
 /// `RealFont(fontNum, size): BOOLEAN` (`$A902`): whether the family has
 /// that size itself, unscaled [documented: Inside Macintosh I-223]; font 1
-/// is the application font, Geneva, as `choose` maps it.
+/// is the application font, Geneva, as `choose` maps it; a size of 0 is
+/// taken for 12 [measured: the `realfont` probe, true for 0 just where a
+/// family has 12].
 pub fn real_font(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let family = args.signed(mac);
     let size = args.signed(mac);
+    let size = if size == 0 { 12 } else { size };
     let family = if family == 1 { 3 } else { family };
     let real = mac
         .system

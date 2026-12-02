@@ -1,0 +1,377 @@
+{
+  "probe": "realfont",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "05fc39e41da50306169ba382575a1c2fb9fb7e2e1a773950771b07b2764b615e"
+  },
+  "records": [
+    {
+      "function": "realfont",
+      "args": "0,0",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "0,9",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "0,10",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "0,12",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "0,14",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "0,18",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "0,24",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "0,7",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "1,0",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "1,9",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "1,10",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "1,12",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "1,14",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "1,18",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "1,24",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "1,7",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "2,0",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "2,9",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "2,10",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "2,12",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "2,14",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "2,18",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "2,24",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "2,7",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "3,0",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "3,9",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "3,10",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "3,12",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "3,14",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "3,18",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "3,24",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "3,7",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "4,0",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "4,9",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "4,10",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "4,12",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "4,14",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "4,18",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "4,24",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "4,7",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "20,0",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "20,9",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "20,10",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "20,12",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "20,14",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "20,18",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "20,24",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "20,7",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "21,0",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "21,9",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "21,10",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "21,12",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "21,14",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "21,18",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "21,24",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "21,7",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "22,0",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "22,9",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "22,10",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "22,12",
+      "result": "1"
+    },
+    {
+      "function": "realfont",
+      "args": "22,14",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "22,18",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "22,24",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "22,7",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "9999,0",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "9999,9",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "9999,10",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "9999,12",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "9999,14",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "9999,18",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "9999,24",
+      "result": "0"
+    },
+    {
+      "function": "realfont",
+      "args": "9999,7",
+      "result": "0"
+    }
+  ]
+}

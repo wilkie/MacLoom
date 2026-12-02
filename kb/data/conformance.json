@@ -456,6 +456,17 @@
     "probe": "random",
     "system": "System 6.0.8"
   },
+  "realfont": {
+    "functions": {
+      "realfont": {
+        "agree": 72,
+        "records": 72
+      }
+    },
+    "machine": "plus",
+    "probe": "realfont",
+    "system": "System 6.0.8"
+  },
   "rectops": {
     "functions": {
       "empty": {

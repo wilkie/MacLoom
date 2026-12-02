@@ -1,0 +1,27 @@
+{
+  "probe": "vinfohd",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "d0e3dc7c5a88c6e7fe2d807b0a37650250d466f2eb164fedf9fb5f1aa10e8ca6"
+  },
+  "records": [
+    {
+      "function": "vinfo",
+      "args": "GetVolInfo",
+      "result": "31744,512,2048,13,31744,0"
+    },
+    {
+      "function": "vinfo",
+      "args": "HGetVInfo",
+      "result": "38342,512,2048,13,37117,0"
+    }
+  ]
+}

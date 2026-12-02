@@ -900,6 +900,17 @@
     "probe": "trackcontrol",
     "system": "System 6.0.8"
   },
+  "vinfohd": {
+    "functions": {
+      "vinfo": {
+        "agree": 1,
+        "records": 2
+      }
+    },
+    "machine": "plus",
+    "probe": "vinfohd",
+    "system": "System 6.0.8"
+  },
   "volparms": {
     "functions": {
       "selector": {

@@ -383,6 +383,9 @@ pub fn get_vol(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
 /// block goes: 64 bytes, to `ioVFrBlk`, and nothing past it -- a program
 /// keeps just that on its stack [measured: the Scrapbook's return address
 /// written over, `teachtext-da-scrapbook`].
+/// The most blocks `GetVolInfo` tells of.
+const PINNED_BLOCKS: u16 = 31744;
+
 pub fn h_get_v_info(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
     let pb = mac.cpu.registers.a[0];
     let index = mac.word(pb + 28) as i16;
@@ -417,13 +420,25 @@ pub fn h_get_v_info(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
     mac.set_word(pb + 40, files);
     mac.set_word(pb + 42, 3);
     mac.set_word(pb + 44, 0);
-    mac.set_word(pb + 46, info.allocation_blocks);
+    // The call before HFS pins the counts to 31744 ($7C00), the block size
+    // as it is, so that a program reading them as signed words is not
+    // misled [measured: the `vinfohd` probe on the hard disk -- 31744 by
+    // `GetVolInfo`, 38342 and 37117 by `HGetVInfo`]. Mechanical Anarchy
+    // multiplies the free count so, to see whether its file fits.
+    let pin = |n: u16| {
+        if flags & 1 == 0 {
+            n.min(PINNED_BLOCKS)
+        } else {
+            n
+        }
+    };
+    mac.set_word(pb + 46, pin(info.allocation_blocks));
     mac.set_long(pb + 48, info.block_size);
     mac.set_long(pb + 52, info.clump_size);
     mac.set_word(pb + 56, info.first_block);
     mac.set_long(pb + 58, info.next_id);
     let free = mac.disk().free_blocks();
-    mac.set_word(pb + 62, free);
+    mac.set_word(pb + 62, pin(free));
     if flags & 1 == 0 {
         return done(mac, NO_ERR);
     }

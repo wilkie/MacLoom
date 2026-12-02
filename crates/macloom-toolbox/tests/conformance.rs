@@ -80,6 +80,10 @@ const KNOWN_GAPS: &[(&str, &str)] = &[
     ),
     // The File Manager on a volume (`managers::disk`).
     (
+        "vinfohd:vinfo",
+        "as files:vinfo, the hard disk's allocation blocks are a booted Mac's: HGetVInfo's 38342, the disk's master directory block 38950 -- the free blocks and GetVolInfo's pinned counts agree: 1 of 2 records",
+    ),
+    (
         "files:vinfo",
         "three fields of the volume's description are a booted Mac's, not its disk's: attributes $0060 (the disk's $0100), 1570 allocation blocks (the disk's master directory block says 1594), and a write count of 6 (the disk's 4, two writes as it booted) -- not yet modelled: 1 of 5 records, the bad volume's",
     ),

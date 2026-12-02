@@ -587,6 +587,43 @@ pub fn check_item(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     Ok(Answer::Nothing)
 }
 
+/// `DisposeMenu(theMenu)` (`$A932`): the menu's handle given up; the menu
+/// bar is not touched, as a program deletes a menu from it first
+/// [documented: Inside Macintosh I-352].
+pub fn dispose_menu(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let m = args.long(mac);
+    if m != 0 {
+        let p = mac.deref(m);
+        mac.heap.blocks.remove(&p);
+        mac.set_long(m, 0);
+    }
+    Ok(Answer::Nothing)
+}
+
+/// `GetItemIcon(theMenu, item, VAR iconNum)` (`$A93F`): the item's icon
+/// number, nought for none, in the word a Pascal `Byte` is kept in
+/// [documented: Inside Macintosh I-360].
+pub fn get_item_icon(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let m = args.long(mac);
+    let n = args.signed(mac);
+    let out = args.long(mac);
+    let icon = item_byte(mac, m, n, 0).map_or(0, |at| mac.byte(at));
+    mac.set_word(out, u16::from(icon));
+    Ok(Answer::Nothing)
+}
+
+/// `GetItemMark(theMenu, item, VAR markChar)` (`$A943`): the item's mark,
+/// nought for none, in the word a Pascal `CHAR` is kept in [documented:
+/// Inside Macintosh I-359].
+pub fn get_item_mark(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let m = args.long(mac);
+    let n = args.signed(mac);
+    let out = args.long(mac);
+    let mark = item_byte(mac, m, n, 2).map_or(0, |at| mac.byte(at));
+    mac.set_word(out, u16::from(mark));
+    Ok(Answer::Nothing)
+}
+
 /// `SetItemMark(theMenu, item, markChar)` (`$A944`).
 pub fn set_item_mark(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let m = args.long(mac);

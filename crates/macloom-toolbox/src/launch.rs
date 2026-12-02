@@ -417,6 +417,14 @@ fn machine_globals(mac: &mut Mac) {
     mac.input.launch_ticks = LAUNCH_TICKS;
     // `SdVolume`: the volume register A says.
     mac.set_byte(0x260, crate::bus::VIA_A & 7);
+    // `MonkeyLives` ($100): negative, no Monkey running; `ScrVRes` and
+    // `ScrHRes` ($102, $104): 72 dots to the inch; `ScreenRow` ($106): the
+    // screen's 64 bytes to a row [measured: `lowmem`]. NetTrek's own
+    // drawing finds each row of the screen by `ScreenRow`.
+    mac.set_word(0x100, 0xFFFF);
+    mac.set_word(0x102, 72);
+    mac.set_word(0x104, 72);
+    mac.set_word(0x106, 64);
 }
 
 /// `Ticks` at a launch.

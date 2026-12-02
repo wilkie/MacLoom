@@ -43,6 +43,12 @@ fn answer(function: &str, args: &str) -> Option<String> {
         result(false, r)
     };
     let ptin = |v, h| result(a.contains(Point { v, h }), a);
+    let pt2 = |v1, h1, v2, h2| {
+        result(
+            false,
+            Rect::from_points(Point { v: v1, h: h1 }, Point { v: v2, h: h2 }),
+        )
+    };
     Some(match (function, args) {
         ("sect", "overlap") => sect(make(5, 5, 15, 15)),
         ("sect", "touching") => sect(make(0, 10, 10, 20)),
@@ -80,6 +86,12 @@ fn answer(function: &str, args: &str) -> Option<String> {
         ("ptin", "right-edge") => ptin(5, 10),
         ("ptin", "above") => ptin(-1, 5),
         ("ptin", "left-of") => ptin(5, -1),
+        ("pt2rect", "ordered") => pt2(1, 2, 30, 40),
+        ("pt2rect", "reversed") => pt2(30, 40, 1, 2),
+        ("pt2rect", "crossed") => pt2(1, 40, 30, 2),
+        ("pt2rect", "same") => pt2(5, 6, 5, 6),
+        ("pt2rect", "line") => pt2(5, 6, 5, 60),
+        ("pt2rect", "negative") => pt2(-10, 20, 10, -20),
         _ => return None,
     })
 }

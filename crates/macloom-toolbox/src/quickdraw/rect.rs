@@ -105,6 +105,13 @@ impl Rect {
     pub fn contains(&self, p: Point) -> bool {
         p.h >= self.left && p.h < self.right && p.v >= self.top && p.v < self.bottom
     }
+
+    /// `Pt2Rect`: the smallest rectangle with both points at its corners,
+    /// whichever order they come in [documented: Inside Macintosh I-175;
+    /// measured: `rectops`].
+    pub fn from_points(a: Point, b: Point) -> Self {
+        Rect::new(a.h.min(b.h), a.v.min(b.v), a.h.max(b.h), a.v.max(b.v))
+    }
 }
 
 #[cfg(test)]

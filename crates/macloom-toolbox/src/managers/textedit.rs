@@ -372,6 +372,22 @@ impl Mac {
     }
 
     /// Runs `f` with the current port's text set to a TE record's -- as
+    /// The record's port left in its text's font, face, size and mode, as
+    /// TextEdit leaves it after the calls that take a record -- not
+    /// `TEDispose` [measured: `teport`, every call it makes]. Not a styled
+    /// record's, not measured.
+    fn te_port_text(&mut self, h: u32) {
+        if h == 0 || self.deref(h) == 0 || self.te_styled(h) {
+            return;
+        }
+        let te = self.deref(h);
+        let port = self.long(te + IN_PORT);
+        self.set_word(port + PORT_TX_FONT, self.word(te + TX_FONT));
+        self.set_word(port + PORT_TX_FACE, u16::from(self.byte(te + TX_FACE)) << 8);
+        self.set_word(port + PORT_TX_MODE, self.word(te + TX_MODE));
+        self.set_word(port + PORT_TX_SIZE, self.word(te + TX_SIZE));
+    }
+
     /// TextEdit measures and draws in its own font -- and puts it back.
     fn in_te_font<T>(
         &mut self,
@@ -613,6 +629,7 @@ pub fn te_set_text(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let at = args.long(mac);
     let len = args.long(mac);
     let h = args.long(mac);
+    mac.te_port_text(h);
     let bytes = mac.bytes(at, len as usize);
     mac.te_set_text(h, &bytes)?;
     if mac.te_styled(h) {
@@ -626,6 +643,7 @@ pub fn te_set_text(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 /// 43-byte control record took: its length 43].
 pub fn te_cal_text(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let h = args.long(mac);
+    mac.te_port_text(h);
     let te = mac.deref(h);
     let text = mac.long(te + H_TEXT);
     let size = mac.handle_size(text).unwrap_or(0).min(32767);
@@ -854,6 +872,7 @@ impl Mac {
 /// shown -- highlighted, or the caret on.
 pub fn te_activate(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let h = args.long(mac);
+    mac.te_port_text(h);
     let te = mac.deref(h);
     if mac.word(te + ACTIVE) == 0 {
         mac.set_word(te + ACTIVE, 1);
@@ -872,6 +891,7 @@ pub fn te_activate(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 /// `TEDeactivate(hTE)` (`$A9D9`): its selection taken off the screen.
 pub fn te_deactivate(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let h = args.long(mac);
+    mac.te_port_text(h);
     mac.te_hide(h)?;
     let te = mac.deref(h);
     mac.set_word(te + ACTIVE, 0);
@@ -882,6 +902,7 @@ pub fn te_deactivate(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 /// `CaretTime` ticks.
 pub fn te_idle(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let h = args.long(mac);
+    mac.te_port_text(h);
     let te = mac.deref(h);
     if mac.word(te + ACTIVE) == 0 || mac.word(te + SEL_START) != mac.word(te + SEL_END) {
         return Ok(Answer::Nothing);
@@ -903,6 +924,7 @@ pub fn te_idle(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 pub fn te_update(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let area = mac.rect(args.long(mac));
     let h = args.long(mac);
+    mac.te_port_text(h);
     mac.te_draw(h, &Region::rect(area), true)?;
     if mac.te_shown(h) {
         mac.te_invert_selection(h)?;
@@ -916,6 +938,7 @@ pub fn te_set_select_trap(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop
     let start = args.long(mac) as i32;
     let end = args.long(mac) as i32;
     let h = args.long(mac);
+    mac.te_port_text(h);
     mac.te_hide(h)?;
     mac.te_set_select(h, start.min(32767), end.min(32767));
     mac.te_show(h)?;
@@ -1036,6 +1059,7 @@ impl Mac {
 pub fn te_key(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let key = args.word(mac) as u8;
     let h = args.long(mac);
+    mac.te_port_text(h);
     let (start, end) = mac.te_selection(h);
     if key == 8 {
         if start < end {
@@ -1053,6 +1077,7 @@ pub fn te_key(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 /// `tedisplay` `delete`].
 pub fn te_delete(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let h = args.long(mac);
+    mac.te_port_text(h);
     let (start, end) = mac.te_selection(h);
     if start < end {
         mac.te_replace(h, start, end, &[], start)?;
@@ -1066,6 +1091,7 @@ pub fn te_insert(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let at = args.long(mac);
     let len = args.long(mac);
     let h = args.long(mac);
+    mac.te_port_text(h);
     let bytes = mac.bytes(at, len as usize);
     let (start, _) = mac.te_selection(h);
     mac.te_replace(h, start, start, &bytes, start + bytes.len())?;

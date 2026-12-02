@@ -1006,6 +1006,17 @@
     "probe": "teoffscreen",
     "system": "System 6.0.8"
   },
+  "teport": {
+    "functions": {
+      "port": {
+        "agree": 12,
+        "records": 12
+      }
+    },
+    "machine": "plus",
+    "probe": "teport",
+    "system": "System 6.0.8"
+  },
   "testyle": {
     "functions": {
       "height": {

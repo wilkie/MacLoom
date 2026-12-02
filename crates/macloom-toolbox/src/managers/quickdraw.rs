@@ -416,11 +416,11 @@ pub fn union_rect(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 /// that holds both points [documented: Inside Macintosh I-175].
 pub fn pt2_rect(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let (a, b, dst) = (args.long(mac), args.long(mac), args.long(mac));
-    let (av, ah, bv, bh) = ((a >> 16) as i16, a as i16, (b >> 16) as i16, b as i16);
-    mac.set_rect(
-        dst,
-        Rect::new(ah.min(bh), av.min(bv), ah.max(bh), av.max(bv)),
-    );
+    let point = |p: u32| Point {
+        v: (p >> 16) as i16,
+        h: p as i16,
+    };
+    mac.set_rect(dst, Rect::from_points(point(a), point(b)));
     Ok(Answer::Nothing)
 }
 

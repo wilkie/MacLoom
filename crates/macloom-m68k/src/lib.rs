@@ -14,11 +14,14 @@
 //!
 //! The core decodes every instruction each time it runs it and computes flags
 //! as it goes; nothing decoded is cached, so code written as it runs is read
-//! afresh. It does not model the prefetch queue or bus timing.
+//! afresh. It does not model the prefetch queue or bus cycles one by one,
+//! but counts each instruction's clocks by the manual's tables (`timing`,
+//! `Cpu::cycles`).
 
 mod alu;
 mod ea;
 mod exec;
+mod timing;
 
 pub use ea::Size;
 
@@ -144,6 +147,16 @@ pub struct Cpu {
     pub stopped: bool,
     /// Instructions run whole by `run`, so far: the host's clock.
     pub instructions: u64,
+    /// Clocks the part has spent, so far: every instruction's time as it
+    /// runs and every exception's as it is taken (`timing`). An instruction
+    /// that stops for the host (`Exit`) is undone and charged nothing -- an
+    /// A-line or F-line word with `line_a_exits` or `line_f_exits` set
+    /// among them, its time the host's to charge (`EXCEPTION_CYCLES`, as
+    /// the part would take it). Nothing is charged while `stopped`.
+    pub cycles: u64,
+    /// The clocks the last instruction or exception took, as `cycles` was
+    /// charged them.
+    pub last_cycles: u32,
     /// The last exception taken (address errors' included): its vector and
     /// the instruction it was taken in -- for telling where guest code
     /// went wrong.
@@ -157,6 +170,12 @@ pub struct Cpu {
     /// A trace exception due before the next instruction: the last ran with
     /// SR's T set.
     pub trace_pending: bool,
+    /// The clocks of the instruction under way, so far.
+    clock: u32,
+    /// The clocks the instruction under way has spent before the access
+    /// being made, bus cycle by bus cycle: what an address error charges
+    /// for the instruction's part (`timing::ADDRESS_ERROR`).
+    elapsed: u32,
     /// The opcode of the instruction under way, as the address error's frame
     /// reports it.
     ir: u16,
@@ -192,6 +211,10 @@ impl Default for Cpu {
             line_f_exits: false,
             stopped: false,
             instructions: 0,
+            cycles: 0,
+            last_cycles: 0,
+            clock: 0,
+            elapsed: 0,
             last_exception: None,
             wild_jump: None,
             wild_below: 0,
@@ -233,6 +256,15 @@ impl From<Host> for Fault {
 pub(crate) type Run<T> = Result<T, Fault>;
 
 impl Cpu {
+    /// The clocks a group 2 exception takes, as for an A-line or F-line
+    /// word, a TRAP or an illegal instruction [documented: MC68000 User's
+    /// Manual, 8.10, table 8-14].
+    pub const EXCEPTION_CYCLES: u32 = 34;
+    /// The clocks an interrupt's acknowledgement and processing take
+    /// [documented: MC68000 User's Manual, 8.10, table 8-14]. The core takes
+    /// no interrupts itself; a host that makes them charges this.
+    pub const INTERRUPT_CYCLES: u32 = 44;
+
     /// Runs up to `budget` instructions.
     pub fn run(&mut self, bus: &mut impl Bus, budget: u64) -> Exit {
         for _ in 0..budget {
@@ -251,6 +283,8 @@ impl Cpu {
         if self.trace_pending {
             self.trace_pending = false;
             let pc = self.registers.pc;
+            self.clock = 0;
+            self.charge(timing::exception(9));
             return self.take(bus, |cpu, bus| cpu.exception(bus, 9, pc));
         }
         if self.stopped {
@@ -265,6 +299,7 @@ impl Cpu {
         self.increment_after = None;
         self.program_space = false;
         self.jump_fault_pc = None;
+        self.clock = 0;
         let mut result = self.execute(bus);
         if self.registers.pc < self.wild_below
             && self.instruction_pc >= self.wild_below
@@ -283,6 +318,7 @@ impl Cpu {
         }
         match result {
             Ok(()) => {
+                self.charge(0);
                 self.trace_pending = tracing;
                 Ok(())
             }
@@ -295,16 +331,45 @@ impl Cpu {
                 Err(exit)
             }
             Err(Fault::Exception { vector, pc }) => {
+                self.charge(timing::exception(vector));
                 self.take(bus, |cpu, bus| cpu.exception(bus, vector, pc))
             }
             Err(Fault::Address {
                 address,
                 write,
                 instruction,
-            }) => self.take(bus, |cpu, bus| {
-                cpu.address_error(bus, address, write, instruction)
-            }),
+            }) => {
+                if instruction {
+                    // A jump's target: the jump's whole time, the target's
+                    // fetch the access that faults.
+                    self.charge(timing::ADDRESS_ERROR);
+                } else {
+                    // An operand: the time to the access, and the access's.
+                    self.clock = self.elapsed;
+                    self.charge(timing::ADDRESS_ERROR + 8);
+                }
+                self.take(bus, |cpu, bus| {
+                    cpu.address_error(bus, address, write, instruction)
+                })
+            }
         }
+    }
+
+    /// Charges the instruction under way its clocks so far and `more`.
+    fn charge(&mut self, more: u32) {
+        self.last_cycles = self.clock + more;
+        self.cycles += u64::from(self.last_cycles);
+    }
+
+    /// Adds clocks to the instruction under way.
+    pub(crate) fn tick(&mut self, clocks: u32) {
+        self.clock += clocks;
+    }
+
+    /// Sets the instruction under way's clocks, where its time is a whole
+    /// from the tables rather than a sum of what it has charged.
+    pub(crate) fn clocks(&mut self, clocks: u32) {
+        self.clock = clocks;
     }
 
     /// Takes an exception; a fault while taking it halts the part.
@@ -432,7 +497,9 @@ impl Cpu {
     // Memory, through the address lines, with the 68000's alignment rule.
 
     fn bus_byte(&mut self, bus: &mut impl Bus, address: u32) -> Run<u8> {
-        Ok(bus.read_byte(address & self.address_mask)?)
+        let value = bus.read_byte(address & self.address_mask)?;
+        self.elapsed += 4;
+        Ok(value)
     }
 
     pub(crate) fn read_byte(&mut self, bus: &mut impl Bus, address: u32) -> Run<u8> {
@@ -447,7 +514,9 @@ impl Cpu {
                 instruction: false,
             });
         }
-        Ok(bus.read_word(address & self.address_mask)?)
+        let value = bus.read_word(address & self.address_mask)?;
+        self.elapsed += 4;
+        Ok(value)
     }
 
     pub(crate) fn read_long(&mut self, bus: &mut impl Bus, address: u32) -> Run<u32> {
@@ -457,7 +526,9 @@ impl Cpu {
     }
 
     pub(crate) fn write_byte(&mut self, bus: &mut impl Bus, address: u32, value: u8) -> Run<()> {
-        Ok(bus.write_byte(address & self.address_mask, value)?)
+        bus.write_byte(address & self.address_mask, value)?;
+        self.elapsed += 4;
+        Ok(())
     }
 
     pub(crate) fn write_word(&mut self, bus: &mut impl Bus, address: u32, value: u16) -> Run<()> {
@@ -468,7 +539,9 @@ impl Cpu {
                 instruction: false,
             });
         }
-        Ok(bus.write_word(address & self.address_mask, value)?)
+        bus.write_word(address & self.address_mask, value)?;
+        self.elapsed += 4;
+        Ok(())
     }
 
     pub(crate) fn write_long(&mut self, bus: &mut impl Bus, address: u32, value: u32) -> Run<()> {
@@ -488,6 +561,7 @@ impl Cpu {
         }
         let word = bus.read_word(pc & self.address_mask)?;
         self.registers.pc = pc.wrapping_add(2);
+        self.elapsed += 4;
         Ok(word)
     }
 
@@ -540,5 +614,75 @@ mod tests {
         assert_eq!(r.sp(), 0x200);
         r.set_sp(0x300);
         assert_eq!((r.usp, r.ssp), (0x100, 0x300));
+    }
+
+    struct Ram(Vec<u8>);
+
+    impl Bus for Ram {
+        fn read_byte(&mut self, address: u32) -> Result<u8, Host> {
+            Ok(self.0[address as usize])
+        }
+
+        fn write_byte(&mut self, address: u32, value: u8) -> Result<(), Host> {
+            self.0[address as usize] = value;
+            Ok(())
+        }
+    }
+
+    /// The clocks of one pass of a loop at $1000 of one-word instructions
+    /// and `DBRA D0`, D0 2: its second pass, the `DBRA` taken.
+    fn loop_clocks(body: &[u16]) -> u64 {
+        let mut ram = Ram(vec![0; 0x4000]);
+        let words: Vec<u16> = body
+            .iter()
+            .copied()
+            .chain([0x51C8, (-2 * (body.len() as i16 + 1)) as u16])
+            .collect();
+        for (k, w) in words.iter().enumerate() {
+            ram.0[0x1000 + 2 * k..0x1002 + 2 * k].copy_from_slice(&w.to_be_bytes());
+        }
+        let mut cpu = Cpu::default();
+        cpu.registers.pc = 0x1000;
+        cpu.registers.ssp = 0x3000;
+        cpu.registers.d = [2, 0, 0, 0, 0x5555, 0x1234, 0, 0];
+        cpu.registers.a[0] = 0x2000;
+        let steps = body.len() as u64 + 1;
+        let one = |cpu: &mut Cpu, ram: &mut Ram| {
+            let before = cpu.cycles;
+            for _ in 0..steps {
+                cpu.step(ram).unwrap();
+            }
+            cpu.cycles - before
+        };
+        one(&mut cpu, &mut ram);
+        one(&mut cpu, &mut ram)
+    }
+
+    #[test]
+    fn the_plus_measured_loops() {
+        // [measured: the `timing` probe]
+        assert_eq!(loop_clocks(&[0x4E71]), 14); // NOP
+        assert_eq!(loop_clocks(&[0x2410]), 22); // MOVE.L (A0),D2
+        assert_eq!(loop_clocks(&[0xCAC4]), 64); // MULU D4,D5, D4 $5555
+    }
+
+    #[test]
+    fn jsr_and_rts() {
+        // JSR (d16,PC) to an RTS, then the RTS.
+        let mut ram = Ram(vec![0; 0x4000]);
+        for (k, w) in [0x4EBA_u16, 0x0006, 0x4E71, 0x4E71, 0x4E75]
+            .iter()
+            .enumerate()
+        {
+            ram.0[0x1000 + 2 * k..0x1002 + 2 * k].copy_from_slice(&w.to_be_bytes());
+        }
+        let mut cpu = Cpu::default();
+        cpu.registers.pc = 0x1000;
+        cpu.registers.ssp = 0x3000;
+        cpu.step(&mut ram).unwrap();
+        assert_eq!((cpu.registers.pc, cpu.last_cycles), (0x1008, 18));
+        cpu.step(&mut ram).unwrap();
+        assert_eq!((cpu.registers.pc, cpu.last_cycles), (0x1004, 16));
+        assert_eq!(cpu.cycles, 34);
     }
 }

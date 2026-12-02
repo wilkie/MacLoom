@@ -1,7 +1,7 @@
 //! Operand sizes and effective addresses: the six-bit mode and register
 //! fields, resolved to a register, a memory address or an immediate.
 
-use crate::{Bus, Cpu, Fault, Run};
+use crate::{Bus, Cpu, Fault, Run, timing};
 
 /// An operand's size.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -111,8 +111,8 @@ impl Allow {
 
 impl Cpu {
     /// Resolves a mode and register to a location, fetching extension words
-    /// and moving An for (An)+ and -(An). An illegal mode is an illegal
-    /// instruction.
+    /// and moving An for (An)+ and -(An), and charges its calculation time
+    /// (`timing::ea`). An illegal mode is an illegal instruction.
     pub(crate) fn ea(
         &mut self,
         bus: &mut impl Bus,
@@ -123,6 +123,11 @@ impl Cpu {
     ) -> Run<Loc> {
         if !allow.admits(mode, reg) {
             return Err(self.illegal());
+        }
+        self.tick(timing::ea(mode, reg, size));
+        if matches!((mode, reg), (4 | 6, _) | (7, 3)) {
+            // The decrement's or the index's internal 2, before the access.
+            self.elapsed += 2;
         }
         let r = reg as usize;
         // The prefetch refills before and after the access (`Cpu::refill`).
@@ -223,6 +228,7 @@ impl Cpu {
                 size.bytes()
             };
             self.increment_after = Some((r, step));
+            self.tick(timing::ea(mode, reg, size));
             return Ok(Loc::Mem(address));
         }
         self.ea(bus, mode, reg, size, Allow::DataAlterable)

@@ -3,7 +3,7 @@
 
 use crate::alu::{C, N, V, X, Z};
 use crate::ea::{Allow, Loc};
-use crate::{Bus, Cpu, Exit, Fault, Registers, Run, Size};
+use crate::{Bus, Cpu, Exit, Fault, Registers, Run, Size, timing};
 
 /// Bits of an opcode.
 fn bits(op: u16, shift: u16, width: u16) -> u16 {
@@ -13,6 +13,8 @@ fn bits(op: u16, shift: u16, width: u16) -> u16 {
 impl Cpu {
     pub(crate) fn execute(&mut self, bus: &mut impl Bus) -> Run<()> {
         let op = self.fetch(bus)?;
+        // The opcode was prefetched in the instruction before's time.
+        self.elapsed = 0;
         self.ir = op;
         match op >> 12 {
             0x0 => self.line0(bus, op),
@@ -107,6 +109,15 @@ impl Cpu {
         let (mode, reg) = Self::mode_reg(op);
         let loc = self.ea(bus, mode, reg, size, Allow::DataAlterable)?;
         let dst = self.read(bus, loc, size)?;
+        // [documented: MC68000 User's Manual, 8.4, table 8-5]
+        let long = size == Size::Long;
+        self.tick(match (kind, mode == 0, long) {
+            (6, true, true) => 14,
+            (6, _, false) | (_, true, false) => 8,
+            (_, true, true) => 16,
+            (6, false, true) | (_, false, false) => 12,
+            (_, false, true) => 20,
+        });
         let result = match kind {
             0 => {
                 let r = dst | imm;
@@ -134,6 +145,8 @@ impl Cpu {
     }
 
     fn immediate_ccr(&mut self, bus: &mut impl Bus, op: u16) -> Run<()> {
+        // [documented: MC68000 User's Manual, 8.8, table 8-12]
+        self.tick(20);
         let imm = self.fetch(bus)? & 0x1F;
         let ccr = self.registers.sr & 0x1F;
         let value = match op {
@@ -147,6 +160,7 @@ impl Cpu {
 
     fn immediate_sr(&mut self, bus: &mut impl Bus, op: u16) -> Run<()> {
         self.privileged()?;
+        self.tick(20);
         let imm = self.fetch(bus)?;
         let sr = self.registers.sr;
         let value = match op {
@@ -176,7 +190,22 @@ impl Cpu {
         let size = if mode == 0 { Size::Long } else { Size::Byte };
         let loc = self.ea(bus, mode, reg, size, allow)?;
         let value = self.read(bus, loc, size)?;
-        let mask = 1u32 << (bit % if mode == 0 { 32 } else { 8 });
+        let bit = bit % if mode == 0 { 32 } else { 8 };
+        let mask = 1u32 << bit;
+        // A register's time by the bit, the manual's the most: 2 more from
+        // bit 16 up [documented: MC68000 User's Manual, 8.6, table 8-8].
+        // BTST of an immediate takes a register's time and the immediate's,
+        // as the vectors count it.
+        self.tick(
+            match (kind, mode == 0) {
+                (0, true) => 6,
+                (0, false) if mode == 7 && reg == 4 => 6,
+                (0, false) => 4,
+                (2, true) => 8 + if bit >= 16 { 2 } else { 0 },
+                (_, true) => 6 + if bit >= 16 { 2 } else { 0 },
+                (_, false) => 8,
+            } + if dynamic { 0 } else { 4 },
+        );
         self.set_flag(Z, value & mask == 0);
         let result = match kind {
             0 => return Ok(()),
@@ -193,6 +222,8 @@ impl Cpu {
         let d = i32::from(self.fetch(bus)? as i16) as u32;
         let address = self.registers.an(an).wrapping_add(d);
         let count = if op & 0x0040 != 0 { 4 } else { 2 };
+        // [documented: MC68000 User's Manual, 8.8, table 8-12]
+        self.tick(8 + 4 * count);
         if op & 0x0080 != 0 {
             let value = self.registers.d[dn];
             for i in 0..count {
@@ -221,6 +252,7 @@ impl Cpu {
             }
             let src = self.ea(bus, smode, sreg, size, Allow::All)?;
             let value = self.read(bus, src, size)?;
+            self.tick(4);
             self.registers.set_an(usize::from(dreg), size.extend(value));
             return Ok(());
         }
@@ -232,6 +264,9 @@ impl Cpu {
         }
         let src = self.ea(bus, smode, sreg, size, Allow::All)?;
         let value = self.read(bus, src, size)?;
+        // The source's time, 4, and the destination's (`ea_written`'s
+        // replaced) [documented: MC68000 User's Manual, 8.2].
+        let clock = self.clock + 4 + timing::move_destination(dmode, dreg, size);
         // The next opcode is prefetched before the write: twice over for a
         // register moved to an absolute long address, as the vectors show.
         // An absolute destination's own words are refilled after the write.
@@ -243,6 +278,9 @@ impl Cpu {
         if dmode == 4 && size == Size::Long {
             // A long goes to -(An) low word first, An moved once it is
             // written.
+            self.clocks(clock);
+            // The next opcode's prefetch is before the write.
+            self.elapsed += 4;
             self.move_flags_before_write(size, (smode, sreg), (dmode, dreg), value);
             let n = usize::from(dreg);
             let address = self.registers.an(n).wrapping_sub(4);
@@ -253,7 +291,18 @@ impl Cpu {
             return Ok(());
         }
         let refills = self.refills;
+        let elapsed = self.elapsed;
         let dst = self.ea_written(bus, dmode, dreg, size)?;
+        self.clocks(clock);
+        if dmode == 4 {
+            // The next opcode's prefetch is before the write, in place of
+            // the decrement's time.
+            self.elapsed = elapsed + 4;
+        } else if dmode == 7 && dreg == 1 && smode >= 2 && (smode, sreg) != (7, 4) {
+            // From memory, an absolute long's second word is fetched after
+            // the write.
+            self.elapsed -= 4;
+        }
         if dmode == 7 {
             self.refills = refills;
         }
@@ -311,12 +360,22 @@ impl Cpu {
     #[allow(clippy::too_many_lines)]
     fn line4(&mut self, bus: &mut impl Bus, op: u16) -> Run<()> {
         let (mode, reg) = Self::mode_reg(op);
+        // The times here are the manual's [documented: MC68000 User's
+        // Manual, 8.5 to 8.8, tables 8-6, 8-10 and 8-12].
         match op {
             0x4AFC => return Err(self.illegal()),
-            0x4E70 => return self.privileged(),
-            0x4E71 => return Ok(()),
+            0x4E70 => {
+                self.privileged()?;
+                self.tick(132);
+                return Ok(());
+            }
+            0x4E71 => {
+                self.tick(4);
+                return Ok(());
+            }
             0x4E72 => {
                 self.privileged()?;
+                self.tick(4);
                 let sr = self.fetch(bus)?;
                 self.set_sr(sr);
                 self.stopped = true;
@@ -324,6 +383,7 @@ impl Cpu {
             }
             0x4E73 => {
                 self.privileged()?;
+                self.tick(20);
                 let sr = self.pop_word(bus)?;
                 let pc = self.pop_long(bus)?;
                 self.set_sr(sr);
@@ -331,6 +391,7 @@ impl Cpu {
                 return Ok(());
             }
             0x4E75 => {
+                self.tick(16);
                 self.registers.pc = self.pop_long(bus)?;
                 return Ok(());
             }
@@ -341,9 +402,11 @@ impl Cpu {
                         pc: self.registers.pc,
                     });
                 }
+                self.tick(4);
                 return Ok(());
             }
             0x4E77 => {
+                self.tick(20);
                 let ccr = self.pop_word(bus)?;
                 let pc = self.pop_long(bus)?;
                 self.registers.sr = (self.registers.sr & !0x1F) | (ccr & 0x1F);
@@ -361,6 +424,7 @@ impl Cpu {
             }
             0x4E50 => {
                 let n = usize::from(reg);
+                self.tick(if op & 8 == 0 { 16 } else { 12 });
                 if op & 8 == 0 {
                     let d = i32::from(self.fetch(bus)? as i16) as u32;
                     let value = self.registers.an(n);
@@ -380,6 +444,7 @@ impl Cpu {
             }
             0x4E60 => {
                 self.privileged()?;
+                self.tick(4);
                 let n = usize::from(reg);
                 if op & 8 == 0 {
                     self.registers.usp = self.registers.an(n);
@@ -396,10 +461,17 @@ impl Cpu {
                 let Loc::Mem(target) = self.ea(bus, mode, reg, Size::Long, Allow::Control)? else {
                     unreachable!()
                 };
+                self.clocks(if op & 0x0040 == 0 {
+                    timing::control(mode, reg, [16, 18, 22, 18, 20])
+                } else {
+                    timing::control(mode, reg, [8, 10, 14, 10, 12])
+                });
                 if op & 0x0040 == 0 {
                     // JSR to an odd target faults before the return address
                     // is pushed, its extension words counted in the PC pushed.
                     if target & 1 != 0 {
+                        // Its time to the fault is JMP's.
+                        self.clocks(timing::control(mode, reg, [8, 10, 14, 10, 12]));
                         self.accessed();
                         self.jump_fault_pc =
                             Some(self.instruction_pc.wrapping_add(2 + 2 * self.refills));
@@ -418,12 +490,14 @@ impl Cpu {
             0x40C0 => {
                 let loc = self.ea(bus, mode, reg, Size::Word, Allow::DataAlterable)?;
                 self.read(bus, loc, Size::Word)?;
+                self.tick(if mode == 0 { 6 } else { 8 });
                 let sr = u32::from(self.registers.sr);
                 return self.write(bus, loc, Size::Word, sr);
             }
             0x44C0 => {
                 let loc = self.ea(bus, mode, reg, Size::Word, Allow::Data)?;
                 let value = self.read(bus, loc, Size::Word)? as u16;
+                self.tick(12);
                 self.registers.sr = (self.registers.sr & !0x1F) | (value & 0x1F);
                 return Ok(());
             }
@@ -431,12 +505,14 @@ impl Cpu {
                 self.privileged()?;
                 let loc = self.ea(bus, mode, reg, Size::Word, Allow::Data)?;
                 let value = self.read(bus, loc, Size::Word)? as u16;
+                self.tick(12);
                 self.set_sr(value);
                 return Ok(());
             }
             0x4800 => return self.nbcd(bus, mode, reg),
             0x4840 => {
                 if mode == 0 {
+                    self.tick(4);
                     let d = &mut self.registers.d[usize::from(reg)];
                     *d = d.rotate_left(16);
                     let value = *d;
@@ -446,6 +522,7 @@ impl Cpu {
                 let Loc::Mem(address) = self.ea(bus, mode, reg, Size::Long, Allow::Control)? else {
                     unreachable!()
                 };
+                self.clocks(timing::control(mode, reg, [12, 16, 20, 16, 20]));
                 return self.push_long(bus, address);
             }
             0x4880 | 0x48C0 if mode == 0 => {
@@ -456,6 +533,7 @@ impl Cpu {
                     (Size::Word, Size::Long)
                 };
                 let value = from.extend(self.registers.d[n]);
+                self.tick(4);
                 self.write(bus, Loc::D(n), to, value)?;
                 self.logic_flags(to, value);
                 return Ok(());
@@ -464,6 +542,7 @@ impl Cpu {
             0x4AC0 => {
                 let loc = self.ea(bus, mode, reg, Size::Byte, Allow::DataAlterable)?;
                 let value = self.read(bus, loc, Size::Byte)?;
+                self.tick(if mode == 0 { 4 } else { 10 });
                 self.logic_flags(Size::Byte, value);
                 return self.write(bus, loc, Size::Byte, value | 0x80);
             }
@@ -473,6 +552,7 @@ impl Cpu {
             let Loc::Mem(address) = self.ea(bus, mode, reg, Size::Long, Allow::Control)? else {
                 unreachable!()
             };
+            self.clocks(timing::control(mode, reg, [4, 8, 12, 8, 12]));
             self.registers.set_an(usize::from(bits(op, 9, 3)), address);
             return Ok(());
         }
@@ -482,10 +562,19 @@ impl Cpu {
         let Some(size) = Size::from_bits(bits(op, 6, 2)) else {
             return Err(self.illegal());
         };
+        // NEGX, CLR, NEG, NOT: a register's long 2 more, memory's 4 more and
+        // a long's 4 more again.
+        let single = match (mode == 0, size == Size::Long) {
+            (true, false) => 4,
+            (true, true) => 6,
+            (false, false) => 8,
+            (false, true) => 12,
+        };
         match op & 0xFF00 {
             0x4000 => {
                 let loc = self.ea(bus, mode, reg, size, Allow::DataAlterable)?;
                 let value = self.read(bus, loc, size)?;
+                self.tick(single);
                 let z = self.flag(Z);
                 let x = self.flag(X);
                 let r = self.sub(size, value, 0, x);
@@ -495,24 +584,28 @@ impl Cpu {
             0x4200 => {
                 let loc = self.ea(bus, mode, reg, size, Allow::DataAlterable)?;
                 self.read(bus, loc, size)?;
+                self.tick(single);
                 self.set_flags(N | Z | V | C, Z);
                 self.write(bus, loc, size, 0)
             }
             0x4400 => {
                 let loc = self.ea(bus, mode, reg, size, Allow::DataAlterable)?;
                 let value = self.read(bus, loc, size)?;
+                self.tick(single);
                 let r = self.sub(size, value, 0, false);
                 self.write(bus, loc, size, r)
             }
             0x4600 => {
                 let loc = self.ea(bus, mode, reg, size, Allow::DataAlterable)?;
                 let value = !self.read(bus, loc, size)?;
+                self.tick(single);
                 self.logic_flags(size, value);
                 self.write(bus, loc, size, value)
             }
             0x4A00 => {
                 let loc = self.ea(bus, mode, reg, size, Allow::DataAlterable)?;
                 let value = self.read(bus, loc, size)?;
+                self.tick(4);
                 self.logic_flags(size, value);
                 Ok(())
             }
@@ -532,14 +625,23 @@ impl Cpu {
         self.set_flag(V, false);
         self.set_flag(C, false);
         if value < 0 || value > bound {
+            // The trap's time is 40 where the value is negative but not
+            // past the bound -- unless the bound less the value comes out
+            // negative, overflowing -- and otherwise 38: read off the
+            // vectors (the manual gives 40).
+            if value <= bound && bound.wrapping_sub(value) >= 0 {
+                self.tick(2);
+            }
             return Err(Fault::Exception {
                 vector: 6,
                 pc: self.registers.pc,
             });
         }
+        self.tick(10);
         Ok(())
     }
 
+    #[allow(clippy::too_many_lines)]
     fn movem(&mut self, bus: &mut impl Bus, op: u16) -> Run<()> {
         let size = if op & 0x0040 != 0 {
             Size::Long
@@ -551,8 +653,10 @@ impl Cpu {
         self.refill(1);
         let (mode, reg) = Self::mode_reg(op);
         let n = usize::from(reg);
+        let clocks = timing::movem(mode, reg, size, to_registers, mask);
         if !to_registers && mode == 4 {
             self.refill_next(1);
+            self.clocks(clocks);
             // -(An): the mask's bit 0 is A7, its bit 15 D0; written from A7 down.
             let mut address = self.registers.an(n);
             let original = address;
@@ -608,6 +712,7 @@ impl Cpu {
         };
         // The extension words are refilled, and the next opcode prefetched,
         // before the first transfer.
+        self.clocks(clocks);
         let program = self.program_space;
         self.accessed();
         self.program_space = program;
@@ -654,6 +759,10 @@ impl Cpu {
         let Some(size) = Size::from_bits(bits(op, 6, 2)) else {
             let cc = bits(op, 8, 4);
             if mode == 1 {
+                // 12 where the condition holds, 10 where it branches, 14
+                // where the count runs out [documented: MC68000 User's
+                // Manual, 8.6, table 8-9].
+                self.tick(12);
                 let d = i32::from(self.fetch(bus)? as i16) as u32;
                 if !self.condition(cc) {
                     let n = usize::from(reg);
@@ -661,6 +770,7 @@ impl Cpu {
                     let target = self.instruction_pc.wrapping_add(2).wrapping_add(d);
                     if count != 0xFFFF && target & 1 != 0 {
                         // An odd target faults before the count is written.
+                        self.clocks(10);
                         self.jump_fault_pc = Some(self.instruction_pc.wrapping_add(4));
                         return Err(Fault::Address {
                             address: target,
@@ -669,7 +779,10 @@ impl Cpu {
                         });
                     }
                     self.registers.d[n] = (self.registers.d[n] & 0xFFFF_0000) | u32::from(count);
-                    if count != 0xFFFF {
+                    if count == 0xFFFF {
+                        self.clocks(14);
+                    } else {
+                        self.clocks(10);
                         self.registers.pc = target;
                     }
                 }
@@ -678,6 +791,13 @@ impl Cpu {
             let loc = self.ea(bus, mode, reg, Size::Byte, Allow::DataAlterable)?;
             self.read(bus, loc, Size::Byte)?;
             let value = if self.condition(cc) { 0xFF } else { 0 };
+            // A register's 2 more where the condition holds [documented:
+            // MC68000 User's Manual, 8.5, table 8-6].
+            self.tick(match (mode, value) {
+                (0, 0) => 4,
+                (0, _) => 6,
+                _ => 8,
+            });
             return self.write(bus, loc, Size::Byte, value);
         };
         let data = match bits(op, 9, 3) {
@@ -690,6 +810,8 @@ impl Cpu {
                 return Err(self.illegal());
             }
             let n = usize::from(reg);
+            // [documented: MC68000 User's Manual, 8.4, table 8-5]
+            self.tick(8);
             let value = self.registers.an(n);
             let r = if subtract {
                 value.wrapping_sub(data)
@@ -701,6 +823,11 @@ impl Cpu {
         }
         let loc = self.ea(bus, mode, reg, size, Allow::DataAlterable)?;
         let value = self.read(bus, loc, size)?;
+        self.tick(match (mode == 0, size == Size::Long) {
+            (true, false) => 4,
+            (true, true) | (false, false) => 8,
+            (false, true) => 12,
+        });
         let r = if subtract {
             self.sub(size, data, value, false)
         } else {
@@ -713,6 +840,9 @@ impl Cpu {
 
     fn branch(&mut self, bus: &mut impl Bus, op: u16) -> Run<()> {
         let base = self.instruction_pc.wrapping_add(2);
+        // 10 taken, BSR 18; not taken 8 short, 12 with a word displacement
+        // [documented: MC68000 User's Manual, 8.6, table 8-9].
+        let short = op as u8 != 0;
         let d = match op as u8 {
             0 => i32::from(self.fetch(bus)? as i16) as u32,
             d => i32::from(d as i8) as u32,
@@ -720,11 +850,15 @@ impl Cpu {
         let cc = bits(op, 8, 4);
         let target = base.wrapping_add(d);
         if cc == 1 {
+            self.tick(18);
             let pc = self.registers.pc;
             self.push_long(bus, pc)?;
             self.jump_fault_pc = Some(target);
         } else if !self.condition(cc) {
+            self.tick(if short { 8 } else { 12 });
             return Ok(());
+        } else {
+            self.tick(10);
         }
         self.registers.pc = target;
         Ok(())
@@ -735,6 +869,7 @@ impl Cpu {
             return Err(self.illegal());
         }
         let value = i32::from(op as u8 as i8) as u32;
+        self.tick(4);
         self.registers.d[usize::from(bits(op, 9, 3))] = value;
         self.logic_flags(Size::Long, value);
         Ok(())
@@ -761,18 +896,32 @@ impl Cpu {
         };
         let (mode, reg) = Self::mode_reg(op);
         let dn = usize::from(bits(op, 9, 3));
+        // [documented: MC68000 User's Manual, 8.3, table 8-4]
         if op & 0x0100 == 0 {
             let loc = self.ea(bus, mode, reg, size, Allow::Data)?;
             let value = self.read(bus, loc, size)?;
+            self.tick(Self::to_register(size, mode, reg));
             let r = f(value, self.registers.d[dn]);
             self.logic_flags(size, r);
             self.write(bus, Loc::D(dn), size, r)
         } else {
             let loc = self.ea(bus, mode, reg, size, Allow::MemoryAlterable)?;
             let value = self.read(bus, loc, size)?;
+            self.tick(if size == Size::Long { 12 } else { 8 });
             let r = f(value, self.registers.d[dn]);
             self.logic_flags(size, r);
             self.write(bus, loc, size, r)
+        }
+    }
+
+    /// The standard operations' time to a data register: 4, a long 6 -- or 8
+    /// where the operand is a register or immediate [documented: MC68000
+    /// User's Manual, 8.3, table 8-4, note].
+    fn to_register(size: Size, mode: u16, reg: u16) -> u32 {
+        match size {
+            Size::Long if mode <= 1 || (mode == 7 && reg == 4) => 8,
+            Size::Long => 6,
+            _ => 4,
         }
     }
 
@@ -789,6 +938,11 @@ impl Cpu {
                 pc: self.registers.pc,
             });
         }
+        self.tick(if signed {
+            timing::divs(dividend as i32, divisor as u16 as i16)
+        } else {
+            timing::divu(dividend, divisor as u16)
+        });
         let (quotient, remainder, overflow) = if signed {
             let (a, b) = (i64::from(dividend as i32), i64::from(divisor as u16 as i16));
             let q = a / b;
@@ -827,6 +981,12 @@ impl Cpu {
             let d = self.read(bus, b, Size::Byte)?;
             (s, d, b)
         };
+        // [documented: MC68000 User's Manual, 8.8, table 8-11]
+        if op & 8 == 0 {
+            self.tick(6);
+        } else {
+            self.clocks(18);
+        }
         let x = u32::from(self.flag(X));
         let r = if subtract {
             self.sbcd(src, dst, x)
@@ -897,6 +1057,7 @@ impl Cpu {
     fn nbcd(&mut self, bus: &mut impl Bus, mode: u16, reg: u16) -> Run<()> {
         let loc = self.ea(bus, mode, reg, Size::Byte, Allow::DataAlterable)?;
         let value = self.read(bus, loc, Size::Byte)?;
+        self.tick(if mode == 0 { 6 } else { 8 });
         let x = u32::from(self.flag(X));
         let r = self.sbcd(value, 0, x);
         self.write(bus, loc, Size::Byte, r)
@@ -912,6 +1073,11 @@ impl Cpu {
             let size = if opmode == 3 { Size::Word } else { Size::Long };
             let loc = self.ea(bus, mode, reg, size, Allow::All)?;
             let value = size.extend(self.read(bus, loc, size)?);
+            self.tick(if size == Size::Word {
+                8
+            } else {
+                Self::to_register(size, mode, reg)
+            });
             let a = self.registers.an(dn);
             let r = if subtract {
                 a.wrapping_sub(value)
@@ -930,6 +1096,8 @@ impl Cpu {
             } else if size == Size::Long {
                 // A long is read low word first, and An moved once it is read.
                 self.refill_next(1);
+                // One decrement's time, before the first read.
+                self.elapsed += 2;
                 let s = self.predecrement_long(bus, usize::from(reg))?;
                 let (d, address) = (self.predecrement_long(bus, dn)?, self.registers.an(dn));
                 (s, d, Loc::Mem(address))
@@ -937,9 +1105,18 @@ impl Cpu {
                 let a = self.ea(bus, 4, reg, size, Allow::All)?;
                 let s = self.read(bus, a, size)?;
                 let b = self.ea(bus, 4, dn as u16, size, Allow::All)?;
+                // The second decrement is made in the first read's time.
+                self.elapsed -= 2;
                 let d = self.read(bus, b, size)?;
                 (s, d, b)
             };
+            // [documented: MC68000 User's Manual, 8.8, table 8-11]
+            match (mode, size) {
+                (0, Size::Long) => self.tick(8),
+                (0, _) => self.tick(4),
+                (_, Size::Long) => self.clocks(30),
+                _ => self.clocks(18),
+            }
             let z = self.flag(Z);
             let x = self.flag(X);
             let r = if subtract {
@@ -956,6 +1133,7 @@ impl Cpu {
             }
             let loc = self.ea(bus, mode, reg, size, Allow::All)?;
             let value = self.read(bus, loc, size)?;
+            self.tick(Self::to_register(size, mode, reg));
             let d = self.registers.d[dn];
             let r = if subtract {
                 self.sub(size, value, d, false)
@@ -966,6 +1144,7 @@ impl Cpu {
         } else {
             let loc = self.ea(bus, mode, reg, size, Allow::MemoryAlterable)?;
             let value = self.read(bus, loc, size)?;
+            self.tick(if size == Size::Long { 12 } else { 8 });
             let d = self.registers.d[dn];
             let r = if subtract {
                 self.sub(size, d, value, false)
@@ -996,6 +1175,7 @@ impl Cpu {
             let size = if opmode == 3 { Size::Word } else { Size::Long };
             let loc = self.ea(bus, mode, reg, size, Allow::All)?;
             let value = size.extend(self.read(bus, loc, size)?);
+            self.tick(6);
             let a = self.registers.an(dn);
             self.compare(Size::Long, value, a);
             return Ok(());
@@ -1007,6 +1187,7 @@ impl Cpu {
             }
             let loc = self.ea(bus, mode, reg, size, Allow::All)?;
             let value = self.read(bus, loc, size)?;
+            self.tick(if size == Size::Long { 6 } else { 4 });
             let d = self.registers.d[dn];
             self.compare(size, value, d);
             return Ok(());
@@ -1030,11 +1211,17 @@ impl Cpu {
             };
             let b = self.ea_written(bus, 3, dn as u16, size)?;
             let d = self.read(bus, b, size)?;
+            self.clocks(if size == Size::Long { 20 } else { 12 });
             self.compare(size, s, d);
             return Ok(());
         }
         let loc = self.ea(bus, mode, reg, size, Allow::DataAlterable)?;
         let value = self.read(bus, loc, size)?;
+        self.tick(match (mode == 0, size == Size::Long) {
+            (true, false) => 4,
+            (true, true) | (false, false) => 8,
+            (false, true) => 12,
+        });
         let r = value ^ self.registers.d[dn];
         self.logic_flags(size, r);
         self.write(bus, loc, size, r)
@@ -1050,6 +1237,11 @@ impl Cpu {
                 let value = self.read(bus, loc, Size::Word)?;
                 let dn = usize::from(bits(op, 9, 3));
                 let d = self.registers.d[dn];
+                self.tick(if op & 0x0100 != 0 {
+                    timing::muls(value as u16)
+                } else {
+                    timing::mulu(value as u16)
+                });
                 let r = if op & 0x0100 != 0 {
                     (i32::from(value as u16 as i16) * i32::from(d as u16 as i16)) as u32
                 } else {
@@ -1065,6 +1257,9 @@ impl Cpu {
             return self.bcd(bus, op, false);
         }
         let (rx, ry) = (usize::from(bits(op, 9, 3)), usize::from(bits(op, 0, 3)));
+        if matches!(op & 0xF1F8, 0xC140 | 0xC148 | 0xC188) {
+            self.tick(6);
+        }
         match op & 0xF1F8 {
             0xC140 => {
                 self.registers.d.swap(rx, ry);
@@ -1115,6 +1310,13 @@ impl Cpu {
             (Size::Word, bits(op, 9, 2), 1, loc)
         };
         let value = self.read(bus, loc, size)?;
+        // A register's 6, a long's 8, and 2 a bit; memory's 8 for its one
+        // [documented: MC68000 User's Manual, 8.5, table 8-7].
+        self.tick(match (loc, size) {
+            (Loc::D(_), Size::Long) => 8 + 2 * count,
+            (Loc::D(_), _) => 6 + 2 * count,
+            _ => 8,
+        });
         let r = self.shift_value(size, kind, left, count, value);
         self.write(bus, loc, size, r)
     }

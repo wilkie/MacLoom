@@ -833,6 +833,17 @@
     "probe": "textbox",
     "system": "System 6.0.8"
   },
+  "timing": {
+    "functions": {
+      "loop": {
+        "agree": 0,
+        "records": 9
+      }
+    },
+    "machine": "plus",
+    "probe": "timing",
+    "system": "System 6.0.8"
+  },
   "trackcontrol": {
     "functions": {
       "screen": {

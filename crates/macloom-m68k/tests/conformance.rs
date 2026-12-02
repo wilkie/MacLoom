@@ -1,11 +1,15 @@
 //! The 68000 held to SingleStepTests/m68000 (`scripts/fetch-cpu-tests.mjs`):
 //! each file's tests run one instruction each, from the initial state to the
-//! final, registers and memory compared. Bus cycles and timing are not.
+//! final, registers and memory compared. Each test's clocks, as the vectors
+//! count them, are compared with `Cpu::cycles` apart; the bus cycles one by
+//! one are not.
 //!
-//! Each file's count of tests passed is held to `baseline68000.json` and may
-//! not fall; a count that rises is reported, and the baseline written afresh
-//! with `M68K_WRITE_BASELINE=1`. Without the vectors, the test says so and
-//! passes. `M68K_DETAIL=<file>` prints that file's first failures.
+//! Each file's count of tests passed is held to `baseline68000.json`, and
+//! its count of tests whose clocks agree to `baseline68000_cycles.json`;
+//! neither may fall. A count that rises is reported, and both baselines
+//! written afresh with `M68K_WRITE_BASELINE=1`. Without the vectors, the
+//! test says so and passes. `M68K_DETAIL=<file>` prints that file's first
+//! failures, of either kind.
 //!
 //!   cargo test --release -p macloom-m68k --test conformance -- --nocapture
 
@@ -42,6 +46,8 @@ struct Test {
     name: String,
     initial: State,
     final_: State,
+    /// The clocks the instruction took, exceptions included.
+    cycles: u32,
 }
 
 struct Reader<'a> {
@@ -110,7 +116,7 @@ fn decode(bytes: &[u8]) -> Vec<Test> {
             let final_ = r.state();
             r.u32();
             r.magic(0x4567_89AB);
-            r.u32();
+            let cycles = r.u32();
             let transactions = r.u32();
             for _ in 0..transactions {
                 let kind = r.u8();
@@ -123,6 +129,7 @@ fn decode(bytes: &[u8]) -> Vec<Test> {
                 name,
                 initial,
                 final_,
+                cycles,
             }
         })
         .collect()
@@ -133,8 +140,9 @@ const NAMES: [&str; 19] = [
     "usp", "ssp", "sr", "pc",
 ];
 
-/// Runs one test: `None` where it passes, else what differs.
-fn run(test: &Test) -> Option<String> {
+/// Runs one test: `None` where it passes, else what differs; and the clocks
+/// it took.
+fn run(test: &Test) -> (Option<String>, u64) {
     let mut ram = Ram::default();
     for &(address, word) in &test.initial.ram {
         ram.0.insert(address, (word >> 8) as u8);
@@ -157,7 +165,9 @@ fn run(test: &Test) -> Option<String> {
         ram.0.insert(at, (word >> 8) as u8);
         ram.0.insert(at + 1, *word as u8);
     }
+    let before = cpu.cycles;
     let _ = cpu.step(&mut ram);
+    let cycles = cpu.cycles - before;
 
     let r = &cpu.registers;
     let ours: [u32; 19] = [
@@ -238,7 +248,7 @@ fn run(test: &Test) -> Option<String> {
             frame(&mine)
         );
     }
-    (!diff.is_empty()).then_some(diff)
+    ((!diff.is_empty()).then_some(diff), cycles)
 }
 
 fn vectors() -> PathBuf {
@@ -249,8 +259,54 @@ fn baseline_path() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/baseline68000.json")
 }
 
-#[test]
+fn cycle_baseline_path() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/baseline68000_cycles.json")
+}
+
+/// Each file's count held to a baseline: what fell below it, what rose.
+fn against(counts: &BTreeMap<String, (usize, usize)>, path: &Path) -> (Vec<String>, Vec<String>) {
+    let baseline: BTreeMap<String, usize> = std::fs::read_to_string(path)
+        .ok()
+        .and_then(|s| serde_json::from_str(&s).ok())
+        .unwrap_or_default();
+    let mut fell = Vec::new();
+    let mut rose = Vec::new();
+    for (name, &(ok, n)) in counts {
+        let before = baseline.get(name).copied().unwrap_or(0);
+        if ok < before {
+            fell.push(format!("{name}: {ok} of {n}, was {before}"));
+        } else if ok > before {
+            rose.push(format!("{name}: {ok} of {n}, was {before}"));
+        }
+    }
+    (fell, rose)
+}
+
+/// The totals, and the files that fall short, worst first.
 #[allow(clippy::cast_precision_loss)] // the percentage, to one place
+fn summary(what: &str, counts: &BTreeMap<String, (usize, usize)>) {
+    let passed: usize = counts.values().map(|(ok, _)| ok).sum();
+    let total: usize = counts.values().map(|(_, n)| n).sum();
+    let whole = counts.values().filter(|(ok, n)| ok == n).count();
+    println!(
+        "68000 {what}: {passed} of {total} tests agree ({:.1}%); {whole} of {} files whole",
+        100.0 * passed as f64 / total.max(1) as f64,
+        counts.len()
+    );
+    let mut worst: Vec<_> = counts.iter().filter(|(_, (ok, n))| ok < n).collect();
+    worst.sort_by_key(|(_, (ok, n))| n - ok);
+    worst.reverse();
+    for (name, (ok, n)) in worst.iter().take(40) {
+        println!("  {name:<14} {ok:>5} of {n}");
+    }
+}
+
+fn write_baseline(counts: &BTreeMap<String, (usize, usize)>, path: &Path) {
+    let map: BTreeMap<&String, usize> = counts.iter().map(|(k, (ok, _))| (k, *ok)).collect();
+    std::fs::write(path, serde_json::to_string_pretty(&map).unwrap() + "\n").unwrap();
+}
+
+#[test]
 fn conformance() {
     let dir = vectors();
     let Ok(entries) = std::fs::read_dir(&dir) else {
@@ -266,9 +322,13 @@ fn conformance() {
         .collect();
     files.sort();
     let detail = std::env::var("M68K_DETAIL").ok();
+    let limit = std::env::var("M68K_LIMIT")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(12);
 
     let mut counts = BTreeMap::new();
-    let (mut passed, mut total) = (0usize, 0usize);
+    let mut cycle_counts = BTreeMap::new();
     for path in &files {
         let name = path
             .file_name()
@@ -277,74 +337,52 @@ fn conformance() {
             .trim_end_matches(".json.bin")
             .to_string();
         let tests = decode(&std::fs::read(path).unwrap());
-        let mut ok = 0;
+        let (mut ok, mut timed) = (0, 0);
         let mut shown = 0;
         for test in &tests {
-            match run(test) {
-                None => ok += 1,
-                Some(diff) => {
-                    if detail.as_deref() == Some(name.as_str())
-                        && shown
-                            < std::env::var("M68K_LIMIT")
-                                .ok()
-                                .and_then(|v| v.parse().ok())
-                                .unwrap_or(12)
-                    {
-                        println!("{}:{diff}", test.name);
-                        shown += 1;
-                    }
-                }
+            let (diff, cycles) = run(test);
+            let mut show = diff.clone().unwrap_or_default();
+            if diff.is_none() {
+                ok += 1;
+            }
+            if cycles == u64::from(test.cycles) {
+                timed += 1;
+            } else {
+                let _ = write!(show, " cycles {cycles} not {};", test.cycles);
+            }
+            if !show.is_empty() && detail.as_deref() == Some(name.as_str()) && shown < limit {
+                println!("{}:{show}", test.name);
+                shown += 1;
             }
         }
-        passed += ok;
-        total += tests.len();
-        counts.insert(name, (ok, tests.len()));
+        counts.insert(name.clone(), (ok, tests.len()));
+        cycle_counts.insert(name, (timed, tests.len()));
     }
 
-    let baseline: BTreeMap<String, usize> = std::fs::read_to_string(baseline_path())
-        .ok()
-        .and_then(|s| serde_json::from_str(&s).ok())
-        .unwrap_or_default();
-    let mut fell = Vec::new();
-    let mut rose = Vec::new();
-    for (name, &(ok, n)) in &counts {
-        let before = baseline.get(name).copied().unwrap_or(0);
-        if ok < before {
-            fell.push(format!("{name}: {ok} of {n}, was {before}"));
-        } else if ok > before {
-            rose.push(format!("{name}: {ok} of {n}, was {before}"));
-        }
-    }
-    let whole = counts.values().filter(|(ok, n)| ok == n).count();
-    println!(
-        "68000: {passed} of {total} tests pass ({:.1}%); {whole} of {} files whole",
-        100.0 * passed as f64 / total.max(1) as f64,
-        counts.len()
-    );
-    let mut worst: Vec<_> = counts.iter().filter(|(_, (ok, n))| ok < n).collect();
-    worst.sort_by_key(|(_, (ok, n))| n - ok);
-    worst.reverse();
-    for (name, (ok, n)) in worst.iter().take(40) {
-        println!("  {name:<14} {ok:>5} of {n}");
-    }
-    if !rose.is_empty() {
-        println!(
-            "{} files risen past the baseline (M68K_WRITE_BASELINE=1 to keep them)",
-            rose.len()
-        );
+    let (fell, rose) = against(&counts, &baseline_path());
+    let (cycles_fell, cycles_rose) = against(&cycle_counts, &cycle_baseline_path());
+    summary("state", &counts);
+    summary("cycles", &cycle_counts);
+    let risen = rose.len() + cycles_rose.len();
+    if risen > 0 {
+        println!("{risen} counts risen past the baselines (M68K_WRITE_BASELINE=1 to keep them)");
     }
     if std::env::var("M68K_WRITE_BASELINE").is_ok() {
-        let map: BTreeMap<&String, usize> = counts.iter().map(|(k, (ok, _))| (k, *ok)).collect();
-        std::fs::write(
-            baseline_path(),
-            serde_json::to_string_pretty(&map).unwrap() + "\n",
-        )
-        .unwrap();
-        println!("baseline written");
+        write_baseline(&counts, &baseline_path());
+        write_baseline(&cycle_counts, &cycle_baseline_path());
+        println!("baselines written");
     }
     assert!(
-        fell.is_empty(),
+        fell.is_empty() && cycles_fell.is_empty(),
         "fallen below the baseline:\n{}",
-        fell.join("\n")
+        [
+            fell,
+            cycles_fell
+                .iter()
+                .map(|f| format!("{f} (cycles)"))
+                .collect()
+        ]
+        .concat()
+        .join("\n")
     );
 }

@@ -40,6 +40,11 @@ const DS_ALERT_RECT: Rect = Rect {
     bottom: 190,
     right: 480,
 };
+/// The `DSAT`s: the startup's alerts, and the system errors'.
+pub(crate) const STARTUP: i16 = 0;
+const SYSTEM_ERRORS: i16 = 2;
+/// The startup alert "Welcome to Macintosh." in `DSAT` 0.
+pub(crate) const WELCOME: i16 = 40;
 /// The alert for any error without its own.
 const ANY_ERROR: i16 = 0x7FFF;
 
@@ -84,17 +89,19 @@ impl Mac {
     /// one and the program has QuickDraw; then the run stops, as the Mac
     /// waits there.
     pub(crate) fn system_error(&mut self, id: i16) -> Stop {
-        if let Err(stop) = self.draw_system_error(id) {
+        if let Err(stop) = self.draw_ds_alert(SYSTEM_ERRORS, id) {
             return stop;
         }
         Stop::SysError(id)
     }
 
-    fn draw_system_error(&mut self, id: i16) -> Result<(), Stop> {
+    /// Alert `id` of the System's `DSAT` `dsat` drawn: an error's (2) or
+    /// the startup's (0).
+    pub(crate) fn draw_ds_alert(&mut self, dsat: i16, id: i16) -> Result<(), Stop> {
         let Some(dsat) = self
             .system
             .as_ref()
-            .and_then(|s| s.get(macloom_rsrc::OsType(*b"DSAT"), 2))
+            .and_then(|s| s.get(macloom_rsrc::OsType(*b"DSAT"), dsat))
             .map(|r| r.data.clone())
         else {
             return Ok(());

@@ -25,7 +25,7 @@ pub const LOCKED: u8 = 0x80;
 pub const PURGEABLE: u8 = 0x40;
 pub const RESOURCE: u8 = 0x20;
 
-#[derive(Debug, Default)]
+#[derive(Clone, Debug, Default)]
 pub struct Heap {
     /// Where the heap begins.
     pub start: u32,

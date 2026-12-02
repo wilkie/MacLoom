@@ -105,7 +105,39 @@ pub fn launch_from_disk(image: Vec<u8>, app_path: &[u8]) -> Result<Mac, LaunchEr
         mac.install_map(crate::managers::disk::SYSTEM_REFNUM, b);
     }
     mac.install_map(crate::managers::disk::APP_REFNUM, &app_bytes);
+    draw_welcome(&mut mac);
     Ok(mac)
+}
+
+/// "Welcome to Macintosh.": the startup alert the System draws as it boots
+/// (its `DSAT` 0's alert 40), still on the screen as the program begins
+/// and there until the program's `InitWindows` paints the desktop over it
+/// [observed: the screens of Cluster Works and Tic-Tac-Mac, which quit
+/// before `InitWindows`]. Drawn as the error alerts are; everything the
+/// drawing changed but the screen put back as it was, so the program
+/// starts as it would have.
+fn draw_welcome(mac: &mut Mac) {
+    let below_screen = mac.bytes(0, BUF_PTR as usize);
+    let heap = mac.heap.clone();
+    let resources = mac.resources.clone();
+    let fonts = mac.fonts.clone();
+    let cpu = mac.cpu.clone();
+    let (calls, stubbed) = (mac.calls.len(), mac.stubbed.clone());
+    let (next_tick, deadline) = (mac.input.next_tick, mac.input.deadline);
+    let _ = mac.draw_ds_alert(
+        crate::managers::syserror::STARTUP,
+        crate::managers::syserror::WELCOME,
+    );
+    mac.set_bytes(0, &below_screen);
+    mac.heap = heap;
+    mac.resources = resources;
+    mac.fonts = fonts;
+    mac.cpu = cpu;
+    mac.calls.truncate(calls);
+    mac.stubbed = stubbed;
+    mac.input.next_tick = next_tick;
+    mac.input.deadline = deadline;
+    mac.pending = None;
 }
 
 /// Launches an application: its resource fork, and its name, with no

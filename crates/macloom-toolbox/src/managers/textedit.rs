@@ -750,10 +750,16 @@ impl Mac {
         self.te_invert_selection(h)
     }
 
-    /// The record's lines drawn where they meet `area`, in its port, as
-    /// `TextBox` draws them but erasing nothing.
+    /// The record's lines drawn where they meet `within`, in its port, as
+    /// `TextBox` draws them.
+    ///
+    /// With `erase`, as `TEUpdate`: the lines `within` meets drawn whole,
+    /// each line's band across the view erased first -- the view's width,
+    /// past `within`, and nothing below the last line [measured: `teerase`
+    /// `update`, `teoffscreen`, `hidepen` `TEUpdate`].
     #[allow(clippy::many_single_char_names)]
-    fn te_draw(&mut self, h: u32, area: Rect) -> Result<(), Stop> {
+    fn te_draw(&mut self, h: u32, within: &Region, erase: bool) -> Result<(), Stop> {
+        let area = within.bbox();
         let te = self.deref(h);
         let n = usize::from(self.word(te + N_LINES));
         let starts: Vec<usize> = (0..=n)
@@ -771,13 +777,22 @@ impl Mac {
         // Within the view, as TextEdit clips all it draws [observed: the
         // Labyrinth readme's last line, cut at its view on the Mac].
         let view = self.rect(te + VIEW_RECT);
-        let shown = Region::rect(area).sect(&Region::rect(view));
+        let shown = if erase {
+            Region::rect(view)
+        } else {
+            within.sect(&Region::rect(view))
+        };
         self.write_region(clip_h, &saved_clip.sect(&shown));
         let mut result = Ok(());
         for i in 0..n {
             let (top, line_height, ascent) = boxes[i];
             if top >= area.bottom || top + line_height <= area.top {
                 continue;
+            }
+            if erase {
+                // The line's band, clipped to what is shown.
+                let band = Rect::new(i16::MIN + 1, top, i16::MAX, top + line_height);
+                self.erase_region_in_port(&Region::rect(band));
             }
             let (ls, mut le) = (starts[i], starts[i + 1].min(text.len()));
             if le > ls && text[le - 1] == RETURN {
@@ -879,7 +894,7 @@ pub fn te_idle(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 pub fn te_update(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let area = mac.rect(args.long(mac));
     let h = args.long(mac);
-    mac.te_draw(h, area)?;
+    mac.te_draw(h, &Region::rect(area), true)?;
     if mac.te_shown(h) {
         mac.te_invert_selection(h)?;
     }
@@ -936,30 +951,41 @@ impl Mac {
             .rev()
             .find(|&i| usize::from(self.word(te + LINE_STARTS + 2 * i as u32)) <= start)
             .unwrap_or(0);
-        let length = text.len() as u16;
-        let hold = self.word(te + SEL_START);
+        let at_line_start = usize::from(self.word(te + LINE_STARTS + 2 * first as u32)) == start;
         let port = self.long(te + IN_PORT);
         let saved = self.the_port();
         self.set_the_port(port);
         self.te_set_text(h, &text)?;
-        let _ = hold;
         self.te_set_select(h, caret as i32, caret as i32);
         let te = self.deref(h);
         let lines = usize::from(self.word(te + N_LINES)).max(old_lines);
         let dest = self.rect(te + DEST_RECT);
+        let view = self.rect(te + VIEW_RECT);
         let boxes = self.te_line_boxes(h);
         let bottom = boxes.last().map_or(dest.top, |&(t, hh, _)| t + hh);
         let old_bottom = bottom.max(dest.top + self.te_line_height(h).max(0) * lines as i16);
-        let area = Rect::new(
-            dest.left,
-            boxes.get(first).map_or(dest.top, |b| b.0),
-            dest.right,
-            old_bottom,
-        );
-        self.erase_region_in_port(&Region::rect(area));
+        // What is redrawn: the changed line from the change on -- the
+        // whole line, a change at its start -- and every line below, all
+        // within the view [measured: `teerase`, the view's width cleared,
+        // wider than the destination, and in "HeXYllo" nothing left of the
+        // "X"].
+        let (top, height) = boxes.get(first).map_or((dest.top, 0), |b| (b.0, b.1));
+        let from = if at_line_start {
+            i16::MIN + 1
+        } else {
+            self.te_caret_at(h, start)?.left
+        };
+        let changed = Region::rect(Rect::new(from, top, i16::MAX, top + height))
+            .union(&Region::rect(Rect::new(
+                i16::MIN + 1,
+                top + height,
+                i16::MAX,
+                old_bottom,
+            )))
+            .sect(&Region::rect(view));
+        self.erase_region_in_port(&changed);
         self.set_the_port(saved);
-        self.te_draw(h, area)?;
-        let _ = length;
+        self.te_draw(h, &changed, false)?;
         self.te_show(h)
     }
 
@@ -1049,7 +1075,7 @@ pub fn te_scroll(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     mac.set_the_port(port);
     mac.erase_region_in_port(&Region::rect(view));
     mac.set_the_port(saved);
-    mac.te_draw(h, view)?;
+    mac.te_draw(h, &Region::rect(view), false)?;
     if mac.te_shown(h) {
         mac.te_invert_selection(h)?;
     }

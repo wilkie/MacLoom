@@ -361,6 +361,17 @@
     "probe": "gestalt",
     "system": "System 6.0.8"
   },
+  "hidepen": {
+    "functions": {
+      "drawn": {
+        "agree": 14,
+        "records": 14
+      }
+    },
+    "machine": "plus",
+    "probe": "hidepen",
+    "system": "System 6.0.8"
+  },
   "input": {
     "functions": {
       "after": {
@@ -834,6 +845,28 @@
     },
     "machine": "plus",
     "probe": "tedisplay",
+    "system": "System 6.0.8"
+  },
+  "teerase": {
+    "functions": {
+      "screen": {
+        "agree": 6,
+        "records": 6
+      }
+    },
+    "machine": "plus",
+    "probe": "teerase",
+    "system": "System 6.0.8"
+  },
+  "teoffscreen": {
+    "functions": {
+      "bits": {
+        "agree": 4,
+        "records": 4
+      }
+    },
+    "machine": "plus",
+    "probe": "teoffscreen",
     "system": "System 6.0.8"
   },
   "testyle": {

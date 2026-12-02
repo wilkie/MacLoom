@@ -463,7 +463,14 @@ impl Mac {
     /// mode. The pattern's rows and columns are the local coordinates' low
     /// three bits [measured: `fill ltGray-odd`, `origin ltGray-3-5`]; the
     /// modes are QuickDraw's eight [measured: `mode`].
+    ///
+    /// Nothing, while the port's pen is hidden: `HidePen` stops every
+    /// drawing call, the erasing, filling and inverting ones too [measured:
+    /// `hidepen`].
     fn draw(&mut self, shape: &Region, pattern: [u8; 8], mode: u16) {
+        if !self.pen_visible() {
+            return;
+        }
         let port = self.the_port();
         let base = self.long(port + PORT_BITS) & 0x00FF_FFFF;
         let row_bytes = u32::from(self.word(port + PORT_BITS + 4) & 0x3FFF);
@@ -543,7 +550,8 @@ impl Mac {
         )
     }
 
-    fn pen_visible(&self) -> bool {
+    /// Whether the current port's pen is shown (`pnVis` not negative).
+    pub(crate) fn pen_visible(&self) -> bool {
         (self.word(self.the_port() + PN_VIS) as i16) >= 0
     }
 
@@ -556,11 +564,8 @@ impl Mac {
         )
     }
 
-    /// A shape painted with the pen, if it is visible.
+    /// A shape painted with the pen (`draw`).
     fn paint(&mut self, shape: &Region) {
-        if !self.pen_visible() {
-            return;
-        }
         let port = self.the_port();
         let (pattern, mode) = (self.pattern(port + PN_PAT), self.word(port + PN_MODE));
         self.draw(shape, pattern, mode);
@@ -1152,7 +1157,9 @@ pub fn copy_bits(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 }
 
 impl Mac {
-    /// `CopyBits` of the bitmaps at `src_at` and `dst_at`.
+    /// `CopyBits` of the bitmaps at `src_at` and `dst_at`: nothing, as all
+    /// drawing, while the current port's pen is hidden [measured:
+    /// `hidepen`].
     pub(crate) fn copy_bits_at(
         &mut self,
         src_at: u32,
@@ -1162,6 +1169,9 @@ impl Mac {
         mode: u16,
         mask: u32,
     ) {
+        if !self.pen_visible() {
+            return;
+        }
         copy_bits_inner(self, src_at, dst_at, src_rect, dst_rect, mode, mask);
     }
 }

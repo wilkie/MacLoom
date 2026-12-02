@@ -1,0 +1,87 @@
+{
+  "probe": "hidepen",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "ce2f0cf9a6def68476e66cf273d316532e53614270ee23e3dacc93975d864def"
+  },
+  "records": [
+    {
+      "function": "drawn",
+      "args": "EraseRect",
+      "result": "1024/0"
+    },
+    {
+      "function": "drawn",
+      "args": "FillRect",
+      "result": "0/512"
+    },
+    {
+      "function": "drawn",
+      "args": "InvertRect",
+      "result": "0/1024"
+    },
+    {
+      "function": "drawn",
+      "args": "PaintRect",
+      "result": "0/1024"
+    },
+    {
+      "function": "drawn",
+      "args": "FrameRect",
+      "result": "0/124"
+    },
+    {
+      "function": "drawn",
+      "args": "EraseOval",
+      "result": "1024/212"
+    },
+    {
+      "function": "drawn",
+      "args": "PaintOval",
+      "result": "0/812"
+    },
+    {
+      "function": "drawn",
+      "args": "LineTo",
+      "result": "0/32"
+    },
+    {
+      "function": "drawn",
+      "args": "DrawString",
+      "result": "0/47"
+    },
+    {
+      "function": "drawn",
+      "args": "DrawChar",
+      "result": "0/24"
+    },
+    {
+      "function": "drawn",
+      "args": "CopyBits",
+      "result": "0/512"
+    },
+    {
+      "function": "drawn",
+      "args": "EraseRgn",
+      "result": "1024/0"
+    },
+    {
+      "function": "drawn",
+      "args": "TEInsert",
+      "result": "1024/559"
+    },
+    {
+      "function": "drawn",
+      "args": "TEUpdate",
+      "result": "1024/559"
+    }
+  ]
+}

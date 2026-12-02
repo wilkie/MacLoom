@@ -179,8 +179,14 @@ and `CheckLoad` patched, Kognix decompressing its own resources -- 28 of
 53; the zone's header, `PurgeSpace` and `SoundDispatch` (`snddispatch`),
 Carmageddon's three -- 31 of 53; `MaxMem` answering what is free, Space
 Quest III and IV -- 33 of 53; "Welcome to Macintosh." left on the screen a
-program starts over, Cluster Works and Tic-Tac-Mac -- 35 of 53. Next: the time the ROM's routines take, which MacLoom answers in
-none; sound out; more of the collections, and playing them, not only
+program starts over, Cluster Works and Tic-Tac-Mac -- 35 of 53; `Launch`
+of a document raising system error 26, Dark Castle; one sound channel with
+a synthesizer at a time (`sndchannels`), Richard's Curling Game; `RealFont`
+taking a size of 0 for 12, Trivia Bingo's readme -- 38 of 53. Then, for
+Mechanical Anarchy, `GetVolInfo`'s counts pinned (`vinfohd`), a hidden pen
+stopping every drawing call (`hidepen`), and what TextEdit erases
+(`teerase`, `teoffscreen`). Next: the time the ROM's routines take, which
+MacLoom answers in none; sound out; more of the collections, and playing them, not only
 starting them.
 
 Found on the way, in the oracle itself: MAME's Mac Plus floppy loses the

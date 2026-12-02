@@ -142,10 +142,15 @@ impl Mac {
         }
         let width = x;
         let bits = self.bitmap_of(port + PORT_BITS);
-        let clip = self
-            .region(self.long(port + VIS_RGN))
-            .sect(&self.region(self.long(port + CLIP_RGN)))
-            .sect(&crate::quickdraw::region::Region::rect(bits.2));
+        // A hidden pen draws nothing: the line clipped away whole, the pen
+        // still moved past it [measured: `hidepen`].
+        let clip = if self.pen_visible() {
+            self.region(self.long(port + VIS_RGN))
+                .sect(&self.region(self.long(port + CLIP_RGN)))
+                .sect(&crate::quickdraw::region::Region::rect(bits.2))
+        } else {
+            crate::quickdraw::region::Region::empty()
+        };
         let put = |mac: &mut Self, x: i16, y: i16| {
             if clip.contains(crate::quickdraw::rect::Point { v: y, h: x }) {
                 mac.text_pixel(bits, x, y, mode);

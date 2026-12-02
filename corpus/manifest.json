@@ -1505,7 +1505,7 @@
   "disk": "hd",
   "screen": {
    "seconds": 90,
-   "ticks": 600,
+   "ticks": 3000,
    "mouse": "330,500"
   },
   "exercises": [

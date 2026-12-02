@@ -35,9 +35,9 @@ agreeing.
 
 ## Implementation
 
-`crates/macloom-toolbox/src/devices.rs`: a tick of `Ticks` every 13,000
-instructions (a trap counts as one), each tick playing the probe's timeline
-as the recorder does. The key codes of a, q, Return, Space and 1 are
+`crates/macloom-toolbox/src/devices.rs`: a tick of `Ticks` every 130,240
+of the 68000's cycles (`kb/topics/clock.md`), each tick playing the probe's
+timeline as the recorder does. The key codes of a, q, Return, Space and 1 are
 measured; Shift, Command, Option, Backspace and Tab are Inside
 Macintosh's. Not yet: auto-key, Caps Lock, Option's characters (`KCHR`),
 double-click timing, the cursor drawn.

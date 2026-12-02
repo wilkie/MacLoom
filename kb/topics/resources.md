@@ -35,10 +35,10 @@ How resources are kept in memory, for the programs that look: the maps,
   what it finds compressed ("ADCR") into the handle; the rest it passes to
   the original. Where $FC is patched MacLoom loads each resource by calling
   the patch so; the patch's call to the original reaches MacLoom's own.
-  Kognix's first dialog is then the same as the Mac's, every pixel -- but
-  later in MacLoom's time than in the Mac's, its decompression run as
-  68000 code on MacLoom's clock (a tick 13,000 instructions, not yet
-  measured).
+  Kognix's first dialog is then the same as the Mac's, every pixel. Its
+  decompression, run as 68000 code, takes some 1,000 ticks on MacLoom's
+  clock (`kb/topics/clock.md`), so its entry runs 3,000 ticks, not the
+  usual 600 -- within the Mac's 90 seconds less its boot.
 
 ## Implementation
 

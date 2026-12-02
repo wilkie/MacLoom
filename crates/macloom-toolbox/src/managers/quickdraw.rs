@@ -1412,6 +1412,54 @@ fn copy_bits_inner(
     }
 }
 
+/// `ScrollRect(r, dh, dv, updateRgn)` (`$A8EF`): the pixels of `r` that
+/// are inside the port's `visRgn` and `clipRgn` moved by (dh, dv) -- those
+/// moved past them lost, those moved in from outside them not taken --
+/// and what they leave behind in it erased with the background pattern,
+/// that left-behind area `updateRgn` [documented: Inside Macintosh I-187;
+/// measured: `closescroll`, every case; moved by nothing, `updateRgn`
+/// empty]. A hidden pen moves and erases nothing, as all drawing.
+pub fn scroll_rect(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let r = mac.rect(args.long(mac));
+    let dh = args.signed(mac);
+    let dv = args.signed(mac);
+    let update_at = args.long(mac);
+    let port = mac.the_port();
+    let bits = mac.bits(port + PORT_BITS);
+    let src = Region::rect(r)
+        .sect(&Region::rect(bits.bounds))
+        .sect(&mac.region(mac.long(port + VIS_RGN)))
+        .sect(&mac.region(mac.long(port + CLIP_RGN)));
+    let (dst, update) = if dh == 0 && dv == 0 {
+        (Region::empty(), Region::empty())
+    } else {
+        let dst = src.offset(dh, dv).sect(&src);
+        let update = src.diff(&dst);
+        (dst, update)
+    };
+    if mac.pen_visible() {
+        let mut writes = Vec::new();
+        for (top, bottom, spans) in dst.rows() {
+            for y in top..bottom {
+                for span in spans.chunks(2) {
+                    for x in span[0]..span[1] {
+                        let on = mac.pixel(bits, x - dh, y - dv).unwrap_or(false);
+                        writes.push((x, y, on));
+                    }
+                }
+            }
+        }
+        for (x, y, on) in writes {
+            mac.set_pixel(bits, x, y, on);
+        }
+        mac.erase(&update);
+    }
+    if update_at != 0 {
+        mac.write_region(update_at, &update);
+    }
+    Ok(Answer::Nothing)
+}
+
 /// `SetPt(VAR pt, h, v)` (`$A880`).
 pub fn set_pt(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let at = args.long(mac);

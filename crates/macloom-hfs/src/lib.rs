@@ -330,6 +330,11 @@ impl Volume {
 
     /// Bytes of the image as they are: the master directory block's, for
     /// fields this reader does not name.
+    /// The image's size in bytes: the volume's whole length.
+    pub fn image_len(&self) -> usize {
+        self.image.len()
+    }
+
     pub fn image_bytes(&self, at: usize, len: usize) -> Vec<u8> {
         self.image
             .get(at..at + len)

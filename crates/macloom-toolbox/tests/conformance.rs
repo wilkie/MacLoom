@@ -97,6 +97,14 @@ const KNOWN_GAPS: &[(&str, &str)] = &[
         "the File Manager's queues and tables are where each machine's memory put them: the Mac's addresses ($1822, $5CCA, ...) are not MacLoom's, and are recorded to be read, not matched; SFSaveDisk, CurDirStore and BootDrive in it agree: 0 of 1 records",
     ),
     (
+        "fsdatahd:lowmem",
+        "as fsdata:lowmem, booted from the hard disk: 0 of 1 records",
+    ),
+    (
+        "fsdatahd:fcbs",
+        "as fsdata:fcbs, booted from the hard disk: 0 of 1 records",
+    ),
+    (
         "fsdata:fcbs",
         "the FCBs agree in every field but three the Mac's own running leaves: each fork's current position (fcbCrPs, where the Resource Manager last read), and the volume's B-trees' control block pointers (fcbBTCBPtr), and their clump sizes -- not yet followed: 0 of 1 records",
     ),

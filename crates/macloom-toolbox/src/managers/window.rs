@@ -455,6 +455,16 @@ pub fn dispose_window(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     Ok(Answer::Nothing)
 }
 
+/// `CloseWindow(w)` (`$A92D`): `DisposeWindow` but for the record's own
+/// memory, the caller's [documented: Inside Macintosh I-283; measured:
+/// `closescroll` `close`, the window behind in front and the record's
+/// port left as it was].
+pub fn close_window(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let w = args.long(mac);
+    mac.dispose_window_at(w, false)?;
+    Ok(Answer::Nothing)
+}
+
 impl Mac {
     /// `DisposeWindow`'s work -- `CloseWindow`'s, where `free` is false and
     /// the record's own memory is kept.

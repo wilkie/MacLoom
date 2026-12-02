@@ -40,6 +40,11 @@ item, event and answer agreeing.
   the heap left it, since `GetNewDialog` without storage takes an uncleared
   block. Not copied (`KNOWN_GAPS` `dialogs:dlg`).
 
+- [[measured]] `FindDItem` ($A984) gives the first item in the list
+  whose rectangle holds the point, top and left edges in, bottom and right
+  out, disabled items as any other, as its number less one; -1 for none,
+  an empty rectangle or a hidden item never (`finditem`, 36 of 36).
+
 ## Clicks and keys
 
 On the same System, [[probe:dialogclick]]: one timeline through

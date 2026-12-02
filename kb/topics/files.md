@@ -69,6 +69,14 @@ drive queue elements and the working directory table agree byte for byte:
   current position, the B-trees' control block pointers and clump sizes
   (a known gap, `fsdata:fcbs`).
 
+- [[measured]] Booted from the hard disk, a Plus's drive queue has the
+  two floppy drives empty (flags $000001FF, size $FF) and a third, the
+  SCSI disk: drive 8, the SCSI driver of ID 6 (-39), qType 1, its size in
+  blocks, flags $00080100 -- byte 1's $08 not ejectable, which Standard
+  File reads to dim its Eject button (BBEdit). MacLoom takes a volume
+  over 1440K for the hard disk (`fsdatahd`). `BootDrive` ($210) is the
+  boot's working directory, $8023, from either (`fsdata`, `fsdatahd`).
+
 ## Writing
 
 [[probe:writes]] changes the boot volume through the File Manager -- 36

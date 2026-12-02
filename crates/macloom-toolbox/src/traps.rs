@@ -360,6 +360,7 @@ pub static KEPT: &[Kept] = &[
     y(tb(0xA86D, "_InitPort", 4, 0)),
     y(tb(0xA86F, "_OpenPort", 4, 0)),
     y(tb(0xA87D, "_ClosePort", 4, 0)),
+    y(tb(0xA8EF, "_ScrollRect", 12, 0)),
     y(tb(0xA873, "_SetPort", 4, 0)),
     y(tb(0xA874, "_GetPort", 4, 0)),
     // QuickDraw's regions (`quickdraw::region`).
@@ -404,6 +405,7 @@ pub static KEPT: &[Kept] = &[
     y(tb(0xA910, "_GetWMgrPort", 4, 0)),
     y(tb(0xA913, "_NewWindow", 26, 4)),
     y(tb(0xA914, "_DisposeWindow", 4, 0)),
+    y(tb(0xA92D, "_CloseWindow", 4, 0)),
     y(tb(0xA91C, "_HiliteWindow", 6, 0)),
     y(tb(0xA91F, "_SelectWindow", 4, 0)),
     y(tb(0xA924, "_FrontWindow", 0, 4)),
@@ -471,6 +473,7 @@ pub static KEPT: &[Kept] = &[
     y(tb(0xA97E, "_SelIText", 10, 0)),
     y(tb(0xA981, "_DrawDialog", 4, 0)),
     y(tb(0xA982, "_CloseDialog", 4, 0)),
+    y(tb(0xA984, "_FindDItem", 8, 2)),
     y(tb(0xA983, "_DisposDialog", 4, 0)),
     y(tb(0xA985, "_Alert", 6, 2)),
     y(tb(0xA986, "_StopAlert", 6, 2)),

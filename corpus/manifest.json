@@ -1796,5 +1796,1126 @@
    "third-party",
    "survey"
   ]
+ },
+ {
+  "id": "1430k-free-1430k-free",
+  "title": "1430K free, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_0",
+    "file": "1430K_free.sit",
+    "sha256": "040323964426c29fcdffa730798749e53bbb01b649d01824d44eec667ff97fad",
+    "sit": "1430K free:1430K free"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "1st-aid-hfs-2-9-1-1st-aid-hfs-2-9-1",
+  "title": "1st Aid HFS 2.9.1, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_0",
+    "file": "1st_Aid_HFS_2.9.1.sit",
+    "sha256": "cd70dae4f6c10867200927b513d3372c5d2ab3acc365cc871b99ff19c9c4d405",
+    "sit": "1st Aid HFS 2.9.1?:1st Aid HFS 2.9.1"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "3dtexter-3dtexter",
+  "title": "3DTexter, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_0",
+    "file": "3dtexter.sit",
+    "sha256": "b6df403714d6cce3e6bcfdaaaa7ba13e230953de869cae6f639dde92356fb6ff",
+    "sit": "3DTexter:3DTexter"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "acta-reader-acta-reader",
+  "title": "Acta Reader, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "Acta_Reader.sit",
+    "sha256": "fd2577db08c8f2365844f91a068eb1c610f636689f00ae2b23b2709552f20187",
+    "sit": "Acta Reader"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "adobe-frame-6-0-1-inst-k-adobe-frame-6-0",
+  "title": "Adobe Frame 6.0.1 Inst. [k], its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "Adobe_Frame_6.0.1_Inst._k.sit",
+    "sha256": "7b5de00134bb3367935a40d226aeacaa4c3517efee574f2b4f1c48a39bf35140",
+    "sit": "Adobe Frame 6.0.1 Inst. [k]"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "all-the-right-type-all-the-right-type",
+  "title": "All The Right Type, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "All_The_Right_Type.sit",
+    "sha256": "8c863caea27eb190ef4b327866c1e8c8a4b1bc38e36c1e25dc4a0b14f917e1f7",
+    "sit": "All The Right Type"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "alysis-resource-compressor-2-0-alysis-re",
+  "title": "Alysis Resource Compressor 2.0, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "Alysis_Resource_Compressor_2.0.sit",
+    "sha256": "9f07900169c02c30fd2216750ff93a13cbec218d99cb79e6637f4f3d02305e3d",
+    "sit": "Alysis Resource Compressor 2.0"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "analytica-1-0-3-k-analytica-krak-part-2",
+  "title": "Analytica Krak Part 2, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "Analytica_1.0.3_k.sit",
+    "sha256": "1ff9ac1efd1842bd712084a227eb1cacd779270b1b916214c4551e92bded36f1",
+    "sit": "Analytica Krak Part 2"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "analytica-1-0-3-k-analytica-krak-part-1",
+  "title": "Analytica Krak Part 1, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "Analytica_1.0.3_k.sit",
+    "sha256": "1ff9ac1efd1842bd712084a227eb1cacd779270b1b916214c4551e92bded36f1",
+    "sit": "Analytica Krak Part 1"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "archicad-6-0v2-k-archicad-6-0-v2-k",
+  "title": "ArchiCAD 6.0 v2 [k], its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "ArchiCAD_6.0v2_k.sit",
+    "sha256": "52d032f90ce3668e614536ce02db952e8a74d953acc4396edcd7c2d4a30c5188",
+    "sit": "ArchiCAD 6.0 v2 [k]"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "artlantis-3-0-k-artlantis-3-0-k",
+  "title": "Artlantis 3.0 [k], its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "Artlantis_3.0_k.sit",
+    "sha256": "2effedbeafe36e9bbeb310ed74e85edc3876f9c453b639a78c5bbf141d096f29",
+    "sit": "Artlantis 3.0 [k]"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "autocat-2-7-register-autocat",
+  "title": "Register AutoCat, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "Autocat_2.7.sit",
+    "sha256": "e98c07eda68dbf2a1a09a4972f6c3067766cda26c96f772685921c168e2fd345",
+    "sit": "AutoCat 2.7:Register AutoCat"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "adobe-photowarp1-0-photowrap-plugs-insta",
+  "title": "PhotoWrap Plugs Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "adobe_photowarp1.0.sit",
+    "sha256": "e593fa17eabc2226363f8fef4f15a63b1b230b4d4976a745ee1c01b5153c3f1b",
+    "sit": "Photoshop PhotoWarp? 1.0:PhotoWrap Plugs Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "agax-v1-3-2-agax",
+  "title": "Agax, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "agax-v1.3.2.sit",
+    "sha256": "5ec96c27b4bc3c0db2fbdd96da92d5c8367cb37900647a8ba91777966827b86d",
+    "sit": "Agax v1.3.2:Agax"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "agax-v1-3-agax",
+  "title": "Agax, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "agax_v1.3.sit",
+    "sha256": "d812948519e55760845a55496f300cbb259ea5e847b0a3efd40f1afc0bf49360",
+    "sit": "Agax v1.3:Agax"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "agendamaker2-3-agendamaker-v2-3",
+  "title": "AgendaMaker v2.3, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "agendamaker2.3_.sit",
+    "sha256": "30551d9e9a01d1f2154cba2a6215d81507cb8ee147108c92d122c987a5a28fca",
+    "sit": "AgendaMaker2.3 :AgendaMaker v2.3"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "aims-1-1-1-apple-internet-mail-server",
+  "title": "Apple Internet Mail Server, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "aims_1.1.1.sit",
+    "sha256": "8d84a5fe3744d463dc73d18d25b86b8049d38d558c0ecc603fd607a79fc1ec68",
+    "sit": "AIMS 1.1.1:Apple Internet Mail Server"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "amnesia152-batteryamnesia",
+  "title": "BatteryAmnesia, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "amnesia152.sit",
+    "sha256": "87b9237e67cbf1ec9074bdaeac7abf2922f89b6ec01726425271465b6e396434",
+    "sit": "BatteryAmnesia 1.5.2:BatteryAmnesia"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "amnesia152-batteryamnesia-manual",
+  "title": "BatteryAmnesia manual, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "amnesia152.sit",
+    "sha256": "87b9237e67cbf1ec9074bdaeac7abf2922f89b6ec01726425271465b6e396434",
+    "sit": "BatteryAmnesia 1.5.2:BatteryAmnesia manual"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "amnesia152-register-jeremy-s-utilities",
+  "title": "Register Jeremy?s Utilities, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "amnesia152.sit",
+    "sha256": "87b9237e67cbf1ec9074bdaeac7abf2922f89b6ec01726425271465b6e396434",
+    "sit": "BatteryAmnesia 1.5.2:Register Jeremy?s Utilities"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "anarcho-16-anarcho",
+  "title": "-> Anarcho, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "anarcho-16.sit",
+    "sha256": "7a091e94a8ac15255fab1d9f53b419a2e5c2c7a34a4706ddf1f40b49c26854d5",
+    "sit": "Anarcho1.6?:-> Anarcho"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "apple-hd-sc-setup-p-apple-hd-sc-setup-p",
+  "title": "Apple HD SC Setup.p, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "apple_hd_sc_setup.p.sit",
+    "sha256": "0adad643787ab4df5e9e7c5a18481fe9416d6a6b46f2dc013123a2aee850b18e",
+    "sit": "Apple HD SC Setup.p"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "bbedit-updater-4-5-1-4-5-1a-bbedit-4-5-1",
+  "title": "BBEdit 4.5.1->4.5.1a, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "BBEdit_Updater_4.5.1-4.5.1a.sit",
+    "sha256": "68fd34c8a850419bf41eda6bef8f68928650665e89ffa19a2f7aca366aa94942",
+    "sit": "BBEdit 4.5.1->4.5.1a:BBEdit 4.5.1->4.5.1a"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "backbay-2-0-backbay-2-0",
+  "title": "BackBay 2.0, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "Backbay_2.0.sit",
+    "sha256": "7a393e62890248bb04a35b30be61edfd3f1c9bf30cb0d994d2140dc0e622654d",
+    "sit": "BackBay 2.0"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "behierarchic3-1-1-masterjugglerlauncher",
+  "title": "MasterJugglerLauncher, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "BeHierarchic3.1.1.sit",
+    "sha256": "37b40ed667ae588842f51f601e374e39521f067cd4873965ceaf4c316d732145",
+    "sit": "BeHierarchic3.1.1:For MasterJuggler?:MasterJuggler??:MasterJugglerLauncher"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "behierarchic3-1-1-suitcaselauncher",
+  "title": "SuitcaseLauncher, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "BeHierarchic3.1.1.sit",
+    "sha256": "37b40ed667ae588842f51f601e374e39521f067cd4873965ceaf4c316d732145",
+    "sit": "BeHierarchic3.1.1:For Suitcase?2.1:SuitcaseLauncher"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "behierarchic4-2-registers7l",
+  "title": "RegisterS7L, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "BeHierarchic4.2.sit",
+    "sha256": "734fe81aa14489452c2475d59e1397452fc7733f890b5f270b7290292fce9e2f",
+    "sit": "BeHierarchic4.2:RegisterS7L"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "bigmenu-big-menu",
+  "title": "Big Menu???, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "BigMenu.sit",
+    "sha256": "63ac1d8847d18746ed6273a55988199c904cc126ebd8a780eb9ffdca7842b633",
+    "sit": "Big Menu???"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "bbedit-2-1-3-bbedit-2-1-3",
+  "title": "BBEdit 2.1.3, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "bbedit_2.1.3.sit",
+    "sha256": "129fb68dab4698b8755e720651e3dfab86247b34a647bab904cdb0381f3f3c26",
+    "sit": "BBEdit 2.1.3:BBEdit 2.1.3"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "bbedit-lite-3-0-bbedit-lite-3-0",
+  "title": "BBEdit Lite 3.0, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "bbedit_lite_3.0.sit",
+    "sha256": "ca3c4b58b5eff19c0cbd755160370e3b7c5446496d94c0a37231eaab46e5e8a0",
+    "sit": "BBEdit Lite 3.0 Folder:BBEdit Lite 3.0"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "before-dark-103-before-dark-1-0-3",
+  "title": "Before Dark 1.0.3, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "before-dark-103.sit",
+    "sha256": "c6e3e73c8ec6ef3f8ae2dcba20ca6136f72c8785a9c4880daa575e92710750f1",
+    "sit": "BeforeDark ?:BeforeDark 1.0.3 ?:Before Dark 1.0.3"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "birthalert-birthalert",
+  "title": "BirthAlert, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "birthalert.sit",
+    "sha256": "e8b710d0744e2d3e155521e52cdfa97e0b778fd659151edd39b3ee9f8f8eb245",
+    "sit": "BirthAlert"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "blackout-viewer",
+  "title": "Viewer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "blackout.sit",
+    "sha256": "3da31719bd98532fe11c81274cb7b9c78c8cbb393120f6580cbc88aa2135565f",
+    "sit": "Blackout:Viewer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "bugoff-v1-3-1-bugoff-v1-3-1",
+  "title": "BugOff v1.3.1, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "bugoff_v1.3.1.sit",
+    "sha256": "31ee6718d3474e29ef0e03a86ef857c6c651e26ac9ea625b1cdfaf29fce60ed6",
+    "sit": "BugOff v1.3.1"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "japanese-teacher-1-2-japanese-teacher-1-",
+  "title": "Japanese Teacher 1.2, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_J",
+    "file": "japanese_teacher_1.2.sit",
+    "sha256": "73fb504148f3c37c5b5766dc13d81b662c4fa64fe362de1d4c2570bda4aa6d26",
+    "sit": "Japanese Teacher 1.2"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "japanese-teacher-1-2-japanese-teacher-ma",
+  "title": "Japanese Teacher Manual, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_J",
+    "file": "japanese_teacher_1.2.sit",
+    "sha256": "73fb504148f3c37c5b5766dc13d81b662c4fa64fe362de1d4c2570bda4aa6d26",
+    "sit": "Japanese Teacher Manual"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "japaneseteacher-japanese-teacher-2-0",
+  "title": "Japanese Teacher 2.0, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_J",
+    "file": "japaneseteacher.sit",
+    "sha256": "55e8d7b964939f2aceb2d6e648f0ed1d26df97bd84a2c6f70eb899c2d9375e19",
+    "sit": "JapaneseTeacher:Japanese Teacher 2.0"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "vanlandingham-vanlandingham",
+  "title": "Vanlandingham, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_V",
+    "file": "Vanlandingham.sit",
+    "sha256": "a9abd0e73c57063285615d0a9d598a01d74d6708cf76ed51a4e95fc600b805de",
+    "sit": "Vanlandingham"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "virtualcd-imager-v1-0d0-virtual-dvd-rom-",
+  "title": "Virtual DVD-ROM/CD Utility, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_V",
+    "file": "VirtualCD_Imager_v1.0d0.sit",
+    "sha256": "2fe9bfd22d3333f50a929a6d842a2c13314c28043c03285392ed042fbf186d30",
+    "sit": "VirtualCD Imager v1.0d0:Virtual DVD-ROM/CD Utility"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "vid4win-2-qt-1-1-vid4win-2-qt",
+  "title": "Vid4Win 2 QT, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_V",
+    "file": "vid4win_2_qt_1.1.sit",
+    "sha256": "72bd924e0f765bc7cb256a42feef3101b5d88418c5c46dd87cae3bd61dcb4327",
+    "sit": "Vid4Win 2 QT 1.1:Vid4Win 2 QT"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "vimage-vpower-pb-installer",
+  "title": "Vpower PB Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_V",
+    "file": "vimage.sit",
+    "sha256": "e5a9082e89823dbe5bf7cc1d69d2afa793f841fdaaefd8a6e800fa72478bb4a2",
+    "sit": "Vpower PB Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "zmacs-back2thefolder-ii-2-1-b2f-ii-manag",
+  "title": "B2F II Manager, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_Z",
+    "file": "ZMacs_Back2TheFolder_II_2.1.sit",
+    "sha256": "6e7b9d1e13a8ecff74746e601ec8a73a0547b3a21c94cc929e2fd9b2812655d1",
+    "sit": "Back2TheFolder II 2.1?:B2F II Manager"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "zterm1-0-1-zterm-1-0-1",
+  "title": "ZTerm 1.0.1, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_Z",
+    "file": "ZTerm1.0.1.sit",
+    "sha256": "580bb55c49a1ae98ab160ea2a208d9f9578ee95b6c3f6bbf4c808f45ad983051",
+    "sit": "ZTerm_1.0.1:ZTerm 1.0.1"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "zipit-1-2-6-zipit-drop-box",
+  "title": "ZipIt drop box, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_Z",
+    "file": "ZipIt_1.2.6.sit",
+    "sha256": "03102739e85d7ba0f42b709ccaa24bfbcf346c4e4b8acaaf767846e71e649b2a",
+    "sit": "ZipIt 1.2.6:Goodies:ZipIt drop box"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "zipit-1-2-6-zipit",
+  "title": "ZipIt, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_Z",
+    "file": "ZipIt_1.2.6.sit",
+    "sha256": "03102739e85d7ba0f42b709ccaa24bfbcf346c4e4b8acaaf767846e71e649b2a",
+    "sit": "ZipIt 1.2.6:ZipIt"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "zipit-1-2-6-zipit-docs",
+  "title": "ZipIt docs, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_Z",
+    "file": "ZipIt_1.2.6.sit",
+    "sha256": "03102739e85d7ba0f42b709ccaa24bfbcf346c4e4b8acaaf767846e71e649b2a",
+    "sit": "ZipIt 1.2.6:ZipIt docs"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "zyxel-modem-scripts-zyxel-modem-script-g",
+  "title": "ZyXEL Modem Script Generator, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_Z",
+    "file": "ZyXEL_Modem_Scripts.sit",
+    "sha256": "87a469b4d856da1e0bd58b6bf93c3fb445c609f8623a0d3fd2413fb56a6457f5",
+    "sit": "ZyXEL Modem Script Generator"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "zmac-soundsmith-1-1-3-zmac-s-soundsmith-",
+  "title": "ZMac's SoundSmith 1.1.3, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_Z",
+    "file": "zmac_soundsmith_1.1.3.sit",
+    "sha256": "708c5ec18d3cf039dd106b61f459890c7531e80b3ccd203e947079c43e159bad",
+    "sit": "ZMac's SoundSmith 1.1.3:ZMac's SoundSmith 1.1.3"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
  }
 ]

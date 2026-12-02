@@ -202,7 +202,11 @@ again, as on the Mac). AppleTalk's driver alone on its network
 (`mpp`), the ROM's Sound Driver opened (`sounddrv`) and `Pt2Rect`:
 NetTrek to its main screen; `ScreenRow` and TextEdit's port font (`teport`):
 NetTrek within 120 pixels, its stars' seed. A wave-table channel hanging
-the Plus, Indy PPC -- 43 of 53. Next: the time a floppy's reads and writes take
+the Plus, Indy PPC -- 43 of 53. The Apps collection's small archives,
+from the user's own copy of the Macintosh Garden: 48 more programs, 26 of
+them the same at once; `ScrollRect`, `CloseWindow` (`closescroll`),
+`FindDItem` (`finditem`), the hard disk's drive queue and `BootDrive`
+(`fsdatahd`): Blackout and BBEdit 2.1.3 the same. Next: the time a floppy's reads and writes take
 (SimRabbit, which breeds files: 90 on the Mac by its screen, 65,536 on
 MacLoom, whose volume also never says it is full); the clock's seconds against its ticks (Super Munchers, Hexnake --
 whose snake's path a second's seed decides, not yet found); the time the

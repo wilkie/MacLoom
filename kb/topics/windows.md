@@ -92,6 +92,10 @@ Grounded by the corpus (the Calculator, from TeachText) and
   the Command key keeping a dragged window where it is in the list: Inside
   Macintosh I-289, I-294; not yet probed.
 
+- [[measured]] `CloseWindow` ($A92D) is `DisposeWindow` with the record
+  left in the caller's memory: the window behind comes to the front, its
+  port's fields as they were (`closescroll` `close`).
+
 ## Implementation
 
 `crates/macloom-toolbox/src/managers/window.rs`. A definition procedure is

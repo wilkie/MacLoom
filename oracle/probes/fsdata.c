@@ -21,6 +21,10 @@
 
 #include "probe.h"
 
+#ifndef FSDATA_OUT
+#define FSDATA_OUT "\pfsdata.out"
+#endif
+
 static char *hex(char *p, const unsigned char *b, long from, long to)
 {
     long i;
@@ -40,7 +44,7 @@ int main(void)
     char *p;
 
     probeInitToolbox();
-    probeOpen("\pfsdata.out");
+    probeOpen(FSDATA_OUT);
 
     __asm__("" : "+a"(lm));
     p = probeResult;

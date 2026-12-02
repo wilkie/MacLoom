@@ -46,6 +46,12 @@ agreeing) and [[probe:stretch]] (104 records, 103 agreeing):
   point spreads [IV-24]; paint spreads to the four neighbours -- not yet
   probed.
 
+- [[measured]] `ScrollRect` ($A8EF) moves the pixels of its rectangle
+  inside the port's `visRgn` and `clipRgn` by (dh, dv); what is moved
+  past them is lost, nothing comes in from outside them, and what they
+  leave is erased with the background pattern and given back as the
+  update region -- empty for a move of nothing (`closescroll`, 8 of 8).
+
 ## Implementation
 
 `copy_bits` and `stretch_map` in

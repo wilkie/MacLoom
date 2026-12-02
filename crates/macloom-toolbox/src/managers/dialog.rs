@@ -18,7 +18,7 @@
 use crate::dispatch::{Answer, Args};
 use crate::mac::{Arg, Mac, Stop};
 use crate::managers::event::Event;
-use crate::quickdraw::rect::Rect;
+use crate::quickdraw::rect::{Point, Rect};
 use crate::quickdraw::region::Region;
 
 // A dialog record's fields, after its window's.
@@ -400,7 +400,7 @@ impl Mac {
     /// current, the caret where TextEdit puts a click; any other, hit.
     fn dialog_click(&mut self, d: u32, gv: i16, gh: i16) -> Result<Option<i16>, Stop> {
         let content = self.region(self.long(d + 118));
-        if !content.contains(crate::quickdraw::rect::Point { v: gv, h: gh }) {
+        if !content.contains(Point { v: gv, h: gh }) {
             return Ok(None);
         }
         let bounds = self.rect(d + 8);
@@ -719,6 +719,27 @@ pub fn get_d_item(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     Ok(Answer::Nothing)
 }
 
+/// `FindDItem(theDialog, thePt): INTEGER` (`$A984`): the first item, in
+/// the list's order, whose rectangle holds the point -- its top and left
+/// edges in, its bottom and right out, a disabled item as any other -- as
+/// its number less one; -1 where none does, a hidden item (moved off by
+/// `HideDItem`) and an empty rectangle never [documented: Inside Macintosh
+/// IV-60; measured: `finditem`, 36 of 36].
+pub fn find_d_item(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let d = args.long(mac);
+    let pt = args.long(mac);
+    let pt = Point {
+        v: (pt >> 16) as i16,
+        h: pt as i16,
+    };
+    let found = mac
+        .dialog_items(d)
+        .iter()
+        .position(|item| item.rect.contains(pt))
+        .map_or(-1, |i| i as i16);
+    Ok(Answer::Word(found as u16))
+}
+
 /// `SetDItem(theDialog, itemNo, itemType, item, box)` (`$A98E`).
 pub fn set_d_item(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let d = args.long(mac);
@@ -827,7 +848,7 @@ pub fn is_dialog_event(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
             mac.is_dialog(front)
                 && mac
                     .region(mac.long(front + 118))
-                    .contains(crate::quickdraw::rect::Point { v: e.v, h: e.h })
+                    .contains(Point { v: e.v, h: e.h })
         }
         _ => mac.is_dialog(front),
     };

@@ -52,8 +52,19 @@ const TIME: u32 = 0x20C;
 
 /// The volume's reference number, its drive and its driver's.
 pub const VREF: i16 = -1;
-const DRIVE: i16 = 1;
-const DRIVER: i16 = -5;
+/// The drive a volume is in, and its driver's reference number: a
+/// floppy's (1440K or less) the internal drive, 1, and the Sony driver,
+/// -5; a larger volume the oracle's SCSI hard disk, drive 8 and the SCSI
+/// driver of ID 6, -39 -- the two floppy drives then empty, and the
+/// hard disk's element not ejectable (byte 1 of its flags $08)
+/// [measured: `fsdata`, from the floppy and again from the hard disk].
+fn drive_of(volume: &Volume) -> (i16, i16) {
+    if volume.image_len() > 1440 * 1024 {
+        (8, -39)
+    } else {
+        (1, -5)
+    }
+}
 
 /// A file control block's size: refnums are 2 and on by it.
 const FCB_SIZE: u16 = 94;
@@ -100,6 +111,9 @@ pub struct Disk {
     default: i16,
     /// The VCB in memory (`Mac::lay_out_file_system`).
     vcb: u32,
+    /// The drive it is in, and its driver (`drive_of`).
+    drive: i16,
+    driver: i16,
 }
 
 impl Disk {
@@ -116,8 +130,11 @@ impl Disk {
             dir: parent,
             proc,
         };
+        let (drive, driver) = drive_of(&volume);
         let mut disk = Disk {
             volume,
+            drive,
+            driver,
             fcbs: Vec::new(),
             wds: vec![wd(-32765, 0x1528), wd(-32749, 0), wd(BOOT_WD, FINDER_PROC)],
             default: BOOT_WD,
@@ -171,7 +188,8 @@ impl Disk {
     fn folder_of(&self, vref: i16) -> Option<Id> {
         match vref {
             0 => self.folder_of(self.default),
-            VREF | DRIVE => Some(ROOT),
+            VREF => Some(ROOT),
+            r if r == self.drive => Some(ROOT),
             r => self.wds.iter().find(|w| w.refnum == r).map(|w| w.dir),
         }
     }
@@ -443,8 +461,8 @@ pub fn h_get_v_info(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
         return done(mac, NO_ERR);
     }
     mac.set_word(pb + 64, 0x4244);
-    mac.set_word(pb + 66, DRIVE as u16);
-    mac.set_word(pb + 68, DRIVER as u16);
+    mac.set_word(pb + 66, mac.disk().drive as u16);
+    mac.set_word(pb + 68, mac.disk().driver as u16);
     mac.set_word(pb + 70, 0);
     mac.set_long(pb + 72, info.backed_up);
     mac.set_word(pb + 76, info.sequence);
@@ -533,7 +551,7 @@ fn get_wd_info(mac: &mut Mac) -> Result<(), Stop> {
             .find(|w| w.refnum == r)
             .cloned()
             .or_else(|| {
-                (r == VREF || r == DRIVE).then_some(Wd {
+                (r == VREF || r == disk.drive).then_some(Wd {
                     refnum: VREF,
                     dir: ROOT,
                     proc: 0,
@@ -1026,6 +1044,7 @@ const DEF_VCB_PTR: u32 = 0x352;
 const VCB_Q_HDR: u32 = 0x356;
 const WDCBS_PTR: u32 = 0x372;
 const SF_SAVE_DISK: u32 = 0x214;
+const BOOT_DRIVE: u32 = 0x210;
 const CUR_DIR_STORE: u32 = 0x398;
 
 /// The FCB buffer's and the WDCB table's sizes, as a booted Plus has them:
@@ -1038,6 +1057,56 @@ const XT_REFNUM: u16 = 2 + FCB_SIZE;
 const CT_REFNUM: u16 = 2 + 2 * FCB_SIZE;
 
 impl Mac {
+    /// The drive queue, as the boot leaves it: the floppy drives, and the
+    /// hard disk where the volume is on it (`drive_of`).
+    fn lay_out_drive_queue(&mut self) -> Result<(), Stop> {
+        let (drive, driver) = (self.disk().drive, self.disk().driver);
+        // The drive queue: each element after four flag bytes -- the
+        // internal drive's byte 1 2 with a disk in it, 0 empty; the hard
+        // disk's $08, not ejectable, its size in blocks (qType 1).
+        let mut elements = vec![
+            (
+                if drive == 1 {
+                    [0x00, 0x02, 0x01, 0xFF]
+                } else {
+                    [0x00, 0x00, 0x01, 0xFF]
+                },
+                0u16,
+                1u16,
+                -5i16,
+                if drive == 1 { 0xFFFFu16 } else { 0x00FF },
+            ),
+            ([0x00, 0x00, 0x01, 0xFF], 0, 2, -5, 0x00FF),
+        ];
+        if drive != 1 {
+            let blocks = (self.disk().volume.image_len() / 512) as u16;
+            elements.push(([0x00, 0x08, 0x01, 0x00], 1, drive as u16, driver, blocks));
+        }
+        let mut addresses = Vec::new();
+        for (flags, q_type, number, refnum, size) in elements {
+            let el = self
+                .allocate(20, true)
+                .ok_or_else(|| Stop::Unsupported("the File Manager: no room".into()))?
+                + 4;
+            self.set_bytes(el - 4, &flags);
+            self.set_long(el, 0);
+            self.set_word(el + 4, q_type);
+            self.set_word(el + 6, number);
+            self.set_word(el + 8, refnum as u16);
+            self.set_word(el + 10, 0);
+            self.set_word(el + 12, size);
+            self.set_word(el + 14, 0);
+            if let Some(&last) = addresses.last() {
+                self.set_long(last, el);
+            }
+            addresses.push(el);
+        }
+        self.set_word(DRV_Q_HDR, 0);
+        self.set_long(DRV_Q_HDR + 2, addresses[0]);
+        self.set_long(DRV_Q_HDR + 6, *addresses.last().unwrap());
+        Ok(())
+    }
+
     /// The File Manager's structures laid out in memory, as a booted Plus
     /// has them [measured: `fsdata`], for programs that read them --
     /// Standard File among them: the volume control block, on the volume
@@ -1076,8 +1145,9 @@ impl Mac {
         self.set_word(vcb + 42, info.free_blocks);
         self.set_byte(vcb + 44, info.name.len() as u8);
         self.set_bytes(vcb + 45, &info.name);
-        self.set_word(vcb + 72, DRIVE as u16);
-        self.set_word(vcb + 74, DRIVER as u16);
+        let (drive, driver) = (self.disk().drive, self.disk().driver);
+        self.set_word(vcb + 72, drive as u16);
+        self.set_word(vcb + 74, driver as u16);
         self.set_word(vcb + 76, 0);
         self.set_word(vcb + 78, VREF as u16);
         self.set_long(vcb + 80, buffers);
@@ -1106,25 +1176,7 @@ impl Mac {
         self.set_long(DEF_VCB_PTR, vcb);
         self.disk_mut().vcb = vcb;
 
-        // The drive queue: each element after four flag bytes.
-        let internal = room(self, 20)? + 4;
-        let external = room(self, 20)? + 4;
-        for (el, flags, drive, size) in [
-            (internal, [0x00, 0x02, 0x01, 0xFF], 1u16, 0xFFFFu16),
-            (external, [0x00, 0x00, 0x01, 0xFF], 2, 0x00FF),
-        ] {
-            self.set_bytes(el - 4, &flags);
-            self.set_word(el + 4, 0);
-            self.set_word(el + 6, drive);
-            self.set_word(el + 8, DRIVER as u16);
-            self.set_word(el + 10, 0);
-            self.set_word(el + 12, size);
-            self.set_word(el + 14, 0);
-        }
-        self.set_long(internal, external);
-        self.set_word(DRV_Q_HDR, 0);
-        self.set_long(DRV_Q_HDR + 2, internal);
-        self.set_long(DRV_Q_HDR + 6, external);
+        self.lay_out_drive_queue()?;
 
         // The FCB buffer and the WDCB table.
         let fcbs = room(self, u32::from(FCB_TABLE))?;
@@ -1135,6 +1187,10 @@ impl Mac {
         self.set_long(WDCBS_PTR, wdcbs);
         self.write_file_tables();
 
+        // `BootDrive`: the working directory on the System Folder a boot
+        // leaves, $8023 -- from a floppy or the hard disk [measured: `fsdata`,
+        // `fsdatahd`]. A program finds its System Folder by it.
+        self.set_word(BOOT_DRIVE, BOOT_WD as u16);
         // Standard File's place: the volume's root.
         self.set_word(SF_SAVE_DISK, VREF as u16);
         self.set_long(CUR_DIR_STORE, 0);

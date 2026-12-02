@@ -96,14 +96,53 @@ impl Mac {
                 .is_some_and(|f| f.get(macloom_rsrc::OsType(kind), id).is_some())
         })?;
         if let Some(&h) = self.resources.get(&(kind, id, file)) {
+            // An empty handle -- given while `ResLoad` was false, or
+            // purged -- read now, as `GetResource` reads it through
+            // `CheckLoad` [read out: the Plus ROM].
+            if self.deref(h) != 0 || self.byte(RES_LOAD) == 0 {
+                return Some(h);
+            }
+            if let Some(result) = self.load_through_patch(kind, id, file) {
+                return match result {
+                    Ok(h) => (h != 0).then_some(h),
+                    Err(stop) => {
+                        self.pending = Some(stop);
+                        None
+                    }
+                };
+            }
+            let data = self
+                .fork_of(file)?
+                .get(macloom_rsrc::OsType(kind), id)?
+                .data
+                .clone();
+            let block = self.allocate(data.len() as u32, false)?;
+            self.set_bytes(block, &data);
+            self.set_long(h, block);
+            self.set_byte(h, RESOURCE);
+            self.set_long(block - 4, h);
             return Some(h);
+        }
+        // Through a program's own `CheckLoad` (`managers::resmap`).
+        if let Some(result) = self.load_through_patch(kind, id, file) {
+            return match result {
+                Ok(h) => (h != 0).then_some(h),
+                Err(stop) => {
+                    self.pending = Some(stop);
+                    None
+                }
+            };
         }
         // `ResLoad` false: a handle with no data yet, which `LoadResource`
         // fills [documented: Inside Macintosh I-118].
         if self.byte(RES_LOAD) == 0 {
+            // Nil, flags and all, as `NewEmptyHandle` leaves it: the flags
+            // are set as its data is read [read out: the Plus ROM's
+            // `CheckLoad`; observed: Kognix's decompressor tests the
+            // master pointer whole].
             let h = self.new_master()?;
-            self.set_byte(h, RESOURCE);
             self.resources.insert((kind, id, file), h);
+            self.note_resource_handle(kind, id, file, h);
             return Some(h);
         }
         let data = self
@@ -117,6 +156,7 @@ impl Mac {
         let flags = self.byte(h) | RESOURCE;
         self.set_byte(h, flags);
         self.resources.insert((kind, id, file), h);
+        self.note_resource_handle(kind, id, file, h);
         Some(h)
     }
 
@@ -194,6 +234,7 @@ pub fn release_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> 
     match found {
         Some(key) => {
             mac.resources.remove(&key);
+            mac.note_resource_handle(key.0, key.1, key.2, 0);
             let block = mac.deref(h);
             mac.heap.blocks.remove(&block);
             mac.set_long(h, 0);
@@ -216,6 +257,7 @@ pub fn detach_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     match found {
         Some(key) => {
             mac.resources.remove(&key);
+            mac.note_resource_handle(key.0, key.1, key.2, 0);
             let flags = mac.byte(h) & !RESOURCE;
             mac.set_byte(h, flags);
             mac.res_err(0);
@@ -265,12 +307,22 @@ pub fn set_res_load(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 /// `LoadResource(theResource)` (`$A9A2`): its data read where it is not.
 pub fn load_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let h = args.long(mac);
-    let key = mac.resources.iter().find(|&(_, &v)| v == h).map(|(&k, _)| k);
+    let key = mac
+        .resources
+        .iter()
+        .find(|&(_, &v)| v == h)
+        .map(|(&k, _)| k);
     let Some((kind, id, file)) = key else {
         mac.res_err(RES_NOT_FOUND);
         return Ok(Answer::Nothing);
     };
     if mac.deref(h) == 0 {
+        // Through a program's own `CheckLoad`, which loads it in place.
+        if let Some(result) = mac.load_through_patch(kind, id, file) {
+            result?;
+            mac.res_err(0);
+            return Ok(Answer::Nothing);
+        }
         let data = mac
             .fork_of(file)
             .and_then(|f| f.get(macloom_rsrc::OsType(kind), id))
@@ -281,9 +333,8 @@ pub fn load_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
             return Ok(Answer::Nothing);
         };
         mac.set_bytes(block, &data);
-        let flags = mac.byte(h);
         mac.set_long(h, block);
-        mac.set_byte(h, flags);
+        mac.set_byte(h, RESOURCE);
         mac.set_long(block - 4, h);
         mac.heap.blocks.insert(block, data.len() as u32);
     }
@@ -535,6 +586,7 @@ fn open_res(mac: &mut Mac, name: &[u8], vref: i16) -> Answer {
         return Answer::Word(0xFFFF);
     };
     mac.res_files.push((refnum, fork));
+    mac.install_map(refnum, &bytes);
     mac.set_word(CUR_MAP, refnum);
     mac.res_err(0);
     Answer::Word(refnum)
@@ -565,6 +617,7 @@ pub fn close_res_file(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     if let Some(i) = mac.res_files.iter().position(|(r, _)| *r == refnum) {
         mac.res_files.remove(i);
         mac.resources.retain(|k, _| k.2 != refnum);
+        mac.remove_map(refnum);
         if let Some(d) = mac.disk.as_mut() {
             d.close_refnum(refnum);
         }

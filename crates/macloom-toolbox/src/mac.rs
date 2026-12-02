@@ -92,6 +92,11 @@ pub struct Mac {
     pub open_lines: Vec<(i16, i16, i16, i16)>,
     /// The polygon open (`OpenPoly`): its handle, and its points so far.
     pub open_poly: Option<(u32, Vec<(i16, i16)>)>,
+    /// The resource maps in memory (`managers::resmap`).
+    pub res_maps: crate::managers::resmap::Maps,
+    /// A stop met where it could not be returned -- in guest code a
+    /// resource's loading called -- raised when the trap ends.
+    pub pending: Option<Stop>,
     /// A vertical retrace task is running (`managers::vbl`).
     pub in_vbl: bool,
     /// The event queue (`managers::event`).
@@ -284,6 +289,9 @@ impl Mac {
                 None
             };
             dispatch::call(self, word)?;
+            if let Some(stop) = self.pending.take() {
+                return Err(stop);
+            }
             if let Some(ret) = ret {
                 self.cpu.registers.pc = ret;
             }
@@ -327,6 +335,9 @@ impl Mac {
         let ret = self.pop_long();
         self.cpu.registers.pc = ret;
         dispatch::call(self, trap_word)?;
+        if let Some(stop) = self.pending.take() {
+            return Err(stop);
+        }
         Ok(())
     }
 

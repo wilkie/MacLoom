@@ -1,0 +1,46 @@
+---
+kind: topic
+name: The Resource Manager's maps
+probes: []
+source: crates/macloom-toolbox/src/managers/resmap.rs
+---
+
+How resources are kept in memory, for the programs that look: the maps,
+`ResLoad`, empty handles, and `CheckLoad`.
+
+## Observed behaviour
+
+- [[documented]] Each open file's map is read into a handle: the file's
+  header copied into its first 16 bytes, the next map's handle at 16, the
+  file's reference number at 20, attributes at 22, the type and name lists'
+  offsets at 24 and 26; each reference 12 bytes -- ID, name offset,
+  attributes, a 3-byte data offset, and the resource's handle in memory.
+  The maps are chained from `TopMapHndl` ($A50), the System's in
+  `SysMapHndl` ($A54) [Inside Macintosh I-128]. MacLoom keeps them so,
+  from each file's own map bytes (the data offsets the file's own), the
+  handles it makes written into them.
+- [[measured]] `ResLoad` ($A5E) is $FF at launch [[probe:lowmem]]. While a
+  program sets it false, a resource not yet in memory is given as an empty
+  handle -- its master pointer nil, flags and all: they are set when the
+  data is read. `LoadResource`, or `GetResource` with `ResLoad` true again,
+  reads it into that handle [read out: the Plus ROM's `CheckLoad`].
+- [[read out]] Every resource is loaded through `CheckLoad`, the OS trap
+  table's entry $FC ($414130 jumps through $7F0): A2 the resource's
+  reference in its map, A3 its type's entry, A4 the map's handle; it reads
+  the data where `ResLoad` allows, makes an empty handle where it does not,
+  sets the handle's flags, and gives the handle in A0 and the reference.
+- [[observed]] A program may patch it: Kognix's installer (Aladdin's
+  decompressor, "ALADDCMP") reads each resource's first bytes itself, from
+  the file, at the map's data offset and the reference's, and decompresses
+  what it finds compressed ("ADCR") into the handle; the rest it passes to
+  the original. Where $FC is patched MacLoom loads each resource by calling
+  the patch so; the patch's call to the original reaches MacLoom's own.
+  Kognix's first dialog is then the same as the Mac's, every pixel -- but
+  later in MacLoom's time than in the Mac's, its decompression run as
+  68000 code on MacLoom's clock (a tick 13,000 instructions, not yet
+  measured).
+
+## Implementation
+
+`managers/resmap.rs` (the maps, `CheckLoad`, loading through a patch);
+`managers/resource.rs` (the calls).

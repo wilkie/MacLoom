@@ -15,6 +15,7 @@ pub mod package;
 pub mod picture;
 pub mod print;
 pub mod quickdraw;
+pub mod resmap;
 pub mod resource;
 pub mod sane;
 pub mod scrap;

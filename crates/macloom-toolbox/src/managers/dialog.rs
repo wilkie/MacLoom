@@ -202,6 +202,11 @@ impl Mac {
             .ok_or_else(|| Stop::Unsupported("dialog: no room for its items".into()))?;
         let block = self.deref(list);
         self.set_bytes(block, &bytes);
+        self.fill_items_from(d, list)
+    }
+
+    /// A dialog's items, from an item list in a handle, which it keeps.
+    fn fill_items_from(&mut self, d: u32, list: u32) -> Result<(), Stop> {
         self.set_long(d + ITEMS, list);
         let saved = self.the_port();
         self.set_the_port(d);
@@ -586,6 +591,32 @@ pub fn get_new_dialog(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
         mac, storage, bounds, &title, visible, proc_id, behind, go_away, ref_con,
     )?;
     mac.fill_items(d, ditl)?;
+    Ok(Answer::Long(d))
+}
+
+/// `NewDialog(dStorage, boundsRect, title, visible, procID, behind,
+/// goAwayFlag, refCon, items): DialogPtr` (`$A97D`): as `GetNewDialog`, its
+/// window's fields given, and its item list the handle given -- kept, not
+/// copied [documented: Inside Macintosh I-412].
+pub fn new_dialog_trap(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let storage = args.long(mac);
+    let bounds = mac.rect(args.long(mac));
+    let title_at = args.long(mac);
+    let title = if title_at == 0 {
+        Vec::new()
+    } else {
+        mac.pstring(title_at)
+    };
+    let visible = args.boolean(mac);
+    let proc_id = args.signed(mac);
+    let behind = args.long(mac);
+    let go_away = args.boolean(mac);
+    let ref_con = args.long(mac);
+    let items = args.long(mac);
+    let d = new_dialog(
+        mac, storage, bounds, &title, visible, proc_id, behind, go_away, ref_con,
+    )?;
+    mac.fill_items_from(d, items)?;
     Ok(Answer::Long(d))
 }
 

@@ -76,13 +76,11 @@ pub fn launch_from_disk(image: Vec<u8>, app_path: &[u8]) -> Result<Mac, LaunchEr
     let app = Fork::parse(&app_bytes).map_err(LaunchError::BadCode0)?;
     let blessed = volume.info.finder_info[0];
     let system_entry = volume.lookup(blessed, b"System").cloned();
-    let system = system_entry.as_ref().and_then(|e| match &e.kind {
-        Kind::File(f) => volume
-            .fork(f, HfsFork::Resource)
-            .ok()
-            .and_then(|b| Fork::parse(&b).ok()),
+    let system_bytes = system_entry.as_ref().and_then(|e| match &e.kind {
+        Kind::File(f) => volume.fork(f, HfsFork::Resource).ok(),
         Kind::Folder(_) => None,
     });
+    let system = system_bytes.as_ref().and_then(|b| Fork::parse(b).ok());
     let name = String::from_utf8_lossy(&entry.name).into_owned();
     let mut mac = launch_with(app, &name, system)?;
     mac.disk = Some(crate::managers::disk::Disk::mount(
@@ -96,6 +94,11 @@ pub fn launch_from_disk(image: Vec<u8>, app_path: &[u8]) -> Result<Mac, LaunchEr
     mac.lay_out_file_system()
         .map_err(|_| LaunchError::NoApplication)?;
     mac.start_resources();
+    // The maps in memory, the System's then the application's above it.
+    if let Some(b) = &system_bytes {
+        mac.install_map(crate::managers::disk::SYSTEM_REFNUM, b);
+    }
+    mac.install_map(crate::managers::disk::APP_REFNUM, &app_bytes);
     Ok(mac)
 }
 
@@ -135,6 +138,8 @@ pub fn launch_with(app: Fork, name: &str, system: Option<Fork>) -> Result<Mac, L
         open_region: None,
         open_lines: Vec::new(),
         open_poly: None,
+        res_maps: crate::managers::resmap::Maps::default(),
+        pending: None,
         in_vbl: false,
         events: crate::managers::event::Queue::new(),
         updating: crate::managers::event::Saved::new(),

@@ -275,7 +275,11 @@ fn scale(n: u64, neg: bool, exp: i32, lost: bool, env: &mut Env) -> Extended {
             }
             ROUNDING => {}
             _ => {
-                let se = if r.se.trailing_zeros() >= 15 { r.se } else { r.se - 1 };
+                let se = if r.se.trailing_zeros() >= 15 {
+                    r.se
+                } else {
+                    r.se - 1
+                };
                 r = crate::arith(crate::Op::Add, r, Extended { se, m: 1 }, env);
             }
         }

@@ -195,6 +195,8 @@ pub static KEPT: &[Kept] = &[
     y(os(0xA166, "_NewEmptyHandle")),
     y(os(0xA0FC, "_CheckLoad")),
     y(os(0xA01B, "_SetZone")),
+    y(os(0xA04C, "_CompactMem")),
+    y(os(0xA04D, "_PurgeMem")),
     y(os(0xA065, "_StackSpace")),
     y(os(0xA006, "_KillIO")),
     y(os(0xA033, "_VInstall")),

@@ -434,6 +434,45 @@ pub fn stack_space(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     Ok(())
 }
 
+/// The largest block the heap can give: the room past its end, or the
+/// largest gap disposed blocks left.
+fn largest_free(mac: &Mac) -> u32 {
+    let mut best = mac.heap.limit.saturating_sub(mac.heap.next);
+    let mut from = mac.heap.start;
+    for (&block, &size) in &mac.heap.blocks {
+        let header = block - 8;
+        if header >= from {
+            best = best.max(header - from);
+        }
+        from = from.max(block + ((size + 3) & !3));
+    }
+    best.saturating_sub(8)
+}
+
+/// `PurgeMem` (`$A04D`): purgeable blocks purged until D0's bytes are free
+/// in one block; `memFullErr` where they cannot be [documented: Inside
+/// Macintosh II-40]. MacLoom purges nothing: the room is there or it is
+/// not.
+pub fn purge_mem(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let need = mac.cpu.registers.d[0];
+    let err = if need <= largest_free(mac) {
+        0
+    } else {
+        MEM_FULL
+    };
+    mac.set_mem_err(err);
+    Ok(())
+}
+
+/// `CompactMem` (`$A04C`): the heap compacted toward D0's bytes; the
+/// largest free block, in D0 [documented: Inside Macintosh II-39].
+pub fn compact_mem(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let largest = largest_free(mac);
+    mac.set_mem_err(0);
+    mac.cpu.registers.d[0] = largest;
+    Ok(())
+}
+
 /// `GetZone` (`$A01A`): the current heap zone (`TheZone`), in A0
 /// [documented: Inside Macintosh II-31].
 pub fn get_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {

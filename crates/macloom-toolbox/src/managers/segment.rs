@@ -23,7 +23,14 @@ pub fn load_seg(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     // pushed to land where it likes [documented: Inside Macintosh II-60;
     // observed: Labyrinth's].
     let back = mac.cpu.registers.pc.wrapping_sub(6);
-    let Some(h) = mac.resource(*b"CODE", segment as i16) else {
+    // Read whatever `ResLoad` says -- a program may have fetched the
+    // segment while it was false, and a segment runs from memory
+    // [inferred: Labyrinth fetches its segments so, then loads them].
+    let res_load = mac.byte(0xA5E);
+    mac.set_byte(0xA5E, 0xFF);
+    let found = mac.resource(*b"CODE", segment as i16);
+    mac.set_byte(0xA5E, res_load);
+    let Some(h) = found else {
         return Err(Stop::Unsupported(format!("_LoadSeg: no CODE {segment}")));
     };
     let flags = mac.byte(h) | LOCKED;

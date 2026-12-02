@@ -454,6 +454,8 @@ fn os(number: u8) -> Option<Os> {
         0x66 => memory::new_empty_handle,
         0xFC => crate::managers::resmap::check_load,
         0x1B => memory::set_zone,
+        0x4C => memory::compact_mem,
+        0x4D => memory::purge_mem,
         0x65 => memory::stack_space,
         0x06 => crate::managers::device::kill_io,
         0x33 => crate::managers::vbl::v_install,

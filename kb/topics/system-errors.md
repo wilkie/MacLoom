@@ -63,6 +63,14 @@ Grounded by the corpus, the Mac Plus under System 6.0.8:
   as harmless instructions to $BFFFFF (`iospace`); at $C00000 the IWM's
   reads are the floppy's bytes as they pass the head, which no run can
   repeat. MacLoom stops there; the Mac met an F-line word.
+- [[observed]] Unicycle's `NewPixPat` ($AA07) and `MakeRGBPat` ($AA0D) are
+  `SndNewChannel` and `Count1Resources` on a Plus, called with its colour
+  and saved registers for arguments: its return goes to $340002, the
+  heap's free space. MacLoom's is zeros, which run harmlessly up to the
+  stack, an illegal instruction there; the Mac's holds what the boot left,
+  and met an F-line word. Not repeatable either. (The call also overwrites
+  the program's QuickDraw globals pointer, and MacLoom's alert, drawn with
+  them, does not show.)
 
 - A program's own runtime may call `SysError` as Pascal would, its error
   pushed where the trap takes D0 (Kognix's installer, MPW's start-up code

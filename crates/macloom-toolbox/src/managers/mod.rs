@@ -28,6 +28,7 @@ pub mod syserror;
 pub mod testyle;
 pub mod text;
 pub mod textedit;
+pub mod time;
 pub mod trap_manager;
 pub mod utilities;
 pub mod vbl;

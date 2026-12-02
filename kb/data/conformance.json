@@ -1183,6 +1183,37 @@
     "probe": "textbox",
     "system": "System 6.0.8"
   },
+  "timemgr": {
+    "functions": {
+      "d0": {
+        "agree": 2,
+        "records": 2
+      },
+      "fire": {
+        "agree": 22,
+        "records": 22
+      },
+      "noprime": {
+        "agree": 2,
+        "records": 2
+      },
+      "periodic": {
+        "agree": 6,
+        "records": 6
+      },
+      "remove": {
+        "agree": 2,
+        "records": 2
+      },
+      "twice": {
+        "agree": 2,
+        "records": 2
+      }
+    },
+    "machine": "plus",
+    "probe": "timemgr",
+    "system": "System 6.0.8"
+  },
   "timing": {
     "functions": {
       "loop": {

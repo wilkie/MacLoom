@@ -145,6 +145,7 @@ impl Mac {
     /// `TICK` of them.
     pub(crate) fn clock(&mut self) -> Result<(), Stop> {
         while self.cpu.cycles >= self.input.next_tick {
+            self.time_tasks_due()?;
             self.input.next_tick += TICK;
             self.cpu.cycles += INTERRUPT;
             let ticks = self.long(lowmem::TICKS).wrapping_add(1);

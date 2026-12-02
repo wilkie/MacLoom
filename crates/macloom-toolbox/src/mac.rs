@@ -113,6 +113,10 @@ pub struct Mac {
     /// The Script Manager's variables a program has set: by script (-1
     /// for `SetEnvirons`' own) and verb (`managers::script`).
     pub script_vars: BTreeMap<(i16, u16), u32>,
+    /// The Time Manager's primed tasks, and each extended task's last
+    /// run: its `tmWakeUp` and the cycle (`managers::time`).
+    pub time_tasks: Vec<crate::managers::time::Primed>,
+    pub time_wake: BTreeMap<u32, (u32, u64)>,
     /// The event queue (`managers::event`).
     pub events: crate::managers::event::Queue,
     /// Windows between `BeginUpdate` and `EndUpdate`: their visible regions
@@ -211,7 +215,11 @@ impl Mac {
             // keeps time with the cycles. A trap MacLoom answers costs what
             // the part's exception would -- not yet what the ROM's routine
             // would.
-            let limit = self.input.next_tick.min(end);
+            let limit = self
+                .input
+                .next_tick
+                .min(end)
+                .min(self.next_time_task().unwrap_or(u64::MAX));
             let exit = self
                 .cpu
                 .run_to(&mut self.bus, limit.max(self.cpu.cycles + 1));
@@ -219,6 +227,7 @@ impl Mac {
                 self.cpu.instructions += 1;
                 self.cpu.cycles += u64::from(Cpu::EXCEPTION_CYCLES);
             }
+            self.time_tasks_due()?;
             self.clock()?;
             if let Some((from, to)) = self.cpu.wild_jump.take() {
                 return Err(Stop::WildJump { from, to });

@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: The clock
-probes: [timing]
+probes: [timing, timemgr]
 source: crates/macloom-toolbox/src/devices.rs
 ---
 
@@ -22,6 +22,29 @@ at a moment.
 - [[measured]] The 68000's cycles are exact: MacLoom's core is held to
   SingleStepTests/m68000's per-test counts, all 317,500 tests in all 127
   files.
+
+## The Time Manager
+
+- [[measured]] `InsTime` ($A058) sets a task's `qType` 0, `InsXTime`
+  ($A458) $4000; `PrimeTime` ($A05A) sets bit 15, active, and the task
+  runs D0 ms later (or -D0 µs), a millisecond 7,833.6 cycles -- 17 ms is
+  the tick after, 16 the same one [[probe:timemgr]]. Before its routine
+  runs the active bit is cleared; A0 is the routine, A1 the task; an
+  extended task's `tmWakeUp` is set, and primed again from its routine it
+  keeps its period (19 runs of 50 ms in 60 ticks, either kind).
+- [[measured]] `PrimeTime` of a task still active leaves it as it was (1000
+  ms then 100 ms: it runs at 60 ticks). Installed and never primed, it
+  never runs. `RmvTime` ($A059) sets `qType` 0 and, for a task still to
+  run, leaves its time left in `tmCount` as -µs (-833 ms of 1000, 10 ticks
+  on). Each answers D0 nought.
+- [[measured]] Primed for 0 or 1 µs, whether the task has run by the
+  instruction after `PrimeTime` is a race on the Mac: two recordings
+  disagree. MacLoom runs it after that instruction.
+- MacLoom keeps the primed tasks with the cycle each is due, ends its run
+  slices there, and runs them as an interrupt would -- not while the guest
+  masks interrupts, nor inside another task. Kagi's register programs
+  (AutoCat, Amnesia, BeHierarchic) animate their cursor so: the same as
+  the Mac's.
 
 ## Implementation
 

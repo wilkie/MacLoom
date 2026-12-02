@@ -1,0 +1,197 @@
+{
+  "probe": "timemgr",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "6fa9049a70b41d5fdc76629d41092b0ce15a8ca8c20fc73efa7df8a72c6b818c"
+  },
+  "records": [
+    {
+      "function": "fire",
+      "args": "fire:0:0",
+      "result": "0,1,0000,0000,0000,1,0,0000,0,0000,0"
+    },
+    {
+      "function": "fire",
+      "args": "fire:1:0",
+      "result": "0,1,0000,8000,0000,1,0,0000,0,0000,0"
+    },
+    {
+      "function": "fire",
+      "args": "fire:16:0",
+      "result": "0,1,0000,8000,0000,1,0,0000,0,0000,0"
+    },
+    {
+      "function": "fire",
+      "args": "fire:17:0",
+      "result": "1,1,0000,8000,0000,1,0,0000,0,0000,0"
+    },
+    {
+      "function": "fire",
+      "args": "fire:100:0",
+      "result": "6,1,0000,8000,0000,1,0,0000,0,0000,0"
+    },
+    {
+      "function": "fire",
+      "args": "fire:500:0",
+      "result": "30,1,0000,8000,0000,1,0,0000,0,0000,0"
+    },
+    {
+      "function": "fire",
+      "args": "fire:1000:0",
+      "result": "60,1,0000,8000,0000,1,0,0000,0,0000,0"
+    },
+    {
+      "function": "fire",
+      "args": "fire:-1:0",
+      "result": "0,1,0000,0000,0000,1,0,0000,0,0000,0"
+    },
+    {
+      "function": "fire",
+      "args": "fire:-1000:0",
+      "result": "0,1,0000,8000,0000,1,0,0000,0,0000,0"
+    },
+    {
+      "function": "fire",
+      "args": "fire:-20000:0",
+      "result": "1,1,0000,8000,0000,1,0,0000,0,0000,0"
+    },
+    {
+      "function": "fire",
+      "args": "fire:-100000:0",
+      "result": "6,1,0000,8000,0000,1,0,0000,0,0000,0"
+    },
+    {
+      "function": "remove",
+      "args": "remove:0",
+      "result": "0000,-834,0"
+    },
+    {
+      "function": "periodic",
+      "args": "periodic:50:0",
+      "result": "19"
+    },
+    {
+      "function": "periodic",
+      "args": "periodic:100:0",
+      "result": "9"
+    },
+    {
+      "function": "periodic",
+      "args": "periodic:-50000:0",
+      "result": "19"
+    },
+    {
+      "function": "noprime",
+      "args": "noprime:0",
+      "result": "0,0000"
+    },
+    {
+      "function": "twice",
+      "args": "twice:0",
+      "result": "60,1"
+    },
+    {
+      "function": "d0",
+      "args": "d0:0",
+      "result": "00000000,00000000,00000000"
+    },
+    {
+      "function": "fire",
+      "args": "fire:0:1",
+      "result": "0,1,4000,4000,4000,1,1,4000,0,0000,0"
+    },
+    {
+      "function": "fire",
+      "args": "fire:1:1",
+      "result": "0,1,4000,C000,4000,1,1,4000,0,0000,0"
+    },
+    {
+      "function": "fire",
+      "args": "fire:16:1",
+      "result": "0,1,4000,C000,4000,1,1,4000,0,0000,0"
+    },
+    {
+      "function": "fire",
+      "args": "fire:17:1",
+      "result": "1,1,4000,C000,4000,1,1,4000,0,0000,0"
+    },
+    {
+      "function": "fire",
+      "args": "fire:100:1",
+      "result": "6,1,4000,C000,4000,1,1,4000,0,0000,0"
+    },
+    {
+      "function": "fire",
+      "args": "fire:500:1",
+      "result": "30,1,4000,C000,4000,1,1,4000,0,0000,0"
+    },
+    {
+      "function": "fire",
+      "args": "fire:1000:1",
+      "result": "60,1,4000,C000,4000,1,1,4000,0,0000,0"
+    },
+    {
+      "function": "fire",
+      "args": "fire:-1:1",
+      "result": "0,1,4000,4000,4000,1,1,4000,0,0000,0"
+    },
+    {
+      "function": "fire",
+      "args": "fire:-1000:1",
+      "result": "0,1,4000,C000,4000,1,1,4000,0,0000,0"
+    },
+    {
+      "function": "fire",
+      "args": "fire:-20000:1",
+      "result": "1,1,4000,C000,4000,1,1,4000,0,0000,0"
+    },
+    {
+      "function": "fire",
+      "args": "fire:-100000:1",
+      "result": "6,1,4000,C000,4000,1,1,4000,0,0000,0"
+    },
+    {
+      "function": "remove",
+      "args": "remove:1",
+      "result": "0000,-834,0"
+    },
+    {
+      "function": "periodic",
+      "args": "periodic:50:1",
+      "result": "19"
+    },
+    {
+      "function": "periodic",
+      "args": "periodic:100:1",
+      "result": "9"
+    },
+    {
+      "function": "periodic",
+      "args": "periodic:-50000:1",
+      "result": "19"
+    },
+    {
+      "function": "noprime",
+      "args": "noprime:1",
+      "result": "0,4000"
+    },
+    {
+      "function": "twice",
+      "args": "twice:1",
+      "result": "60,1"
+    },
+    {
+      "function": "d0",
+      "args": "d0:1",
+      "result": "00000000,00000000,00000000"
+    }
+  ]
+}

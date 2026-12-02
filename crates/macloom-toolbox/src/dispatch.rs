@@ -380,6 +380,8 @@ fn toolbox(number: u16) -> Option<Toolbox> {
         0x005 => crate::managers::sound::snd_play,
         0x006 => crate::managers::sound::snd_control,
         0x007 => crate::managers::sound::snd_new_channel,
+        0x018 => crate::managers::fixmath::fix_atan2,
+        0x04A => crate::managers::fixmath::frac_mul,
         0x043 => crate::managers::fixmath::fix2x,
         0x044 => crate::managers::fixmath::x2fix,
         0x045 => crate::managers::fixmath::frac2x,

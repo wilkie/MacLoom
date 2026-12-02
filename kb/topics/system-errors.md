@@ -57,7 +57,16 @@ Grounded by the corpus, the Mac Plus under System 6.0.8:
   which writes an extended where the program's `wStorage` points --
   Kye's and iPuzzle's an odd address, the address error -- and
   `GetNewCWindow` ($AA46) is `X2Frac`; `GetGDevice` ($AA32) is
-  `FlushEvents`' own code (Tara) [measured: `fixmath`, the conversions].
+  `FlushEvents`' own code (Tara) [measured: `fixmath`, the conversions];
+  `GetCTable` ($AA18) is `FixATan2` [measured: `fixatan2`].
+- [[observed]] Adventure Island and Country House call `GetCTable(128)`,
+  then `StdRect` ($AAA0) with its answer for the rectangle's address.
+  `FixATan2` pops eight bytes for `GetCTable`'s two, its x's low word a
+  stale word of the stack left by an earlier trap's own pushes -- the
+  ROM's dispatcher's on the Mac, an exception frame's SR in MacLoom
+  ($2002). The Mac's angle came out odd, and `StdRect` met the address
+  error; MacLoom's is even, and the programs run on to their own call of
+  `_Unimplemented`, error 12. Not repeatable without the ROM's stack.
 - [[measured]] Consecutive Four's `GetNewCWindow` leaves its stack six
   bytes off, and returns to $800000, the SCC's read space, which reads
   as harmless instructions to $BFFFFF (`iospace`); at $C00000 the IWM's

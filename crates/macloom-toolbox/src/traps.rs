@@ -552,6 +552,8 @@ pub static KEPT: &[Kept] = &[
     // FlushEvents' own code, at the Toolbox's $032 as at the OS's: what
     // Color QuickDraw's GetGDevice ($AA32) wraps to on a Plus.
     y(sel(0xA832, "_FlushEvents")),
+    y(tb(0xA818, "_FixATan2", 8, 4)),
+    y(tb(0xA84A, "_FracMul", 8, 4)),
     y(tb(0xA843, "_Fix2X", 4, 4)),
     y(tb(0xA844, "_X2Fix", 4, 4)),
     y(tb(0xA845, "_Frac2X", 4, 4)),

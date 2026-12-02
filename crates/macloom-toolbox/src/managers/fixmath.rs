@@ -116,3 +116,186 @@ pub fn x2frac(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let from = args.long(mac);
     Ok(Answer::Long(from_extended(mac, from, 0x4000)?))
 }
+
+/// Two longs' magnitudes, and whether their product or quotient is
+/// negative -- the ROM's common prologue (`$41588C`): `$80000000`'s
+/// magnitude is itself, taken unsigned.
+fn magnitudes(a: i32, b: i32) -> (u32, u32, bool) {
+    ((a.unsigned_abs()), (b.unsigned_abs()), (a < 0) != (b < 0))
+}
+
+/// The ROM's result, signed: past the long's positive range the largest of
+/// the sign, `$80000000` or `$7FFFFFFF` (`$4158A4`).
+fn signed(magnitude: Option<u32>, negative: bool) -> i32 {
+    match magnitude {
+        Some(m) if m & 0x8000_0000 == 0 => {
+            if negative {
+                -(m as i32)
+            } else {
+                m as i32
+            }
+        }
+        _ => {
+            if negative {
+                i32::MIN
+            } else {
+                i32::MAX
+            }
+        }
+    }
+}
+
+/// `FracMul(x, y: Fract): Fract` as the ROM makes it (`$4157DE`): the
+/// magnitudes' 64-bit product moved up two places -- what goes past its top
+/// lost, not overflow -- its high long rounded by the low's top bit.
+pub(crate) fn frac_mul_value(x: i32, y: i32) -> i32 {
+    let (mx, my, negative) = magnitudes(x, y);
+    let product = u64::from(mx) * u64::from(my);
+    let shifted = product << 2;
+    let high = (shifted >> 32) as u32;
+    let round = shifted & 0x8000_0000 != 0;
+    let m = if round {
+        high.checked_add(1)
+    } else {
+        Some(high)
+    };
+    signed(m, negative)
+}
+
+/// `FracDiv(x, y: Fract): Fract` as the ROM's own makes it (`$4158B0`,
+/// which `FixATan2` calls; the System patches the trap): both magnitudes
+/// moved up until their top bit is set, the places counted, then as many
+/// steps of long division and the last bit rounding. By nought, the
+/// largest of the sign; nought over anything, or a quotient under the
+/// last place, nought.
+fn frac_div_value(x: i32, y: i32) -> i32 {
+    let (mut divisor, mut dividend, negative) = {
+        let (d1, d2, n) = magnitudes(y, x);
+        (d1, d2, n)
+    };
+    if divisor == 0 {
+        return signed(None, negative);
+    }
+    let mut places: i32 = 31;
+    while divisor & 0x8000_0000 == 0 {
+        places += 1;
+        divisor <<= 1;
+    }
+    if dividend == 0 {
+        return 0;
+    }
+    while dividend & 0x8000_0000 == 0 {
+        places -= 1;
+        dividend <<= 1;
+    }
+    if places <= 0 {
+        return 0;
+    }
+    if places > 31 {
+        return signed(None, negative);
+    }
+    let mut quotient: u32 = 0;
+    let mut first = true;
+    for _ in 0..=places {
+        if !first {
+            quotient = quotient.wrapping_add(quotient);
+            let carry = dividend & 0x8000_0000 != 0;
+            dividend = dividend.wrapping_add(dividend);
+            if carry {
+                dividend = dividend.wrapping_sub(divisor);
+                quotient = quotient.wrapping_add(1);
+                continue;
+            }
+        }
+        first = false;
+        if dividend >= divisor {
+            dividend -= divisor;
+            quotient = quotient.wrapping_add(1);
+        }
+    }
+    let round = quotient & 1 != 0;
+    quotient >>= 1;
+    let m = if round {
+        quotient.checked_add(1)
+    } else {
+        Some(quotient)
+    };
+    signed(m, negative)
+}
+
+/// The ROM's arctangent's polynomial (`$415B00`), 2.30: Horner's from the
+/// last.
+const ATAN: [i32; 6] = [
+    0x3FFF_A073,
+    0xEAB6_4EBE_u32 as i32,
+    0x0C62_F72C,
+    0xF88C_77F2_u32 as i32,
+    0x035E_92FE,
+    0xFF3F_FE62_u32 as i32,
+];
+
+/// `FixATan2(x, y: LONGINT): Fixed` as the ROM makes it (`$415A56`): the
+/// smaller magnitude over the larger (`$80000000`'s taken for
+/// `$8000FFFF`, the ROM's word-sized step down, which compares as
+/// negative), the odd polynomial in that, 2.30 to 16.16 rounded, then
+/// the octant's: from pi/2 (`$19220`) where y is the larger, from pi where
+/// x is negative, negated where y is.
+pub(crate) fn fix_atan2_value(x: i32, y: i32) -> i32 {
+    let mut octant = 0u8;
+    let magnitude = |v: i32, bit: u8, octant: &mut u8| -> i32 {
+        if v < 0 {
+            *octant |= bit;
+            // `$80000000` negated is itself, and the ROM's `subq.w #1`
+            // takes only its low word down: `$8000FFFF`, still negative.
+            v.checked_neg().unwrap_or(0x8000_FFFF_u32 as i32)
+        } else {
+            v
+        }
+    };
+    let ax = magnitude(x, 2, &mut octant);
+    let ay = magnitude(y, 1, &mut octant);
+    let ratio = if ay > ax {
+        octant |= 4;
+        (ax != 0).then(|| frac_div_value(ax, ay))
+    } else {
+        (ay != 0).then(|| frac_div_value(ay, ax))
+    };
+    let mut angle = match ratio {
+        None => 0,
+        Some(ratio) => {
+            let square = frac_mul_value(ratio, ratio);
+            let mut acc = ATAN[5];
+            for &coefficient in ATAN[..5].iter().rev() {
+                acc = frac_mul_value(acc, square).wrapping_add(coefficient);
+            }
+            let frac = frac_mul_value(acc, ratio) as u32;
+            ((frac >> 14) + ((frac >> 13) & 1)) as i32
+        }
+    };
+    let half_pi = 0x0001_9220;
+    if octant & 4 != 0 {
+        angle = half_pi - angle;
+    }
+    if octant & 2 != 0 {
+        angle = 2 * half_pi - angle;
+    }
+    if octant & 1 != 0 {
+        angle = -angle;
+    }
+    angle
+}
+
+/// `FracMul(x, y: Fract): Fract` (`$A84A`).
+pub fn frac_mul(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let x = args.long(mac) as i32;
+    let y = args.long(mac) as i32;
+    Ok(Answer::Long(frac_mul_value(x, y) as u32))
+}
+
+/// `FixATan2(x, y: LONGINT): Fixed` (`$A818`) -- what Color QuickDraw's
+/// `GetCTable` ($AA18) is on a Plus.
+pub fn fix_atan2(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let x = args.long(mac) as i32;
+    let y = args.long(mac) as i32;
+    Ok(Answer::Long(fix_atan2_value(x, y) as u32))
+}

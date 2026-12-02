@@ -92,7 +92,7 @@ fn main() {
     println!("{} trap calls", mac.calls.len());
     if std::env::args().any(|a| a == "--calls") {
         for w in &mac.calls {
-            println!("  {}", name(*w));
+            println!("  {} ${:04X}", name(*w), w);
         }
     }
     for (w, n) in &mac.stubbed {

@@ -304,6 +304,21 @@
     "probe": "files",
     "system": "System 6.0.8"
   },
+  "fixatan2": {
+    "functions": {
+      "FixATan2": {
+        "agree": 684,
+        "records": 684
+      },
+      "FracMul": {
+        "agree": 256,
+        "records": 256
+      }
+    },
+    "machine": "plus",
+    "probe": "fixatan2",
+    "system": "System 6.0.8"
+  },
   "fixmath": {
     "functions": {
       "Fix2X": {

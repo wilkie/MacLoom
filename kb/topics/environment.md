@@ -65,6 +65,21 @@ for versions 1 and 2. 2 records, both agreeing.
   target and replaces the first found, its special cases (no target: the
   bytes at the offset; no replacement: where it was found) as Inside
   Macintosh I-468 gives them; not yet probed.
+- [[measured]] `HeapEnd` ($114) is $28640 as a program begins
+  [[probe:lowmem]]: the application zone's end, which its header's
+  `bkLim` holds too. MacLoom keeps the zone's 52-byte header before its
+  first block, its end there, further as blocks reach it, and at
+  `ApplLimit` after `MaxApplZone` [[documented]] (Inside Macintosh II-30).
+  Super Munchers measures its heap from `bkLim` and `PurgeSpace` before it
+  starts. `PurgeSpace` and `PurgeMem` purge nothing: what is free is what
+  there is.
+- [[measured]] `SoundDispatch` ($A800) is there on the Plus: System 6.0.8
+  installs it [[probe:trapsurv]], and answers the Sound Manager 2.0, MACE
+  1.0, sound input 1.0 final, and no input device (`siBadSoundInDevice`,
+  -221) [[probe:snddispatch]].
+- [[documented]] `MountVol` on the mounted drive answers `volOnLinErr`
+  (Inside Macintosh II-103); the empty drive's `offLinErr` is
+  [[inferred]], not yet probed.
 
 ## Implementation
 

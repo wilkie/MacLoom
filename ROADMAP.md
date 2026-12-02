@@ -186,7 +186,9 @@ taking a size of 0 for 12, Trivia Bingo's readme -- 38 of 53. Then, for
 Mechanical Anarchy, `GetVolInfo`'s counts pinned (`vinfohd`), a hidden pen
 stopping every drawing call (`hidepen`), what TextEdit erases (`teerase`,
 `teoffscreen`), and a port's own bottlenecks called for its shapes and
-TextEdit's erasing (`grafprocs`) -- 39 of 53. Next: the time the ROM's routines take, which
+TextEdit's erasing (`grafprocs`) -- 39 of 53; hierarchical menus kept
+out of the bar (`hiermenus`), and a program's own fonts, found by its
+`FOND`'s association table, 3Wiz -- 40 of 53. Next: the time the ROM's routines take, which
 MacLoom answers in none; sound out; more of the collections, and playing them, not only
 starting them.
 

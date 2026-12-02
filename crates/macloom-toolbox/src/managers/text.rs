@@ -33,12 +33,13 @@ impl Mac {
         let system = self.system.as_ref().ok_or_else(|| {
             Stop::Unsupported("text needs the System file's fonts: none was given".into())
         })?;
-        let choice = choose(system, family, size)
+        // The program's fonts, then the System's.
+        let forks = [&self.app, system];
+        let choice = choose(&forks, family, size)
             .ok_or_else(|| Stop::Unsupported(format!("no font for family {family} at {size}")))?;
         if let std::collections::btree_map::Entry::Vacant(slot) = self.fonts.entry(choice.id) {
-            let data = system
-                .get(macloom_rsrc::OsType::new(b"FONT"), choice.id)
-                .map(|r| r.data.clone())
+            let data = crate::quickdraw::font::font_resource(&forks, choice.id)
+                .map(<[u8]>::to_vec)
                 .unwrap_or_default();
             let font = Font::parse(&data)
                 .ok_or_else(|| Stop::Unsupported(format!("FONT {} unreadable", choice.id)))?;
@@ -57,7 +58,7 @@ impl Mac {
     fn style_extra(&self, choice: Choice) -> i16 {
         let face = self.face();
         let extras = self.system.as_ref().map_or([1, 0, 0, 1, 2, -1, 1], |s| {
-            style_extras(s, choice.family, choice.asked)
+            style_extras(&[&self.app, s], choice.family, choice.asked)
         });
         (0..7)
             .filter(|k| face & (1 << k) != 0)
@@ -541,6 +542,6 @@ pub fn real_font(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let real = mac
         .system
         .as_ref()
-        .is_some_and(|s| crate::quickdraw::font::sizes(s, family).contains(&size));
+        .is_some_and(|s| crate::quickdraw::font::sizes(&[&mac.app, s], family).contains(&size));
     Ok(Answer::Boolean(real))
 }

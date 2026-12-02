@@ -149,21 +149,65 @@ impl Choice {
     }
 }
 
-/// The sizes a family has, in a fork.
-pub(crate) fn sizes(fork: &Fork, family: i16) -> Vec<i16> {
-    let mut sizes: Vec<i16> = fork
-        .resources
+/// A `FONT` of the forks, searched in order (the program's, then the
+/// System's, as `GetResource` searches the chain), if it has a strike.
+pub(crate) fn font_resource<'a>(forks: &[&'a Fork], id: i16) -> Option<&'a [u8]> {
+    forks
         .iter()
-        .filter(|r| {
-            r.kind == OsType::new(b"FONT")
+        .find_map(|f| f.get(OsType::new(b"FONT"), id))
+        .map(|r| r.data.as_slice())
+        .filter(|d| !d.is_empty())
+}
+
+/// The sizes a family has, each with its `FONT`'s ID, smallest first: those
+/// its `FOND`'s font association table names (the plain ones, the table
+/// at offset 52: its count less one, then size, style and ID each), then
+/// any other the old numbering gives, family * 128 + size [documented:
+/// Inside Macintosh IV-36; 3Wiz's MUFLO, family 253, has its 24 in `FONT`
+/// 3224]. Only a strike there is counts.
+pub(crate) fn strikes(forks: &[&Fork], family: i16) -> Vec<(i16, i16)> {
+    let mut out: Vec<(i16, i16)> = Vec::new();
+    if let Some(fond) = forks
+        .iter()
+        .find_map(|f| f.get(OsType::new(b"FOND"), family))
+    {
+        let word = |i: usize| {
+            fond.data
+                .get(i..i + 2)
+                .map(|b| i16::from_be_bytes([b[0], b[1]]))
+        };
+        let count = word(52).map_or(0, |n| i32::from(n) + 1);
+        for k in 0..count.max(0) as usize {
+            let at = 54 + 6 * k;
+            if let (Some(size), Some(0), Some(id)) = (word(at), word(at + 2), word(at + 4))
+                && size > 0
+                && font_resource(forks, id).is_some()
+                && !out.iter().any(|&(s, _)| s == size)
+            {
+                out.push((size, id));
+            }
+        }
+    }
+    for fork in forks {
+        for r in &fork.resources {
+            let size = r.id % 128;
+            if r.kind == OsType::new(b"FONT")
                 && r.id / 128 == family
-                && r.id % 128 != 0
+                && size != 0
                 && !r.data.is_empty()
-        })
-        .map(|r| r.id % 128)
-        .collect();
-    sizes.sort_unstable();
-    sizes
+                && !out.iter().any(|&(s, _)| s == size)
+            {
+                out.push((size, r.id));
+            }
+        }
+    }
+    out.sort_unstable();
+    out
+}
+
+/// The sizes a family has (`strikes`).
+pub(crate) fn sizes(forks: &[&Fork], family: i16) -> Vec<i16> {
+    strikes(forks, family).into_iter().map(|(s, _)| s).collect()
 }
 
 /// The Font Manager's choice for a family at a size [measured: `fonts`
@@ -177,17 +221,18 @@ pub(crate) fn sizes(fork: &Fork, family: i16) -> Vec<i16> {
 ///   10, though 12 is nearer; Monaco 18 from 9);
 /// - else the nearest size, a tie to the larger (Monaco 10 from 9, Monaco 11
 ///   from 12, Times 11 from 12, Geneva 16 from 18).
-pub fn choose(fork: &Fork, family: i16, size: i16) -> Option<Choice> {
+pub fn choose(forks: &[&Fork], family: i16, size: i16) -> Option<Choice> {
     let size = if size <= 0 { 12 } else { size };
     let mut family = match family {
         1 => 3,
         f => f,
     };
-    let mut have = sizes(fork, family);
-    if have.is_empty() {
+    let mut found = strikes(forks, family);
+    if found.is_empty() {
         family = 3;
-        have = sizes(fork, family);
+        found = strikes(forks, family);
     }
+    let have: Vec<i16> = found.iter().map(|&(s, _)| s).collect();
     let made = if have.contains(&size) {
         size
     } else if size % 2 == 0 && have.contains(&(size / 2)) {
@@ -195,8 +240,9 @@ pub fn choose(fork: &Fork, family: i16, size: i16) -> Option<Choice> {
     } else {
         *have.iter().min_by_key(|&&s| ((s - size).abs(), -s))?
     };
+    let id = found.iter().find(|&&(s, _)| s == made)?.1;
     Some(Choice {
-        id: family * 128 + made,
+        id,
         family,
         made,
         asked: size,
@@ -214,9 +260,12 @@ pub fn choose(fork: &Fork, family: i16, size: i16) -> Option<Choice> {
 /// italic, underline, outline, shadow, condense, extend), each times the
 /// size, rounded: Times 12's shadow, 1/12, is 1 [measured: `styles`
 /// `widths`, Times 12].
-pub fn style_extras(fork: &Fork, family: i16, size: i16) -> [i16; 7] {
+pub fn style_extras(forks: &[&Fork], family: i16, size: i16) -> [i16; 7] {
     const DEFAULT: [i16; 7] = [1, 0, 0, 1, 2, -1, 1];
-    let Some(fond) = fork.get(OsType::new(b"FOND"), family) else {
+    let Some(fond) = forks
+        .iter()
+        .find_map(|f| f.get(OsType::new(b"FOND"), family))
+    else {
         return DEFAULT;
     };
     let word = |i: usize| {

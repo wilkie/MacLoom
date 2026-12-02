@@ -118,18 +118,25 @@ if (!existsSync(real) || process.argv.includes('--record')) {
 // MacLoom's: from the very disk the recording booted (record.mjs keeps it),
 // the program and its documents and the System on it.
 const ours = join(reports, `${id}.macloom.screen`);
+// As long as the Mac ran the program, where its launch was seen (the
+// .time's third field, its ticks from the launch to the screen); else the
+// manifest's guess.
+const timeFile = join(reports, `${id}.time`);
+const time = existsSync(timeFile) ? readFileSync(timeFile, 'latin1').trim() : null;
+const fromLaunch = time ? Number(time.split(',')[2]) : -1;
+const ticks = fromLaunch >= 0 ? fromLaunch : entry.screen.ticks;
 const disk = join(root, 'oracle', 'build', 'disks', `${id}.raw`);
 const result = run(
   'cargo',
   [
     'run', '-q', '--release', '-p', 'macloom-toolbox', '--example', 'run', '--',
     disk, '--app', 'System Folder:Probe',
-    '--ticks', String(entry.screen.ticks), '--mouse', entry.screen.mouse, '--screen', ours,
+    '--ticks', String(ticks), '--mouse', entry.screen.mouse, '--screen', ours,
     ...(entry.input ? ['--steps', entry.input] : []),
     ...(entry.files ?? []).flatMap((f) => ['--dump-file', f]),
     // The Mac's clock as its screen was taken, where it was kept: MacLoom's
     // made the same at the same moment.
-    ...(existsSync(join(reports, `${id}.time`)) ? ['--time', readFileSync(join(reports, `${id}.time`), 'latin1').trim()] : []),
+    ...(time ? ['--time', time] : []),
   ],
   { cwd: root },
 );

@@ -190,8 +190,16 @@ TextEdit's erasing (`grafprocs`) -- 39 of 53; hierarchical menus kept
 out of the bar (`hiermenus`), and a program's own fonts, found by its
 `FOND`'s association table, 3Wiz -- 40 of 53; Color QuickDraw's
 traps wrapping on a Plus to `Frac2X`, `X2Frac` and `FlushEvents`
-(`fixmath`), Kye, iPuzzle and Tara -- 43 of 53. Next: the time the ROM's routines take, which
-MacLoom answers in none; sound out; more of the collections, and playing them, not only
+(`fixmath`), Kye, iPuzzle and Tara -- 43 of 53; `FixATan2`
+(`fixatan2`). Then the Mac's screens recorded with the tick of the
+program's launch, and MacLoom run exactly as long (not the 600 ticks
+guessed: most had run some 1,290, Super Munchers 3,713) -- 42 of 53, the
+guess no longer hiding SimRabbit, which the Mac relaunches when it quits,
+and Super Munchers' attract screens, which go by the second of its clock.
+Next: a program relaunched after `ExitToShell`, as the oracle's disk
+does; the clock's seconds against its ticks (Super Munchers, Hexnake --
+whose snake's path a second's seed decides, not yet found); the time the
+ROM's routines take, which MacLoom answers in none; sound out; more of the collections, and playing them, not only
 starting them.
 
 Found on the way, in the oracle itself: MAME's Mac Plus floppy loses the

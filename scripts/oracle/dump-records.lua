@@ -25,7 +25,7 @@ stop_notifier = emu.add_machine_stop_notifier(function()
     -- many ticks before it last went on a second, its phase.
     local t = assert(io.open(screen_out .. ".time", "w"))
     -- And the ticks from the program's launch to the screen, where the
-    -- launch was seen (INPUT_STEPS).
+    -- launch was seen (`watch_launch`).
     local now_ticks = mem:read_u32(0x016A)
     local since = clock_changed and (now_ticks - clock_changed) or 0
     local from_launch = steps_launched and (now_ticks - steps_launched) or -1
@@ -178,6 +178,35 @@ local function guarded()
   end
 end
 
+-- The program's launch, for a corpus program's screen (SCREEN_OUT): the
+-- first tick `CurApName` ($0910) reads "Probe", the name the program has
+-- on the oracle's disk -- from which a timeline's steps are played
+-- (INPUT_STEPS), and MacLoom runs as long as the Mac ran it.
+local function is_launched(mem)
+  local name = {}
+  for i = 1, 5 do
+    name[i] = string.char(mem:read_u8(0x0910 + i))
+  end
+  return mem:read_u8(0x0910) == 5 and table.concat(name) == "Probe"
+end
+
+if os.getenv("SCREEN_OUT") then
+  local function watch_launch()
+    if steps_launched or manager.machine.time.seconds < 20 then
+      return
+    end
+    local mem = manager.machine.devices[":maincpu"].spaces["program"]
+    if is_launched(mem) then
+      steps_launched = mem:read_u32(0x016A)
+    end
+  end
+  if emu.add_machine_periodic_notifier then
+    launch_notifier = emu.add_machine_periodic_notifier(watch_launch)
+  else
+    emu.register_periodic(watch_launch)
+  end
+end
+
 -- The clock's phase: the tick (`Ticks`, $016A) at which `Time` ($020C)
 -- last went on, for a corpus program's screen (SCREEN_OUT).
 if os.getenv("SCREEN_OUT") then
@@ -249,11 +278,7 @@ if steps_env then
     local mem = manager.machine.devices[":maincpu"].spaces["program"]
     local ticks = mem:read_u32(TICKS)
     if not launched then
-      local name = {}
-      for i = 1, 5 do
-        name[i] = string.char(mem:read_u8(0x0910 + i))
-      end
-      if mem:read_u8(0x0910) == 5 and table.concat(name) == "Probe" then
+      if is_launched(mem) then
         launched = ticks
         steps_launched = ticks
       end

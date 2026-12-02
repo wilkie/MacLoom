@@ -361,6 +361,17 @@
     "probe": "gestalt",
     "system": "System 6.0.8"
   },
+  "grafprocs": {
+    "functions": {
+      "calls": {
+        "agree": 12,
+        "records": 12
+      }
+    },
+    "machine": "plus",
+    "probe": "grafprocs",
+    "system": "System 6.0.8"
+  },
   "hidepen": {
     "functions": {
       "drawn": {

@@ -21,6 +21,10 @@ pub(crate) struct Line {
     pub wrapped: bool,
 }
 
+/// The left and right of the rectangle TextEdit erases a line by: edge to
+/// edge, the view clipping it [measured: `grafprocs`].
+const LINE_EDGE: i16 = 32766;
+
 impl Mac {
     /// A text broken into lines to fit `width` in the current font
     /// [measured: `tebreaks`, all 1818 records: every break of nine texts
@@ -790,9 +794,14 @@ impl Mac {
                 continue;
             }
             if erase {
-                // The line's band, clipped to what is shown.
-                let band = Rect::new(i16::MIN + 1, top, i16::MAX, top + line_height);
-                self.erase_region_in_port(&Region::rect(band));
+                // The line's band, edge to edge and clipped to the view, by
+                // `EraseRect` -- so by the port's own `rectProc`, where it
+                // has one [measured: `grafprocs` `TEUpdate`].
+                let band = Rect::new(-LINE_EDGE, top, LINE_EDGE, top + line_height);
+                if let Err(e) = self.erase_rect_in_port(band) {
+                    result = Err(e);
+                    break;
+                }
             }
             let (ls, mut le) = (starts[i], starts[i + 1].min(text.len()));
             if le > ls && text[le - 1] == RETURN {
@@ -971,20 +980,29 @@ impl Mac {
         // "X"].
         let (top, height) = boxes.get(first).map_or((dest.top, 0), |b| (b.0, b.1));
         let from = if at_line_start {
-            i16::MIN + 1
+            -LINE_EDGE
         } else {
             self.te_caret_at(h, start)?.left
         };
-        let changed = Region::rect(Rect::new(from, top, i16::MAX, top + height))
-            .union(&Region::rect(Rect::new(
-                i16::MIN + 1,
-                top + height,
-                i16::MAX,
-                old_bottom,
-            )))
+        let first_line = Rect::new(from, top, LINE_EDGE, top + height);
+        let below = Rect::new(-LINE_EDGE, top + height, LINE_EDGE, old_bottom);
+        let changed = Region::rect(first_line)
+            .union(&Region::rect(below))
             .sect(&Region::rect(view));
-        self.erase_region_in_port(&changed);
+        // Erased by `EraseRect`, the port clipped to the view [measured:
+        // `grafprocs` `TEInsert`, the line edge to edge].
+        let clip_h = self.long(port + 28);
+        let saved_clip = self.region(clip_h);
+        self.write_region(clip_h, &saved_clip.sect(&Region::rect(view)));
+        let mut erased = Ok(());
+        for r in [first_line, below] {
+            if !r.is_empty() && erased.is_ok() {
+                erased = self.erase_rect_in_port(r);
+            }
+        }
+        self.write_region(clip_h, &saved_clip);
         self.set_the_port(saved);
+        erased?;
         self.te_draw(h, &changed, false)?;
         self.te_show(h)
     }
@@ -1073,8 +1091,9 @@ pub fn te_scroll(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let port = mac.long(te + IN_PORT);
     let saved = mac.the_port();
     mac.set_the_port(port);
-    mac.erase_region_in_port(&Region::rect(view));
+    let erased = mac.erase_rect_in_port(view);
     mac.set_the_port(saved);
+    erased?;
     mac.te_draw(h, &Region::rect(view), false)?;
     if mac.te_shown(h) {
         mac.te_invert_selection(h)?;

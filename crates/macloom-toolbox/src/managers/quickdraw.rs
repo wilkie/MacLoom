@@ -4,7 +4,7 @@
 use macloom_machine::lowmem;
 
 use crate::dispatch::{Answer, Args};
-use crate::mac::{Mac, Stop};
+use crate::mac::{Arg, Mac, Stop};
 use crate::quickdraw::rect::{Point, Rect};
 use crate::quickdraw::region::Region;
 use crate::quickdraw::shapes;
@@ -619,28 +619,155 @@ enum Verb {
     Fill,
 }
 
+impl Verb {
+    /// `GrafVerb`'s number: frame 0 to fill 4.
+    fn number(self) -> u16 {
+        self as u16
+    }
+
+    fn from_number(n: u16) -> Verb {
+        match n {
+            0 => Verb::Frame,
+            1 => Verb::Paint,
+            2 => Verb::Erase,
+            3 => Verb::Invert,
+            _ => Verb::Fill,
+        }
+    }
+}
+
+/// A port's `grafProcs`: nil, or its own `QDProcs` record.
+const GRAF_PROCS: u32 = 104;
+
+/// The bottlenecks MacLoom calls a port's own procedure for: each one's
+/// place in `QDProcs`, and the standard routine's trap.
+const RECT_PROC: (u32, u16) = (8, 0xA8A0);
+const RRECT_PROC: (u32, u16) = (12, 0xA8AF);
+const OVAL_PROC: (u32, u16) = (16, 0xA8B6);
+const RGN_PROC: (u32, u16) = (28, 0xA8D1);
+
+impl Mac {
+    /// The current port's own procedure for a bottleneck, where its
+    /// `grafProcs` holds one other than the standard routine -- which each
+    /// drawing call goes by instead [documented: Inside Macintosh I-197;
+    /// Mechanical Anarchy puts its own `rectProc` in for `TEUpdate`, so
+    /// that TextEdit's erasing leaves its figures' slashes].
+    fn custom_proc(&self, (slot, standard): (u32, u16)) -> Option<u32> {
+        let procs = self.long(self.the_port() + GRAF_PROCS);
+        if procs == 0 {
+            return None;
+        }
+        let address = self.long(procs + slot);
+        let trap = crate::traps::Trap::decode(standard).expect("a trap word");
+        let std = self.long(Mac::table_entry(trap));
+        (address != 0 && address != std).then_some(address)
+    }
+
+    /// A rectangle erased by way of the port's `rectProc`, as `EraseRect`
+    /// erases it -- the rectangle put on the stack for a procedure of the
+    /// program's.
+    pub(crate) fn erase_rect_in_port(&mut self, r: Rect) -> Result<(), Stop> {
+        if let Some(proc_at) = self.custom_proc(RECT_PROC) {
+            let sp = self.cpu.registers.sp();
+            let at = sp.wrapping_sub(8);
+            self.set_rect(at, r);
+            self.cpu.registers.set_sp(at);
+            let done = self.call_guest(
+                proc_at,
+                &[Arg::Word(Verb::Erase.number() << 8), Arg::Long(at)],
+                0,
+            );
+            self.cpu.registers.set_sp(sp);
+            return done.map(|_| ());
+        }
+        self.erase(&Region::rect(r));
+        Ok(())
+    }
+}
+
 /// A rectangle, oval or region acted on as `verb` says; a frame is the
 /// shape less its inset by the pen (`shapes::frame`), and is what an open
 /// region records [measured: `regions` `open`].
 /// A Result, as each shape trap ends with it.
 #[allow(clippy::unnecessary_wraps)]
+///
+/// A fill's pattern is put in the port's `fillPat` first; then the port's
+/// own procedure is called, if it has one (`Mac::custom_proc`), with the
+/// verb and the shape, or the standard routine's work done.
 fn act(
     mac: &mut Mac,
     args: &mut Args,
     verb: Verb,
     shape: fn(&Mac, u32) -> Region,
     inner: fn(&Mac, u32, i16, i16) -> Region,
+    proc_slot: (u32, u16),
 ) -> Result<Answer, Stop> {
     let at = args.long(mac);
-    let pattern = if matches!(verb, Verb::Fill) {
-        args.long(mac)
-    } else {
-        0
-    };
+    if matches!(verb, Verb::Fill) {
+        let pattern = mac.bytes(args.long(mac), 8);
+        let port = mac.the_port();
+        mac.set_bytes(port + FILL_PAT, &pattern);
+    }
+    if let Some(proc_at) = mac.custom_proc(proc_slot) {
+        mac.call_guest(proc_at, &[Arg::Word(verb.number() << 8), Arg::Long(at)], 0)?;
+        return Ok(Answer::Nothing);
+    }
+    std_act(mac, verb, at, shape, inner);
+    Ok(Answer::Nothing)
+}
+
+/// A standard bottleneck's work: the shape at `at` acted on, a fill by the
+/// port's `fillPat`.
+fn std_act(
+    mac: &mut Mac,
+    verb: Verb,
+    at: u32,
+    shape: fn(&Mac, u32) -> Region,
+    inner: fn(&Mac, u32, i16, i16) -> Region,
+) {
     let region = shape(mac, at);
     let (w, h) = mac.pen_size();
     let inner = inner(mac, at, w, h);
+    let pattern = mac.the_port() + FILL_PAT;
     act_on(mac, verb, &region, &inner, pattern);
+}
+
+/// A standard bottleneck called by a program: `(verb, shape)`.
+// A Result, as the traps it serves end with it.
+#[allow(clippy::unnecessary_wraps)]
+fn std_shape(
+    mac: &mut Mac,
+    args: &mut Args,
+    shape: fn(&Mac, u32) -> Region,
+    inner: fn(&Mac, u32, i16, i16) -> Region,
+) -> Result<Answer, Stop> {
+    let verb = Verb::from_number(args.word(mac) >> 8);
+    let at = args.long(mac);
+    std_act(mac, verb, at, shape, inner);
+    Ok(Answer::Nothing)
+}
+
+/// `StdRect(verb, r)` (`$A8A0`).
+pub fn std_rect(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    std_shape(mac, args, rect_shape, rect_inner)
+}
+
+/// `StdOval(verb, r)` (`$A8B6`).
+pub fn std_oval(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    std_shape(mac, args, oval_shape, oval_inner)
+}
+
+/// `StdRgn(verb, rgn)` (`$A8D1`).
+pub fn std_rgn(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    std_shape(mac, args, rgn_shape, rgn_inner)
+}
+
+/// `StdRRect(verb, r, ovalWidth, ovalHeight)` (`$A8AF`).
+pub fn std_rrect(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let verb = Verb::from_number(args.word(mac) >> 8);
+    let r = mac.rect(args.long(mac));
+    let (ow, oh) = (args.signed(mac), args.signed(mac));
+    std_round(mac, verb, r, ow, oh);
     Ok(Answer::Nothing)
 }
 
@@ -668,13 +795,32 @@ fn act_on(mac: &mut Mac, verb: Verb, region: &Region, inner: &Region, pattern: u
 /// the `windows` probe's rounded window is its first measure].
 #[allow(clippy::unnecessary_wraps)]
 fn act_round(mac: &mut Mac, args: &mut Args, verb: Verb) -> Result<Answer, Stop> {
-    let r = mac.rect(args.long(mac));
+    let at = args.long(mac);
     let (ow, oh) = (args.signed(mac), args.signed(mac));
-    let pattern = if matches!(verb, Verb::Fill) {
-        args.long(mac)
-    } else {
-        0
-    };
+    if matches!(verb, Verb::Fill) {
+        let pattern = mac.bytes(args.long(mac), 8);
+        let port = mac.the_port();
+        mac.set_bytes(port + FILL_PAT, &pattern);
+    }
+    if let Some(proc_at) = mac.custom_proc(RRECT_PROC) {
+        mac.call_guest(
+            proc_at,
+            &[
+                Arg::Word(verb.number() << 8),
+                Arg::Long(at),
+                Arg::Word(ow as u16),
+                Arg::Word(oh as u16),
+            ],
+            0,
+        )?;
+        return Ok(Answer::Nothing);
+    }
+    let r = mac.rect(at);
+    std_round(mac, verb, r, ow, oh);
+    Ok(Answer::Nothing)
+}
+
+fn std_round(mac: &mut Mac, verb: Verb, r: Rect, ow: i16, oh: i16) {
     let region = shapes::round_rect(r, ow, oh);
     let (w, h) = mac.pen_size();
     let mut small = r;
@@ -684,8 +830,8 @@ fn act_round(mac: &mut Mac, args: &mut Args, verb: Verb) -> Result<Answer, Stop>
     } else {
         shapes::round_rect(small, (ow - 2 * w).max(0), (oh - 2 * h).max(0))
     };
+    let pattern = mac.the_port() + FILL_PAT;
     act_on(mac, verb, &region, &inner, pattern);
-    Ok(Answer::Nothing)
 }
 
 /// `FrameRoundRect(r, ovalWidth, ovalHeight)` (`$A8B0`).
@@ -742,32 +888,32 @@ fn rgn_inner(mac: &Mac, at: u32, w: i16, h: i16) -> Region {
 }
 
 macro_rules! shape_traps {
-    ($($name:ident: $verb:ident, $shape:ident, $inner:ident, $doc:literal;)*) => {
+    ($($name:ident: $verb:ident, $shape:ident, $inner:ident, $slot:ident, $doc:literal;)*) => {
         $(
             #[doc = $doc]
             pub fn $name(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
-                act(mac, args, Verb::$verb, $shape, $inner)
+                act(mac, args, Verb::$verb, $shape, $inner, $slot)
             }
         )*
     };
 }
 
 shape_traps! {
-    frame_rect: Frame, rect_shape, rect_inner, "`FrameRect(r)` (`$A8A1`).";
-    paint_rect: Paint, rect_shape, rect_inner, "`PaintRect(r)` (`$A8A2`).";
-    erase_rect: Erase, rect_shape, rect_inner, "`EraseRect(r)` (`$A8A3`).";
-    invert_rect: Invert, rect_shape, rect_inner, "`InvertRect(r)` (`$A8A4`).";
-    fill_rect: Fill, rect_shape, rect_inner, "`FillRect(r, pat)` (`$A8A5`).";
-    frame_oval: Frame, oval_shape, oval_inner, "`FrameOval(r)` (`$A8B7`).";
-    paint_oval: Paint, oval_shape, oval_inner, "`PaintOval(r)` (`$A8B8`).";
-    erase_oval: Erase, oval_shape, oval_inner, "`EraseOval(r)` (`$A8B9`).";
-    invert_oval: Invert, oval_shape, oval_inner, "`InvertOval(r)` (`$A8BA`).";
-    fill_oval: Fill, oval_shape, oval_inner, "`FillOval(r, pat)` (`$A8BB`).";
-    frame_rgn: Frame, rgn_shape, rgn_inner, "`FrameRgn(rgn)` (`$A8D2`).";
-    paint_rgn: Paint, rgn_shape, rgn_inner, "`PaintRgn(rgn)` (`$A8D3`).";
-    erase_rgn: Erase, rgn_shape, rgn_inner, "`EraseRgn(rgn)` (`$A8D4`).";
-    invert_rgn: Invert, rgn_shape, rgn_inner, "`InvertRgn(rgn)` (`$A8D5`).";
-    fill_rgn: Fill, rgn_shape, rgn_inner, "`FillRgn(rgn, pat)` (`$A8D6`).";
+    frame_rect: Frame, rect_shape, rect_inner, RECT_PROC, "`FrameRect(r)` (`$A8A1`).";
+    paint_rect: Paint, rect_shape, rect_inner, RECT_PROC, "`PaintRect(r)` (`$A8A2`).";
+    erase_rect: Erase, rect_shape, rect_inner, RECT_PROC, "`EraseRect(r)` (`$A8A3`).";
+    invert_rect: Invert, rect_shape, rect_inner, RECT_PROC, "`InvertRect(r)` (`$A8A4`).";
+    fill_rect: Fill, rect_shape, rect_inner, RECT_PROC, "`FillRect(r, pat)` (`$A8A5`).";
+    frame_oval: Frame, oval_shape, oval_inner, OVAL_PROC, "`FrameOval(r)` (`$A8B7`).";
+    paint_oval: Paint, oval_shape, oval_inner, OVAL_PROC, "`PaintOval(r)` (`$A8B8`).";
+    erase_oval: Erase, oval_shape, oval_inner, OVAL_PROC, "`EraseOval(r)` (`$A8B9`).";
+    invert_oval: Invert, oval_shape, oval_inner, OVAL_PROC, "`InvertOval(r)` (`$A8BA`).";
+    fill_oval: Fill, oval_shape, oval_inner, OVAL_PROC, "`FillOval(r, pat)` (`$A8BB`).";
+    frame_rgn: Frame, rgn_shape, rgn_inner, RGN_PROC, "`FrameRgn(rgn)` (`$A8D2`).";
+    paint_rgn: Paint, rgn_shape, rgn_inner, RGN_PROC, "`PaintRgn(rgn)` (`$A8D3`).";
+    erase_rgn: Erase, rgn_shape, rgn_inner, RGN_PROC, "`EraseRgn(rgn)` (`$A8D4`).";
+    invert_rgn: Invert, rgn_shape, rgn_inner, RGN_PROC, "`InvertRgn(rgn)` (`$A8D5`).";
+    fill_rgn: Fill, rgn_shape, rgn_inner, RGN_PROC, "`FillRgn(rgn, pat)` (`$A8D6`).";
 }
 
 /// `SetPortBits(bm)` (`$A875`): the port's bitmap.

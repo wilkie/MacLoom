@@ -184,8 +184,9 @@ of a document raising system error 26, Dark Castle; one sound channel with
 a synthesizer at a time (`sndchannels`), Richard's Curling Game; `RealFont`
 taking a size of 0 for 12, Trivia Bingo's readme -- 38 of 53. Then, for
 Mechanical Anarchy, `GetVolInfo`'s counts pinned (`vinfohd`), a hidden pen
-stopping every drawing call (`hidepen`), and what TextEdit erases
-(`teerase`, `teoffscreen`). Next: the time the ROM's routines take, which
+stopping every drawing call (`hidepen`), what TextEdit erases (`teerase`,
+`teoffscreen`), and a port's own bottlenecks called for its shapes and
+TextEdit's erasing (`grafprocs`) -- 39 of 53. Next: the time the ROM's routines take, which
 MacLoom answers in none; sound out; more of the collections, and playing them, not only
 starting them.
 

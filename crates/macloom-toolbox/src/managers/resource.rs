@@ -13,6 +13,10 @@ use crate::managers::memory::RESOURCE;
 
 /// `resNotFound`.
 const RES_NOT_FOUND: i16 = -192;
+/// `resAttrErr`, and the attribute that gives it.
+const RES_ATTR_ERR: i16 = -198;
+const RES_PROTECTED: u8 = 8;
+const RES_CHANGED: u8 = 2;
 /// `fnfErr`, `eofErr`, `mapReadErr`.
 const FNF_ERR: i16 = -43;
 const EOF_ERR: i16 = -39;
@@ -397,7 +401,8 @@ pub fn home_res_file(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 }
 
 /// `SizeResource(theResource): LONGINT` (`$A9A5`, `SizeRsrc`): its size in
-/// its file; -1 and `resNotFound` for a handle no resource's.
+/// its file, or its handle's where it is not yet written; -1 and
+/// `resNotFound` for a handle no resource's.
 pub fn size_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let h = args.long(mac);
     let size = mac
@@ -408,7 +413,15 @@ pub fn size_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
         .and_then(|(kind, id, file)| {
             mac.fork_of(file)?
                 .get(macloom_rsrc::OsType(kind), id)
-                .map(|r| r.data.len() as u32)
+                .map(|r| {
+                    // Added or changed, not yet written: its handle's size
+                    // [measured: `resinfo` `size` `grown`].
+                    if r.attributes & RES_CHANGED != 0 && mac.deref(h) != 0 {
+                        mac.handle_size(h).unwrap_or(0)
+                    } else {
+                        r.data.len() as u32
+                    }
+                })
         });
     if let Some(n) = size {
         mac.res_err(0);
@@ -464,6 +477,48 @@ pub fn set_res_attrs(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     }
     mac.res_err(0);
     Ok(Answer::Nothing)
+}
+
+/// `SetResInfo(theResource, theID, name)` (`$A9A9`): its ID and name
+/// changed in the map -- a nil name leaving the name as it was; a
+/// protected resource left as it was, `resAttrErr`; a handle no
+/// resource's, `resNotFound` [documented: Inside Macintosh I-122;
+/// measured: `resinfo` `info`].
+pub fn set_res_info(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let h = args.long(mac);
+    let new_id = args.signed(mac);
+    let name_at = args.long(mac);
+    let name = (name_at != 0).then(|| mac.pstring(name_at));
+    let Some((kind, id, file)) = key_of(mac, h) else {
+        mac.res_err(RES_NOT_FOUND);
+        return Ok(Answer::Nothing);
+    };
+    let Some(r) = mac.fork_of_mut(file).and_then(|f| {
+        f.resources
+            .iter_mut()
+            .find(|r| r.kind.0 == kind && r.id == id)
+    }) else {
+        mac.res_err(RES_NOT_FOUND);
+        return Ok(Answer::Nothing);
+    };
+    if r.attributes & RES_PROTECTED != 0 {
+        mac.res_err(RES_ATTR_ERR);
+        return Ok(Answer::Nothing);
+    }
+    r.id = new_id;
+    if let Some(name) = name {
+        r.name = (!name.is_empty()).then_some(name);
+    }
+    mac.resources.remove(&(kind, id, file));
+    mac.resources.insert((kind, new_id, file), h);
+    mac.res_err(0);
+    Ok(Answer::Nothing)
+}
+
+/// `MaxSizeRsrc(theResource): LONGINT` (`$A821`): on the Plus as
+/// `SizeResource` answers [measured: `resinfo` `size`].
+pub fn max_size_rsrc(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    size_resource(mac, args)
 }
 
 /// `GetPicture(picID): PicHandle` (`$A9BC`): the `PICT` resource.

@@ -110,6 +110,9 @@ pub struct Mac {
     /// Asynchronous calls not yet finished: the tick each is due, its
     /// block, its result (`Mac::io_done`).
     pub io_pending: Vec<(u32, u32, i16)>,
+    /// The Script Manager's variables a program has set: by script (-1
+    /// for `SetEnvirons`' own) and verb (`managers::script`).
+    pub script_vars: BTreeMap<(i16, u16), u32>,
     /// The event queue (`managers::event`).
     pub events: crate::managers::event::Queue,
     /// Windows between `BeginUpdate` and `EndUpdate`: their visible regions

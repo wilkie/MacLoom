@@ -97,6 +97,18 @@ const KNOWN_GAPS: &[(&str, &str)] = &[
         "the File Manager's queues and tables are where each machine's memory put them: the Mac's addresses ($1822, $5CCA, ...) are not MacLoom's, and are recorded to be read, not matched; SFSaveDisk, CurDirStore and BootDrive in it agree: 0 of 1 records",
     ),
     (
+        "scriptvars:env",
+        "smPrint (16) and smKeySwap (28) are a routine and a handle in the Mac's memory, which MacLoom has not got: answered 0: 34 of 36 records",
+    ),
+    (
+        "scriptvars:get",
+        "Roman's smScriptPrint (36) and smScriptTrap (38) are routines in the Mac's memory: answered 0: 21 of 23 records",
+    ),
+    (
+        "scriptvars:set",
+        "as scriptvars:get, read again after SetScript: 21 of 23 records",
+    ),
+    (
         "fsdatahd:lowmem",
         "as fsdata:lowmem, booted from the hard disk: 0 of 1 records",
     ),

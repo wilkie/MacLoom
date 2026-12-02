@@ -28,9 +28,15 @@ Grounded by the corpus, the Mac Plus under System 6.0.8:
   5 CHK error, 6 numeric overflow, 10 coprocessor not installed, 12
   unimplemented trap, ... -- "error type" and the number otherwise.
 - [[measured]] The box is `DSAlertRect`, (64, 32, 190, 480): erased,
-  framed, framed again three pixels in with a pen two square. A button is
-  framed round (16 by 16), its title centred a pixel to the left and its
-  line centred down [observed: one button, "Restart"].
+  framed, framed again three pixels in with a pen two square.
+- [[read out]] A button's title is drawn from 4 right of its rectangle's
+  left and 14 below its top -- not centred -- then the rectangle framed
+  round (16 by 16) (the ROM at `$4013B0`). Where `ResumeProc` ($A8C) is
+  set (`InitDialogs`' argument), the alert takes the buttons of the record
+  after its own (`$4012BE`): the System's adds Continue beside Restart.
+  Then the arrow is set and `ShowCursor` called -- a hidden cursor shows
+  -- and the ROM waits for the mouse button (`$4013DC`) [observed:
+  Analytica's unimplemented trap, the same every pixel].
 - MacLoom draws the box, texts, icon and buttons itself, and runs the
   System's procedure as guest code (no ROM code). The run ends at the
   alert. Not yet: a text's further lines' spacing (16 pixels, inferred).

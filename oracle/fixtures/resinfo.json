@@ -1,0 +1,62 @@
+{
+  "probe": "resinfo",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "3989fa8a82815d68a81d2f32a5f7163c9ca39e72a643daf942a8b6fbb8c17a90"
+  },
+  "records": [
+    {
+      "function": "info",
+      "args": "added",
+      "result": "128,One,0,100"
+    },
+    {
+      "function": "size",
+      "args": "added",
+      "result": "8,0,8,0"
+    },
+    {
+      "function": "size",
+      "args": "grown",
+      "result": "20,0,20,0"
+    },
+    {
+      "function": "info",
+      "args": "renamed",
+      "result": "129,Two,0,010"
+    },
+    {
+      "function": "info",
+      "args": "nil",
+      "result": "130,Two,0,001"
+    },
+    {
+      "function": "info",
+      "args": "protected",
+      "result": "130,Two,-198,001"
+    },
+    {
+      "function": "info",
+      "args": "stranger",
+      "result": "-192"
+    },
+    {
+      "function": "size",
+      "args": "stranger",
+      "result": "-1,-192,-1,-192"
+    },
+    {
+      "function": "size",
+      "args": "system",
+      "result": "68,0,68,0"
+    }
+  ]
+}

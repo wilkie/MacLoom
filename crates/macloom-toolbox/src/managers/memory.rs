@@ -255,6 +255,22 @@ pub fn get_handle_size(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     Ok(())
 }
 
+/// `GetPtrSize` (`$A021`): A0 the pointer; D0 its block's logical size,
+/// as `GetHandleSize` gives a handle's [documented: Inside Macintosh
+/// II-38]; a pointer to no block, `MemErr` -111 (`memWZErr`) and D0 as it
+/// was [inferred].
+pub fn get_ptr_size(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let p = mac.cpu.registers.a[0] & 0x00FF_FFFF;
+    match mac.heap.blocks.get(&p).copied() {
+        Some(size) => {
+            mac.set_mem_err(0);
+            mac.cpu.registers.d[0] = size;
+        }
+        None => mac.set_mem_err(-111),
+    }
+    Ok(())
+}
+
 impl Mac {
     /// A handle's block made `size` bytes: kept where it is if it shrinks,
     /// moved to a new block if it grows, the master pointer's flags kept.

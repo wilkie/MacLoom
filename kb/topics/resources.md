@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: The Resource Manager's maps
-probes: []
+probes: [resinfo]
 source: crates/macloom-toolbox/src/managers/resmap.rs
 ---
 
@@ -39,6 +39,14 @@ How resources are kept in memory, for the programs that look: the maps,
   decompression, run as 68000 code, takes some 1,000 ticks on MacLoom's
   clock (`kb/topics/clock.md`), so its entry runs 3,000 ticks, not the
   usual 600 -- within the Mac's 90 seconds less its boot.
+- [[measured]] `SetResInfo` ($A9A9) changes a resource's ID and name in
+  its map; a nil name leaves the name. A protected resource is left
+  alone, `resAttrErr` (-198); a handle no resource's, `resNotFound`
+  [[probe:resinfo]].
+- [[measured]] `SizeResource` of a resource added or changed, not yet
+  written, is its handle's size; `MaxSizeRsrc` ($A821) answers as
+  `SizeResource` does, -1 and `resNotFound` for a handle no resource's
+  [[probe:resinfo]].
 
 ## Implementation
 

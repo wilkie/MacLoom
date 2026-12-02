@@ -240,6 +240,7 @@ pub fn launch_with(app: Fork, name: &str, system: Option<Fork>) -> Result<Mac, L
         synth_channel: None,
         appletalk: None,
         io_pending: Vec::new(),
+        script_vars: BTreeMap::new(),
         events: crate::managers::event::Queue::new(),
         updating: crate::managers::event::Saved::new(),
         param_text: Default::default(),

@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: Fonts and text
-probes: [fonts]
+probes: [fonts, scriptvars, charpix]
 source: crates/macloom-toolbox/src/quickdraw/font.rs
 ---
 
@@ -47,6 +47,25 @@ every `CharWidth` for nine families at nine sizes, and 27 drawings.
   the Alarm Clock draws each second's digits so over the last [corpus:
   `teachtext-da-alarm`]. In `srcOr`, `srcXor` and `srcBic` the glyphs'
   black alone.
+
+## The Script Manager
+
+- [[measured]] `_ScriptUtil` on the Plus, Roman alone [[probe:scriptvars]]:
+  `GetEnvirons` gives `smVersion` $0230, `smMunged` 2, `smEnabled` 1,
+  `smFontForce` and `smIntlForce` $FF, `smSysRef` $8023, `smCharPortion`
+  $199; `GetScript(smRoman, ...)` its version $0101, enabled $FF, the
+  application font 3, flags 7, creator 'ZSYS'. `SetEnvirons` and
+  `SetScript` keep what they are given, `smBadVerb` (-1) past verb 34, and
+  `SetScript` of another script `smScriptNotInstalled` (-2). The four
+  variables that are routines and handles in the Mac's memory MacLoom
+  answers 0, a known gap.
+- [[measured]] `Char2Pixel` gives an offset's edge in the port's font,
+  `slop` spread over the text's spaces, `direction` passed over.
+  `Pixel2Char` gives the edge nearer the pixel within its character (the
+  character's left edge excluded, its right included; the left on a tie),
+  `leftSide` true where that is the left edge; at or before 0, offset 0
+  and false; past the end, the end and true [[probe:charpix]], Geneva and
+  Monaco 9.
 
 ## Implementation
 

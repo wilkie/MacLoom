@@ -10,6 +10,21 @@
     "probe": "beeptime",
     "system": "System 6.0.8"
   },
+  "charpix": {
+    "functions": {
+      "c2p": {
+        "agree": 26,
+        "records": 26
+      },
+      "p2c": {
+        "agree": 110,
+        "records": 110
+      }
+    },
+    "machine": "plus",
+    "probe": "charpix",
+    "system": "System 6.0.8"
+  },
   "closescroll": {
     "functions": {
       "close": {
@@ -377,6 +392,17 @@
     },
     "machine": "plus",
     "probe": "fixmath",
+    "system": "System 6.0.8"
+  },
+  "fontname": {
+    "functions": {
+      "draw": {
+        "agree": 10,
+        "records": 10
+      }
+    },
+    "machine": "plus",
+    "probe": "fontname",
     "system": "System 6.0.8"
   },
   "fonts": {
@@ -758,6 +784,21 @@
     "probe": "regions",
     "system": "System 6.0.8"
   },
+  "resinfo": {
+    "functions": {
+      "info": {
+        "agree": 5,
+        "records": 5
+      },
+      "size": {
+        "agree": 4,
+        "records": 4
+      }
+    },
+    "machine": "plus",
+    "probe": "resinfo",
+    "system": "System 6.0.8"
+  },
   "rgnlines": {
     "functions": {
       "path": {
@@ -914,6 +955,29 @@
     },
     "machine": "plus",
     "probe": "sane",
+    "system": "System 6.0.8"
+  },
+  "scriptvars": {
+    "functions": {
+      "env": {
+        "agree": 34,
+        "records": 36
+      },
+      "get": {
+        "agree": 21,
+        "records": 23
+      },
+      "set": {
+        "agree": 21,
+        "records": 23
+      },
+      "setenv": {
+        "agree": 36,
+        "records": 36
+      }
+    },
+    "machine": "plus",
+    "probe": "scriptvars",
     "system": "System 6.0.8"
   },
   "shapes": {

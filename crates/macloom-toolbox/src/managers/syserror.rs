@@ -31,6 +31,8 @@ use crate::mac::{Mac, Stop};
 use crate::managers::picture::P;
 use crate::quickdraw::rect::Rect;
 
+/// `ResumeProc`, as `InitDialogs` sets it.
+const RESUME_PROC: u32 = 0xA8C;
 /// `DSErrCode`: the error being shown.
 const DS_ERR_CODE: u32 = 0xAF0;
 /// The alert's box (`DSAlertRect`, as a Plus leaves it).
@@ -162,10 +164,14 @@ impl Mac {
             let at = self.scratch(&code)?;
             self.call_guest(at, &[], 0)?;
         }
-        if let Some(buttons) = (word_at(&alert, 8) != 0)
-            .then(|| find(word_at(&alert, 8)))
-            .flatten()
-        {
+        // With a resume procedure (`InitDialogs`'), the buttons the next
+        // record has -- the System's adds Continue [read out: the Plus
+        // ROM, `$4012BE`; observed: Analytica's unimplemented trap].
+        let mut buttons_id = word_at(&alert, 8);
+        if buttons_id != 0 && self.long(RESUME_PROC) != 0 {
+            buttons_id += 1;
+        }
+        if let Some(buttons) = (buttons_id != 0).then(|| find(buttons_id)).flatten() {
             let n = word_at(&buttons, 0).max(0) as usize;
             for b in 0..n {
                 let at = 2 + 12 * b;
@@ -178,6 +184,12 @@ impl Mac {
                 let r = rect_at(&buttons, at + 2);
                 self.draw_ds_button(&title, r)?;
             }
+            // The arrow, shown -- a hidden cursor too -- for the buttons to
+            // be clicked [read out: the Plus ROM, `$4013DC`; observed:
+            // Analytica's].
+            let arrow = self.long(self.cpu.registers.a[5]).wrapping_sub(108);
+            self.call_with(0xA851, &[P::L(arrow)])?; // SetCursor
+            self.call_with(0xA853, &[])?; // ShowCursor
         }
         self.set_the_port(saved_port);
         self.cpu.registers = saved_regs;
@@ -211,19 +223,15 @@ impl Mac {
         Ok(())
     }
 
-    /// A button: its rectangle's rounded frame (16 by 16), its title centred.
+    /// A button: its title drawn from 4 right of its rectangle's left and
+    /// 14 below its top, then the rectangle's rounded frame (16 by 16)
+    /// [read out: the Plus ROM, `$4013B0`].
     fn draw_ds_button(&mut self, title: &[u8], r: Rect) -> Result<(), Stop> {
+        self.draw_text_at(r.left + 4, r.top + 14, title)?;
         let rect = self.scratch(&rect_bytes(r))?;
         self.call_with(0xA8B0, &[P::L(rect), P::W(16), P::W(16)])?; // FrameRoundRect
         self.free(rect);
-        let w = self.text_width(title)?;
-        // Centred, a pixel to the left; its line (ascent and descent)
-        // centred down [observed: "Restart", 49 wide, at 408 in 404..463,
-        // its baseline 168 in 154..174].
-        let [ascent, descent, _, _] = self.font_info()?;
-        let h = r.left + (r.right - r.left - w) / 2 - 1;
-        let v = r.top + (r.bottom - r.top - ascent - descent) / 2 + ascent;
-        self.draw_text_at(h, v, title)
+        Ok(())
     }
 }
 

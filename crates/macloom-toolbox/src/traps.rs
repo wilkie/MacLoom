@@ -201,6 +201,7 @@ pub static KEPT: &[Kept] = &[
     // The Memory Manager.
     y(os(0xA11E, "_NewPtr")),
     y(os(0xA01F, "_DisposPtr")),
+    y(os(0xA021, "_GetPtrSize")),
     y(os(0xA122, "_NewHandle")),
     y(os(0xA166, "_NewEmptyHandle")),
     y(os(0xA0FC, "_CheckLoad")),
@@ -276,6 +277,8 @@ pub static KEPT: &[Kept] = &[
     y(tb(0xA881, "_EqualPt", 8, 2)),
     y(tb(0xA9A2, "_LoadResource", 4, 0)),
     y(tb(0xA9A8, "_GetResInfo", 16, 0)),
+    y(tb(0xA9A9, "_SetResInfo", 10, 0)),
+    y(tb(0xA821, "_MaxSizeRsrc", 4, 4)),
     y(tb(0xA917, "_GetWRefCon", 4, 4)),
     y(tb(0xA918, "_SetWRefCon", 8, 0)),
     y(tb(0xA999, "_UpdateResFile", 2, 0)),

@@ -24,12 +24,21 @@
 //! region, mapped as the destination is (Mystery Box); `DirectBitsRgn`
 //! (`$9B`) is passed over as `$9A` is (Spherules).
 //!
-//! Not yet: text ratios, the clip region opcode (passed over: the port's
-//! clip stands), pixmaps of more than one plane.
+//! The picture's clip region, mapped, is drawn within, inside the port's
+//! own; until its opcode comes, nothing is drawn [measured: `fontname`].
+//! `fontName` (`$2C`) is passed over: the Plus draws a picture's font IDs
+//! as they are, whatever name it gives them [measured: `fontname`
+//! `remapped`, Monaco's ID named Geneva and drawn in Monaco].
+//!
+//! Not yet: text ratios, pixmaps of more than one plane.
 
 use crate::dispatch::{Answer, Args};
 use crate::mac::{Mac, Stop};
 use crate::quickdraw::rect::Rect;
+use crate::quickdraw::region::Region;
+
+/// A port's `clipRgn`.
+const CLIP_RGN: u32 = 28;
 
 /// A port's `portBits`.
 const PORT_BITS: u32 = 2;
@@ -169,6 +178,8 @@ struct Play {
     text: (i16, i16),
     last_poly: Vec<u8>,
     last_rgn: Vec<u8>,
+    /// The port's own clip region, as playback began.
+    port_clip: Region,
 }
 
 impl Mac {
@@ -267,7 +278,12 @@ impl Mac {
             text: (0, 0),
             last_poly: Vec::new(),
             last_rgn: Vec::new(),
+            port_clip: self.region(self.long(port + CLIP_RGN)),
         };
+        // Until its clip region opcode, a picture draws nothing [measured:
+        // `fontname` `v1`].
+        let clip_at = self.long(port + CLIP_RGN);
+        self.write_region(clip_at, &Region::empty());
         let mut at = 10;
         let two = pic.get(10..14) == Some(&[0x00, 0x11, 0x02, 0xFF]);
         if two {
@@ -293,6 +309,7 @@ impl Mac {
                     0x0C00 => Some(24),
                     0x001C | 0x001E | 0x8000..=0x80FF => Some(0),
                     0x001A | 0x001B | 0x001D | 0x001F => Some(6),
+                    0x002C => Some(2 + usize::from(self::word(pic, at)?)),
                     0x0100..=0x7FFF => Some(2 * usize::from(word >> 8)),
                     0x8100..=0xFFFF => Some(4 + long_at(pic, at) as usize),
                     _ => None,
@@ -317,6 +334,7 @@ impl Mac {
         };
         let port = self.the_port();
         self.set_bytes(port + 32, &saved);
+        self.write_region(clip_at, &play.port_clip);
         result
     }
 
@@ -339,8 +357,25 @@ impl Mac {
             0x11 => *at += 1,
             0xA0 => *at += 2,
             0xA1 => *at += 4 + usize::from(word(pic, at0 + 2)?),
-            // The clip region: passed over, the port's own kept.
-            0x01 => *at += usize::from(word(pic, at0)?),
+            // fontName, lineJustify, glyphState and the reserved $2F: a
+            // length word and data, passed over -- in a version 1 picture
+            // too, as later QuickDraws write them there (ZTerm's)
+            // [documented: Inside Macintosh V-94; measured: `fontname`
+            // `v1named`, $2C and $2E].
+            0x2C..=0x2F => *at += 2 + usize::from(word(pic, at0)?),
+            // The clip region: mapped as the destination is, within the
+            // port's own clip [measured: `fontname` `v1clip`, the picture's
+            // frame].
+            0x01 => {
+                let size = usize::from(word(pic, at0)?);
+                let map = &play.map;
+                let rgn = Region::from_bytes(bytes_at(pic, at0, size)?)
+                    .map(|x| map.h(x), |y| map.v(y))
+                    .sect(&play.port_clip);
+                let clip_at = self.long(self.the_port() + CLIP_RGN);
+                self.write_region(clip_at, &rgn);
+                *at += size;
+            }
             0x02 | 0x09 => {
                 let p = self.scratch(&pattern(at0)?)?;
                 self.call_with(if op == 0x02 { 0xA87C } else { 0xA89D }, &[P::L(p)])?;
@@ -600,8 +635,7 @@ impl Mac {
             let size = usize::from(word(pic, at)?);
             let bytes = bytes_at(pic, at, size)?.to_vec();
             at += size;
-            let rgn = crate::quickdraw::region::Region::from_bytes(&bytes)
-                .map(|x| map.h(x), |y| map.v(y));
+            let rgn = Region::from_bytes(&bytes).map(|x| map.h(x), |y| map.v(y));
             mask = self.new_region()?;
             self.write_region(mask, &rgn);
         }

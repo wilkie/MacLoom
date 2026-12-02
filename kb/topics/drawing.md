@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: Drawing
-probes: [drawing]
+probes: [drawing, fontname]
 source: crates/macloom-toolbox/src/managers/quickdraw.rs
 ---
 
@@ -34,6 +34,19 @@ Plus under System 6.0.8, all 44 of its records agreeing (ovals:
   the pen is as large as it.
 - [[measured]] `SetOrigin` moves `portRect`, the bitmap's bounds and
   `visRgn` together, so the same pixels have new coordinates.
+
+## Pictures
+
+- [[measured]] `DrawPicture` draws nothing until the picture's clip
+  region opcode ($01): the clip starts empty. The region, mapped as the
+  frame to the destination, is then the clip, within the port's own; the
+  port's clip is put back after [[probe:fontname]] (`v1` blank, `v1clip`
+  drawn).
+- [[measured]] `fontName` ($2C) is passed over, by its length word, in a
+  version 1 picture too, as is `glyphState` ($2E); the font is the picture's
+  `txFont` ID as it is, whatever name the opcode gives it: Monaco's ID
+  named "Geneva" draws Monaco [[probe:fontname]]. ZTerm's pictures, version
+  1, carry both.
 
 ## Implementation
 

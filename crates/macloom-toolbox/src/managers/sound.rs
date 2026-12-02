@@ -21,11 +21,18 @@ const CALL_BACK_CMD: u16 = 13;
 
 /// `SndNewChannel(VAR chan, synth, init, userRoutine): OSErr` (`$A807`): a
 /// channel made where the program gives none, its callback the routine.
+/// The Plus has one sound output: a channel with a synthesizer while
+/// another is open is refused, `notEnoughHardwareErr`, whichever the two
+/// synthesizers -- one without (0) is not [measured: the `sndchannels`
+/// probe].
 pub fn snd_new_channel(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let chan_at = args.long(mac);
-    let _synth = args.signed(mac);
+    let synth = args.signed(mac);
     let _init = args.long(mac);
     let routine = args.long(mac);
+    if synth != 0 && mac.synth_channel.is_some() {
+        return Ok(Answer::Word(NOT_ENOUGH_HARDWARE as u16));
+    }
     let mut chan = mac.long(chan_at);
     if chan == 0 {
         let Some(p) = mac.allocate(CHANNEL_SIZE, true) else {
@@ -36,8 +43,14 @@ pub fn snd_new_channel(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
         mac.set_long(chan_at, chan);
     }
     mac.set_long(chan + CALL_BACK, routine);
+    if synth != 0 {
+        mac.synth_channel = Some(chan);
+    }
     Ok(Answer::Word(0))
 }
+
+/// `notEnoughHardwareErr`.
+const NOT_ENOUGH_HARDWARE: i16 = -201;
 
 /// `SoundDispatch` (`$A800`): the Sound Manager's later routines, by the
 /// selector in D0 -- its top byte the arguments' size in words, popped;
@@ -72,8 +85,11 @@ const SI_BAD_SOUND_IN_DEVICE: i16 = -221;
 
 /// `SndDisposeChannel(chan, quietNow): OSErr` (`$A801`).
 pub fn snd_dispose_channel(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
-    let _chan = args.long(mac);
+    let chan = args.long(mac);
     let _quiet = args.boolean(mac);
+    if mac.synth_channel == Some(chan) {
+        mac.synth_channel = None;
+    }
     Ok(Answer::Word(0))
 }
 

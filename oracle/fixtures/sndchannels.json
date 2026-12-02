@@ -1,0 +1,102 @@
+{
+  "probe": "sndchannels",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "385076d8efbc84466dc617bd4133bece0362f8b5514c55bb5d951c44acb6fa65"
+  },
+  "records": [
+    {
+      "function": "new",
+      "args": "sampled,0,5,128",
+      "result": "0"
+    },
+    {
+      "function": "new",
+      "args": "sampled,1,5,128",
+      "result": "-201"
+    },
+    {
+      "function": "new",
+      "args": "sampled,2,5,128",
+      "result": "-201"
+    },
+    {
+      "function": "new",
+      "args": "sampled,3,5,128",
+      "result": "-201"
+    },
+    {
+      "function": "dispose",
+      "args": "sampled",
+      "result": "0"
+    },
+    {
+      "function": "new",
+      "args": "square,0,1,0",
+      "result": "0"
+    },
+    {
+      "function": "new",
+      "args": "square,1,1,0",
+      "result": "-201"
+    },
+    {
+      "function": "new",
+      "args": "square,2,1,0",
+      "result": "-201"
+    },
+    {
+      "function": "new",
+      "args": "square,3,1,0",
+      "result": "-201"
+    },
+    {
+      "function": "dispose",
+      "args": "square",
+      "result": "0"
+    },
+    {
+      "function": "new",
+      "args": "mixed,0,1,0",
+      "result": "0"
+    },
+    {
+      "function": "new",
+      "args": "mixed,1,5,128",
+      "result": "-201"
+    },
+    {
+      "function": "new",
+      "args": "mixed,2,5,128",
+      "result": "-201"
+    },
+    {
+      "function": "dispose",
+      "args": "mixed",
+      "result": "0"
+    },
+    {
+      "function": "new",
+      "args": "none,0,0,0",
+      "result": "0"
+    },
+    {
+      "function": "new",
+      "args": "none,1,0,0",
+      "result": "0"
+    },
+    {
+      "function": "dispose",
+      "args": "none",
+      "result": "0"
+    }
+  ]
+}

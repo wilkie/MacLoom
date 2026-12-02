@@ -738,6 +738,21 @@
     "probe": "shapes",
     "system": "System 6.0.8"
   },
+  "sndchannels": {
+    "functions": {
+      "dispose": {
+        "agree": 4,
+        "records": 4
+      },
+      "new": {
+        "agree": 13,
+        "records": 13
+      }
+    },
+    "machine": "plus",
+    "probe": "sndchannels",
+    "system": "System 6.0.8"
+  },
   "snddispatch": {
     "functions": {
       "spbgetindexeddevice": {

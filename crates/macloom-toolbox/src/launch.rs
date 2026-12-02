@@ -179,6 +179,7 @@ pub fn launch_with(app: Fork, name: &str, system: Option<Fork>) -> Result<Mac, L
         res_maps: crate::managers::resmap::Maps::default(),
         pending: None,
         in_vbl: false,
+        synth_channel: None,
         events: crate::managers::event::Queue::new(),
         updating: crate::managers::event::Saved::new(),
         param_text: Default::default(),

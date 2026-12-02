@@ -99,6 +99,9 @@ pub struct Mac {
     pub pending: Option<Stop>,
     /// A vertical retrace task is running (`managers::vbl`).
     pub in_vbl: bool,
+    /// The sound channel with a synthesizer, if one is open
+    /// (`managers::sound`).
+    pub synth_channel: Option<u32>,
     /// The event queue (`managers::event`).
     pub events: crate::managers::event::Queue,
     /// Windows between `BeginUpdate` and `EndUpdate`: their visible regions

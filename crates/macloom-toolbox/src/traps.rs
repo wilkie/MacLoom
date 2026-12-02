@@ -619,6 +619,7 @@ pub static KEPT: &[Kept] = &[
     y(tb(0xA9FB, "_LoadScrap", 0, 4)),
     y(tb(0xA9FC, "_ZeroScrap", 0, 4)),
     y(tb(0xA9FD, "_GetScrap", 12, 4)),
+    y(tb(0xA9F2, "_Launch", 0, 0)),
     y(tb(0xA9F4, "_ExitToShell", 0, 0)),
     y(tb(0xA9F1, "_UnloadSeg", 4, 0)),
     y(tb(0xA9C9, "_SysError", 0, 0)),

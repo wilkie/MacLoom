@@ -1201,6 +1201,41 @@ impl Mac {
 /// `PBGetFInfo` (`$A00C`) and `PBHGetFInfo` (`$A20C`): a file's catalog
 /// fields, as `GetCatInfo` lays a file's out -- by index, files alone
 /// counted [documented: Inside Macintosh IV, "The File Manager"].
+/// `Launch` (`$A9F2`): A0 a launch block, the file's name (a pointer) then
+/// a word. The Segment Loader names the file in `CurApName` first; one
+/// that is not an application -- not of type `APPL` -- cannot be launched,
+/// and the System Error Handler says so, error 26 (`dsBadLaunch`: "The
+/// following application is busy or damaged:", the name under it)
+/// [observed: Dark Castle's launch of its "Data A", the Mac's screen; the
+/// alert is the System's `DSAT` 2's]. An application MacLoom does not
+/// launch yet: the run stops.
+pub fn launch(
+    mac: &mut Mac,
+    _args: &mut crate::dispatch::Args,
+) -> Result<crate::dispatch::Answer, Stop> {
+    let block = mac.cpu.registers.a[0];
+    let at = mac.long(block);
+    let len = usize::from(mac.byte(at));
+    let name = mac.bytes(at + 1, len);
+    let mut cur = vec![len.min(31) as u8];
+    cur.extend_from_slice(&name[..len.min(31)]);
+    mac.set_bytes(macloom_machine::lowmem::CUR_AP_NAME, &cur);
+    let file_type = mac.disk.as_ref().and_then(|d| {
+        let (folder, last) = d.resolve(0, 0, &name).ok()?;
+        match &d.volume.lookup(folder, &last)?.kind {
+            Kind::File(f) => Some(f.file_type),
+            Kind::Folder(_) => None,
+        }
+    });
+    if file_type == Some(*b"APPL") {
+        return Err(Stop::Unsupported(format!(
+            "_Launch of the application {:?}: not done yet",
+            String::from_utf8_lossy(&name)
+        )));
+    }
+    Err(mac.system_error(26))
+}
+
 pub fn get_file_info(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
     cat_info(mac, true, flags & 1 != 0)
 }

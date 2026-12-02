@@ -418,6 +418,7 @@ fn toolbox(number: u16) -> Option<Toolbox> {
         0x1FC => crate::managers::scrap::zero_scrap,
         0x1FD => crate::managers::scrap::get_scrap,
         0x1F0 => segment::load_seg,
+        0x1F2 => crate::managers::disk::launch,
         0x1F4 => trap_manager::exit_to_shell,
         0x1F1 => segment::unload_seg,
         0x1C9 => trap_manager::sys_error,

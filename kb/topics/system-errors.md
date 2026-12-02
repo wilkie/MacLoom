@@ -49,13 +49,20 @@ Grounded by the corpus, the Mac Plus under System 6.0.8:
 - [[observed]] A Plus shows the alert for an exception, its error the
   vector's number less one: "address error" (Kye, Adventure Island,
   Country House), "coprocessor not installed" for an F-line instruction
-  (Consecutive Four, an FPU instruction on a Plus). MacLoom's vectors 2 to
-  9 lead to the alert, and an F-line word that is not one of its stubs is
-  error 10.
-- On a Plus a trap from $AA00 up (Color QuickDraw's) wraps into the
-  512-entry table and runs the trap there with the wrong parameters; what
-  follows (the address errors above) MacLoom does not reproduce: it stops
-  at the trap.
+  (Consecutive Four). MacLoom's vectors 2 to 9 lead to the alert, and an
+  F-line word that is not one of its stubs is error 10.
+- [[read out]] On a Plus a trap from $AA00 up (Color QuickDraw's) wraps
+  into the 512-entry table and runs the trap there with the wrong
+  parameters, as MacLoom now does: `NewCWindow` ($AA45) is `Frac2X`,
+  which writes an extended where the program's `wStorage` points --
+  Kye's and iPuzzle's an odd address, the address error -- and
+  `GetNewCWindow` ($AA46) is `X2Frac`; `GetGDevice` ($AA32) is
+  `FlushEvents`' own code (Tara) [measured: `fixmath`, the conversions].
+- [[measured]] Consecutive Four's `GetNewCWindow` leaves its stack six
+  bytes off, and returns to $800000, the SCC's read space, which reads
+  as harmless instructions to $BFFFFF (`iospace`); at $C00000 the IWM's
+  reads are the floppy's bytes as they pass the head, which no run can
+  repeat. MacLoom stops there; the Mac met an F-line word.
 
 - A program's own runtime may call `SysError` as Pascal would, its error
   pushed where the trap takes D0 (Kognix's installer, MPW's start-up code

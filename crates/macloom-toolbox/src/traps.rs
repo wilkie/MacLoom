@@ -549,6 +549,13 @@ pub static KEPT: &[Kept] = &[
     y(tb(0xA805, "_SndPlay", 10, 2)),
     y(tb(0xA806, "_SndControl", 6, 2)),
     y(sel(0xA800, "_SoundDispatch")),
+    // FlushEvents' own code, at the Toolbox's $032 as at the OS's: what
+    // Color QuickDraw's GetGDevice ($AA32) wraps to on a Plus.
+    y(sel(0xA832, "_FlushEvents")),
+    y(tb(0xA843, "_Fix2X", 4, 4)),
+    y(tb(0xA844, "_X2Fix", 4, 4)),
+    y(tb(0xA845, "_Frac2X", 4, 4)),
+    y(tb(0xA846, "_X2Frac", 4, 4)),
     y(tb(0xA807, "_SndNewChannel", 14, 2)),
     y(tb(0xA84E, "_GetItemCmd", 10, 0)),
     y(tb(0xA84F, "_SetItemCmd", 8, 0)),

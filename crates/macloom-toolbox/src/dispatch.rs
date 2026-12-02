@@ -47,6 +47,11 @@ impl Args {
         self.word(mac) >> 8 != 0
     }
 
+    /// The stack as the call left it: its arguments' top, the first popped.
+    pub fn sp(&self) -> u32 {
+        self.sp
+    }
+
     pub fn signed(&mut self, mac: &Mac) -> i16 {
         self.word(mac) as i16
     }
@@ -375,6 +380,10 @@ fn toolbox(number: u16) -> Option<Toolbox> {
         0x005 => crate::managers::sound::snd_play,
         0x006 => crate::managers::sound::snd_control,
         0x007 => crate::managers::sound::snd_new_channel,
+        0x043 => crate::managers::fixmath::fix2x,
+        0x044 => crate::managers::fixmath::x2fix,
+        0x045 => crate::managers::fixmath::frac2x,
+        0x046 => crate::managers::fixmath::x2frac,
         0x04E => menu::get_item_cmd,
         0x04F => menu::set_item_cmd,
         0x013 => textedit::te_auto_view,
@@ -534,8 +543,17 @@ type SelectorFn = fn(&mut Mac) -> Result<(), Stop>;
 fn toolbox_selector(number: u16) -> Option<SelectorFn> {
     Some(match number {
         0x000 => crate::managers::sound::sound_dispatch,
+        0x032 => toolbox_flush_events,
         _ => return None,
     })
+}
+
+/// `FlushEvents` by the Toolbox's table (`$A832`): its masks in D0 and its
+/// count back there, as the OS trap's, the stack left as it is -- the ROM
+/// has the same routine at both [read out: `trapsurv`, `$0040280A` for
+/// `$A032` and `$A832`].
+fn toolbox_flush_events(mac: &mut Mac) -> Result<(), Stop> {
+    event::flush_events(mac, 0)
 }
 
 /// The kept trap a word names, flag bits aside.

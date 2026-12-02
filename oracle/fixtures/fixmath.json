@@ -1,0 +1,367 @@
+{
+  "probe": "fixmath",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "f6165a69b7c1803430d310fbda584b0d83dc585ee455370a1b3731961ff04b8c"
+  },
+  "records": [
+    {
+      "function": "Fix2X",
+      "args": "00000000",
+      "result": "00000000000000000000"
+    },
+    {
+      "function": "Frac2X",
+      "args": "00000000",
+      "result": "00000000000000000000"
+    },
+    {
+      "function": "Fix2X",
+      "args": "00000001",
+      "result": "3FEF8000000000000000"
+    },
+    {
+      "function": "Frac2X",
+      "args": "00000001",
+      "result": "3FE18000000000000000"
+    },
+    {
+      "function": "Fix2X",
+      "args": "FFFFFFFF",
+      "result": "BFEF8000000000000000"
+    },
+    {
+      "function": "Frac2X",
+      "args": "FFFFFFFF",
+      "result": "BFE18000000000000000"
+    },
+    {
+      "function": "Fix2X",
+      "args": "00000003",
+      "result": "3FF0C000000000000000"
+    },
+    {
+      "function": "Frac2X",
+      "args": "00000003",
+      "result": "3FE2C000000000000000"
+    },
+    {
+      "function": "Fix2X",
+      "args": "00010000",
+      "result": "3FFF8000000000000000"
+    },
+    {
+      "function": "Frac2X",
+      "args": "00010000",
+      "result": "3FF18000000000000000"
+    },
+    {
+      "function": "Fix2X",
+      "args": "FFFF0000",
+      "result": "BFFF8000000000000000"
+    },
+    {
+      "function": "Frac2X",
+      "args": "FFFF0000",
+      "result": "BFF18000000000000000"
+    },
+    {
+      "function": "Fix2X",
+      "args": "12345678",
+      "result": "400B91A2B3C000000000"
+    },
+    {
+      "function": "Frac2X",
+      "args": "12345678",
+      "result": "3FFD91A2B3C000000000"
+    },
+    {
+      "function": "Fix2X",
+      "args": "EDCBA988",
+      "result": "C00B91A2B3C000000000"
+    },
+    {
+      "function": "Frac2X",
+      "args": "EDCBA988",
+      "result": "BFFD91A2B3C000000000"
+    },
+    {
+      "function": "Fix2X",
+      "args": "40000000",
+      "result": "400D8000000000000000"
+    },
+    {
+      "function": "Frac2X",
+      "args": "40000000",
+      "result": "3FFF8000000000000000"
+    },
+    {
+      "function": "Fix2X",
+      "args": "7FFFFFFF",
+      "result": "400DFFFFFFFE00000000"
+    },
+    {
+      "function": "Frac2X",
+      "args": "7FFFFFFF",
+      "result": "3FFFFFFFFFFE00000000"
+    },
+    {
+      "function": "Fix2X",
+      "args": "80000000",
+      "result": "C00E8000000000000000"
+    },
+    {
+      "function": "Frac2X",
+      "args": "80000000",
+      "result": "C0008000000000000000"
+    },
+    {
+      "function": "Fix2X",
+      "args": "80000001",
+      "result": "C00DFFFFFFFE00000000"
+    },
+    {
+      "function": "Frac2X",
+      "args": "80000001",
+      "result": "BFFFFFFFFFFE00000000"
+    },
+    {
+      "function": "X2Fix",
+      "args": "00000000000000000000",
+      "result": "00000000"
+    },
+    {
+      "function": "X2Frac",
+      "args": "00000000000000000000",
+      "result": "00000000"
+    },
+    {
+      "function": "X2Fix",
+      "args": "3FFF8000000000000000",
+      "result": "00010000"
+    },
+    {
+      "function": "X2Frac",
+      "args": "3FFF8000000000000000",
+      "result": "40000000"
+    },
+    {
+      "function": "X2Fix",
+      "args": "BFFF8000000000000000",
+      "result": "FFFF0000"
+    },
+    {
+      "function": "X2Frac",
+      "args": "BFFF8000000000000000",
+      "result": "C0000000"
+    },
+    {
+      "function": "X2Fix",
+      "args": "3FFEC000000000000000",
+      "result": "0000C000"
+    },
+    {
+      "function": "X2Frac",
+      "args": "3FFEC000000000000000",
+      "result": "30000000"
+    },
+    {
+      "function": "X2Fix",
+      "args": "3FFF8000800000000000",
+      "result": "00010001"
+    },
+    {
+      "function": "X2Frac",
+      "args": "3FFF8000800000000000",
+      "result": "40004000"
+    },
+    {
+      "function": "X2Fix",
+      "args": "3FFF8000000100000000",
+      "result": "00010000"
+    },
+    {
+      "function": "X2Frac",
+      "args": "3FFF8000000100000000",
+      "result": "40000001"
+    },
+    {
+      "function": "X2Fix",
+      "args": "3FFF8000000080000000",
+      "result": "00010000"
+    },
+    {
+      "function": "X2Frac",
+      "args": "3FFF8000000080000000",
+      "result": "40000000"
+    },
+    {
+      "function": "X2Fix",
+      "args": "3FFFFFFFFFFFFFFFFFFF",
+      "result": "00020000"
+    },
+    {
+      "function": "X2Frac",
+      "args": "3FFFFFFFFFFFFFFFFFFF",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "X2Fix",
+      "args": "40008000000000000000",
+      "result": "00020000"
+    },
+    {
+      "function": "X2Frac",
+      "args": "40008000000000000000",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "X2Fix",
+      "args": "C0008000000000000000",
+      "result": "FFFE0000"
+    },
+    {
+      "function": "X2Frac",
+      "args": "C0008000000000000000",
+      "result": "80000000"
+    },
+    {
+      "function": "X2Fix",
+      "args": "400DFFFFFFFF00000000",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "X2Frac",
+      "args": "400DFFFFFFFF00000000",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "X2Fix",
+      "args": "400E8000000000000000",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "X2Frac",
+      "args": "400E8000000000000000",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "X2Fix",
+      "args": "C00E8000000000000000",
+      "result": "80000000"
+    },
+    {
+      "function": "X2Frac",
+      "args": "C00E8000000000000000",
+      "result": "80000000"
+    },
+    {
+      "function": "X2Fix",
+      "args": "400EFFFFFFFF00000000",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "X2Frac",
+      "args": "400EFFFFFFFF00000000",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "X2Fix",
+      "args": "401D8000000000000000",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "X2Frac",
+      "args": "401D8000000000000000",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "X2Fix",
+      "args": "3FEE8000000000000000",
+      "result": "00000001"
+    },
+    {
+      "function": "X2Frac",
+      "args": "3FEE8000000000000000",
+      "result": "00002000"
+    },
+    {
+      "function": "X2Fix",
+      "args": "3FEE7FFFFFFF00000000",
+      "result": "00000000"
+    },
+    {
+      "function": "X2Frac",
+      "args": "3FEE7FFFFFFF00000000",
+      "result": "00002000"
+    },
+    {
+      "function": "X2Fix",
+      "args": "3FEDFFFFFFFF00000000",
+      "result": "00000000"
+    },
+    {
+      "function": "X2Frac",
+      "args": "3FEDFFFFFFFF00000000",
+      "result": "00002000"
+    },
+    {
+      "function": "X2Fix",
+      "args": "3FDE8000000000000000",
+      "result": "00000000"
+    },
+    {
+      "function": "X2Frac",
+      "args": "3FDE8000000000000000",
+      "result": "00000000"
+    },
+    {
+      "function": "X2Fix",
+      "args": "00018000000000000000",
+      "result": "00000000"
+    },
+    {
+      "function": "X2Frac",
+      "args": "00018000000000000000",
+      "result": "00000000"
+    },
+    {
+      "function": "X2Fix",
+      "args": "7FFF0000000000000000",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "X2Frac",
+      "args": "7FFF0000000000000000",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "X2Fix",
+      "args": "FFFF0000000000000000",
+      "result": "80000000"
+    },
+    {
+      "function": "X2Frac",
+      "args": "FFFF0000000000000000",
+      "result": "80000000"
+    },
+    {
+      "function": "X2Fix",
+      "args": "7FFF4000000000000000",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "X2Frac",
+      "args": "7FFF4000000000000000",
+      "result": "7FFFFFFF"
+    }
+  ]
+}

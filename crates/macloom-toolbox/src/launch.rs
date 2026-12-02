@@ -193,6 +193,11 @@ pub fn launch_with(app: Fork, name: &str, system: Option<Fork>) -> Result<Mac, L
 
     // Low memory.
     machine_globals(&mut mac);
+    // The 68000's first two vectors, the reset's, as the Plus leaves
+    // them: a NIL handle's master pointer, read at 0, is `$00F80000`,
+    // where all reads nought [measured: `lowmem`, `iospace`].
+    mac.set_long(0, 0x00F8_0000);
+    mac.set_long(4, 0xFFFF_FFFF);
     mac.set_long(lowmem::MEM_TOP, RAM as u32);
     mac.set_long(lowmem::ROM_BASE, ROM_BASE);
     mac.set_word(lowmem::ROM85, 0x7FFF);

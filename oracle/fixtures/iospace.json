@@ -1,0 +1,317 @@
+{
+  "probe": "iospace",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "3b8bb4c083eca4de27a3ad6e05bd34d9b4e3d33642e844ce113b4be61cc52f3b"
+  },
+  "records": [
+    {
+      "function": "word",
+      "args": "000000",
+      "result": "00F8/00F8"
+    },
+    {
+      "function": "word",
+      "args": "000002",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "000004",
+      "result": "FFFF/FFFF"
+    },
+    {
+      "function": "word",
+      "args": "000006",
+      "result": "FFFF/FFFF"
+    },
+    {
+      "function": "word",
+      "args": "800000",
+      "result": "5400/5400"
+    },
+    {
+      "function": "word",
+      "args": "800002",
+      "result": "5400/5400"
+    },
+    {
+      "function": "word",
+      "args": "800004",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "800006",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "800008",
+      "result": "5400/5400"
+    },
+    {
+      "function": "word",
+      "args": "80000A",
+      "result": "5400/5400"
+    },
+    {
+      "function": "word",
+      "args": "812344",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "8FFFF0",
+      "result": "5400/5400"
+    },
+    {
+      "function": "word",
+      "args": "9FFFF8",
+      "result": "5400/5400"
+    },
+    {
+      "function": "word",
+      "args": "9FFFFA",
+      "result": "5400/5400"
+    },
+    {
+      "function": "word",
+      "args": "9FFFFC",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "9FFFFE",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "A00000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "A00002",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "A00004",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "A00006",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "A12346",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "BFFFFE",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "E00000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "E00002",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "E40000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "E7FFFE",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "F00000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "F08000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "F10000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "F18000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "F20000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "F28000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "F30000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "F38000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "F40000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "F48000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "F50000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "F58000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "F60000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "F68000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "F70000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "F78000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "F80000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "F88000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "F90000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "F98000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "FA0000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "FA8000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "FB0000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "FB8000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "FC0000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "FC8000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "FD0000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "FD8000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "FE0000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "FE8000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "FF0000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "FF8000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "word",
+      "args": "FFFFFE",
+      "result": "0000/0000"
+    },
+    {
+      "function": "write",
+      "args": "F80000",
+      "result": "0000"
+    }
+  ]
+}

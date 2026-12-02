@@ -7,6 +7,7 @@ pub mod dialog;
 pub mod disk;
 pub mod event;
 pub mod file;
+pub mod fixmath;
 pub mod gestalt;
 pub mod memory;
 pub mod menu;

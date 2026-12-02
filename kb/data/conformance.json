@@ -304,6 +304,29 @@
     "probe": "files",
     "system": "System 6.0.8"
   },
+  "fixmath": {
+    "functions": {
+      "Fix2X": {
+        "agree": 12,
+        "records": 12
+      },
+      "Frac2X": {
+        "agree": 12,
+        "records": 12
+      },
+      "X2Fix": {
+        "agree": 23,
+        "records": 23
+      },
+      "X2Frac": {
+        "agree": 23,
+        "records": 23
+      }
+    },
+    "machine": "plus",
+    "probe": "fixmath",
+    "system": "System 6.0.8"
+  },
   "fonts": {
     "functions": {
       "draw": {
@@ -415,6 +438,21 @@
     },
     "machine": "plus",
     "probe": "input",
+    "system": "System 6.0.8"
+  },
+  "iospace": {
+    "functions": {
+      "word": {
+        "agree": 59,
+        "records": 59
+      },
+      "write": {
+        "agree": 1,
+        "records": 1
+      }
+    },
+    "machine": "plus",
+    "probe": "iospace",
     "system": "System 6.0.8"
   },
   "menus": {

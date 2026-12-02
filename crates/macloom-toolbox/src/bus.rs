@@ -9,6 +9,19 @@
 //! (`$E80000` to `$EFFFFF` select it), each keeping what is written. Not
 //! yet what the bits do: the alternate screen and sound buffers, the clock
 //! chip, the timers.
+//!
+//! And what the 68000 reads in the Plus's chips' spaces above, which a
+//! program runs into when its stack goes wrong (Consecutive Four, whose
+//! return goes to `$800000`) [measured: `iospace`]: the SCC's reads,
+//! `$800000` to `$9FFFFF`, are `$5400 $5400 $0000 $0000` again and again
+//! -- harmless instructions, `addq.b #2,d0` and `ori.b #0,d0`; its writes'
+//! space, `$A00000` to `$BFFFFF`, reads nought; and so do `$E00000` to
+//! `$E7FFFF` and `$F00000` up, where writes are lost -- low memory's first
+//! long, which a NIL handle's dereference reads, is `$00F80000`. Not the
+//! IWM's, from
+//! `$C00000`: its reads are the floppy's bytes as they pass the head
+//! (`$CECE $F6F6 $E7E7 $D7D7`, GCR nibbles, each nought read again), which
+//! no run could have the same; a program that comes to them stops there.
 
 use macloom_m68k::{Bus, Host};
 use macloom_machine::{Addressing, Memory};
@@ -28,6 +41,16 @@ pub struct MacBus {
 /// buffers ($40, $08), the head select ($20), the volume 7 [inferred: the
 /// bits' meanings, Guide to the Macintosh Family Hardware].
 pub const VIA_A: u8 = 0x6F;
+
+/// What the SCC's spaces read, and the spaces that read nought.
+fn chip_byte(address: u32) -> Option<u8> {
+    let a = address & 0x00FF_FFFF;
+    match a {
+        0x0080_0000..=0x009F_FFFF => Some(if a & 5 == 0 { 0x54 } else { 0 }),
+        0x00A0_0000..=0x00BF_FFFF | 0x00E0_0000..=0x00E7_FFFF | 0x00F0_0000.. => Some(0),
+        _ => None,
+    }
+}
 
 /// The VIA's register for an address, if the address selects it.
 fn via_register(address: u32) -> Option<usize> {
@@ -63,6 +86,7 @@ impl Bus for MacBus {
             .byte(address)
             .or_else(|| self.rom_byte(address))
             .or_else(|| via_register(address).map(|r| self.via[r]))
+            .or_else(|| chip_byte(address))
             .ok_or(Host(address))
     }
 
@@ -76,6 +100,10 @@ impl Bus for MacBus {
         }
         if let Some(r) = via_register(address) {
             self.via[r] = value;
+            return Ok(());
+        }
+        // Lost, as on the Plus [measured: `iospace` `write`].
+        if matches!(address & 0x00FF_FFFF, 0x00E0_0000..=0x00E7_FFFF | 0x00F0_0000..) {
             return Ok(());
         }
         Err(Host(address))

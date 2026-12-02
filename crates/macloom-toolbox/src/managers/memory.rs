@@ -402,14 +402,16 @@ pub fn free_mem(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
 }
 
 /// `MaxMem` (`$A01D`): the largest block the heap could give, in D0, and
-/// how far it could still grow, in A0 [documented: Inside Macintosh
-/// II-38] -- here both what lies between the next block and the limit, the
-/// heap never fragmented and already as large as it may be.
+/// how far the zone could still grow, in A0 -- from its end (`HeapEnd`) to
+/// `ApplLimit` [documented: Inside Macintosh II-38]. MacLoom purges
+/// nothing, so the largest block is the largest free now.
 pub fn max_mem(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    let free = mac.heap.limit.saturating_sub(mac.heap.next);
-    mac.cpu.registers.d[0] = free;
-    mac.cpu.registers.a[0] = 0;
+    let largest = largest_free(mac);
+    let grow = mac.heap.limit.saturating_sub(mac.long(lowmem::HEAP_END));
+    // MemErr first: it is written to D0 too.
     mac.set_mem_err(0);
+    mac.cpu.registers.d[0] = largest;
+    mac.cpu.registers.a[0] = grow;
     Ok(())
 }
 
@@ -418,7 +420,7 @@ pub fn max_mem(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
 /// II-42]. MacLoom's heap does not yet call it.
 pub fn set_grow_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     let zone = mac.long(lowmem::THE_ZONE);
-    mac.set_long(zone + 12, mac.cpu.registers.a[0]);
+    mac.set_long(zone + 16, mac.cpu.registers.a[0]);
     mac.cpu.registers.d[0] = 0;
     Ok(())
 }

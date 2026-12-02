@@ -196,6 +196,20 @@ pub fn launch_with(app: Fork, name: &str, system: Option<Fork>) -> Result<Mac, L
     mac.set_long(lowmem::SYS_ZONE, 0x1400);
     mac.set_long(lowmem::APPL_ZONE, APPL_ZONE);
     mac.set_long(lowmem::THE_ZONE, APPL_ZONE);
+    // Parameter RAM as the System copies it into low memory ($1F8 to $20B):
+    // `SPValid` $A8, AppleTalk's node hints and `SPConfig` nought, both
+    // ports' settings $CC0A, the alarm nought, `SPFont` 2, `SPKbd` $63,
+    // `SPPrint` 0, `SPVolCtl` 3, `SPClikCaret` $88, `SPMisc1` 0, `SPMisc2`
+    // $4C [measured: the `lowmem` probe; documented: Inside Macintosh
+    // II-370]. And `SysResName` ($AD8), the System file's name, padded with
+    // spaces to its 16 bytes [measured: the same].
+    mac.set_bytes(
+        0x1F8,
+        &[
+            0xA8, 0, 0, 0, 0xCC, 0x0A, 0xCC, 0x0A, 0, 0, 0, 0, 0, 2, 0x63, 0, 3, 0x88, 0, 0x4C,
+        ],
+    );
+    mac.set_bytes(0xAD8, b"\x06System         ");
     // `PortAUse` and `PortBUse` ($290, $291): both serial ports free, as
     // $FF says [measured: the `lowmem` probe]; NetTrek finds AppleTalk's
     // port in use (`portInUse`) where they are nought.

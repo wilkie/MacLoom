@@ -8,6 +8,25 @@ local out = os.getenv("PROBE_OUT")
 -- collector would take one dropped.
 stop_notifier = emu.add_machine_stop_notifier(function()
   local mem = manager.machine.devices[":maincpu"].spaces["program"]
+  -- STATE_OUT (for looking into a run by hand): the 68000's registers,
+  -- one `NAME value` a line, in STATE_OUT, and its 4 MB of RAM in
+  -- STATE_OUT.ram.
+  local state_out = os.getenv("STATE_OUT")
+  if state_out then
+    local cpu = manager.machine.devices[":maincpu"]
+    local f = assert(io.open(state_out, "w"))
+    for name, entry in pairs(cpu.state) do
+      f:write(string.format("%s %x\n", name, entry.value))
+    end
+    f:close()
+    local bytes = {}
+    for i = 0, 0x3FFFFF do
+      bytes[#bytes + 1] = string.char(mem:read_u8(i))
+    end
+    local r = assert(io.open(state_out .. ".ram", "wb"))
+    r:write(table.concat(bytes))
+    r:close()
+  end
   -- A program of the corpus, not a probe: its screen as it stands, from
   -- ScrnBase ($0824), 342 rows of 64 bytes.
   local screen_out = os.getenv("SCREEN_OUT")

@@ -103,6 +103,16 @@ Grounded by the corpus, the Mac Plus under System 6.0.8:
   them, channels real records in the program's memory. Silent: MacLoom
   makes no sound yet, so a sound is over as it begins, and a callback
   command calls its routine at once.
+- [[measured]] A channel of `waveTableSynth` (3) hangs the Plus: the
+  `sndchannels` probe's run of it never reaches its next record, and Indy
+  PPC, which makes four, never draws its menu bar -- the bare desktop for
+  as long as the oracle runs. Its registers and RAM read out at the end
+  (`STATE_OUT`, `scripts/oracle/dump-records.lua`): 2,684 VBL interrupts
+  nested on the stack, one a tick, each caught at $401B20 just after it
+  lowers the mask, `Ticks` going on. What catches them is not seen; most
+  likely Timer 2's interrupt, never cleared, which `Lvl1DT` gives the
+  System's Time Manager [[inferred]]. MacLoom stops there,
+  `Stop::Hang`, the screen as it is.
 - [[observed]] "Welcome to Macintosh." -- the startup alert, `DSAT` 0's
   alert 40 (its text -20101, its icon -16396, the happy Mac) -- is still
   on the screen as a program begins, until its `InitWindows` paints the

@@ -30,6 +30,9 @@ pub fn snd_new_channel(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let synth = args.signed(mac);
     let _init = args.long(mac);
     let routine = args.long(mac);
+    if synth == WAVE_TABLE_SYNTH {
+        return Err(Stop::Hang(WAVE_TABLE_HANG));
+    }
     if synth != 0 && mac.synth_channel.is_some() {
         return Ok(Answer::Word(NOT_ENOUGH_HARDWARE as u16));
     }
@@ -48,6 +51,21 @@ pub fn snd_new_channel(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     }
     Ok(Answer::Word(0))
 }
+
+/// `waveTableSynth`.
+const WAVE_TABLE_SYNTH: i16 = 3;
+
+/// A channel of `waveTableSynth` hangs a Plus [measured: `sndchannels`,
+/// whose run of it never gets to its next record; and the oracle's Mac
+/// running Indy PPC, its registers and RAM read out at the end]: 2,684
+/// VBL interrupts nested on the stack, one a tick, each caught at $401B20,
+/// just after it lowers the mask and before it runs its tasks; `Ticks`
+/// counting on, nothing else running again. What catches them is not
+/// seen: an interrupt never cleared, most likely Timer 2's, which `Lvl1DT`
+/// gives the System's Time Manager [inferred]. The screen, the cursor and
+/// the program stay as they are.
+const WAVE_TABLE_HANG: &str =
+    "SndNewChannel of waveTableSynth: on a Plus an interrupt comes for ever";
 
 /// `notEnoughHardwareErr`.
 const NOT_ENOUGH_HARDWARE: i16 = -201;

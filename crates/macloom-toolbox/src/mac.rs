@@ -50,6 +50,9 @@ pub enum Stop {
     /// instruction at `from` and to `to`: a jump through a nil or wild
     /// pointer -- most often something MacLoom gave it, or left out.
     WildJump { from: u32, to: u32 },
+    /// The machine hangs, as the Mac does, said in words: the program
+    /// never runs again, and the screen stays as it is.
+    Hang(&'static str),
 }
 
 /// The machine and the Toolbox's state.

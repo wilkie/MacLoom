@@ -196,6 +196,11 @@ pub fn launch_with(app: Fork, name: &str, system: Option<Fork>) -> Result<Mac, L
     mac.set_long(lowmem::SYS_ZONE, 0x1400);
     mac.set_long(lowmem::APPL_ZONE, APPL_ZONE);
     mac.set_long(lowmem::THE_ZONE, APPL_ZONE);
+    // `PortAUse` and `PortBUse` ($290, $291): both serial ports free, as
+    // $FF says [measured: the `lowmem` probe]; NetTrek finds AppleTalk's
+    // port in use (`portInUse`) where they are nought.
+    mac.set_byte(0x290, 0xFF);
+    mac.set_byte(0x291, 0xFF);
     mac.set_long(lowmem::APPL_LIMIT, stack_base - STACK);
     mac.set_zone_end(FIRST_HEAP_END);
     mac.set_long(lowmem::CURRENT_A5, a5);

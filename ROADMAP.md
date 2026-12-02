@@ -172,8 +172,13 @@ elementary functions** (`PACK 5`): read out of the Plus's ROM and
 translated operation by operation onto MacLoom's own `FP68K`, every one of
 the `elems` probe's 1188 records the same -- Kaz's Checkers' sines with
 them; and decimal to binary's scaling read the same way (`d2b:dbl` all
-88). Next: MPW's start-up code unpacking its jump table (Kognix); sound
-out; more of the collections, and playing them, not only starting them.
+88). **And the clock**: the 68000's exact cycle counts (all 317,500 of
+SingleStepTests' tests), a tick 130,240 of them and its interrupt 1,390
+(the `timing` probe's loops, every one the same); resource maps in memory
+and `CheckLoad` patched, Kognix decompressing its own resources -- 28 of
+53. Next: the time the ROM's routines take, which MacLoom answers in
+none; sound out; more of the collections, and playing them, not only
+starting them.
 
 Found on the way, in the oracle itself: MAME's Mac Plus floppy loses the
 last sector of some tracks the Mac writes, so probes hand their records over

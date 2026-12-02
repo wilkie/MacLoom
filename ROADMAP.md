@@ -177,7 +177,8 @@ SingleStepTests' tests), a tick 130,240 of them and its interrupt 1,390
 (the `timing` probe's loops, every one the same); resource maps in memory
 and `CheckLoad` patched, Kognix decompressing its own resources -- 28 of
 53; the zone's header, `PurgeSpace` and `SoundDispatch` (`snddispatch`),
-Carmageddon's three -- 31 of 53. Next: the time the ROM's routines take, which MacLoom answers in
+Carmageddon's three -- 31 of 53; `MaxMem` answering what is free, Space
+Quest III and IV -- 33 of 53. Next: the time the ROM's routines take, which MacLoom answers in
 none; sound out; more of the collections, and playing them, not only
 starting them.
 

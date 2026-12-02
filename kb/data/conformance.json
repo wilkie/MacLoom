@@ -383,6 +383,25 @@
     "probe": "hidepen",
     "system": "System 6.0.8"
   },
+  "hiermenus": {
+    "functions": {
+      "handle": {
+        "agree": 4,
+        "records": 4
+      },
+      "list": {
+        "agree": 5,
+        "records": 5
+      },
+      "screen": {
+        "agree": 1,
+        "records": 1
+      }
+    },
+    "machine": "plus",
+    "probe": "hiermenus",
+    "system": "System 6.0.8"
+  },
   "input": {
     "functions": {
       "after": {

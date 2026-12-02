@@ -66,6 +66,34 @@ impl Mac {
             .find(|&(m, _)| self.word(self.deref(m)) as i16 == id)
     }
 
+    /// Where the list's hierarchical part begins: after the bar's menus,
+    /// its header -- `lastHMenu`, the offset of its last entry from here,
+    /// and `menuTitleSave` -- then its entries, a handle and a nought word
+    /// each [measured: `hiermenus`].
+    fn hier_start(&self) -> Option<u32> {
+        let list = self.long(MENU_LIST);
+        (list != 0).then(|| u32::from(self.word(self.deref(list))) + 6)
+    }
+
+    /// The hierarchical menus, first to last: handle and entry offset.
+    fn hier_menus(&self) -> Vec<(u32, u32)> {
+        let Some(start) = self.hier_start() else {
+            return Vec::new();
+        };
+        let p = self.deref(self.long(MENU_LIST));
+        let last = u32::from(self.word(p + start));
+        (6..=last)
+            .step_by(6)
+            .map(|at| (self.long(p + start + at), start + at))
+            .collect()
+    }
+
+    fn hier_menu_by_id(&self, id: i16) -> Option<(u32, u32)> {
+        self.hier_menus()
+            .into_iter()
+            .find(|&(m, _)| self.word(self.deref(m)) as i16 == id)
+    }
+
     /// The offset in a menu's record of each item's name, and of its end
     /// (the zero byte).
     fn items(&self, m: u32) -> (Vec<u32>, u32) {
@@ -370,6 +398,10 @@ pub fn insert_menu(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 /// `InsertMenu`'s work.
 fn insert(mac: &mut Mac, m: u32, before: i16) -> Result<(), Stop> {
     let id = mac.word(mac.deref(m)) as i16;
+    if before == -1 {
+        insert_hier(mac, m, id);
+        return Ok(());
+    }
     if mac.menu_by_id(id).is_some() {
         return Ok(());
     }
@@ -386,6 +418,26 @@ fn insert(mac: &mut Mac, m: u32, before: i16) -> Result<(), Stop> {
     mac.set_word(p, (last_entry + 6) as u16);
     mac.call_mbdf(MB_CALC, 0, 0)?;
     Ok(())
+}
+
+/// A hierarchical menu (`InsertMenu`'s beforeID -1) put first in the
+/// list's hierarchical part, not in the bar -- once: one there already is
+/// left, though one in the bar is not looked at [measured: `hiermenus`].
+fn insert_hier(mac: &mut Mac, m: u32, id: i16) {
+    let (Some(start), None) = (mac.hier_start(), mac.hier_menu_by_id(id)) else {
+        return;
+    };
+    let list = mac.long(MENU_LIST);
+    let size = mac.handle_size(list).unwrap_or(12);
+    mac.resize_handle(list, size + 6);
+    let p = mac.deref(list);
+    let at = start + 6;
+    let tail = mac.bytes(p + at, (size - at) as usize);
+    mac.set_bytes(p + at + 6, &tail);
+    mac.set_long(p + at, m);
+    mac.set_word(p + at + 4, 0);
+    let last_h = mac.word(p + start);
+    mac.set_word(p + start, last_h + 6);
 }
 
 /// A menu list's handle copied.
@@ -452,6 +504,21 @@ pub fn set_menu_bar(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 /// `DeleteMenu(menuID)` (`$A936`).
 pub fn delete_menu(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let id = args.signed(mac);
+    if mac.menu_by_id(id).is_none()
+        && let (Some(start), Some((_, at))) = (mac.hier_start(), mac.hier_menu_by_id(id))
+    {
+        // A hierarchical menu's entry taken out [measured: `hiermenus`
+        // `deleted`].
+        let list = mac.long(MENU_LIST);
+        let size = mac.handle_size(list).unwrap_or(12);
+        let p = mac.deref(list);
+        let tail = mac.bytes(p + at + 6, (size - at - 6) as usize);
+        mac.set_bytes(p + at, &tail);
+        let last_h = mac.word(p + start);
+        mac.set_word(p + start, last_h - 6);
+        mac.resize_handle(list, size - 6);
+        return Ok(Answer::Nothing);
+    }
     if let Some((_, at)) = mac.menu_by_id(id) {
         let list = mac.long(MENU_LIST);
         let size = mac.handle_size(list).unwrap_or(12);
@@ -469,12 +536,15 @@ pub fn delete_menu(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     Ok(Answer::Nothing)
 }
 
-/// `ClearMenuBar` (`$A934`): no menus.
+/// `ClearMenuBar` (`$A934`): no menus, in the bar or hierarchical, and
+/// `lastRight` at the bar's left margin, 10 [measured: `hiermenus`
+/// `cleared`].
 pub fn clear_menu_bar(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
     let list = mac.long(MENU_LIST);
     mac.resize_handle(list, 12);
     let p = mac.deref(list);
     mac.set_bytes(p, &[0; 12]);
+    mac.set_word(p + 2, 10);
     mac.set_word(THE_MENU, 0);
     mac.call_mbdf(MB_CALC, 0, 0)?;
     Ok(Answer::Nothing)
@@ -653,10 +723,12 @@ pub fn count_m_items(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 }
 
 /// `GetMenuHandle(menuID): MenuHandle` (`$A949`, `GetMHandle`): of a menu
-/// in the bar, or nil.
+/// in the bar, else a hierarchical one [measured: `hiermenus` `handle`], or
+/// nil.
 pub fn get_m_handle(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let id = args.signed(mac);
-    Ok(Answer::Long(mac.menu_by_id(id).map_or(0, |(m, _)| m)))
+    let found = mac.menu_by_id(id).or_else(|| mac.hier_menu_by_id(id));
+    Ok(Answer::Long(found.map_or(0, |(m, _)| m)))
 }
 
 /// `GetMenuItemText(theMenu, item, VAR itemString)` (`$A946`, `GetItem`).

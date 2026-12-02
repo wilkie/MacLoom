@@ -1,0 +1,62 @@
+{
+  "probe": "timing",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "c688164c362820469ae11758c17efe1348833a62f34e630c4ecdfd3cbf5068e9"
+  },
+  "records": [
+    {
+      "function": "loop",
+      "args": "empty",
+      "result": "101"
+    },
+    {
+      "function": "loop",
+      "args": "nop",
+      "result": "142"
+    },
+    {
+      "function": "loop",
+      "args": "movereg",
+      "result": "142"
+    },
+    {
+      "function": "loop",
+      "args": "moveabs",
+      "result": "223"
+    },
+    {
+      "function": "loop",
+      "args": "movemem",
+      "result": "305"
+    },
+    {
+      "function": "loop",
+      "args": "addlsl",
+      "result": "427"
+    },
+    {
+      "function": "loop",
+      "args": "mulu",
+      "result": "651"
+    },
+    {
+      "function": "loop",
+      "args": "divu",
+      "result": "1505"
+    },
+    {
+      "function": "loop",
+      "args": "jsr",
+      "result": "447"
+    }
+  ]
+}

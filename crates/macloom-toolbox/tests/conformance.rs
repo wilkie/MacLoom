@@ -88,6 +88,11 @@ const KNOWN_GAPS: &[(&str, &str)] = &[
         "fsdata:fcbs",
         "the FCBs agree in every field but three the Mac's own running leaves: each fork's current position (fcbCrPs, where the Resource Manager last read), and the volume's B-trees' control block pointers (fcbBTCBPtr), and their clump sizes -- not yet followed: 0 of 1 records",
     ),
+    // The clock (`devices`).
+    (
+        "timing:loop",
+        "MacLoom's clock counts instructions, 13,000 to a tick; the Plus runs the 68000's own cycle counts at some 130,000 cycles a tick (NOP and DBRA 14, MOVE.L (A0),D2 and DBRA 22, MULU 64, DIVU 150): the loops' ticks agree only by chance: 0 of 9 records",
+    ),
     // SANE (`macloom-sane`, `managers::sane`).
     (
         "sane:d2b:ext",

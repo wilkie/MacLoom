@@ -1,0 +1,388 @@
+//! The Mac: the 68000, its address space, and the Toolbox's state; the run
+//! loop that answers the traps.
+//!
+//! The core stops at every A-line word (`Exit::ALine`), and `trap` does what
+//! the ROM's dispatcher does: it reads the trap's entry from the trap table
+//! in guest memory. Where the entry is still MacLoom's own stub, the trap's
+//! function runs at once, in Rust. Where a program has patched it
+//! (`SetTrapAddress`), the patch is called as the ROM would call it, and when
+//! the patch calls on through the address it saved -- MacLoom's stub -- the
+//! core stops at the stub's F-line word (`Exit::FLine`) and the function runs
+//! then, returning to the patch.
+
+use std::collections::BTreeMap;
+
+use macloom_m68k::{Cpu, Exit};
+use macloom_rsrc::Fork;
+
+use crate::bus::{MacBus, ROM_BASE};
+use crate::dispatch;
+use crate::managers::file::Volume;
+use crate::managers::memory::Heap;
+use crate::traps::{OS_TABLE, TOOLBOX_ENTRIES, TOOLBOX_TABLE, Trap};
+
+/// An argument to a guest routine (`Mac::call_guest`).
+#[derive(Clone, Copy, Debug)]
+pub enum Arg {
+    Word(u16),
+    Long(u32),
+}
+
+/// Why a run stopped.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Stop {
+    /// `ShutDown`: the program is done, as the oracle's probes end.
+    ShutDown,
+    /// `ExitToShell`.
+    ExitToShell,
+    /// A trap MacLoom has no function for, by word and name.
+    Unimplemented(u16, &'static str),
+    /// A system error, as `SysError` raises it: the bomb box, and the end of
+    /// the program. `_Unimplemented` raises 12, `dsCoreErr`.
+    SysError(i16),
+    /// Something MacLoom cannot do yet, said in words.
+    Unsupported(String),
+    /// The budget of instructions was spent.
+    Budget,
+    /// The core stopped otherwise: halted, stopped, an access to nothing.
+    Core(Exit),
+    /// Guest code jumped into low memory, where no code runs, from the
+    /// instruction at `from` and to `to`: a jump through a nil or wild
+    /// pointer -- most often something MacLoom gave it, or left out.
+    WildJump { from: u32, to: u32 },
+}
+
+/// The machine and the Toolbox's state.
+#[derive(Debug)]
+pub struct Mac {
+    pub cpu: Cpu,
+    pub bus: MacBus,
+    /// The application's resource fork.
+    pub app: Fork,
+    /// The System file's resource fork, where the fonts, the definition
+    /// procedures and the System's other resources are; `None` without one.
+    pub system: Option<Fork>,
+    /// Fonts read so far, by `FONT` ID.
+    pub fonts: BTreeMap<i16, crate::quickdraw::font::Font>,
+    /// Its name, as `CurApName` has it.
+    pub app_name: String,
+    /// The volume the application is on, and writes to.
+    pub volume: Volume,
+    pub heap: Heap,
+    /// Resources loaded, by type and ID: their handles.
+    pub resources: BTreeMap<([u8; 4], i16, u16), u32>,
+    /// Resource files opened by `OpenResFile`, in the order opened: each its
+    /// reference number and its fork (`managers::resource`).
+    pub res_files: Vec<(u16, Fork)>,
+    /// The parameter block a driver's routines are given
+    /// (`managers::device`), 0 until one is wanted.
+    pub device_block: u32,
+    /// The dialogs made and not disposed of: a desk accessory's own
+    /// `windowKind` is its reference number, not `dialogKind`.
+    pub dialogs: std::collections::BTreeSet<u32>,
+    /// Every trap called, in order: the word.
+    pub calls: Vec<u16>,
+    /// Traps answered only as stubs, by word: how many times.
+    pub stubbed: BTreeMap<u16, usize>,
+    /// The A5 world laid out at launch.
+    pub launch: crate::launch::Launch,
+    /// The region `OpenRgn` is recording, until `CloseRgn`.
+    pub open_region: Option<crate::quickdraw::region::Region>,
+    /// The lines drawn while a region is open, each `(h1, v1, h2, v2)`.
+    pub open_lines: Vec<(i16, i16, i16, i16)>,
+    /// The polygon open (`OpenPoly`): its handle, and its points so far.
+    pub open_poly: Option<(u32, Vec<(i16, i16)>)>,
+    /// A vertical retrace task is running (`managers::vbl`).
+    pub in_vbl: bool,
+    /// The event queue (`managers::event`).
+    pub events: crate::managers::event::Queue,
+    /// Windows between `BeginUpdate` and `EndUpdate`: their visible regions
+    /// as they were.
+    pub updating: crate::managers::event::Saved,
+    /// `ParamText`'s four strings.
+    pub param_text: [Vec<u8>; 4],
+    /// Alerts on the screen: their icon (-1 for none) and the default
+    /// item to outline, by dialog.
+    pub alert_extras: BTreeMap<u32, (i16, usize)>,
+    /// The mouse, its button, the keyboard, and the clock (`devices`).
+    pub input: crate::devices::Input,
+    /// The HFS volume the program was launched from, where it was
+    /// (`managers::disk`); else the File Manager is `volume`'s.
+    pub disk: Option<crate::managers::disk::Disk>,
+}
+
+/// Where the stubs begin in MacLoom's ROM, and how many there are: one for
+/// each OS number, then one for each Toolbox number.
+const STUBS: u32 = ROM_BASE + 0x100;
+const STUB_COUNT: u32 = 256 + TOOLBOX_ENTRIES as u32;
+
+/// The address of a trap's stub: an F-line word naming it, then RTS.
+pub fn stub_address(trap: Trap) -> u32 {
+    STUBS + 4 * stub_index(trap)
+}
+
+fn stub_index(trap: Trap) -> u32 {
+    match trap {
+        Trap::Os { number, .. } => u32::from(number),
+        Trap::Toolbox { number, .. } => 256 + u32::from(number % TOOLBOX_ENTRIES),
+    }
+}
+
+/// Where guest code that MacLoom called returns to: an F-line word of its
+/// own, after the stubs (`Mac::call_guest`).
+pub const RETURN_WORD: u16 = 0xFFFE;
+pub const RETURN_ADDRESS: u32 = STUBS + 4 * STUB_COUNT;
+
+/// Where the 68000's exceptions go -- bus and address errors, an illegal
+/// instruction, a division by zero, `CHK`, `TRAPV`, a privilege violation,
+/// a trace -- an F-line word of its own after the return word: the System
+/// Error Handler's alert for each, as the ROM's handlers call `SysError`
+/// with the vector's number less one [observed: Kye's "address error"].
+pub const EXCEPTION_WORD: u16 = 0xFFFD;
+pub const EXCEPTION_ADDRESS: u32 = RETURN_ADDRESS + 2;
+
+/// MacLoom's ROM: the stubs, then the return word.
+pub fn rom() -> Vec<u8> {
+    let mut rom = vec![0; (STUBS - ROM_BASE + 4 * STUB_COUNT + 4) as usize];
+    let at = (RETURN_ADDRESS - ROM_BASE) as usize;
+    rom[at..at + 2].copy_from_slice(&RETURN_WORD.to_be_bytes());
+    rom[at + 2..at + 4].copy_from_slice(&EXCEPTION_WORD.to_be_bytes());
+    for i in 0..STUB_COUNT {
+        let at = (STUBS - ROM_BASE + 4 * i) as usize;
+        rom[at..at + 2].copy_from_slice(&(0xF000 | i as u16).to_be_bytes());
+        rom[at + 2..at + 4].copy_from_slice(&0x4E75u16.to_be_bytes());
+    }
+    rom
+}
+
+impl Mac {
+    /// Runs until the program stops, or `budget` instructions have run.
+    pub fn run(&mut self, budget: u64) -> Stop {
+        match self.run_until(budget, false) {
+            Ok(()) => Stop::Budget,
+            Err(stop) => stop,
+        }
+    }
+
+    /// The run loop: until something stops it, or -- for a call MacLoom
+    /// made into the guest -- until that call returns to `RETURN_ADDRESS`.
+    pub(crate) fn run_until(&mut self, budget: u64, returning: bool) -> Result<(), Stop> {
+        // The deadline counts every instruction, and every tick a native
+        // wait lets pass (`devices::Mac::idle`); a call into guest code keeps
+        // the run's.
+        let deadline = self.cpu.instructions.saturating_add(budget);
+        if !returning || self.input.deadline == 0 {
+            self.input.deadline = deadline;
+        }
+        let mut left = budget;
+        while left > 0 && self.cpu.instructions < self.input.deadline {
+            // Each slice ends by the next tick, so the clock (`devices`)
+            // keeps time with the instructions; a trap counts as one.
+            let to_tick = self
+                .input
+                .next_tick
+                .saturating_sub(self.cpu.instructions)
+                .max(1);
+            let slice = left.min(to_tick);
+            let before = self.cpu.instructions;
+            let exit = self.cpu.run(&mut self.bus, slice);
+            left = left.saturating_sub(self.cpu.instructions - before);
+            if !matches!(exit, Exit::Budget) {
+                self.cpu.instructions += 1;
+                left = left.saturating_sub(1);
+            }
+            self.clock()?;
+            if let Some((from, to)) = self.cpu.wild_jump.take() {
+                return Err(Stop::WildJump { from, to });
+            }
+            match exit {
+                Exit::Budget => {}
+                Exit::ALine(word) => {
+                    self.trap(word)?;
+                }
+                Exit::FLine(RETURN_WORD)
+                    if returning && self.cpu.registers.pc == RETURN_ADDRESS =>
+                {
+                    return Ok(());
+                }
+                Exit::FLine(EXCEPTION_WORD) if self.cpu.registers.pc == EXCEPTION_ADDRESS => {
+                    let vector = self.cpu.last_exception.map_or(0, |(v, _)| v);
+                    return Err(self.system_error(i16::from(vector) - 1));
+                }
+                Exit::FLine(word) => {
+                    self.stub_called(word)?;
+                }
+                other => return Err(Stop::Core(other)),
+            }
+        }
+        Err(Stop::Budget)
+    }
+
+    /// Calls a Pascal routine of the guest's -- a definition procedure, a
+    /// filter -- and answers its result: room for it pushed, then the
+    /// arguments left to right, each a word or a long, then the return
+    /// address, MacLoom's `RETURN_ADDRESS`. The registers are as they were
+    /// after, but for the result read off the stack.
+    pub fn call_guest(&mut self, address: u32, args: &[Arg], result: u32) -> Result<u32, Stop> {
+        let saved = self.cpu.registers.clone();
+        let mut sp = self.cpu.registers.sp().wrapping_sub(result);
+        let result_at = sp;
+        for i in 0..result {
+            self.set_byte(result_at + i, 0);
+        }
+        for arg in args {
+            match *arg {
+                Arg::Word(w) => {
+                    sp = sp.wrapping_sub(2);
+                    self.set_word(sp, w);
+                }
+                Arg::Long(l) => {
+                    sp = sp.wrapping_sub(4);
+                    self.set_long(sp, l);
+                }
+            }
+        }
+        sp = sp.wrapping_sub(4);
+        self.set_long(sp, RETURN_ADDRESS);
+        self.cpu.registers.set_sp(sp);
+        self.cpu.registers.pc = address;
+        let outcome = self.run_until(50_000_000, true);
+        let value = match result {
+            2 => u32::from(self.word(result_at)),
+            4 => self.long(result_at),
+            _ => 0,
+        };
+        self.cpu.registers = saved;
+        outcome.map(|()| value)
+    }
+
+    /// The trap table entry a trap word reads.
+    pub fn table_entry(trap: Trap) -> u32 {
+        match trap {
+            Trap::Os { number, .. } => OS_TABLE + 4 * u32::from(number),
+            Trap::Toolbox { number, .. } => TOOLBOX_TABLE + 4 * u32::from(number % TOOLBOX_ENTRIES),
+        }
+    }
+
+    /// An A-line word, the core stopped at it.
+    fn trap(&mut self, word: u16) -> Result<(), Stop> {
+        let trap = Trap::decode(word).expect("an A-line word");
+        let pc = self.cpu.registers.pc;
+        let target = self.long(Self::table_entry(trap));
+        if target == stub_address(trap)
+            && let Trap::Toolbox { number, auto_pop } = trap
+            && let Some(pack) = crate::managers::package::number(number)
+        {
+            return crate::managers::package::enter(self, pack, pc.wrapping_add(2), auto_pop);
+        }
+        if target == stub_address(trap) {
+            self.cpu.registers.pc = pc.wrapping_add(2);
+            let auto_pop = matches!(trap, Trap::Toolbox { auto_pop: true, .. });
+            let ret = if auto_pop {
+                Some(self.pop_long())
+            } else {
+                None
+            };
+            dispatch::call(self, word)?;
+            if let Some(ret) = ret {
+                self.cpu.registers.pc = ret;
+            }
+            return Ok(());
+        }
+        // Patched: called as the ROM's dispatcher calls it.
+        match trap {
+            Trap::Toolbox { auto_pop, .. } => {
+                if !auto_pop {
+                    self.push_long(pc.wrapping_add(2));
+                }
+                self.cpu.registers.pc = target;
+                Ok(())
+            }
+            Trap::Os { .. } => Err(Stop::Unsupported(format!(
+                "OS trap ${word:04X} patched to ${target:08X}: calling an OS trap's patch is not done yet"
+            ))),
+        }
+    }
+
+    /// A stub reached through its address, as a patch calls the trap it
+    /// patched: the trap runs, and returns to the patch.
+    fn stub_called(&mut self, word: u16) -> Result<(), Stop> {
+        let index = u32::from(word & 0x0FFF);
+        if index >= STUB_COUNT {
+            // A coprocessor's instruction, which a Plus has no coprocessor
+            // for: `SysError` 10, "coprocessor not installed" [observed:
+            // Consecutive Four's screen].
+            return Err(self.system_error(10));
+        }
+        let trap_word = if index < 256 {
+            0xA000 | index as u16
+        } else {
+            0xA800 | (index - 256) as u16
+        };
+        // The return made the PC before the trap runs, as though the trap
+        // were the word before it: a trap that reads where it was called
+        // from sees the caller -- `LoadSeg`, called by address with a jump
+        // table entry's return pushed, as the THINK C runtime calls it --
+        // and one that sends the PC elsewhere does so.
+        let ret = self.pop_long();
+        self.cpu.registers.pc = ret;
+        dispatch::call(self, trap_word)?;
+        Ok(())
+    }
+
+    // Guest memory, by address.
+
+    pub fn byte(&self, address: u32) -> u8 {
+        self.bus.ram.byte(address).unwrap_or(0)
+    }
+
+    pub fn word(&self, address: u32) -> u16 {
+        self.bus.ram.word(address).unwrap_or(0)
+    }
+
+    pub fn long(&self, address: u32) -> u32 {
+        self.bus.ram.long(address).unwrap_or(0)
+    }
+
+    pub fn set_byte(&mut self, address: u32, value: u8) {
+        let _ = self.bus.ram.set_byte(address, value);
+    }
+
+    pub fn set_word(&mut self, address: u32, value: u16) {
+        let _ = self.bus.ram.set_word(address, value);
+    }
+
+    pub fn set_long(&mut self, address: u32, value: u32) {
+        let _ = self.bus.ram.set_long(address, value);
+    }
+
+    pub fn bytes(&self, address: u32, len: usize) -> Vec<u8> {
+        (0..len as u32)
+            .map(|i| self.byte(address.wrapping_add(i)))
+            .collect()
+    }
+
+    pub fn set_bytes(&mut self, address: u32, bytes: &[u8]) {
+        for (i, &b) in bytes.iter().enumerate() {
+            self.set_byte(address.wrapping_add(i as u32), b);
+        }
+    }
+
+    /// A Pascal string at an address.
+    pub fn pstring(&self, address: u32) -> Vec<u8> {
+        let len = usize::from(self.byte(address));
+        self.bytes(address.wrapping_add(1), len)
+    }
+
+    pub fn push_long(&mut self, value: u32) {
+        let sp = self.cpu.registers.sp().wrapping_sub(4);
+        self.cpu.registers.set_sp(sp);
+        self.set_long(sp, value);
+    }
+
+    pub fn pop_long(&mut self) -> u32 {
+        let sp = self.cpu.registers.sp();
+        self.cpu.registers.set_sp(sp.wrapping_add(4));
+        self.long(sp)
+    }
+}

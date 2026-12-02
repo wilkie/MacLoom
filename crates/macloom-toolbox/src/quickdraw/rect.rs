@@ -24,11 +24,21 @@ pub struct Point {
 }
 
 impl Rect {
-    pub const EMPTY: Rect = Rect { top: 0, left: 0, bottom: 0, right: 0 };
+    pub const EMPTY: Rect = Rect {
+        top: 0,
+        left: 0,
+        bottom: 0,
+        right: 0,
+    };
 
     /// `SetRect`.
     pub fn new(left: i16, top: i16, right: i16, bottom: i16) -> Self {
-        Self { top, left, bottom, right }
+        Self {
+            top,
+            left,
+            bottom,
+            right,
+        }
     }
 
     /// `EmptyRect`: no pixels, where bottom is not below top or right not
@@ -70,7 +80,11 @@ impl Rect {
             bottom: self.bottom.min(other.bottom),
             right: self.right.min(other.right),
         };
-        if r.is_empty() { (Rect::EMPTY, false) } else { (r, true) }
+        if r.is_empty() {
+            (Rect::EMPTY, false)
+        } else {
+            (r, true)
+        }
     }
 
     /// `UnionRect`: the smallest and largest of each edge -- an empty or
@@ -101,14 +115,25 @@ mod tests {
     fn touching_rectangles_do_not_intersect() {
         let a = Rect::new(0, 0, 10, 10);
         assert_eq!(a.intersect(&Rect::new(10, 0, 20, 10)), (Rect::EMPTY, false));
-        assert_eq!(a.intersect(&Rect::new(5, 5, 15, 15)), (Rect::new(5, 5, 10, 10), true));
+        assert_eq!(
+            a.intersect(&Rect::new(5, 5, 15, 15)),
+            (Rect::new(5, 5, 10, 10), true)
+        );
     }
 
     #[test]
     fn inset_past_nothing_is_inverted() {
         let mut r = Rect::new(0, 0, 10, 10);
         r.inset(6, 0);
-        assert_eq!(r, Rect { top: 0, left: 6, bottom: 10, right: 4 });
+        assert_eq!(
+            r,
+            Rect {
+                top: 0,
+                left: 6,
+                bottom: 10,
+                right: 4
+            }
+        );
     }
 
     #[test]

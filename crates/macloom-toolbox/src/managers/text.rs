@@ -1,0 +1,538 @@
+//! QuickDraw's text and the Font Manager's part in it: the port's text
+//! fields, metrics and widths, and glyphs drawn from the System's `FONT`
+//! resources (`quickdraw::font`).
+//!
+//! Plain style only, so far; a font scaled from another size has its
+//! metrics and widths scaled, its glyphs not yet (drawn as made).
+
+use std::collections::HashSet;
+
+use crate::dispatch::{Answer, Args};
+use crate::mac::{Mac, Stop};
+use crate::quickdraw::font::{Choice, Font, choose, style_extras};
+
+// GrafPort fields.
+const PORT_BITS: u32 = 2;
+const VIS_RGN: u32 = 24;
+const CLIP_RGN: u32 = 28;
+const PN_LOC: u32 = 48;
+const TX_FONT: u32 = 68;
+const TX_FACE: u32 = 70;
+const TX_MODE: u32 = 72;
+const TX_SIZE: u32 = 74;
+const SP_EXTRA: u32 = 76;
+
+impl Mac {
+    /// The font the current port draws in, and how it is scaled.
+    fn current_font(&mut self) -> Result<(Choice, Font), Stop> {
+        let port = self.the_port();
+        let (family, size) = (
+            self.word(port + TX_FONT) as i16,
+            self.word(port + TX_SIZE) as i16,
+        );
+        let system = self.system.as_ref().ok_or_else(|| {
+            Stop::Unsupported("text needs the System file's fonts: none was given".into())
+        })?;
+        let choice = choose(system, family, size)
+            .ok_or_else(|| Stop::Unsupported(format!("no font for family {family} at {size}")))?;
+        if let std::collections::btree_map::Entry::Vacant(slot) = self.fonts.entry(choice.id) {
+            let data = system
+                .get(macloom_rsrc::OsType::new(b"FONT"), choice.id)
+                .map(|r| r.data.clone())
+                .unwrap_or_default();
+            let font = Font::parse(&data)
+                .ok_or_else(|| Stop::Unsupported(format!("FONT {} unreadable", choice.id)))?;
+            slot.insert(font);
+        }
+        Ok((choice, self.fonts[&choice.id].clone()))
+    }
+
+    /// A character's advance, scaled to the size asked, with the style's
+    /// extra (`style_extra`).
+    fn advance(choice: Choice, font: &Font, c: u8, extra: i16) -> i16 {
+        choice.scale_width(font.glyph(c).advance) + extra
+    }
+
+    /// What the current style adds to every advance, for the current font.
+    fn style_extra(&self, choice: Choice) -> i16 {
+        let face = self.face();
+        let extras = self.system.as_ref().map_or([1, 0, 0, 1, 2, -1, 1], |s| {
+            style_extras(s, choice.family, choice.asked)
+        });
+        (0..7)
+            .filter(|k| face & (1 << k) != 0)
+            .map(|k| extras[k])
+            .sum()
+    }
+
+    /// The current port's style.
+    fn face(&self) -> u8 {
+        self.byte(self.the_port() + TX_FACE)
+    }
+
+    /// The current font's ascent, descent, widMax and leading, as
+    /// `GetFontInfo` gives them. The style's part [measured: `styles`
+    /// `info`, Chicago]: widMax by the style's extra; outline and shadow a
+    /// row more of ascent, and outline 1 and shadow 2 rows more of descent.
+    pub(crate) fn font_info(&mut self) -> Result<[i16; 4], Stop> {
+        let (choice, font) = self.current_font()?;
+        let face = self.face();
+        let extra = self.style_extra(choice);
+        let raised = i16::from(face & (OUTLINE | SHADOW) != 0);
+        let lowered = i16::from(face & OUTLINE != 0) + 2 * i16::from(face & SHADOW != 0);
+        Ok([
+            choice.scale(font.ascent) + raised,
+            choice.scale(font.descent) + lowered,
+            choice.scale(font.wid_max) + extra,
+            choice.scale(font.leading),
+        ])
+    }
+
+    /// Text drawn at a place in the current port, the pen left after it.
+    pub(crate) fn draw_text_at(&mut self, h: i16, v: i16, bytes: &[u8]) -> Result<(), Stop> {
+        let port = self.the_port();
+        self.set_word(port + 48, v as u16);
+        self.set_word(port + 50, h as u16);
+        self.draw_text(bytes)
+    }
+
+    pub(crate) fn text_width(&mut self, bytes: &[u8]) -> Result<i16, Stop> {
+        let (choice, font) = self.current_font()?;
+        let extra = self.style_extra(choice);
+        Ok(bytes
+            .iter()
+            .map(|&c| Self::advance(choice, &font, c, extra))
+            .sum())
+    }
+
+    /// Text drawn at the pen, the pen moved past it.
+    ///
+    /// In a font at the size it was made, each glyph is drawn from the
+    /// strike and the pen moved by its advance [measured: `fonts` `draw`,
+    /// every size the System has]. In a font scaled from another size, the
+    /// line is drawn at the size made, then stretched to the size asked as
+    /// `CopyBits` stretches (`stretch_map`), the pen moved by the whole
+    /// line's width scaled, the fraction dropped once at the end [inferred:
+    /// 12 of the 16 scaled lines' pens agree].
+    fn draw_text(&mut self, bytes: &[u8]) -> Result<(), Stop> {
+        let (choice, font) = self.current_font()?;
+        let port = self.the_port();
+        let mode = self.word(port + TX_MODE);
+        let (h, v) = (
+            self.word(port + PN_LOC + 2) as i16,
+            self.word(port + PN_LOC) as i16,
+        );
+        // The line at the size made: its pixels, from the pen's left.
+        let mut pixels = Vec::new();
+        let mut x = 0i16;
+        let (mut left, mut right) = (0i16, 0i16);
+        for &c in bytes {
+            let g = font.glyph(c);
+            let start = x + font.kern_max + g.offset;
+            for row in 0..font.height {
+                for col in 0..g.image_width {
+                    if font.strike_pixel(g.column + col, row) {
+                        pixels.push((start + col as i16, row as i16));
+                    }
+                }
+            }
+            left = left.min(start);
+            right = right.max(start + g.image_width as i16);
+            x += g.advance;
+        }
+        let width = x;
+        let bits = self.bitmap_of(port + PORT_BITS);
+        let clip = self
+            .region(self.long(port + VIS_RGN))
+            .sect(&self.region(self.long(port + CLIP_RGN)))
+            .sect(&crate::quickdraw::region::Region::rect(bits.2));
+        let put = |mac: &mut Self, x: i16, y: i16| {
+            if clip.contains(crate::quickdraw::rect::Point { v: y, h: x }) {
+                mac.text_pixel(bits, x, y, mode);
+            }
+        };
+        let face = self.face();
+        let extra = self.style_extra(choice);
+        if choice.made == choice.asked {
+            // Each glyph styled on its own, relative to the pen and the
+            // baseline, and all of them OR'd.
+            let mut drawn: HashSet<(i16, i16)> = HashSet::new();
+            let mut x = 0i16;
+            for &c in bytes {
+                let g = font.glyph(c);
+                let start = x + font.kern_max + g.offset;
+                let mut glyph: HashSet<(i16, i16)> = HashSet::new();
+                for row in 0..font.height {
+                    for col in 0..g.image_width {
+                        if font.strike_pixel(g.column + col, row) {
+                            glyph.insert((start + col as i16, row as i16 - font.ascent));
+                        }
+                    }
+                }
+                drawn.extend(slanted(&glyph, face, font.descent));
+                x += g.advance + extra;
+            }
+            // The underline joins the line before it is hollowed, and is
+            // outlined and shadowed with it [measured: `styles`, 25, 127].
+            if face & UNDERLINE != 0 {
+                let gaps = underline(&drawn, x);
+                drawn.extend(gaps.into_iter().map(|x| (x, 1)));
+            }
+            let drawn = hollowed(&drawn, face);
+            if mode.trailing_zeros() >= 2 {
+                self.copy_text_box(&drawn, (h, v), x, &font, bits, &clip, mode);
+            } else {
+                for &(px, py) in &drawn {
+                    put(self, h + px, v + py);
+                }
+            }
+            self.set_word(port + PN_LOC + 2, (h + x) as u16);
+            return Ok(());
+        }
+        // Scaled: the made line's box, from its leftmost to its rightmost
+        // pixel column and its whole height, stretched.
+        let made_w = i32::from(right - left).max(1);
+        let made_h = i32::from(font.height);
+        let asked_left = h + choice.scale_width(left);
+        let asked_w = i32::from(choice.scale_width(right) - choice.scale_width(left)).max(1);
+        let asked_top = v - choice.scale(font.ascent);
+        let asked_h = i32::from(choice.scale(font.ascent) + choice.scale(font.descent)).max(1);
+        let cols = crate::managers::quickdraw::stretch_map(made_w, asked_w, true);
+        let rows = crate::managers::quickdraw::stretch_map(made_h, asked_h, false);
+        let on: HashSet<(i16, i16)> = pixels.into_iter().collect();
+        for (dy, ys) in rows.iter().enumerate() {
+            for (dx, xs) in cols.iter().enumerate() {
+                let set = ys.iter().any(|&sy| {
+                    xs.iter()
+                        .any(|&sx| on.contains(&(left + sx as i16, sy as i16)))
+                });
+                if set {
+                    put(self, asked_left + dx as i16, asked_top + dy as i16);
+                }
+            }
+        }
+        let advance =
+            (i64::from(width) * i64::from(choice.asked) * 65536 / i64::from(choice.made)) >> 16;
+        self.set_word(port + PN_LOC + 2, (i64::from(h) + advance) as u16);
+        Ok(())
+    }
+
+    /// A bitmap's base, row bytes and bounds.
+    fn bitmap_of(&self, at: u32) -> (u32, u32, crate::quickdraw::rect::Rect) {
+        (
+            self.long(at) & 0x00FF_FFFF,
+            u32::from(self.word(at + 4) & 0x3FFF),
+            self.rect(at + 6),
+        )
+    }
+
+    /// One of a glyph's pixels set in the text mode: `srcOr` sets it,
+    /// `srcXor` inverts it, `srcBic` clears it (`srcCopy` sets it, its
+    /// glyph's background not yet cleared).
+    /// A line drawn in `srcCopy` (and `notSrcCopy`): made in a buffer and
+    /// copied whole, as `StdText` copies it -- its box, the pen's start to
+    /// its end and the font's ascent to its descent, the glyphs' white with
+    /// it [measured: the Alarm Clock's seconds, drawn over the last ones,
+    /// `teachtext-da-alarm`].
+    #[allow(clippy::too_many_arguments)]
+    fn copy_text_box(
+        &mut self,
+        drawn: &HashSet<(i16, i16)>,
+        (h, v): (i16, i16),
+        width: i16,
+        font: &Font,
+        bits: (u32, u32, crate::quickdraw::rect::Rect),
+        clip: &crate::quickdraw::region::Region,
+        mode: u16,
+    ) {
+        let lo = drawn.iter().map(|p| p.0).min().unwrap_or(0).min(0);
+        let hi = drawn.iter().map(|p| p.0 + 1).max().unwrap_or(0).max(width);
+        for py in -font.ascent..font.descent {
+            for px in lo..hi {
+                let (gx, gy) = (h + px, v + py);
+                if clip.contains(crate::quickdraw::rect::Point { v: gy, h: gx }) {
+                    self.text_copy_pixel(
+                        bits,
+                        gx,
+                        gy,
+                        drawn.contains(&(px, py)) != (mode & 4 != 0),
+                    );
+                }
+            }
+        }
+    }
+
+    /// A pixel of a line copied: the foreground where `on`, else the
+    /// background.
+    fn text_copy_pixel(
+        &mut self,
+        (base, row_bytes, bounds): (u32, u32, crate::quickdraw::rect::Rect),
+        x: i16,
+        y: i16,
+        on: bool,
+    ) {
+        let col = (i32::from(x) - i32::from(bounds.left)) as u32;
+        let row = (i32::from(y) - i32::from(bounds.top)) as u32;
+        let at = base + row * row_bytes + col / 8;
+        let bit = 0x80u8 >> (col & 7);
+        let byte = self.byte(at);
+        let (fg, bk) = self.port_colors();
+        let black = if on { fg } else { bk };
+        self.set_byte(at, if black { byte | bit } else { byte & !bit });
+    }
+
+    fn text_pixel(
+        &mut self,
+        (base, row_bytes, bounds): (u32, u32, crate::quickdraw::rect::Rect),
+        x: i16,
+        y: i16,
+        mode: u16,
+    ) {
+        let col = (i32::from(x) - i32::from(bounds.left)) as u32;
+        let row = (i32::from(y) - i32::from(bounds.top)) as u32;
+        let at = base + row * row_bytes + col / 8;
+        let bit = 0x80u8 >> (col & 7);
+        let byte = self.byte(at);
+        // In the port's colours: or draws the glyph in the foreground, bic
+        // in the background (`Mac::port_colors`).
+        let (fg, bk) = self.port_colors();
+        let set = |on: bool| if on { byte | bit } else { byte & !bit };
+        let new = match mode & 3 {
+            2 => byte ^ bit,
+            3 => set(bk),
+            _ => set(fg),
+        };
+        self.set_byte(at, new);
+    }
+}
+
+// The style bits of `txFace`.
+const BOLD: u8 = 1;
+const ITALIC: u8 = 2;
+const UNDERLINE: u8 = 4;
+const OUTLINE: u8 = 8;
+const SHADOW: u8 = 16;
+
+/// A glyph's pixels, relative to the pen and the baseline (y 0 the row
+/// below the baseline's), made bold and italic as the style says
+/// [measured: `styles` `draw`]: bold OR's the glyph with itself a pixel to
+/// the right; italic moves each row right by half its height above the
+/// bottom of the font's cell, `floor((descent - 1 - y) / 2)` -- a pixel for
+/// every two rows up, none in the cell's last two.
+fn slanted(glyph: &HashSet<(i16, i16)>, face: u8, descent: i16) -> HashSet<(i16, i16)> {
+    let mut g = glyph.clone();
+    if face & BOLD != 0 {
+        g = g.iter().flat_map(|&(x, y)| [(x, y), (x + 1, y)]).collect();
+    }
+    if face & ITALIC != 0 {
+        g = g
+            .iter()
+            .map(|&(x, y)| (x + (descent - 1 - y).div_euclid(2).max(0), y))
+            .collect();
+    }
+    g
+}
+
+/// The line's pixels made outline or shadow, the whole line at once, so one
+/// glyph's ring does not fall in its neighbour [measured: `styles` `draw`]:
+/// outline is the line grown a pixel every way, less the line; shadow grown
+/// a pixel up and left and two down and right; outline and shadow, three
+/// down and right -- the shadow cast from the outline.
+fn hollowed(line: &HashSet<(i16, i16)>, face: u8) -> HashSet<(i16, i16)> {
+    if face & (OUTLINE | SHADOW) == 0 {
+        return line.clone();
+    }
+    let high = match (face & OUTLINE != 0, face & SHADOW != 0) {
+        (true, true) => 3,
+        (false, true) => 2,
+        _ => 1,
+    };
+    let mut grown = HashSet::new();
+    for &(x, y) in line {
+        for dy in -1..=high {
+            for dx in -1..=high {
+                grown.insert((x + dx, y + dy));
+            }
+        }
+    }
+    grown.difference(line).copied().collect()
+}
+
+/// The underline: the row below the baseline, from the pen's start to its
+/// end, broken where a pixel drawn is at or beside it, so a descender
+/// stands in a gap a pixel wide each side [measured: `styles` `draw`].
+fn underline(drawn: &HashSet<(i16, i16)>, end: i16) -> Vec<i16> {
+    (0..end)
+        .filter(|&x| !(-1..=1).any(|dx| (0..=2).any(|y| drawn.contains(&(x + dx, y)))))
+        .collect()
+}
+
+/// A Result, as each text trap ends with it.
+#[allow(clippy::unnecessary_wraps)]
+fn set_field(mac: &mut Mac, field: u32, value: u16) -> Result<Answer, Stop> {
+    let port = mac.the_port();
+    mac.set_word(port + field, value);
+    Ok(Answer::Nothing)
+}
+
+/// `TextFont(font)` (`$A887`).
+pub fn text_font(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let v = args.word(mac);
+    set_field(mac, TX_FONT, v)
+}
+
+/// `TextFace(face)` (`$A888`): the style, a byte, kept in `txFace`.
+pub fn text_face(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let face = args.word(mac) & 0xFF;
+    let port = mac.the_port();
+    mac.set_byte(port + TX_FACE, face as u8);
+    Ok(Answer::Nothing)
+}
+
+/// `TextMode(mode)` (`$A889`).
+pub fn text_mode(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let v = args.word(mac);
+    set_field(mac, TX_MODE, v)
+}
+
+/// `TextSize(size)` (`$A88A`).
+pub fn text_size(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let v = args.word(mac);
+    set_field(mac, TX_SIZE, v)
+}
+
+/// `SpaceExtra(extra)` (`$A88E`): a Fixed, kept in `spExtra`.
+pub fn space_extra(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let v = args.long(mac);
+    let port = mac.the_port();
+    mac.set_long(port + SP_EXTRA, v);
+    Ok(Answer::Nothing)
+}
+
+/// `GetFontInfo(VAR info)` (`$A88B`): ascent, descent, widMax and leading,
+/// scaled to the size asked [measured: `fonts` `info`].
+pub fn get_font_info(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let info = args.long(mac);
+    let values = mac.font_info()?;
+    for (i, v) in values.into_iter().enumerate() {
+        mac.set_word(info + 2 * i as u32, v as u16);
+    }
+    Ok(Answer::Nothing)
+}
+
+/// `CharWidth(ch): INTEGER` (`$A88D`): the character in the word's low
+/// byte.
+pub fn char_width(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let c = args.word(mac) as u8;
+    Ok(Answer::Word(mac.text_width(&[c])? as u16))
+}
+
+/// `StringWidth(s): INTEGER` (`$A88C`).
+pub fn string_width(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let s = mac.pstring(args.long(mac));
+    Ok(Answer::Word(mac.text_width(&s)? as u16))
+}
+
+/// `TextWidth(textBuf, firstByte, byteCount): INTEGER` (`$A886`).
+pub fn text_width_trap(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let (buf, first, count) = (args.long(mac), args.word(mac), args.word(mac));
+    let bytes = mac.bytes(buf + u32::from(first), usize::from(count));
+    Ok(Answer::Word(mac.text_width(&bytes)? as u16))
+}
+
+/// `DrawChar(ch)` (`$A883`).
+pub fn draw_char(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let c = args.word(mac) as u8;
+    mac.draw_text(&[c])?;
+    Ok(Answer::Nothing)
+}
+
+/// `DrawString(s)` (`$A884`).
+pub fn draw_string(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let s = mac.pstring(args.long(mac));
+    mac.draw_text(&s)?;
+    Ok(Answer::Nothing)
+}
+
+/// `DrawText(textBuf, firstByte, byteCount)` (`$A885`).
+pub fn draw_text(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let (buf, first, count) = (args.long(mac), args.word(mac), args.word(mac));
+    let bytes = mac.bytes(buf + u32::from(first), usize::from(count));
+    mac.draw_text(&bytes)?;
+    Ok(Answer::Nothing)
+}
+
+/// `SetFontLock(lockFlag)` (`$A903`): the current font kept in memory, or
+/// let be purged -- fonts here are never purged.
+pub fn set_font_lock(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let _lock = args.word(mac);
+    Ok(Answer::Nothing)
+}
+
+impl Mac {
+    /// The font families by name: each `FOND`'s ID and name, and each
+    /// size-0 `FONT`'s family (its ID / 128) and name -- the program's
+    /// first, then the System's.
+    fn font_families(&self) -> Vec<(i16, Vec<u8>)> {
+        let mut out = Vec::new();
+        for fork in [Some(&self.app), self.system.as_ref()]
+            .into_iter()
+            .flatten()
+        {
+            for r in &fork.resources {
+                let Some(name) = &r.name else { continue };
+                if r.kind == macloom_rsrc::OsType::new(b"FOND") {
+                    out.push((r.id, name.clone()));
+                } else if r.kind == macloom_rsrc::OsType::new(b"FONT") && r.id % 128 == 0 {
+                    out.push((r.id / 128, name.clone()));
+                }
+            }
+        }
+        out
+    }
+}
+
+/// `GetFNum(fontName, VAR theNum)` (`$A900`): the family of that name, its
+/// letters' case aside; 0 where there is none [documented: Inside
+/// Macintosh I-223].
+pub fn get_f_num(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let name = mac.pstring(args.long(mac));
+    let out = args.long(mac);
+    let found = mac
+        .font_families()
+        .into_iter()
+        .find(|(_, n)| n.eq_ignore_ascii_case(&name))
+        .map_or(0, |(id, _)| id);
+    mac.set_word(out, found as u16);
+    Ok(Answer::Nothing)
+}
+
+/// `GetFontName(fontNum, VAR theName)` (`$A8FF`): the family's name; empty
+/// where there is none.
+pub fn get_font_name(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let id = args.signed(mac);
+    let out = args.long(mac);
+    let name = mac
+        .font_families()
+        .into_iter()
+        .find(|(n, _)| *n == id)
+        .map(|(_, name)| name)
+        .unwrap_or_default();
+    mac.set_byte(out, name.len() as u8);
+    mac.set_bytes(out + 1, &name);
+    Ok(Answer::Nothing)
+}
+
+/// `RealFont(fontNum, size): BOOLEAN` (`$A902`): whether the family has
+/// that size itself, unscaled [documented: Inside Macintosh I-223]; font 1
+/// is the application font, Geneva, as `choose` maps it.
+pub fn real_font(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let family = args.signed(mac);
+    let size = args.signed(mac);
+    let family = if family == 1 { 3 } else { family };
+    let real = mac
+        .system
+        .as_ref()
+        .is_some_and(|s| crate::quickdraw::font::sizes(s, family).contains(&size));
+    Ok(Answer::Boolean(real))
+}

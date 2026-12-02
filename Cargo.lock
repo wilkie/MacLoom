@@ -9,8 +9,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 
 [[package]]
+name = "macloom-hfs"
+version = "0.1.0"
+
+[[package]]
 name = "macloom-m68k"
 version = "0.1.0"
+dependencies = [
+ "serde_json",
+]
 
 [[package]]
 name = "macloom-machine"
@@ -21,12 +28,25 @@ name = "macloom-rsrc"
 version = "0.1.0"
 
 [[package]]
+name = "macloom-sane"
+version = "0.1.0"
+
+[[package]]
+name = "macloom-stuffit"
+version = "0.1.0"
+dependencies = [
+ "macloom-rsrc",
+]
+
+[[package]]
 name = "macloom-toolbox"
 version = "0.1.0"
 dependencies = [
+ "macloom-hfs",
  "macloom-m68k",
  "macloom-machine",
  "macloom-rsrc",
+ "macloom-sane",
  "serde_json",
 ]
 

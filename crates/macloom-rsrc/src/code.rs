@@ -47,13 +47,18 @@ pub enum Entry {
 impl JumpTable {
     pub fn parse(code0: &[u8]) -> Result<Self, Error> {
         let long = |at: usize| -> Result<u32, Error> {
-            code0.get(at..at + 4).map(|b| u32::from_be_bytes(b.try_into().unwrap())).ok_or(Error::Truncated("CODE 0 header"))
+            code0
+                .get(at..at + 4)
+                .map(|b| u32::from_be_bytes(b.try_into().unwrap()))
+                .ok_or(Error::Truncated("CODE 0 header"))
         };
         let above_a5 = long(0)?;
         let below_a5 = long(4)?;
         let length = long(8)? as usize;
         let offset = long(12)?;
-        let table = code0.get(16..16 + length).ok_or(Error::Truncated("jump table"))?;
+        let table = code0
+            .get(16..16 + length)
+            .ok_or(Error::Truncated("jump table"))?;
         let mut far = false;
         let entries = table
             .chunks_exact(8)
@@ -63,15 +68,26 @@ impl JumpTable {
                     far = true;
                     Entry::FarMarker
                 } else if far && word(2) == 0xA9F0 {
-                    Entry::Far { segment: word(0), offset: u32::from_be_bytes(e[4..8].try_into().unwrap()) }
+                    Entry::Far {
+                        segment: word(0),
+                        offset: u32::from_be_bytes(e[4..8].try_into().unwrap()),
+                    }
                 } else if word(2) == 0x3F3C && word(6) == 0xA9F0 {
-                    Entry::Unloaded { segment: word(4), offset: word(0) }
+                    Entry::Unloaded {
+                        segment: word(4),
+                        offset: word(0),
+                    }
                 } else {
                     Entry::Other(e.try_into().unwrap())
                 }
             })
             .collect();
-        Ok(Self { above_a5, below_a5, offset, entries })
+        Ok(Self {
+            above_a5,
+            below_a5,
+            offset,
+            entries,
+        })
     }
 }
 
@@ -91,7 +107,16 @@ mod tests {
         assert_eq!((t.above_a5, t.below_a5, t.offset), (0x30, 0x200, 32));
         assert_eq!(
             t.entries,
-            [Entry::Unloaded { segment: 1, offset: 0 }, Entry::Unloaded { segment: 2, offset: 0x124 }]
+            [
+                Entry::Unloaded {
+                    segment: 1,
+                    offset: 0
+                },
+                Entry::Unloaded {
+                    segment: 2,
+                    offset: 0x124
+                }
+            ]
         );
     }
 
@@ -109,7 +134,17 @@ mod tests {
         let t = JumpTable::parse(&code0).unwrap();
         assert_eq!(
             t.entries,
-            [Entry::Unloaded { segment: 1, offset: 0 }, Entry::FarMarker, Entry::Far { segment: 1, offset: 0x2388 }]
+            [
+                Entry::Unloaded {
+                    segment: 1,
+                    offset: 0
+                },
+                Entry::FarMarker,
+                Entry::Far {
+                    segment: 1,
+                    offset: 0x2388
+                }
+            ]
         );
     }
 }

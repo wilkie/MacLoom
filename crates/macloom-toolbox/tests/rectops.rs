@@ -11,12 +11,24 @@ use macloom_toolbox::quickdraw::rect::{Point, Rect};
 
 /// `make(top, left, bottom, right)`, as the probe writes its rectangles.
 fn make(top: i16, left: i16, bottom: i16, right: i16) -> Rect {
-    Rect { top, left, bottom, right }
+    Rect {
+        top,
+        left,
+        bottom,
+        right,
+    }
 }
 
 /// A record's result, as the probe writes it: `answer,top:left:bottom:right`.
 fn result(answer: bool, r: Rect) -> String {
-    format!("{},{}:{}:{}:{}", i32::from(answer), r.top, r.left, r.bottom, r.right)
+    format!(
+        "{},{}:{}:{}:{}",
+        i32::from(answer),
+        r.top,
+        r.left,
+        r.bottom,
+        r.right
+    )
 }
 
 /// What MacLoom answers for each of the probe's calls, by function and args.
@@ -74,17 +86,34 @@ fn answer(function: &str, args: &str) -> Option<String> {
 
 #[test]
 fn every_record_agrees() {
-    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../oracle/fixtures/rectops.json");
-    let fixture: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let path = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../oracle/fixtures/rectops.json"
+    );
+    let fixture: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
     let records = fixture["records"].as_array().unwrap();
     assert!(!records.is_empty());
     let mut disagreed = Vec::new();
     for r in records {
-        let (function, args, recorded) = (r["function"].as_str().unwrap(), r["args"].as_str().unwrap(), r["result"].as_str().unwrap());
-        let ours = answer(function, args).unwrap_or_else(|| panic!("no rule asked for {function} {args}"));
+        let (function, args, recorded) = (
+            r["function"].as_str().unwrap(),
+            r["args"].as_str().unwrap(),
+            r["result"].as_str().unwrap(),
+        );
+        let ours =
+            answer(function, args).unwrap_or_else(|| panic!("no rule asked for {function} {args}"));
         if ours != recorded {
-            disagreed.push(format!("{function} {args}: recorded {recorded}, MacLoom {ours}"));
+            disagreed.push(format!(
+                "{function} {args}: recorded {recorded}, MacLoom {ours}"
+            ));
         }
     }
-    assert!(disagreed.is_empty(), "{} of {} records disagree:\n{}", disagreed.len(), records.len(), disagreed.join("\n"));
+    assert!(
+        disagreed.is_empty(),
+        "{} of {} records disagree:\n{}",
+        disagreed.len(),
+        records.len(),
+        disagreed.join("\n")
+    );
 }

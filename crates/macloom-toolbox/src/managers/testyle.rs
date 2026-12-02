@@ -1,0 +1,335 @@
+//! Styled TextEdit: `TEStylNew` (`$A83E`) and `_TEDispatch` (`$A83D`), its
+//! calls by selector [measured: `testyle`].
+//!
+//! A styled record has `lineHeight`, `fontAscent` and `txSize` -1 and its
+//! style handle in `txFont` and `txFace`; the handle's `TEStyleRec` holds
+//! its runs (start, style index; the last at the length plus one, index
+//! -1) and a style table of `STElement`s -- count of runs using it,
+//! height, ascent, font, face, size, colour -- the first from the port.
+//!
+//! Its layout is in its first style for now: text in several styles is
+//! kept, run by run, but measured and drawn in one (a known gap,
+//! `testyle`).
+//!
+//! Selectors: 4 `GetStylHandle`, 5 `SetStylHandle`, 7 `TEStylInsert`,
+//! 8 `TEGetPoint`, 9 `TEGetHeight`. Not yet: 0 `TEStylPaste`,
+//! 1 `TESetStyle`, 2 `TEReplaceStyle`, 3 `TEGetStyle`, 6 `GetStylScrap`,
+//! 10 and on.
+
+use crate::dispatch::{Answer, Args};
+use crate::mac::{Mac, Stop};
+
+const LINE_HEIGHT: u32 = 24;
+const FONT_ASCENT: u32 = 26;
+const SEL_START: u32 = 32;
+const TE_LENGTH: u32 = 60;
+const TX_FONT: u32 = 74;
+const TX_SIZE: u32 = 80;
+const N_LINES: u32 = 94;
+
+/// An `STElement`'s size.
+const ST: u32 = 18;
+/// A `ScrpSTElement`'s.
+const SCRP_ST: u32 = 20;
+
+/// `TEStylNew(destRect, viewRect): TEHandle` (`$A83E`): a record as
+/// `TENew`'s, made styled -- one style, the port's text, with its height
+/// and ascent; one run [measured: `testyle` `styled:new`, and with Geneva
+/// 9, Monaco 9, Chicago 12, New York in the port].
+pub fn te_styl_new(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let dest = mac.rect(args.long(mac));
+    let view = mac.rect(args.long(mac));
+    let h = mac.te_new(dest, view)?;
+    let te = mac.deref(h);
+    let (height, ascent) = (mac.word(te + LINE_HEIGHT), mac.word(te + FONT_ASCENT));
+    let port = mac.the_port();
+    let mut element = Vec::with_capacity(ST as usize);
+    for w in [1u16, height, ascent, mac.word(port + 68)] {
+        element.extend_from_slice(&w.to_be_bytes());
+    }
+    element.push((mac.word(port + 70) >> 8) as u8);
+    element.push(0);
+    element.extend_from_slice(&mac.word(port + 74).to_be_bytes());
+    element.extend_from_slice(&[0; 6]);
+    let table = handle_of(mac, &element)?;
+    let lines = handle_of(mac, &height.to_be_bytes())?;
+    let null = handle_of(mac, &[0; 8])?;
+    let mut rec = Vec::new();
+    rec.extend_from_slice(&1u16.to_be_bytes());
+    rec.extend_from_slice(&1u16.to_be_bytes());
+    rec.extend_from_slice(&table.to_be_bytes());
+    rec.extend_from_slice(&lines.to_be_bytes());
+    rec.extend_from_slice(&0u32.to_be_bytes());
+    rec.extend_from_slice(&null.to_be_bytes());
+    for (start, index) in [(0u16, 0u16), (1, 0xFFFF)] {
+        rec.extend_from_slice(&start.to_be_bytes());
+        rec.extend_from_slice(&index.to_be_bytes());
+    }
+    let sh = handle_of(mac, &rec)?;
+    let te = mac.deref(h);
+    mac.set_word(te + LINE_HEIGHT, 0xFFFF);
+    mac.set_word(te + FONT_ASCENT, 0xFFFF);
+    mac.set_long(te + TX_FONT, sh);
+    mac.set_word(te + TX_SIZE, 0xFFFF);
+    Ok(Answer::Long(h))
+}
+
+fn handle_of(mac: &mut Mac, bytes: &[u8]) -> Result<u32, Stop> {
+    let h = mac
+        .new_handle_of(bytes.len() as u32, false)
+        .ok_or_else(|| Stop::Unsupported("styled TextEdit: no room".into()))?;
+    let p = mac.deref(h);
+    mac.set_bytes(p, bytes);
+    Ok(h)
+}
+
+/// A styled record's runs and styles, read and written whole.
+#[derive(Debug, Clone)]
+struct Styles {
+    /// Each run's start and style index, the end marker left off.
+    runs: Vec<(u16, u16)>,
+    /// Each style's 18 bytes, its count of runs first.
+    table: Vec<[u8; 18]>,
+}
+
+impl Styles {
+    fn read(mac: &Mac, sh: u32) -> Self {
+        let p = mac.deref(sh);
+        let (n, s) = (u32::from(mac.word(p)), u32::from(mac.word(p + 2)));
+        let runs = (0..n)
+            .map(|i| (mac.word(p + 20 + 4 * i), mac.word(p + 22 + 4 * i)))
+            .collect();
+        let t = mac.deref(mac.long(p + 4));
+        let table = (0..s)
+            .map(|i| mac.bytes(t + ST * i, ST as usize).try_into().expect("18"))
+            .collect();
+        Self { runs, table }
+    }
+
+    fn write(&self, mac: &mut Mac, sh: u32, length: u16) {
+        let n = self.runs.len() as u32;
+        mac.resize_handle(sh, 20 + 4 * (n + 1));
+        let table_h = mac.long(mac.deref(sh) + 4);
+        mac.resize_handle(table_h, ST * self.table.len() as u32);
+        let t = mac.deref(table_h);
+        for (i, e) in self.table.iter().enumerate() {
+            mac.set_bytes(t + ST * i as u32, e);
+        }
+        let p = mac.deref(sh);
+        mac.set_word(p, n as u16);
+        mac.set_word(p + 2, self.table.len() as u16);
+        for (i, &(start, index)) in self.runs.iter().enumerate() {
+            mac.set_word(p + 20 + 4 * i as u32, start);
+            mac.set_word(p + 22 + 4 * i as u32, index);
+        }
+        mac.set_word(p + 20 + 4 * n, length + 1);
+        mac.set_word(p + 22 + 4 * n, 0xFFFF);
+    }
+
+    /// The characters from `a` to `b` given the style `index`: the runs
+    /// split at both ends, those between it, and runs alike joined.
+    fn apply(&mut self, a: u16, b: u16, index: u16) {
+        if a >= b {
+            return;
+        }
+        let style_at =
+            |runs: &[(u16, u16)], at: u16| runs.iter().rev().find(|r| r.0 <= at).map_or(0, |r| r.1);
+        let after = style_at(&self.runs, b);
+        let mut runs: Vec<(u16, u16)> = self
+            .runs
+            .iter()
+            .copied()
+            .filter(|r| r.0 < a || r.0 > b)
+            .collect();
+        runs.push((a, index));
+        runs.push((b, after));
+        runs.sort_by_key(|r| r.0);
+        runs.dedup_by(|later, earlier| later.0 == earlier.0);
+        runs.dedup_by(|later, earlier| later.1 == earlier.1);
+        self.runs = runs;
+    }
+
+    /// Each style's count made the runs that use it.
+    fn recount(&mut self) {
+        for (i, e) in self.table.iter_mut().enumerate() {
+            let c = self.runs.iter().filter(|r| usize::from(r.1) == i).count() as u16;
+            e[..2].copy_from_slice(&c.to_be_bytes());
+        }
+    }
+
+    /// The style index for an element, its count aside: an equal one's,
+    /// or a new one's.
+    fn index_of(&mut self, e: [u8; 18]) -> u16 {
+        if let Some(i) = self.table.iter().position(|t| t[2..] == e[2..]) {
+            return i as u16;
+        }
+        self.table.push(e);
+        (self.table.len() - 1) as u16
+    }
+
+    /// `len` characters put in at `at`, in the style `index` (or, None, the
+    /// style of the run they go into): the runs after moved on, the run
+    /// they fall in split.
+    fn insert(&mut self, at: u16, len: u16, index: Option<u16>) {
+        let within = self.runs.iter().rposition(|r| r.0 <= at).unwrap_or(0);
+        let index = index.unwrap_or(self.runs[within].1);
+        for r in &mut self.runs {
+            if r.0 > at {
+                r.0 += len;
+            }
+        }
+        if self.runs[within].1 == index {
+            return;
+        }
+        let old = self.runs[within].1;
+        let mut pieces = Vec::new();
+        if self.runs[within].0 < at {
+            pieces.push((at, index));
+            pieces.push((at + len, old));
+            for (k, piece) in pieces.into_iter().enumerate() {
+                self.runs.insert(within + 1 + k, piece);
+            }
+        } else {
+            self.runs[within].1 = index;
+            self.runs.insert(within + 1, (at + len, old));
+        }
+        self.runs.dedup_by(|b, a| a.1 == b.1);
+    }
+}
+
+/// A styled record's text made one run, in the style its first run had,
+/// to its length plus one -- as `TESetText` leaves it [measured: `testyle`
+/// `styled:text`].
+pub(crate) fn one_run(mac: &mut Mac, h: u32) {
+    let sh = mac.long(mac.deref(h) + TX_FONT);
+    let mut styles = Styles::read(mac, sh);
+    let first = styles.runs.first().map_or(0, |r| r.1);
+    styles.runs = vec![(0, first)];
+    styles.recount();
+    let length = mac.word(mac.deref(h) + TE_LENGTH);
+    styles.write(mac, sh, length);
+}
+
+/// `_TEDispatch` (`$A83D`): the selector on top of the stack, the call's
+/// parameters under it, its result's room under those.
+pub fn te_dispatch(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
+    let sp = mac.cpu.registers.sp();
+    let selector = mac.word(sp);
+    let (params, result) = match selector {
+        4 => (4, 4),
+        5 => (8, 0),
+        7 => (16, 0),
+        8 => (6, 4),
+        9 => (12, 4),
+        s => return Err(Stop::Unsupported(format!("_TEDispatch selector {s}"))),
+    };
+    let mut args = Args::at(sp + 2, params);
+    let value = match selector {
+        4 => {
+            let h = args.long(mac);
+            Some(if mac.te_styled(h) {
+                mac.long(mac.deref(h) + TX_FONT)
+            } else {
+                0
+            })
+        }
+        5 => {
+            let sh = args.long(mac);
+            let h = args.long(mac);
+            if mac.te_styled(h) {
+                let te = mac.deref(h);
+                mac.set_long(te + TX_FONT, sh);
+            }
+            None
+        }
+        7 => {
+            let text = args.long(mac);
+            let len = args.long(mac);
+            let scrap = args.long(mac);
+            let h = args.long(mac);
+            styl_insert(mac, h, text, len, scrap)?;
+            None
+        }
+        8 => {
+            let offset = args.word(mac) as i16;
+            let h = args.long(mac);
+            Some(get_point(mac, h, offset)?)
+        }
+        _ => {
+            let end = args.long(mac) as i32;
+            let start = args.long(mac) as i32;
+            let h = args.long(mac);
+            Some(get_height(mac, h, end, start))
+        }
+    };
+    let at = sp + 2 + params;
+    if let Some(v) = value
+        && result == 4
+    {
+        mac.set_long(at, v);
+    }
+    mac.cpu.registers.set_sp(at);
+    Ok(Answer::Nothing)
+}
+
+/// `TEGetHeight`: the lines from `start` to `end` (either way about,
+/// counted from 1, held to the record's), their height together [measured:
+/// `testyle` `height`: (0, 0) one line, (9, 1) the five there are].
+fn get_height(mac: &Mac, h: u32, end: i32, start: i32) -> u32 {
+    let n = i32::from(mac.word(mac.deref(h) + N_LINES)).max(1);
+    let (a, b) = (start.min(end).clamp(1, n), start.max(end).clamp(1, n));
+    let boxes = mac.te_line_boxes(h);
+    (a..=b)
+        .map(|i| i32::from(boxes.get(i as usize - 1).map_or(0, |x| x.1)))
+        .sum::<i32>() as u32
+}
+
+/// `TEGetPoint`: where a character is -- its left edge, and the bottom of
+/// its line; past the end, the end of the last line [measured: `testyle`
+/// `point`].
+fn get_point(mac: &mut Mac, h: u32, offset: i16) -> Result<u32, Stop> {
+    let len = mac.word(mac.deref(h) + TE_LENGTH);
+    let offset = offset.clamp(0, len as i16) as usize;
+    let caret = mac.te_caret_point(h, offset)?;
+    Ok((u32::from(caret.0 as u16) << 16) | u32::from(caret.1 as u16))
+}
+
+/// `TEStylInsert(text, length, hST, hTE)`: the text put in at the
+/// selection, the selection after it -- as `TEInsert`; in a styled record
+/// in the scrap's first style where it gives one, else in the style it
+/// falls in, the runs split [measured: `testyle` `insert`].
+fn styl_insert(mac: &mut Mac, h: u32, text: u32, len: u32, scrap: u32) -> Result<(), Stop> {
+    let at = mac.word(mac.deref(h) + SEL_START);
+    let bytes = mac.bytes(text, len as usize);
+    if mac.te_styled(h) {
+        let sh = mac.long(mac.deref(h) + TX_FONT);
+        let mut styles = Styles::read(mac, sh);
+        // The scrap's styles, each from its start in the text to the next's.
+        let count = if scrap == 0 {
+            0
+        } else {
+            u32::from(mac.word(mac.deref(scrap)))
+        };
+        let mut pieces = Vec::new();
+        for k in 0..count {
+            let e = mac.deref(scrap) + 2 + SCRP_ST * k;
+            let start = mac.long(e).min(len);
+            let end = if k + 1 < count {
+                mac.long(e + SCRP_ST).min(len)
+            } else {
+                len
+            };
+            let mut element = [0u8; 18];
+            element[2..].copy_from_slice(&mac.bytes(e + 4, (SCRP_ST - 4) as usize));
+            pieces.push((start as u16, end as u16, styles.index_of(element)));
+        }
+        styles.insert(at, len as u16, pieces.first().map(|p| p.2));
+        for &(start, end, index) in pieces.iter().skip(1) {
+            styles.apply(at + start, at + end, index);
+        }
+        styles.recount();
+        let length = mac.word(mac.deref(h) + TE_LENGTH) + len as u16;
+        styles.write(mac, sh, length);
+    }
+    mac.te_insert_at(h, &bytes)
+}

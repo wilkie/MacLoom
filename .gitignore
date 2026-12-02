@@ -18,3 +18,8 @@ oracle/roms
 corpus/*
 !corpus/manifest.json
 !corpus/README.md
+!corpus/documents/
+test/conformance/vectors68000/
+
+# MAME screenshots.
+snap/

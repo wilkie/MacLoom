@@ -3,4 +3,7 @@
 //! resources. Begun with its rectangle arithmetic, the first thing the oracle
 //! measures.
 
+pub mod font;
 pub mod rect;
+pub mod region;
+pub mod shapes;

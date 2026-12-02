@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/macloom-m68k", "crates/macloom-machine", "crates/macloom-rsrc", "crates/macloom-toolbox"]
+members = ["crates/macloom-hfs", "crates/macloom-m68k", "crates/macloom-machine", "crates/macloom-rsrc", "crates/macloom-sane", "crates/macloom-stuffit", "crates/macloom-toolbox"]
 
 [workspace.package]
 version = "0.1.0"
@@ -10,9 +10,12 @@ rust-version = "1.95"
 license = "AGPL-3.0-or-later"
 
 [workspace.dependencies]
+macloom-hfs = { path = "crates/macloom-hfs" }
 macloom-m68k = { path = "crates/macloom-m68k" }
 macloom-machine = { path = "crates/macloom-machine" }
 macloom-rsrc = { path = "crates/macloom-rsrc" }
+macloom-sane = { path = "crates/macloom-sane" }
+macloom-stuffit = { path = "crates/macloom-stuffit" }
 macloom-toolbox = { path = "crates/macloom-toolbox" }
 
 [workspace.lints.rust]

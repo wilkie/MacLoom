@@ -1,0 +1,467 @@
+//! The Memory Manager, as little of it as a probe needs to start: pointers
+//! and handles given out of the application heap, in guest memory, with
+//! master pointers a program can dereference and lock.
+//!
+//! Not yet the real heap's layout -- its zone header, block headers and free
+//! list, compaction and purging -- which programs walk and which a probe of
+//! its own will measure. Blocks are given out in turn and never reused; a
+//! handle grown is moved. Each block has an eight-byte header before it, as
+//! the 24-bit Memory Manager's blocks have, holding its size.
+
+use std::collections::BTreeMap;
+
+use macloom_machine::lowmem;
+
+use crate::mac::{Mac, Stop};
+
+/// `memFullErr`.
+const MEM_FULL: i16 = -108;
+/// `nilHandleErr`.
+const NIL_HANDLE: i16 = -109;
+/// How many master pointers a master pointer block holds.
+const MASTERS: u32 = 64;
+/// A master pointer's flags, its high byte in 24-bit mode.
+pub const LOCKED: u8 = 0x80;
+pub const PURGEABLE: u8 = 0x40;
+pub const RESOURCE: u8 = 0x20;
+
+#[derive(Debug, Default)]
+pub struct Heap {
+    /// Where the heap begins.
+    pub start: u32,
+    /// The next byte to give out, and the first not to.
+    pub next: u32,
+    pub limit: u32,
+    /// Every block given out and not disposed of: its size.
+    pub blocks: BTreeMap<u32, u32>,
+    /// The next free master pointer, and how many are left in its block.
+    masters: u32,
+    masters_left: u32,
+}
+
+impl Heap {
+    pub fn new(start: u32, limit: u32) -> Self {
+        Self {
+            start,
+            next: start,
+            limit,
+            ..Self::default()
+        }
+    }
+}
+
+impl Mac {
+    fn set_mem_err(&mut self, err: i16) {
+        self.set_word(lowmem::MEM_ERR, err as u16);
+        self.cpu.registers.d[0] = i32::from(err) as u32;
+    }
+
+    /// A block of `size` bytes, or `None` where the heap is full.
+    ///
+    /// Given out from the heap's end while there is room there; then from
+    /// the first gap disposed blocks left that holds it, as a Mac's heap
+    /// reuses its free blocks (a program that makes and disposes regions
+    /// all its life runs on).
+    pub fn allocate(&mut self, size: u32, clear: bool) -> Option<u32> {
+        let rounded = (size + 3) & !3;
+        let mut header = self.heap.next;
+        let mut block = header + 8;
+        if block + rounded > self.heap.limit {
+            header = self.gap(rounded + 8)?;
+            block = header + 8;
+        } else {
+            self.heap.next = block + rounded;
+        }
+        self.set_long(header, size);
+        self.set_long(header + 4, 0);
+        // Every block is cleared: it is fresh, never reused, so `,CLEAR` and
+        // its absence give the same. (Programs that read a new block before
+        // writing it see nought here, and the heap's leftovers on a Mac.)
+        let _ = clear;
+        self.set_bytes(block, &vec![0; rounded as usize]);
+        self.heap.blocks.insert(block, size);
+        Some(block)
+    }
+
+    /// The first gap between blocks given out, below the heap's end, that
+    /// holds `need` bytes: its start.
+    fn gap(&self, need: u32) -> Option<u32> {
+        let mut from = self.heap.start;
+        for (&block, &size) in &self.heap.blocks {
+            let header = block - 8;
+            if header >= from && header - from >= need {
+                return Some(from);
+            }
+            from = from.max(block + ((size + 3) & !3));
+        }
+        (self.heap.next >= from && self.heap.next - from >= need).then_some(from)
+    }
+
+    /// A new master pointer, nil.
+    pub(crate) fn new_master(&mut self) -> Option<u32> {
+        if self.heap.masters_left == 0 {
+            self.heap.masters = self.allocate(4 * MASTERS, true)?;
+            self.heap.masters_left = MASTERS;
+        }
+        let master = self.heap.masters;
+        self.heap.masters += 4;
+        self.heap.masters_left -= 1;
+        self.set_long(master, 0);
+        Some(master)
+    }
+
+    /// A new handle to a block of `size` bytes.
+    pub fn new_handle_of(&mut self, size: u32, clear: bool) -> Option<u32> {
+        if self.heap.masters_left == 0 {
+            self.heap.masters = self.allocate(4 * MASTERS, true)?;
+            self.heap.masters_left = MASTERS;
+        }
+        let block = self.allocate(size, clear)?;
+        let master = self.new_master()?;
+        self.set_long(master, block);
+        // The header's second long names the block's master pointer, as a
+        // Mac's relative handle does (MacLoom's absolute): `RecoverHandle`.
+        self.set_long(block - 4, master);
+        Some(master)
+    }
+
+    /// A handle's block, its flags masked off as 24-bit addressing masks them.
+    pub fn deref(&self, handle: u32) -> u32 {
+        self.long(handle) & 0x00FF_FFFF
+    }
+
+    pub fn handle_size(&self, handle: u32) -> Option<u32> {
+        self.heap.blocks.get(&self.deref(handle)).copied()
+    }
+}
+
+/// `NewPtr` (`$A11E`): D0 the size; A0 answered. `,CLEAR` is the word's bit 9, flag bit 0 (`,SYS` bit 10, flag bit 1).
+pub fn new_ptr(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
+    let size = mac.cpu.registers.d[0];
+    if let Some(p) = mac.allocate(size, flags & 1 != 0) {
+        mac.cpu.registers.a[0] = p;
+        mac.set_mem_err(0);
+    } else {
+        mac.cpu.registers.a[0] = 0;
+        mac.set_mem_err(MEM_FULL);
+    }
+    Ok(())
+}
+
+/// `NewHandle` (`$A122`).
+pub fn new_handle(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
+    let size = mac.cpu.registers.d[0];
+    if let Some(h) = mac.new_handle_of(size, flags & 1 != 0) {
+        mac.cpu.registers.a[0] = h;
+        mac.set_mem_err(0);
+    } else {
+        mac.cpu.registers.a[0] = 0;
+        mac.set_mem_err(MEM_FULL);
+    }
+    Ok(())
+}
+
+/// `NewEmptyHandle` (`$A166`): a handle with no block, its master pointer
+/// nil, in A0 [documented: Inside Macintosh IV-78].
+pub fn new_empty_handle(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    if let Some(h) = mac.new_master() {
+        mac.cpu.registers.a[0] = h;
+        mac.set_mem_err(0);
+    } else {
+        mac.cpu.registers.a[0] = 0;
+        mac.set_mem_err(MEM_FULL);
+    }
+    Ok(())
+}
+
+/// `ReallocHandle` (`$A027`): A0's handle given a new block of D0 bytes,
+/// its old one (if any) let go; the error in D0 [documented: Inside
+/// Macintosh II-35].
+pub fn realloc_handle(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let (h, size) = (mac.cpu.registers.a[0], mac.cpu.registers.d[0]);
+    let old = mac.deref(h);
+    if old != 0 {
+        mac.heap.blocks.remove(&old);
+    }
+    if let Some(block) = mac.allocate(size, false) {
+        mac.set_long(h, block);
+        mac.set_long(block - 4, h);
+        mac.set_mem_err(0);
+    } else {
+        mac.set_long(h, 0);
+        mac.set_mem_err(MEM_FULL);
+    }
+    Ok(())
+}
+
+/// `EmptyHandle` (`$A02B`): A0's handle's block let go, its master pointer
+/// left nil [documented: Inside Macintosh II-40].
+pub fn empty_handle(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let h = mac.cpu.registers.a[0];
+    let old = mac.deref(h);
+    if old != 0 {
+        mac.heap.blocks.remove(&old);
+    }
+    mac.set_long(h, 0);
+    mac.set_mem_err(0);
+    Ok(())
+}
+
+/// `DisposPtr` (`$A01F`).
+pub fn dispose_ptr(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let p = mac.cpu.registers.a[0] & 0x00FF_FFFF;
+    mac.heap.blocks.remove(&p);
+    mac.set_mem_err(0);
+    Ok(())
+}
+
+/// `DisposHandle` (`$A023`).
+pub fn dispose_handle(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let h = mac.cpu.registers.a[0];
+    if h == 0 {
+        mac.set_mem_err(NIL_HANDLE);
+        return Ok(());
+    }
+    let p = mac.deref(h);
+    mac.heap.blocks.remove(&p);
+    mac.set_long(h, 0);
+    mac.set_mem_err(0);
+    Ok(())
+}
+
+/// `GetHandleSize` (`$A025`): D0 the size, or an error.
+pub fn get_handle_size(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let h = mac.cpu.registers.a[0];
+    match mac.handle_size(h) {
+        Some(size) => {
+            mac.set_mem_err(0);
+            mac.cpu.registers.d[0] = size;
+        }
+        None => mac.set_mem_err(NIL_HANDLE),
+    }
+    Ok(())
+}
+
+impl Mac {
+    /// A handle's block made `size` bytes: kept where it is if it shrinks,
+    /// moved to a new block if it grows, the master pointer's flags kept.
+    /// The error `SetHandleSize` answers, or nought.
+    pub fn resize_handle(&mut self, h: u32, size: u32) -> i16 {
+        let Some(old) = self.handle_size(h) else {
+            return NIL_HANDLE;
+        };
+        let from = self.deref(h);
+        if size <= old {
+            self.heap.blocks.insert(from, size);
+            return 0;
+        }
+        let Some(to) = self.allocate(size, false) else {
+            return MEM_FULL;
+        };
+        let bytes = self.bytes(from, old as usize);
+        self.set_bytes(to, &bytes);
+        self.heap.blocks.remove(&from);
+        let flags = self.long(h) & 0xFF00_0000;
+        self.set_long(h, flags | to);
+        self.set_long(to - 4, h);
+        0
+    }
+}
+
+/// `RecoverHandle` (`$A128`): A0 a block's address; its handle answered in
+/// A0, D0 left as it was.
+#[allow(clippy::unnecessary_wraps)]
+pub fn recover_handle(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let block = mac.cpu.registers.a[0] & 0x00FF_FFFF;
+    let master = mac.long(block.wrapping_sub(4));
+    mac.cpu.registers.a[0] = if mac.heap.blocks.contains_key(&block) {
+        master
+    } else {
+        0
+    };
+    mac.set_word(lowmem::MEM_ERR, 0);
+    Ok(())
+}
+
+/// `SetHandleSize` (`$A024`).
+pub fn set_handle_size(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let (h, size) = (mac.cpu.registers.a[0], mac.cpu.registers.d[0]);
+    let err = mac.resize_handle(h, size);
+    mac.set_mem_err(err);
+    Ok(())
+}
+
+fn set_master_flags(mac: &mut Mac, set: u8, clear: u8) {
+    let h = mac.cpu.registers.a[0];
+    let flags = (mac.byte(h) | set) & !clear;
+    mac.set_byte(h, flags);
+    mac.set_mem_err(0);
+}
+
+/// `HLock` (`$A029`).
+pub fn h_lock(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    set_master_flags(mac, LOCKED, 0);
+    Ok(())
+}
+
+/// `HUnlock` (`$A02A`).
+pub fn h_unlock(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    set_master_flags(mac, 0, LOCKED);
+    Ok(())
+}
+
+/// `BlockMove` (`$A02E`): D0 bytes from A0 to A1, as `memmove` copies them.
+pub fn block_move(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let r = &mac.cpu.registers;
+    let (from, to, count) = (r.a[0], r.a[1], r.d[0]);
+    let bytes = mac.bytes(from, count as usize);
+    mac.set_bytes(to, &bytes);
+    mac.cpu.registers.d[0] = 0;
+    Ok(())
+}
+
+/// `StripAddress` (`$A055`): D0 an address, answered with its flag byte
+/// cleared, as in 24-bit mode the Memory Manager clears it [documented].
+pub fn strip_address(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    mac.cpu.registers.d[0] &= 0x00FF_FFFF;
+    Ok(())
+}
+
+/// `HPurge` (`$A049`): purgeable. (Nothing is purged yet.)
+pub fn h_purge(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    set_master_flags(mac, PURGEABLE, 0);
+    Ok(())
+}
+
+/// `HNoPurge` (`$A04A`).
+pub fn h_no_purge(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    set_master_flags(mac, 0, PURGEABLE);
+    Ok(())
+}
+
+/// `HGetState` (`$A069`): D0 the master pointer's flag byte.
+pub fn h_get_state(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let h = mac.cpu.registers.a[0];
+    let state = mac.byte(h);
+    mac.set_mem_err(0);
+    mac.cpu.registers.d[0] = u32::from(state);
+    Ok(())
+}
+
+/// `HSetState` (`$A06A`): D0's low byte the master pointer's flags.
+pub fn h_set_state(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let h = mac.cpu.registers.a[0];
+    let state = mac.cpu.registers.d[0] as u8;
+    mac.set_byte(h, state);
+    mac.set_mem_err(0);
+    Ok(())
+}
+
+/// `MoveHHi` (`$A064`): nothing moves here, and blocks are never in the way.
+pub fn move_h_hi(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    mac.set_mem_err(0);
+    Ok(())
+}
+
+/// `MaxApplZone` (`$A063`): the heap already reaches `ApplLimit` here.
+pub fn max_appl_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    mac.set_mem_err(0);
+    Ok(())
+}
+
+/// `MoreMasters` (`$A036`): master pointers are made as they are needed.
+pub fn more_masters(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    mac.set_mem_err(0);
+    Ok(())
+}
+
+/// `FreeMem` (`$A01C`): the bytes free in the heap, in D0 -- here what lies
+/// between the next block and the heap's limit [inferred: a Mac counts its
+/// free blocks too, as MacLoom's heap reuses them once it is full; not yet
+/// probed].
+pub fn free_mem(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let free = mac.heap.limit.saturating_sub(mac.heap.next);
+    mac.cpu.registers.d[0] = free;
+    Ok(())
+}
+
+/// `MaxMem` (`$A01D`): the largest block the heap could give, in D0, and
+/// how far it could still grow, in A0 [documented: Inside Macintosh
+/// II-38] -- here both what lies between the next block and the limit, the
+/// heap never fragmented and already as large as it may be.
+pub fn max_mem(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let free = mac.heap.limit.saturating_sub(mac.heap.next);
+    mac.cpu.registers.d[0] = free;
+    mac.cpu.registers.a[0] = 0;
+    mac.set_mem_err(0);
+    Ok(())
+}
+
+/// `SetGrowZone` (`$A04B`): A0 the procedure the heap calls when it is out
+/// of room, kept in the zone's `gzProc` [documented: Inside Macintosh
+/// II-42]. MacLoom's heap does not yet call it.
+pub fn set_grow_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let zone = mac.long(lowmem::THE_ZONE);
+    mac.set_long(zone + 12, mac.cpu.registers.a[0]);
+    mac.cpu.registers.d[0] = 0;
+    Ok(())
+}
+
+/// `HandleZone` (`$A126`): the zone A0's handle's block is in, in A0 --
+/// here always the application's, where MacLoom keeps every block.
+pub fn handle_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    mac.cpu.registers.a[0] = mac.long(lowmem::APPL_ZONE);
+    mac.set_mem_err(0);
+    mac.cpu.registers.d[0] = 0;
+    Ok(())
+}
+
+/// `SetZone` (`$A01B`): A0 made the current zone (`TheZone`)
+/// [documented: Inside Macintosh II-31]. MacLoom keeps every block in the
+/// application's heap whichever zone is current.
+pub fn set_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    mac.set_long(lowmem::THE_ZONE, mac.cpu.registers.a[0]);
+    mac.set_mem_err(0);
+    Ok(())
+}
+
+/// `StackSpace` (`$A065`): the room left the stack, in D0 -- from the stack
+/// pointer down to the heap as it stands (`HiHeapMark`, its top), not to
+/// the limit it may grow to [documented: Inside Macintosh II-17].
+pub fn stack_space(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let sp = mac.cpu.registers.sp();
+    mac.cpu.registers.d[0] = sp.saturating_sub(mac.heap.next);
+    Ok(())
+}
+
+/// `GetZone` (`$A01A`): the current heap zone (`TheZone`), in A0
+/// [documented: Inside Macintosh II-31].
+pub fn get_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    mac.cpu.registers.a[0] = mac.long(lowmem::THE_ZONE);
+    mac.set_mem_err(0);
+    Ok(())
+}
+
+/// `ReserveMem` (`$A040`): room for D0's bytes made low in the heap -- here
+/// the heap is never fragmented, so there is room or there is not.
+pub fn reserve_mem(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let size = mac.cpu.registers.d[0];
+    let free = mac.heap.limit.saturating_sub(mac.heap.next);
+    mac.set_mem_err(if size <= free { 0 } else { MEM_FULL });
+    Ok(())
+}
+
+/// `SetApplLimit` (`$A02D`): the heap's limit (`ApplLimit`) moved to A0 --
+/// lowered, room for the stack made; `memFullErr` where blocks already lie
+/// past it [documented: Inside Macintosh II-30].
+pub fn set_appl_limit(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let limit = mac.cpu.registers.a[0] & 0x00FF_FFFF;
+    if limit < mac.heap.next {
+        mac.set_mem_err(MEM_FULL);
+        return Ok(());
+    }
+    mac.heap.limit = limit;
+    mac.set_long(lowmem::APPL_LIMIT, limit);
+    mac.set_mem_err(0);
+    Ok(())
+}

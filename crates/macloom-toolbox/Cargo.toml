@@ -6,9 +6,11 @@ rust-version.workspace = true
 license.workspace = true
 
 [dependencies]
+macloom-hfs.workspace = true
 macloom-m68k.workspace = true
 macloom-machine.workspace = true
 macloom-rsrc.workspace = true
+macloom-sane.workspace = true
 
 [lints]
 workspace = true

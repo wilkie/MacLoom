@@ -8,6 +8,7 @@
 //! application in the corpus is a test of it.
 
 pub mod code;
+pub mod macbinary;
 
 use std::fmt;
 
@@ -24,7 +25,17 @@ impl OsType {
 impl fmt::Debug for OsType {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         // Mac Roman; the printable ASCII of it is enough to name a type.
-        let text: String = self.0.iter().map(|&b| if b.is_ascii_graphic() || b == b' ' { b as char } else { '?' }).collect();
+        let text: String = self
+            .0
+            .iter()
+            .map(|&b| {
+                if b.is_ascii_graphic() || b == b' ' {
+                    b as char
+                } else {
+                    '?'
+                }
+            })
+            .collect();
         write!(f, "'{text}'")
     }
 }
@@ -73,7 +84,9 @@ struct Reader<'a>(&'a [u8]);
 
 impl Reader<'_> {
     fn bytes(&self, at: usize, len: usize, what: &'static str) -> Result<&[u8], Error> {
-        self.0.get(at..at.checked_add(len).ok_or(Error::Truncated(what))?).ok_or(Error::Truncated(what))
+        self.0
+            .get(at..at.checked_add(len).ok_or(Error::Truncated(what))?)
+            .ok_or(Error::Truncated(what))
     }
 
     fn u8(&self, at: usize, what: &'static str) -> Result<u8, Error> {
@@ -133,10 +146,19 @@ impl Fork {
                     let len = usize::from(r.u8(at, "name list")?);
                     Some(r.bytes(at + 1, len, "name list")?.to_vec())
                 };
-                resources.push(Resource { kind, id, name, attributes, data });
+                resources.push(Resource {
+                    kind,
+                    id,
+                    name,
+                    attributes,
+                    data,
+                });
             }
         }
-        Ok(Self { attributes, resources })
+        Ok(Self {
+            attributes,
+            resources,
+        })
     }
 
     /// The resource of this type and ID, as `Get1Resource` finds it.
@@ -177,7 +199,9 @@ pub(crate) mod tests {
             }
         }
         let type_list_len = 2 + types.len() * 8;
-        let mut type_list = ((types.len() as u16).wrapping_sub(1)).to_be_bytes().to_vec();
+        let mut type_list = ((types.len() as u16).wrapping_sub(1))
+            .to_be_bytes()
+            .to_vec();
         let mut ref_list = Vec::new();
         for (kind, refs) in &types {
             type_list.extend_from_slice(*kind);
@@ -235,6 +259,9 @@ pub(crate) mod tests {
     #[test]
     fn a_cut_fork_says_where() {
         let bytes = fork(&[(b"STR ", 128, None, b"\x05Hello")]);
-        assert_eq!(Fork::parse(&bytes[..260]).unwrap_err(), Error::Truncated("map"));
+        assert_eq!(
+            Fork::parse(&bytes[..260]).unwrap_err(),
+            Error::Truncated("map")
+        );
     }
 }

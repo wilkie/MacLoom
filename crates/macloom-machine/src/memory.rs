@@ -29,7 +29,10 @@ pub struct Memory {
 
 impl Memory {
     pub fn new(size: usize, addressing: Addressing) -> Self {
-        Self { bytes: vec![0; size], addressing }
+        Self {
+            bytes: vec![0; size],
+            addressing,
+        }
     }
 
     pub fn size(&self) -> usize {
@@ -54,7 +57,10 @@ impl Memory {
     }
 
     pub fn word(&self, address: u32) -> Option<u16> {
-        Some(u16::from_be_bytes([self.byte(address)?, self.byte(address.wrapping_add(1))?]))
+        Some(u16::from_be_bytes([
+            self.byte(address)?,
+            self.byte(address.wrapping_add(1))?,
+        ]))
     }
 
     pub fn set_word(&mut self, address: u32, value: u16) -> Option<()> {
@@ -91,7 +97,10 @@ mod tests {
         m.set_byte(0x0000_0042, 7).unwrap();
         // A master pointer with its handle's flags in the high byte.
         assert_eq!(m.byte(0x8000_0042), Some(7));
-        let m32 = Memory { addressing: Addressing::ThirtyTwo, ..m };
+        let m32 = Memory {
+            addressing: Addressing::ThirtyTwo,
+            ..m
+        };
         assert_eq!(m32.byte(0x8000_0042), None);
     }
 }

@@ -1,0 +1,12 @@
+[package]
+name = "macloom-stuffit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+macloom-rsrc.workspace = true
+
+[lints]
+workspace = true

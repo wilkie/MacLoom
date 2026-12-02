@@ -1,0 +1,331 @@
+//! An application launched as System 6.0.8 launches one on a Mac Plus of 4
+//! MiB: low memory set as the `lowmem` probe found it, the trap tables
+//! filled with MacLoom's stubs, the A5 world laid out from `CODE` 0, and the
+//! first jump table entry run.
+//!
+//! The values given low memory here are those the probe recorded where
+//! MacLoom lays memory out the same way (`MemTop`, `ROMBase`, `ROM85`,
+//! `ScrnBase`, `BufPtr`, `SysZone`, `WindowList`'s `$FFFFFFFF`), and
+//! MacLoom's own where it does not yet (the application heap is not the real
+//! one's, so neither are `ApplZone`'s contents; A5 is below `BufPtr` by the
+//! application's own above-A5 size).
+
+use std::collections::BTreeMap;
+
+use macloom_m68k::Cpu;
+use macloom_machine::lowmem;
+use macloom_rsrc::code::JumpTable;
+use macloom_rsrc::{Fork, OsType};
+
+use crate::bus::{MacBus, ROM_BASE};
+use crate::mac::{Mac, rom, stub_address};
+use crate::managers::file::Volume;
+use crate::managers::memory::Heap;
+use crate::survey::{OS_UNIMPLEMENTED, TOOLBOX_UNIMPLEMENTED};
+use crate::traps::{OS_ENTRIES, OS_TABLE, TOOLBOX_ENTRIES, TOOLBOX_TABLE, Trap, UNIMPLEMENTED};
+
+/// 4 MiB, as the oracle's Plus has.
+pub const RAM: usize = 4 << 20;
+/// The top of the application's memory, below the screen (`BufPtr`,
+/// measured).
+const BUF_PTR: u32 = 0x003F_A700;
+/// Where the application heap begins (`ApplZone`, measured).
+const APPL_ZONE: u32 = 0x0002_3A4C;
+/// `AppParmHandle`: the files the application was opened with.
+pub(crate) const APP_PARM_HANDLE: u32 = 0xAEC;
+/// The application's stack: 8 KiB below its globals, as `ApplLimit` is
+/// below `CurStackBase` on the Plus (measured).
+const STACK: u32 = 0x2000;
+
+/// What the launch laid out, which the Segment Loader reads again.
+#[derive(Clone, Debug)]
+pub struct Launch {
+    pub a5: u32,
+    pub jump_table: JumpTable,
+}
+
+/// Why an application could not be launched.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum LaunchError {
+    NoCode0,
+    BadCode0(macloom_rsrc::Error),
+    /// The disk image is not an HFS volume.
+    BadVolume(macloom_hfs::Error),
+    /// No such file on the volume, or not one with a resource fork to run.
+    NoApplication,
+}
+
+/// Launches an application from an HFS volume -- a disk image's -- as a
+/// booted Plus launches one from its disk: the application's resource fork
+/// and the System file's (in the blessed folder) read from it, and the
+/// volume mounted for the File Manager (`managers::disk`), the two forks
+/// open in the FCBs a booted Mac gives them.
+pub fn launch_from_disk(image: Vec<u8>, app_path: &[u8]) -> Result<Mac, LaunchError> {
+    use macloom_hfs::{Fork as HfsFork, Kind, Volume};
+    let volume = Volume::open(image).map_err(LaunchError::BadVolume)?;
+    let entry = volume
+        .path(app_path)
+        .ok_or(LaunchError::NoApplication)?
+        .clone();
+    let Kind::File(file) = &entry.kind else {
+        return Err(LaunchError::NoApplication);
+    };
+    let app_bytes = volume
+        .fork(file, HfsFork::Resource)
+        .map_err(LaunchError::BadVolume)?;
+    let app = Fork::parse(&app_bytes).map_err(LaunchError::BadCode0)?;
+    let blessed = volume.info.finder_info[0];
+    let system_entry = volume.lookup(blessed, b"System").cloned();
+    let system = system_entry.as_ref().and_then(|e| match &e.kind {
+        Kind::File(f) => volume
+            .fork(f, HfsFork::Resource)
+            .ok()
+            .and_then(|b| Fork::parse(&b).ok()),
+        Kind::Folder(_) => None,
+    });
+    let name = String::from_utf8_lossy(&entry.name).into_owned();
+    let mut mac = launch_with(app, &name, system)?;
+    mac.disk = Some(crate::managers::disk::Disk::mount(
+        volume,
+        entry.id(),
+        system_entry.map(|e| e.id()),
+    ));
+    // `CurApRefNum`: the application's resource file, as the File Manager
+    // numbers it.
+    mac.set_word(0x900, crate::managers::disk::APP_REFNUM);
+    mac.lay_out_file_system()
+        .map_err(|_| LaunchError::NoApplication)?;
+    mac.start_resources();
+    Ok(mac)
+}
+
+/// Launches an application: its resource fork, and its name, with no
+/// System file.
+pub fn launch(app: Fork, name: &str) -> Result<Mac, LaunchError> {
+    launch_with(app, name, None)
+}
+
+/// Launches an application with the System file's resource fork beside it.
+// The machine laid out in one pass, field by field and global by global:
+// read top to bottom.
+#[allow(clippy::too_many_lines)]
+pub fn launch_with(app: Fork, name: &str, system: Option<Fork>) -> Result<Mac, LaunchError> {
+    let code0 = app
+        .get(OsType::new(b"CODE"), 0)
+        .ok_or(LaunchError::NoCode0)?
+        .data
+        .clone();
+    let jump_table = JumpTable::parse(&code0).map_err(LaunchError::BadCode0)?;
+
+    let a5 = (BUF_PTR - jump_table.above_a5) & !3;
+    let stack_base = a5 - jump_table.below_a5;
+    let mut mac = Mac {
+        cpu: Cpu::default(),
+        bus: MacBus::new(RAM, rom()),
+        app,
+        system,
+        fonts: BTreeMap::new(),
+        app_name: name.to_string(),
+        volume: Volume::default(),
+        heap: Heap::new(APPL_ZONE, stack_base - STACK),
+        resources: BTreeMap::new(),
+        calls: Vec::new(),
+        stubbed: BTreeMap::new(),
+        launch: Launch { a5, jump_table },
+        open_region: None,
+        open_lines: Vec::new(),
+        open_poly: None,
+        in_vbl: false,
+        events: crate::managers::event::Queue::new(),
+        updating: crate::managers::event::Saved::new(),
+        param_text: Default::default(),
+        alert_extras: BTreeMap::new(),
+        input: crate::devices::Input::default(),
+        disk: None,
+        res_files: Vec::new(),
+        device_block: 0,
+        dialogs: std::collections::BTreeSet::new(),
+    };
+
+    // Low memory.
+    machine_globals(&mut mac);
+    mac.set_long(lowmem::MEM_TOP, RAM as u32);
+    mac.set_long(lowmem::ROM_BASE, ROM_BASE);
+    mac.set_word(lowmem::ROM85, 0x7FFF);
+    mac.set_long(lowmem::ONE_ONE, 0x0001_0001);
+    mac.set_long(lowmem::MINUS_ONE, 0xFFFF_FFFF);
+    // The mouse where the Plus's ROM leaves it: (15, 15), in `MTemp`,
+    // `RawMouse` and `Mouse` [measured: `lowmem`].
+    for at in [0x828, 0x82C, 0x830] {
+        mac.set_long(at, 0x000F_000F);
+    }
+    // The button up (`MBState`), and the events the hardware's handlers
+    // post: all but `keyUp` (`SysEvtMask`) [measured: `input` `after`].
+    mac.set_byte(0x172, 0x80);
+    mac.set_word(0x144, 0xFFEF);
+    // `SEvtEnb`: `GetNextEvent` calls `SystemEvent` [inferred: Inside
+    // Macintosh I-443, set but by programs that want desk accessories'
+    // events themselves].
+    mac.set_byte(0x15C, 0xFF);
+    mac.input.next_tick = crate::devices::TICK;
+    crate::managers::scrap::init(&mut mac);
+    // `DoubleTime` and `CaretTime`: 32 ticks each [measured: `lowmem`].
+    mac.set_long(0x2F0, 32);
+    mac.set_long(0x2F4, 32);
+    mac.set_long(lowmem::SCRN_BASE, BUF_PTR);
+    paint_boot_screen(&mut mac);
+    // The arrow, shown, as the boot leaves the cursor [observed: the Fallout
+    // character editor's screen, before its `InitCursor`].
+    mac.input.cursor = crate::managers::quickdraw::ARROW
+        .iter()
+        .flat_map(|w| w.to_be_bytes())
+        .collect();
+    mac.input.cursor_level = 0;
+    mac.set_long(lowmem::BUF_PTR, BUF_PTR);
+    mac.set_long(lowmem::SYS_ZONE, 0x1400);
+    mac.set_long(lowmem::APPL_ZONE, APPL_ZONE);
+    mac.set_long(lowmem::THE_ZONE, APPL_ZONE);
+    mac.set_long(lowmem::APPL_LIMIT, stack_base - STACK);
+    mac.set_long(lowmem::CURRENT_A5, a5);
+    mac.set_long(lowmem::CUR_STACK_BASE, stack_base);
+    mac.set_long(lowmem::WINDOW_LIST, 0xFFFF_FFFF);
+    let mut pname = vec![name.len().min(31) as u8];
+    pname.extend_from_slice(&name.as_bytes()[..name.len().min(31)]);
+    mac.set_bytes(lowmem::CUR_AP_NAME, &pname);
+    // `AppParmHandle`: the Finder's message (0, open) and its files (none)
+    // [documented: Inside Macintosh II-57].
+    if let Some(h) = mac.new_handle_of(4, true) {
+        mac.set_long(APP_PARM_HANDLE, h);
+    }
+
+    // The trap tables: each trap the Plus has, MacLoom's stub for it; each it
+    // has not, _Unimplemented's (`survey`), so a program asking whether a
+    // trap is there finds what it would on the Plus.
+    let unimplemented = stub_address(Trap::Toolbox {
+        number: UNIMPLEMENTED,
+        auto_pop: false,
+    });
+    for n in 0..OS_ENTRIES {
+        let trap = Trap::Os {
+            number: n as u8,
+            flags: 0,
+            keeps_a0: true,
+        };
+        let stub = if OS_UNIMPLEMENTED.contains(&n) {
+            unimplemented
+        } else {
+            stub_address(trap)
+        };
+        mac.set_long(OS_TABLE + 4 * u32::from(n), stub);
+    }
+    for n in 0..TOOLBOX_ENTRIES {
+        let trap = Trap::Toolbox {
+            number: n,
+            auto_pop: false,
+        };
+        let stub = if TOOLBOX_UNIMPLEMENTED.contains(&n) {
+            unimplemented
+        } else {
+            stub_address(trap)
+        };
+        mac.set_long(TOOLBOX_TABLE + 4 * u32::from(n), stub);
+    }
+
+    // The A5 world: the jump table above A5, as CODE 0 has it.
+    let table = mac.launch.jump_table.clone();
+    let length = table.entries.len() * 8;
+    let bytes = code0[16..16 + length].to_vec();
+    mac.set_bytes(a5 + table.offset, &bytes);
+    // `Lo3Bytes`: the mask of a 24-bit address, which programs strip
+    // pointers with [measured: `lowmem`, $00FFFFFF].
+    mac.set_long(0x31A, 0x00FF_FFFF);
+    // `FSFCBLen`: a file control block's length, positive under HFS
+    // [measured: `lowmem`, 94]. Programs divide by it to check a file's
+    // reference number.
+    mac.set_word(0x3F6, 94);
+    // `ResLoad`: resources read as they are asked for [measured: `lowmem`].
+    mac.set_byte(0xA5E, 0xFF);
+    // `CurJTOffset`: where it begins above A5.
+    mac.set_word(0x934, table.offset as u16);
+
+    // Supervisor mode, as the Plus runs applications; the stack below the
+    // globals; the first entry's code, its second word.
+    let cpu = &mut mac.cpu;
+    cpu.line_a_exits = true;
+    cpu.line_f_exits = true;
+    cpu.registers.sr = 0x2000;
+    cpu.registers.a[5] = a5;
+    cpu.registers.ssp = stack_base;
+    cpu.registers.usp = stack_base;
+    cpu.registers.pc = a5 + table.offset + 2;
+    Ok(mac)
+}
+
+/// What the machine is as a program finds it, beyond the Toolbox's own
+/// globals.
+fn machine_globals(mac: &mut Mac) {
+    // Below the vectors' end no code runs: a jump there is caught.
+    mac.cpu.wild_below = 0x400;
+    // The exceptions, 2 (bus error) to 9 (trace), to the System Error
+    // Handler's alert (`mac::EXCEPTION_ADDRESS`).
+    for vector in 2..=9u32 {
+        mac.set_long(4 * vector, crate::mac::EXCEPTION_ADDRESS);
+    }
+    // `LAPMgrPtr`: no AppleTalk LAP Manager, -1 -- the System's own is
+    // installed as it boots, which MacLoom's launch does not do; a desk
+    // accessory that finds -1 does without (the Chooser calls through it
+    // otherwise, `teachtext-da-chooser`) [inferred: the Chooser's code].
+    mac.set_long(0xB18, 0xFFFF_FFFF);
+    // `WWExist` and `QDExist` ($8F2, $8F3): $FF, as a launch leaves them --
+    // and as the Toolbox's initialisations leave them too [measured:
+    // `lowmem`, after the probe's own]. THINK C's start-up calls
+    // `InitGraf` and `InitWindows` only where they are not 0 (BattleMac).
+    mac.set_word(0x8F2, 0xFFFF);
+    // `Time`: a clock that is never nought -- a real Mac's reads the date,
+    // and programs seed `Random` from it (a seed of 0 gives 0 for ever;
+    // 500 - Cards shuffled so for ever). Midnight on 1 January 1990, the
+    // same every run; a corpus entry sets the Mac's own (`run --time`).
+    mac.set_long(crate::devices::TIME, 2_713_996_800);
+    // `Ticks`: forty seconds of them, as a Plus has counted by the time it
+    // launches a program from its floppy (the oracle's runs: 40 to 60) --
+    // not nought, which a program seeding `Random` from `TickCount` takes
+    // for ever (500 - Cards). The host's timeline counts from here.
+    mac.set_long(lowmem::TICKS, LAUNCH_TICKS);
+    mac.input.launch_ticks = LAUNCH_TICKS;
+    // `SdVolume`: the volume register A says.
+    mac.set_byte(0x260, crate::bus::VIA_A & 7);
+}
+
+/// `Ticks` at a launch.
+pub const LAUNCH_TICKS: u32 = 2400;
+
+/// The screen as the boot leaves it for the program: the desktop pattern
+/// (the System's `PAT` 16) inside the screen's rectangle rounded 16 by 16,
+/// black outside it, and no menu bar -- what a program that never calls
+/// `InitWindows` is seen over [measured: the screens of the Fallout
+/// character editor and Slippy, whose alerts are drawn over it].
+fn paint_boot_screen(mac: &mut Mac) {
+    use crate::quickdraw::rect::{Point, Rect};
+    let pattern = mac
+        .system
+        .as_ref()
+        .and_then(|s| s.get(OsType::new(b"PAT "), 16))
+        .map_or(vec![0xAA, 0x55, 0xAA, 0x55, 0xAA, 0x55, 0xAA, 0x55], |r| {
+            r.data.clone()
+        });
+    let rounded = crate::quickdraw::shapes::round_rect(Rect::new(0, 0, 512, 342), 16, 16);
+    let mut screen = vec![0u8; 342 * 64];
+    for y in 0..342i16 {
+        for x in 0..512i16 {
+            let on = if rounded.contains(Point { v: y, h: x }) {
+                pattern.get(y as usize % 8).copied().unwrap_or(0) & (0x80 >> (x % 8)) != 0
+            } else {
+                true
+            };
+            if on {
+                screen[y as usize * 64 + x as usize / 8] |= 0x80 >> (x % 8);
+            }
+        }
+    }
+    mac.set_bytes(BUF_PTR, &screen);
+}

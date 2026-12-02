@@ -1,0 +1,713 @@
+//! The Resource Manager: the chain of resource files -- documents opened by
+//! `OpenResFile`, the application ($11C, as the File Manager numbers its
+//! fork), the System (2) -- searched from the current one (`CurMap`) down,
+//! each resource a handle loaded once and given out again after. Not yet:
+//! the maps in guest memory (`TopMapHndl`) that a program could walk, nor
+//! writing resources.
+
+use macloom_machine::lowmem;
+
+use crate::dispatch::{Answer, Args};
+use crate::mac::{Mac, Stop};
+use crate::managers::memory::RESOURCE;
+
+/// `resNotFound`.
+const RES_NOT_FOUND: i16 = -192;
+/// `fnfErr`, `eofErr`, `mapReadErr`.
+const FNF_ERR: i16 = -43;
+const EOF_ERR: i16 = -39;
+const MAP_READ_ERR: i16 = -199;
+
+/// `CurMap` and `SysMap`: the current resource file and the System's.
+const CUR_MAP: u32 = 0xA5A;
+const SYS_MAP: u32 = 0xA58;
+
+use crate::managers::disk::{APP_REFNUM, SYSTEM_REFNUM};
+use macloom_rsrc::Fork;
+
+impl Mac {
+    /// The resource files to search, from the current one down the chain:
+    /// documents opened (the latest on top), the application, the System --
+    /// each its reference number.
+    fn chain(&self) -> Vec<u16> {
+        let mut all: Vec<u16> = self.res_files.iter().rev().map(|(r, _)| *r).collect();
+        all.push(APP_REFNUM);
+        all.push(SYSTEM_REFNUM);
+        let current = self.word(CUR_MAP);
+        let from = all.iter().position(|&r| r == current).unwrap_or(0);
+        all[from..].to_vec()
+    }
+
+    fn fork_of_mut(&mut self, refnum: u16) -> Option<&mut Fork> {
+        match refnum {
+            APP_REFNUM => Some(&mut self.app),
+            SYSTEM_REFNUM => self.system.as_mut(),
+            r => self
+                .res_files
+                .iter_mut()
+                .find(|(n, _)| *n == r)
+                .map(|(_, f)| f),
+        }
+    }
+
+    pub(crate) fn fork_of(&self, refnum: u16) -> Option<&Fork> {
+        match refnum {
+            APP_REFNUM => Some(&self.app),
+            SYSTEM_REFNUM => self.system.as_ref(),
+            r => self.res_files.iter().find(|(n, _)| *n == r).map(|(_, f)| f),
+        }
+    }
+
+    /// A resource's handle, from the first file down the chain from the
+    /// current one that has it, loaded into the heap the first time it is
+    /// asked for; `None` where none has it.
+    pub fn resource(&mut self, kind: [u8; 4], id: i16) -> Option<u32> {
+        let chain = self.chain();
+        self.resource_in(kind, id, &chain)
+    }
+
+    /// A resource by its type and name, from the first file down the chain
+    /// that has it (names compared as the Resource Manager compares them,
+    /// byte for byte): its ID and handle.
+    pub fn resource_named(&mut self, kind: [u8; 4], name: &[u8]) -> Option<(i16, u32)> {
+        let chain = self.chain();
+        self.resource_named_in(kind, name, &chain)
+    }
+
+    fn resource_named_in(
+        &mut self,
+        kind: [u8; 4],
+        name: &[u8],
+        chain: &[u16],
+    ) -> Option<(i16, u32)> {
+        let id = chain.iter().find_map(|&r| {
+            self.fork_of(r)?
+                .resources
+                .iter()
+                .find(|x| x.kind.0 == kind && x.name.as_deref() == Some(name))
+                .map(|x| x.id)
+        })?;
+        Some((id, self.resource_in(kind, id, chain)?))
+    }
+
+    fn resource_in(&mut self, kind: [u8; 4], id: i16, chain: &[u16]) -> Option<u32> {
+        let file = chain.iter().copied().find(|&r| {
+            self.fork_of(r)
+                .is_some_and(|f| f.get(macloom_rsrc::OsType(kind), id).is_some())
+        })?;
+        if let Some(&h) = self.resources.get(&(kind, id, file)) {
+            return Some(h);
+        }
+        // `ResLoad` false: a handle with no data yet, which `LoadResource`
+        // fills [documented: Inside Macintosh I-118].
+        if self.byte(RES_LOAD) == 0 {
+            let h = self.new_master()?;
+            self.set_byte(h, RESOURCE);
+            self.resources.insert((kind, id, file), h);
+            return Some(h);
+        }
+        let data = self
+            .fork_of(file)?
+            .get(macloom_rsrc::OsType(kind), id)?
+            .data
+            .clone();
+        let h = self.new_handle_of(data.len() as u32, false)?;
+        let block = self.deref(h);
+        self.set_bytes(block, &data);
+        let flags = self.byte(h) | RESOURCE;
+        self.set_byte(h, flags);
+        self.resources.insert((kind, id, file), h);
+        Some(h)
+    }
+
+    fn res_err(&mut self, err: i16) {
+        self.set_word(lowmem::RES_ERR, err as u16);
+    }
+}
+
+fn get(mac: &mut Mac, args: &mut Args) -> Answer {
+    let kind = args.long(mac).to_be_bytes();
+    let id = args.signed(mac);
+    if let Some(h) = mac.resource(kind, id) {
+        mac.res_err(0);
+        Answer::Long(h)
+    } else {
+        mac.res_err(RES_NOT_FOUND);
+        Answer::Long(0)
+    }
+}
+
+/// `GetResource(theType, theID): Handle` (`$A9A0`).
+pub fn get_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    Ok(get(mac, args))
+}
+
+/// `Get1Resource(theType, theID): Handle` (`$A81F`): the current file
+/// alone.
+pub fn get1_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let kind = args.long(mac).to_be_bytes();
+    let id = args.signed(mac);
+    let current = mac.chain()[..1].to_vec();
+    let h = mac.resource_in(kind, id, &current);
+    Ok(found(mac, h))
+}
+
+fn found(mac: &mut Mac, h: Option<u32>) -> Answer {
+    if let Some(h) = h {
+        mac.res_err(0);
+        Answer::Long(h)
+    } else {
+        mac.res_err(RES_NOT_FOUND);
+        Answer::Long(0)
+    }
+}
+
+/// `GetNamedResource(theType, name): Handle` (`$A9A1`): by name, down the
+/// chain from the current file.
+pub fn get_named_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let kind = args.long(mac).to_be_bytes();
+    let name = mac.pstring(args.long(mac));
+    let h = mac.resource_named(kind, &name).map(|(_, h)| h);
+    Ok(found(mac, h))
+}
+
+/// `Get1NamedResource(theType, name): Handle` (`$A820`): by name, the
+/// current file alone.
+pub fn get1_named_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let kind = args.long(mac).to_be_bytes();
+    let name = mac.pstring(args.long(mac));
+    let current = mac.chain()[..1].to_vec();
+    let h = mac.resource_named_in(kind, &name, &current).map(|(_, h)| h);
+    Ok(found(mac, h))
+}
+
+/// `ReleaseResource(theResource)` (`$A9A3`): the resource's memory given up
+/// and its handle no longer the resource's; the next `GetResource` loads it
+/// again.
+pub fn release_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let h = args.long(mac);
+    let found = mac
+        .resources
+        .iter()
+        .find(|&(_, &v)| v == h)
+        .map(|(&k, _)| k);
+    match found {
+        Some(key) => {
+            mac.resources.remove(&key);
+            let block = mac.deref(h);
+            mac.heap.blocks.remove(&block);
+            mac.set_long(h, 0);
+            mac.res_err(0);
+        }
+        None => mac.res_err(RES_NOT_FOUND),
+    }
+    Ok(Answer::Nothing)
+}
+
+/// `DetachResource(theResource)` (`$A992`): the handle kept, no longer the
+/// resource's; the next `GetResource` loads it afresh.
+pub fn detach_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let h = args.long(mac);
+    let found = mac
+        .resources
+        .iter()
+        .find(|&(_, &v)| v == h)
+        .map(|(&k, _)| k);
+    match found {
+        Some(key) => {
+            mac.resources.remove(&key);
+            let flags = mac.byte(h) & !RESOURCE;
+            mac.set_byte(h, flags);
+            mac.res_err(0);
+        }
+        None => mac.res_err(RES_NOT_FOUND),
+    }
+    Ok(Answer::Nothing)
+}
+
+/// `addResFailed`.
+const ADD_RES_FAILED: i16 = -194;
+
+fn is_resource(mac: &Mac, h: u32) -> bool {
+    mac.resources.values().any(|&v| v == h)
+}
+
+/// `ChangedResource(theResource)` (`$A9AA`) and `WriteResource`
+/// (`$A9B0`): a resource changed in its handle, and to be written to its
+/// file. The handle stays the resource's, so the change is seen by whoever
+/// asks for it again this session; the file itself is not yet written
+/// (`resNotFound` for a handle no resource's) [inferred: Inside Macintosh
+/// I-122; the Calculator saves its window's place so as it closes].
+pub fn changed_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let h = args.long(mac);
+    let err = if is_resource(mac, h) {
+        0
+    } else {
+        RES_NOT_FOUND
+    };
+    mac.res_err(err);
+    Ok(Answer::Nothing)
+}
+
+/// `ResLoad`: whether `GetResource` reads a resource's data.
+const RES_LOAD: u32 = 0xA5E;
+
+/// `SetResLoad(load)` (`$A99B`): kept in `ResLoad`; while false, a resource
+/// not yet in memory is given as an empty handle, its data read by
+/// `LoadResource` [documented: Inside Macintosh I-116; observed: Kognix's
+/// installer decompresses what it loads itself, and only that].
+pub fn set_res_load(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let load = args.boolean(mac);
+    mac.set_byte(RES_LOAD, if load { 0xFF } else { 0 });
+    Ok(Answer::Nothing)
+}
+
+/// `LoadResource(theResource)` (`$A9A2`): its data read where it is not.
+pub fn load_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let h = args.long(mac);
+    let key = mac.resources.iter().find(|&(_, &v)| v == h).map(|(&k, _)| k);
+    let Some((kind, id, file)) = key else {
+        mac.res_err(RES_NOT_FOUND);
+        return Ok(Answer::Nothing);
+    };
+    if mac.deref(h) == 0 {
+        let data = mac
+            .fork_of(file)
+            .and_then(|f| f.get(macloom_rsrc::OsType(kind), id))
+            .map(|r| r.data.clone())
+            .unwrap_or_default();
+        let Some(block) = mac.allocate(data.len() as u32, false) else {
+            mac.res_err(-108);
+            return Ok(Answer::Nothing);
+        };
+        mac.set_bytes(block, &data);
+        let flags = mac.byte(h);
+        mac.set_long(h, block);
+        mac.set_byte(h, flags);
+        mac.set_long(block - 4, h);
+        mac.heap.blocks.insert(block, data.len() as u32);
+    }
+    mac.res_err(0);
+    Ok(Answer::Nothing)
+}
+
+/// `GetResInfo(theResource, VAR theID, VAR theType, VAR name)` (`$A9A8`):
+/// its ID, type and name, from its file's map.
+pub fn get_res_info(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let h = args.long(mac);
+    let (id_at, type_at, name_at) = (args.long(mac), args.long(mac), args.long(mac));
+    let Some(&(kind, id, file)) = mac.resources.iter().find(|&(_, &v)| v == h).map(|(k, _)| k)
+    else {
+        mac.res_err(RES_NOT_FOUND);
+        return Ok(Answer::Nothing);
+    };
+    let name = mac
+        .fork_of(file)
+        .and_then(|f| f.get(macloom_rsrc::OsType(kind), id))
+        .and_then(|r| r.name.clone())
+        .unwrap_or_default();
+    mac.set_word(id_at, id as u16);
+    mac.set_bytes(type_at, &kind);
+    mac.set_byte(name_at, name.len() as u8);
+    mac.set_bytes(name_at + 1, &name);
+    mac.res_err(0);
+    Ok(Answer::Nothing)
+}
+
+/// `CreateResFile(fileName)` (`$A9B1`): a file with an empty resource
+/// map, in the default folder; `ResError` `dupFNErr` where it has a
+/// resource fork already.
+pub fn create_res_file(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let name = mac.pstring(args.long(mac));
+    let now = mac.long(0x20C);
+    let err = match mac.disk.as_mut() {
+        Some(d) => d.create_res_file(&name, now).err().unwrap_or(0),
+        None => FNF_ERR,
+    };
+    mac.res_err(err);
+    Ok(Answer::Nothing)
+}
+
+/// `HomeResFile(theResource): INTEGER` (`$A9A4`): the file it is from.
+pub fn home_res_file(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let h = args.long(mac);
+    if let Some(file) = mac
+        .resources
+        .iter()
+        .find(|&(_, &v)| v == h)
+        .map(|(k, _)| k.2)
+    {
+        mac.res_err(0);
+        Ok(Answer::Word(file))
+    } else {
+        mac.res_err(RES_NOT_FOUND);
+        Ok(Answer::Word(0xFFFF))
+    }
+}
+
+/// `SizeResource(theResource): LONGINT` (`$A9A5`, `SizeRsrc`): its size in
+/// its file; -1 and `resNotFound` for a handle no resource's.
+pub fn size_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let h = args.long(mac);
+    let size = mac
+        .resources
+        .iter()
+        .find(|&(_, &v)| v == h)
+        .map(|(k, _)| *k)
+        .and_then(|(kind, id, file)| {
+            mac.fork_of(file)?
+                .get(macloom_rsrc::OsType(kind), id)
+                .map(|r| r.data.len() as u32)
+        });
+    if let Some(n) = size {
+        mac.res_err(0);
+        Ok(Answer::Long(n))
+    } else {
+        mac.res_err(RES_NOT_FOUND);
+        Ok(Answer::Long(0xFFFF_FFFF))
+    }
+}
+
+/// The file and the map's key a resource handle is.
+fn key_of(mac: &Mac, h: u32) -> Option<([u8; 4], i16, u16)> {
+    mac.resources
+        .iter()
+        .find(|&(_, &v)| v == h)
+        .map(|(k, _)| *k)
+}
+
+/// `GetResAttrs(theResource): INTEGER` (`$A9A6`): its attributes, from its
+/// file's map -- `resSysHeap` 64, `resPurgeable` 32, `resLocked` 16,
+/// `resProtected` 8, `resPreload` 4, `resChanged` 2.
+pub fn get_res_attrs(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let h = args.long(mac);
+    let attrs = key_of(mac, h).and_then(|(kind, id, file)| {
+        mac.fork_of(file)?
+            .get(macloom_rsrc::OsType(kind), id)
+            .map(|r| r.attributes)
+    });
+    if let Some(a) = attrs {
+        mac.res_err(0);
+        Ok(Answer::Word(u16::from(a)))
+    } else {
+        mac.res_err(RES_NOT_FOUND);
+        Ok(Answer::Word(0))
+    }
+}
+
+/// `SetResAttrs(theResource, attrs)` (`$A9A7`): its attributes in the map
+/// in memory.
+pub fn set_res_attrs(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let h = args.long(mac);
+    let attrs = args.word(mac) as u8;
+    let Some((kind, id, file)) = key_of(mac, h) else {
+        mac.res_err(RES_NOT_FOUND);
+        return Ok(Answer::Nothing);
+    };
+    if let Some(r) = mac.fork_of_mut(file).and_then(|f| {
+        f.resources
+            .iter_mut()
+            .find(|r| r.kind.0 == kind && r.id == id)
+    }) {
+        r.attributes = attrs;
+    }
+    mac.res_err(0);
+    Ok(Answer::Nothing)
+}
+
+/// `GetPicture(picID): PicHandle` (`$A9BC`): the `PICT` resource.
+pub fn get_picture(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let id = args.signed(mac);
+    Ok(Answer::Long(mac.resource(*b"PICT", id).unwrap_or(0)))
+}
+
+/// `GetString(stringID): StringHandle` (`$A9BA`): the `STR ` resource.
+pub fn get_string(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let id = args.signed(mac);
+    Ok(Answer::Long(mac.resource(*b"STR ", id).unwrap_or(0)))
+}
+
+/// `ResError: INTEGER` (`$A9AF`): the last call's result (`ResErr`).
+pub fn res_error(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
+    Ok(Answer::Word(mac.word(lowmem::RES_ERR)))
+}
+
+/// `AddResource(theData, theType, theID, name)` (`$A9AB`): the handle made
+/// a resource of the current file, in its map in memory (the file itself
+/// not yet written); `addResFailed` where the file has one of that type
+/// and ID already.
+pub fn add_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let h = args.long(mac);
+    let kind = args.long(mac).to_be_bytes();
+    let id = args.signed(mac);
+    let name = mac.pstring(args.long(mac));
+    let file = mac.word(CUR_MAP);
+    let size = mac.handle_size(h).unwrap_or(0);
+    let data = mac.bytes(mac.deref(h), size as usize);
+    let Some(fork) = mac.fork_of_mut(file) else {
+        mac.res_err(ADD_RES_FAILED);
+        return Ok(Answer::Nothing);
+    };
+    if fork.get(macloom_rsrc::OsType(kind), id).is_some() {
+        mac.res_err(ADD_RES_FAILED);
+        return Ok(Answer::Nothing);
+    }
+    fork.resources.push(macloom_rsrc::Resource {
+        kind: macloom_rsrc::OsType(kind),
+        id,
+        name: (!name.is_empty()).then_some(name),
+        attributes: 0x02,
+        data,
+    });
+    mac.resources.insert((kind, id, file), h);
+    let flags = mac.byte(h) | RESOURCE;
+    mac.set_byte(h, flags);
+    mac.res_err(0);
+    Ok(Answer::Nothing)
+}
+
+/// `UpdateResFile(refNum)` (`$A999`): its changed resources written --
+/// not yet, as `ChangedResource`.
+pub fn update_res_file(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let _refnum = args.word(mac);
+    mac.res_err(0);
+    Ok(Answer::Nothing)
+}
+
+/// `GetPattern(patID): PatHandle` (`$A9B8`): the `PAT ` resource.
+pub fn get_pattern(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let id = args.signed(mac);
+    Ok(Answer::Long(mac.resource(*b"PAT ", id).unwrap_or(0)))
+}
+
+impl Mac {
+    /// The current resource file and the System's, as a launch leaves them
+    /// [measured: `lowmem`: `CurMap` $011C, `SysMap` 2].
+    pub(crate) fn start_resources(&mut self) {
+        self.set_word(CUR_MAP, APP_REFNUM);
+        self.set_word(SYS_MAP, SYSTEM_REFNUM);
+    }
+}
+
+/// `OpenResFile(fileName): INTEGER` (`$A997`): a file's resource fork, in
+/// the default folder, opened and made the current resource file; -1 and
+/// `ResError` where it cannot be: no such file (`fnfErr`), an empty fork
+/// (`eofErr` [inferred: its map cannot be read]), or no map in it.
+pub fn open_res_file(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let name = mac.pstring(args.long(mac));
+    Ok(open_res(mac, &name, 0))
+}
+
+/// `OpenRFPerm(fileName, vRefNum, permission): INTEGER` (`$A9C4`): as
+/// `OpenResFile`, in the folder `vRefNum` names (0 the default); the
+/// permission kept to itself -- resource files are not written here.
+pub fn open_rf_perm(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let name = mac.pstring(args.long(mac));
+    let vref = args.signed(mac);
+    let _perm = args.word(mac);
+    Ok(open_res(mac, &name, vref))
+}
+
+fn open_res(mac: &mut Mac, name: &[u8], vref: i16) -> Answer {
+    let opened = mac.disk.as_mut().map(|d| d.open_resource_fork(name, vref));
+    let Some(Ok((refnum, bytes))) = opened else {
+        mac.res_err(FNF_ERR);
+        return Answer::Word(0xFFFF);
+    };
+    if let Some(existing) = mac.res_files.iter().find(|(r, _)| *r == refnum) {
+        let r = existing.0;
+        mac.set_word(CUR_MAP, r);
+        mac.res_err(0);
+        return Answer::Word(r);
+    }
+    let fork = if bytes.is_empty() {
+        None
+    } else {
+        Fork::parse(&bytes).ok()
+    };
+    let Some(fork) = fork else {
+        mac.disk.as_mut().expect("a disk").close_refnum(refnum);
+        mac.res_err(if bytes.is_empty() {
+            EOF_ERR
+        } else {
+            MAP_READ_ERR
+        });
+        return Answer::Word(0xFFFF);
+    };
+    mac.res_files.push((refnum, fork));
+    mac.set_word(CUR_MAP, refnum);
+    mac.res_err(0);
+    Answer::Word(refnum)
+}
+
+/// `UseResFile(refNum)` (`$A998`): made the current resource file.
+pub fn use_res_file(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let refnum = args.word(mac);
+    if mac.fork_of(refnum).is_some() {
+        mac.set_word(CUR_MAP, refnum);
+        mac.res_err(0);
+    } else {
+        mac.res_err(-193);
+    }
+    Ok(Answer::Nothing)
+}
+
+/// `CurResFile: INTEGER` (`$A994`).
+#[allow(clippy::unnecessary_wraps)]
+pub fn cur_res_file(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
+    Ok(Answer::Word(mac.word(CUR_MAP)))
+}
+
+/// `CloseResFile(refNum)` (`$A99A`): its resources let go, its fork
+/// closed; the current file, if it was, the application's.
+pub fn close_res_file(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let refnum = args.word(mac);
+    if let Some(i) = mac.res_files.iter().position(|(r, _)| *r == refnum) {
+        mac.res_files.remove(i);
+        mac.resources.retain(|k, _| k.2 != refnum);
+        if let Some(d) = mac.disk.as_mut() {
+            d.close_refnum(refnum);
+        }
+        if mac.word(CUR_MAP) == refnum {
+            mac.set_word(CUR_MAP, APP_REFNUM);
+        }
+        mac.write_file_tables();
+    }
+    mac.res_err(0);
+    Ok(Answer::Nothing)
+}
+
+impl Mac {
+    /// The resources of a type, in order: the files from the current one
+    /// down the chain (only the current one for the `1` calls), each
+    /// file's in its map's order -- each's ID and file.
+    fn of_type(&self, kind: [u8; 4], only_current: bool) -> Vec<(i16, u16)> {
+        let chain = self.chain();
+        let files = if only_current {
+            &chain[..1.min(chain.len())]
+        } else {
+            &chain[..]
+        };
+        files
+            .iter()
+            .filter_map(|&r| self.fork_of(r).map(|f| (r, f)))
+            .flat_map(|(r, f)| {
+                f.resources
+                    .iter()
+                    .filter(move |x| x.kind.0 == kind)
+                    .map(move |x| (x.id, r))
+            })
+            .collect()
+    }
+
+    /// The types in the files, in order, each once.
+    fn types(&self, only_current: bool) -> Vec<[u8; 4]> {
+        let chain = self.chain();
+        let files = if only_current {
+            &chain[..1.min(chain.len())]
+        } else {
+            &chain[..]
+        };
+        let mut out: Vec<[u8; 4]> = Vec::new();
+        for &r in files {
+            if let Some(f) = self.fork_of(r) {
+                for x in &f.resources {
+                    if !out.contains(&x.kind.0) {
+                        out.push(x.kind.0);
+                    }
+                }
+            }
+        }
+        out
+    }
+}
+
+fn count(mac: &mut Mac, args: &mut Args, only_current: bool) -> Answer {
+    let kind = args.long(mac).to_be_bytes();
+    let n = mac.of_type(kind, only_current).len();
+    mac.res_err(0);
+    Answer::Word(n.min(32767) as u16)
+}
+
+fn ind(mac: &mut Mac, args: &mut Args, only_current: bool) -> Answer {
+    let kind = args.long(mac).to_be_bytes();
+    let index = args.signed(mac);
+    let list = mac.of_type(kind, only_current);
+    let Some(&(id, file)) = usize::try_from(index - 1).ok().and_then(|i| list.get(i)) else {
+        // resNotFound [documented: Inside Macintosh I-118].
+        mac.res_err(-192);
+        return Answer::Long(0);
+    };
+    let h = mac.resource_in(kind, id, &[file]);
+    found(mac, h)
+}
+
+fn ind_type(mac: &mut Mac, args: &mut Args, only_current: bool) -> Answer {
+    let at = args.long(mac);
+    let index = args.signed(mac);
+    let types = mac.types(only_current);
+    if let Some(&t) = usize::try_from(index - 1).ok().and_then(|i| types.get(i)) {
+        mac.set_bytes(at, &t);
+        mac.res_err(0);
+    } else {
+        mac.set_long(at, 0);
+        mac.res_err(-192);
+    }
+    Answer::Nothing
+}
+
+/// `CountResources(theType): INTEGER` (`$A99C`): how many of a type the
+/// open files have, from the current one down [documented: Inside
+/// Macintosh I-118].
+pub fn count_resources(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    Ok(count(mac, args, false))
+}
+
+/// `Count1Resources(theType): INTEGER` (`$A80D`): the current file's
+/// [documented: Inside Macintosh IV-15].
+pub fn count1_resources(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    Ok(count(mac, args, true))
+}
+
+/// `GetIndResource(theType, index): Handle` (`$A99D`): the index-th of a
+/// type, counted as `CountResources` counts; nil and `resNotFound` past
+/// the last.
+pub fn get_ind_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    Ok(ind(mac, args, false))
+}
+
+/// `Get1IndResource(theType, index): Handle` (`$A80E`).
+pub fn get1_ind_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    Ok(ind(mac, args, true))
+}
+
+/// `CountTypes: INTEGER` (`$A99E`): the types the open files have, each
+/// once.
+pub fn count_types(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
+    let n = mac.types(false).len();
+    Ok(Answer::Word(n as u16))
+}
+
+/// `Count1Types: INTEGER` (`$A81C`).
+pub fn count1_types(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
+    let n = mac.types(true).len();
+    Ok(Answer::Word(n as u16))
+}
+
+/// `GetIndType(VAR theType, index)` (`$A99F`): the index-th type; four
+/// noughts past the last.
+pub fn get_ind_type(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    Ok(ind_type(mac, args, false))
+}
+
+/// `Get1IndType(VAR theType, index)` (`$A80F`).
+pub fn get1_ind_type(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    Ok(ind_type(mac, args, true))
+}
+
+/// `InitResources: INTEGER` (`$A995`): the Resource Manager begun -- done
+/// at boot; the System file's reference number [documented: Inside
+/// Macintosh I-114].
+pub fn init_resources(_mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
+    Ok(Answer::Word(SYSTEM_REFNUM))
+}

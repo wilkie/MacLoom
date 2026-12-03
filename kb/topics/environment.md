@@ -102,6 +102,11 @@ for versions 1 and 2. 2 records, both agreeing.
   returns: 450 launches, logged by the oracle's `LAUNCH_LOG` (each write
   to `CurrentA5`). The first relaunch took 133. MacLoom charges each
   relaunch the steady time and not the first's.
+- [[read out]] The Segment Loader copies the jump table with `BlockMove`
+  ($40F69A), the length `CODE` 0's header gives, whatever the resource's
+  size. BBEdit Lite 3.0's says 9,184 bytes and holds 1,534, and runs on the
+  Mac [observed]. The rest is whatever the heap had after the resource;
+  MacLoom gives zeros.
 - [[measured]] A program launching its own name with `_Launch`'s
   configuration word negative -- Vanlandingham, for its page flipping --
   is launched again with the alternate screen: `CurPageOption` ($936)

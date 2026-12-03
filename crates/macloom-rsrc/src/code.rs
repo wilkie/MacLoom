@@ -56,9 +56,13 @@ impl JumpTable {
         let below_a5 = long(4)?;
         let length = long(8)? as usize;
         let offset = long(12)?;
-        let table = code0
-            .get(16..16 + length)
-            .ok_or(Error::Truncated("jump table"))?;
+        // The Segment Loader copies the header's length from the
+        // resource's data whatever the resource's size (`BlockMove` at
+        // $40F69A): BBEdit Lite's says 9,184 bytes and holds 1,534, the
+        // rest whatever the heap had after it [read out: the Plus ROM;
+        // observed: BBEdit Lite 3.0 runs]. Here, nought.
+        let mut table = code0.get(16..).unwrap_or_default().to_vec();
+        table.resize(length, 0);
         let mut far = false;
         let entries = table
             .chunks_exact(8)
@@ -94,6 +98,27 @@ impl JumpTable {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_table_longer_than_its_resource_is_nought_past_it() {
+        let mut code0 = Vec::new();
+        for long in [0x30u32, 0x200, 24, 32] {
+            code0.extend_from_slice(&long.to_be_bytes());
+        }
+        code0.extend_from_slice(&[0x00, 0x00, 0x3F, 0x3C, 0x00, 0x01, 0xA9, 0xF0]);
+        let t = JumpTable::parse(&code0).unwrap();
+        assert_eq!(
+            t.entries,
+            [
+                Entry::Unloaded {
+                    segment: 1,
+                    offset: 0
+                },
+                Entry::Other([0; 8]),
+                Entry::Other([0; 8]),
+            ]
+        );
+    }
 
     #[test]
     fn reads_the_unloaded_entries() {

@@ -415,7 +415,9 @@ fn launch_at(app: Fork, name: &str, system: Option<Fork>, top: u32) -> Result<Ma
     // The A5 world: the jump table above A5, as CODE 0 has it.
     let table = mac.launch.jump_table.clone();
     let length = table.entries.len() * 8;
-    let bytes = code0[16..16 + length].to_vec();
+    // Past the resource's end, nought (`JumpTable::parse`).
+    let mut bytes = code0.get(16..).unwrap_or_default().to_vec();
+    bytes.resize(length, 0);
     mac.set_bytes(a5 + table.offset, &bytes);
     // `Lo3Bytes`: the mask of a 24-bit address, which programs strip
     // pointers with [measured: `lowmem`, $00FFFFFF].

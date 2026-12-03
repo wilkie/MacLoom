@@ -220,7 +220,9 @@ the same -- 80 of 101. The SCSI Manager and the oracle's bus (`scsi`,
 pixmaps (`pixpict`): ZipIt the same -- 81 of 101. A program launched again by
 itself on the alternate screen (`altscreen`), `SlopeFromAngle` and
 `AngleFromSlope` (`anglemath`), TextEdit's hooks -1 until `TEInit`:
-Vanlandingham the same, its own address error and all -- 82 of 101. Next: the time a floppy's reads and writes take
+Vanlandingham the same, its own address error and all -- 82 of 101. A jump
+table longer than its `CODE` 0 (BBEdit Lite), the scrap's states as the ROM
+keeps them (`scrapinit`; ZMacs) -- 84 of 101. Next: the time a floppy's reads and writes take
 (SimRabbit, which breeds files: 90 on the Mac by its screen, 65,536 on
 MacLoom, whose volume also never says it is full); the clock's seconds against its ticks (Super Munchers, Hexnake --
 whose snake's path a second's seed decides, not yet found); the time the

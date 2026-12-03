@@ -1,5 +1,5 @@
-//! The Scrap Manager, as little as a program starting up needs: the scrap
-//! kept in memory, empty until something is put in it.
+//! The Scrap Manager: the scrap kept in memory, its states as the ROM's
+//! (`kb/topics/scrap.md`).
 //!
 //! Its state is low memory's (`ScrapSize`, `ScrapHandle`, `ScrapCount`,
 //! `ScrapState`, `ScrapName`, from $960) [documented]; before any program
@@ -28,28 +28,80 @@ pub fn init(mac: &mut Mac) {
     mac.set_bytes(0x970, name);
 }
 
-/// `InfoScrap: PScrapStuff` (`$A9F9`): where the scrap's state is.
-#[allow(clippy::unnecessary_wraps)]
-pub fn info_scrap(_mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
+/// `InfoScrap: PScrapStuff` (`$A9F9`): where the scrap's state is; a scrap
+/// no program has had yet (`ScrapState` negative) zeroed first, as the ROM
+/// does ($416DAC) [measured: `scrapinit`].
+pub fn info_scrap(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
+    if (mac.word(SCRAP_STATE) as i16) < 0 {
+        zero(mac)?;
+    }
     Ok(Answer::Long(SCRAP_SIZE))
 }
 
-/// `ZeroScrap: LONGINT` (`$A9FC`): the scrap emptied, in memory, and its
-/// count moved on, as a program does when it takes the scrap over.
+/// `ZeroScrap: LONGINT` (`$A9FC`).
 pub fn zero_scrap(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
-    let mut h = mac.long(SCRAP_HANDLE);
-    if h == 0xFFFF_FFFF || h == 0 {
-        h = mac
-            .new_handle_of(0, true)
-            .ok_or_else(|| Stop::Unsupported("ZeroScrap: no room".into()))?;
-        mac.set_long(SCRAP_HANDLE, h);
-    } else {
-        mac.resize_handle(h, 0);
-    }
+    zero(mac)?;
+    Ok(Answer::Long(0))
+}
+
+/// `ZeroScrap`'s work, as the ROM's ($416E8E): the size nought, the count
+/// moved on by 8 -- from -1, 7 -- and kept positive; a scrap never had (its
+/// state negative) given an empty handle, one in memory emptied, the state
+/// then the count. One on the disk (state nought) stays there, emptied:
+/// MacLoom keeps none, so nothing to empty [measured: `scrapinit`].
+fn zero(mac: &mut Mac) -> Result<(), Stop> {
     mac.set_long(SCRAP_SIZE, 0);
-    let count = mac.word(SCRAP_COUNT).wrapping_add(1);
-    mac.set_word(SCRAP_COUNT, count);
-    mac.set_word(SCRAP_STATE, 1);
+    let mut count = (mac.word(SCRAP_COUNT) as i16).wrapping_add(8);
+    if count < 0 {
+        count = count.wrapping_neg();
+    }
+    mac.set_word(SCRAP_COUNT, count as u16);
+    let state = mac.word(SCRAP_STATE) as i16;
+    if state != 0 {
+        if state < 0 {
+            let h = mac
+                .new_handle_of(0, true)
+                .ok_or_else(|| Stop::Unsupported("ZeroScrap: no room".into()))?;
+            mac.set_long(SCRAP_HANDLE, h);
+        } else {
+            let h = mac.long(SCRAP_HANDLE);
+            mac.resize_handle(h, 0);
+        }
+        mac.set_word(SCRAP_STATE, count as u16);
+    }
+    Ok(())
+}
+
+/// `UnloadScrap: LONGINT` (`$A9FA`): a scrap in memory (state positive)
+/// written to the disk and its handle disposed of, the handle, count and
+/// state nought ($416E26) [measured: `scrapinit`]. MacLoom writes no
+/// scrap file: the scrap's contents go.
+pub fn unload_scrap(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
+    if (mac.word(SCRAP_STATE) as i16) > 0 {
+        let h = mac.long(SCRAP_HANDLE);
+        if h != 0 {
+            let p = mac.deref(h);
+            mac.heap.blocks.remove(&p);
+            mac.set_long(h, 0);
+        }
+        mac.set_long(SCRAP_HANDLE, 0);
+        mac.set_long(SCRAP_COUNT, 0);
+    }
+    Ok(Answer::Long(0))
+}
+
+/// `LoadScrap: LONGINT` (`$A9FB`): a scrap on the disk (state nought) read
+/// into a new handle of its size, the state then 1 ($416E5A); else
+/// nothing. MacLoom's disk scrap is empty.
+pub fn load_scrap(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
+    if mac.word(SCRAP_STATE) == 0 {
+        let size = mac.long(SCRAP_SIZE);
+        let h = mac
+            .new_handle_of(size, true)
+            .ok_or_else(|| Stop::Unsupported("LoadScrap: no room".into()))?;
+        mac.set_long(SCRAP_HANDLE, h);
+        mac.set_word(SCRAP_STATE, 1);
+    }
     Ok(Answer::Long(0))
 }
 
@@ -63,11 +115,4 @@ pub fn get_scrap(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
         NO_TYPE
     };
     Ok(Answer::Long(none as u32))
-}
-
-/// `LoadScrap` (`$A9FB`) and `UnloadScrap` (`$A9FA`): the scrap is in
-/// memory already.
-#[allow(clippy::unnecessary_wraps)]
-pub fn load_scrap(_mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
-    Ok(Answer::Long(0))
 }

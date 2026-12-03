@@ -1,0 +1,72 @@
+{
+  "probe": "scrapinit",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "929643b8e693271bcb13343ad2168f8dd77fdddce51bac83e4b5d60fc2d46372"
+  },
+  "records": [
+    {
+      "function": "stuff",
+      "args": "start",
+      "result": "FFFFFFFF -1 FFFF FFFF"
+    },
+    {
+      "function": "info",
+      "args": "at",
+      "result": "$960"
+    },
+    {
+      "function": "stuff",
+      "args": "InfoScrap",
+      "result": "00000000 handle 00000000 0007 0007"
+    },
+    {
+      "function": "call",
+      "args": "LoadScrap",
+      "result": "0"
+    },
+    {
+      "function": "stuff",
+      "args": "LoadScrap",
+      "result": "00000000 handle 00000000 0007 0007"
+    },
+    {
+      "function": "call",
+      "args": "GetScrap",
+      "result": "-102"
+    },
+    {
+      "function": "stuff",
+      "args": "GetScrap",
+      "result": "00000000 handle 00000000 0007 0007"
+    },
+    {
+      "function": "call",
+      "args": "UnloadScrap",
+      "result": "0"
+    },
+    {
+      "function": "stuff",
+      "args": "UnloadScrap",
+      "result": "00000000 nil 0000 0000"
+    },
+    {
+      "function": "call",
+      "args": "ZeroScrap",
+      "result": "0"
+    },
+    {
+      "function": "stuff",
+      "args": "ZeroScrap",
+      "result": "00000000 nil 0008 0000"
+    }
+  ]
+}

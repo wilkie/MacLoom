@@ -1013,6 +1013,25 @@
     "probe": "sane",
     "system": "System 6.0.8"
   },
+  "scrapinit": {
+    "functions": {
+      "call": {
+        "agree": 4,
+        "records": 4
+      },
+      "info": {
+        "agree": 1,
+        "records": 1
+      },
+      "stuff": {
+        "agree": 6,
+        "records": 6
+      }
+    },
+    "machine": "plus",
+    "probe": "scrapinit",
+    "system": "System 6.0.8"
+  },
   "scriptvars": {
     "functions": {
       "env": {

@@ -588,6 +588,10 @@
   },
   "iospace": {
     "functions": {
+      "far": {
+        "agree": 29,
+        "records": 38
+      },
       "word": {
         "agree": 59,
         "records": 59

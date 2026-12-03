@@ -302,6 +302,8 @@ fn launch_at(app: Fork, name: &str, system: Option<Fork>, top: u32) -> Result<Ma
     mac.set_long(0, 0x00F8_0000);
     mac.set_long(4, 0xFFFF_FFFF);
     mac.set_long(lowmem::MEM_TOP, RAM as u32);
+    // `HWCfgFlags`: SCSI and the clock chip [measured: `lowmem`, $C000].
+    mac.set_word(lowmem::HW_CFG_FLAGS, 0xC000);
     // TextEdit's hooks, -1 until `TEInit` [measured: `lowmem`].
     mac.set_long(lowmem::TE_DO_TEXT, 0xFFFF_FFFF);
     mac.set_long(lowmem::TE_RECAL, 0xFFFF_FFFF);

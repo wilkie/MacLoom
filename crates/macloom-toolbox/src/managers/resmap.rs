@@ -63,6 +63,19 @@ impl Mac {
         }
         let mut map = raw.to_vec();
         map[..16].copy_from_slice(&fork[..16]);
+        // Each reference's handle cleared, whatever the file kept there:
+        // the ROM's open does so ($4134A6) [read out: the Plus ROM;
+        // observed: Artlantis's, every one a stale handle].
+        let types = be16(&map, 24);
+        for t in 0..=be16(&map, types) {
+            let e = types + 2 + 8 * t;
+            let refs = types + be16(&map, e + 6);
+            for i in 0..=be16(&map, e + 4) {
+                if let Some(h) = map.get_mut(refs + 12 * i + 8..refs + 12 * i + 12) {
+                    h.fill(0);
+                }
+            }
+        }
         let Some(h) = self.new_handle_of(map.len() as u32, false) else {
             return;
         };

@@ -362,10 +362,12 @@ impl Mac {
     /// patched: the trap runs, and returns to the patch.
     fn stub_called(&mut self, word: u16) -> Result<(), Stop> {
         let index = u32::from(word & 0x0FFF);
-        if index >= STUB_COUNT {
-            // A coprocessor's instruction, which a Plus has no coprocessor
-            // for: `SysError` 10, "coprocessor not installed" [observed:
-            // Consecutive Four's screen].
+        if index >= STUB_COUNT || self.cpu.registers.pc != STUBS + 4 * index {
+            // A coprocessor's instruction -- an F-line word anywhere but at
+            // its own stub -- which a Plus has no coprocessor for:
+            // `SysError` 10, "coprocessor not installed" [observed:
+            // Consecutive Four's and Unicycle's screens, their 68881's
+            // instructions].
             return Err(self.system_error(10));
         }
         let trap_word = if index < 256 {

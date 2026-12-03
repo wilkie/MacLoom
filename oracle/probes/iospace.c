@@ -12,6 +12,10 @@
  *   its write space; $E00000 to $E7FFFF; $F00000 to $FFFFFF every $8000.
  * * `write` args the address: a word written there ($1234), then read
  *   back.
+ * * `far` args the address: as `word`, last, past the ROM's 128K and in
+ *   the IWM's space -- Unicycle's RTS goes to $500002, and Consecutive
+ *   Four's run through the SCC's spaces reaches $C00000. Reading the
+ *   IWM's moves its state lines, so these come after the rest.
  */
 
 #include "probe.h"
@@ -24,7 +28,7 @@ static unsigned short at(unsigned long address)
     return *p;
 }
 
-static void word(unsigned long address)
+static void read2(const char *function, unsigned long address)
 {
     unsigned short a = at(address);
     unsigned short b = at(address);
@@ -36,7 +40,12 @@ static void word(unsigned long address)
     *p++ = '/';
     p = probeHex(p, b, 4);
     *p = '\0';
-    probe("word", probeArgs, probeResult);
+    probe(function, probeArgs, probeResult);
+}
+
+static void word(unsigned long address)
+{
+    read2("word", address);
 }
 
 int main(void)
@@ -69,6 +78,21 @@ int main(void)
     p = probeHex(probeResult, *w, 4);
     *p = '\0';
     probe("write", probeArgs, probeResult);
+    {
+        static const unsigned long far[] = {
+            0x420000, 0x420002, 0x420004, 0x420100, 0x421000, 0x428000,
+            0x430000, 0x43FFFE, 0x440000, 0x440002, 0x460000, 0x47FFFE,
+            0x480000, 0x4FFFFE,
+            0x500000, 0x500002, 0x500004, 0x520000, 0x540000, 0x57FFFE,
+            0x580000, 0x580002, 0x5C0000, 0x5FFFFE,
+            0x600000, 0x600002, 0x680000, 0x700000, 0x7FFFFE,
+            0xC00000, 0xC00002, 0xC00004, 0xC00006, 0xC0B664, 0xC80000,
+            0xD00000, 0xDFE000, 0xDFFFFE,
+        };
+
+        for (i = 0; i < (int)(sizeof far / sizeof far[0]); i++)
+            read2("far", far[i]);
+    }
     probeEnd();
     return 0;
 }

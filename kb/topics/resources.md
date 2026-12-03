@@ -48,6 +48,12 @@ How resources are kept in memory, for the programs that look: the maps,
   `SizeResource` does, -1 and `resNotFound` for a handle no resource's
   [[probe:resinfo]].
 
+- [[read out]] Opening a resource file clears every reference's handle
+  in the map read into memory, whatever the file kept there ($4134A6),
+  before the preloaded resources are read. Artlantis's file kept a stale
+  handle in each; its `CheckLoad` patch followed one where MacLoom had
+  copied the map as it was.
+
 ## Implementation
 
 `managers/resmap.rs` (the maps, `CheckLoad`, loading through a patch);

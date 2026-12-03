@@ -10,7 +10,7 @@
     "host": "mame 0.264 (unknown), macplus",
     "ram": "4M",
     "keyboard": "M0110A (U.S.)",
-    "probeSha256": "3b8bb4c083eca4de27a3ad6e05bd34d9b4e3d33642e844ce113b4be61cc52f3b"
+    "probeSha256": "fe6289538d653dc20597c53931a33c119747890dd11c3d135b700f47d6899b1f"
   },
   "records": [
     {
@@ -312,6 +312,196 @@
       "function": "write",
       "args": "F80000",
       "result": "0000"
+    },
+    {
+      "function": "far",
+      "args": "420000",
+      "result": "FFFF/FFFF"
+    },
+    {
+      "function": "far",
+      "args": "420002",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "420004",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "420100",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "421000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "428000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "430000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "43FFFE",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "440000",
+      "result": "AAAA/AAAA"
+    },
+    {
+      "function": "far",
+      "args": "440002",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "460000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "47FFFE",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "480000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "4FFFFE",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "500000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "500002",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "500004",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "520000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "540000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "57FFFE",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "580000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "580002",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "5C0000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "5FFFFE",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "600000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "600002",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "680000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "700000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "7FFFFE",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "C00000",
+      "result": "9A9A/0000"
+    },
+    {
+      "function": "far",
+      "args": "C00002",
+      "result": "DDDD/9D9D"
+    },
+    {
+      "function": "far",
+      "args": "C00004",
+      "result": "ABAB/0000"
+    },
+    {
+      "function": "far",
+      "args": "C00006",
+      "result": "A6A6/0000"
+    },
+    {
+      "function": "far",
+      "args": "C0B664",
+      "result": "FAFA/0000"
+    },
+    {
+      "function": "far",
+      "args": "C80000",
+      "result": "FCFC/0000"
+    },
+    {
+      "function": "far",
+      "args": "D00000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "DFE000",
+      "result": "0000/0000"
+    },
+    {
+      "function": "far",
+      "args": "DFFFFE",
+      "result": "7F7F/FFFF"
     }
   ]
 }

@@ -56,7 +56,8 @@ Grounded by the corpus, the Mac Plus under System 6.0.8:
   vector's number less one: "address error" (Kye, Adventure Island,
   Country House), "coprocessor not installed" for an F-line instruction
   (Consecutive Four). MacLoom's vectors 2 to 9 lead to the alert, and an
-  F-line word that is not one of its stubs is error 10.
+  F-line word anywhere but at its own stub's address is error 10 -- a
+  68881 instruction ($F2xx) falls among the stubs' numbers, and ran one.
 - [[read out]] On a Plus a trap from $AA00 up (Color QuickDraw's) wraps
   into the 512-entry table and runs the trap there with the wrong
   parameters, as MacLoom now does: `NewCWindow` ($AA45) is `Frac2X`,
@@ -76,16 +77,17 @@ Grounded by the corpus, the Mac Plus under System 6.0.8:
 - [[measured]] Consecutive Four's `GetNewCWindow` leaves its stack six
   bytes off, and returns to $800000, the SCC's read space, which reads
   as harmless instructions to $BFFFFF (`iospace`); at $C00000 the IWM's
-  reads are the floppy's bytes as they pass the head, which no run can
-  repeat. MacLoom stops there; the Mac met an F-line word.
+  reads are the floppy's bytes as they pass the head, each read another
+  ($9A, $D5, $FA, $FF ... two recordings apart), which no run can repeat.
+  The Mac met an F-line word among them. MacLoom reads $FF throughout
+  the IWM's space, and shows the Mac's alert [measured: `iospace` `far`].
 - [[observed]] Unicycle's `NewPixPat` ($AA07) and `MakeRGBPat` ($AA0D) are
   `SndNewChannel` and `Count1Resources` on a Plus, called with its colour
   and saved registers for arguments: its return goes to $340002, the
-  heap's free space. MacLoom's is zeros, which run harmlessly up to the
-  stack, an illegal instruction there; the Mac's holds what the boot left,
-  and met an F-line word. Not repeatable either. (The call also overwrites
-  the program's QuickDraw globals pointer, and MacLoom's alert, drawn with
-  them, does not show.)
+  heap's free space. Run on, it went to $0E500002 in MacLoom -- $500002,
+  past the ROM, which reads nought to $7FFFFF but for $420000's $FFFF and
+  $440000's $AAAA [measured: `iospace` `far`] -- and through the SCC's
+  spaces to the IWM's, "coprocessor not installed" as on the Mac.
 
 - A program's own runtime may call `SysError` as Pascal would, its error
   pushed where the trap takes D0 (Kognix's installer, MPW's start-up code

@@ -222,7 +222,10 @@ itself on the alternate screen (`altscreen`), `SlopeFromAngle` and
 `AngleFromSlope` (`anglemath`), TextEdit's hooks -1 until `TEInit`:
 Vanlandingham the same, its own address error and all -- 82 of 101. A jump
 table longer than its `CODE` 0 (BBEdit Lite), the scrap's states as the ROM
-keeps them (`scrapinit`; ZMacs) -- 84 of 101. Next: the time a floppy's reads and writes take
+keeps them (`scrapinit`; ZMacs) -- 84 of 101. `HWCfgFlags` (Apple HD SC
+Setup), a 68881's instructions and what the Plus reads past its ROM and in
+the IWM's space (`iospace` `far`; Consecutive Four, Unicycle), a map's
+handles cleared as a file opens (Artlantis) -- 88 of 101. Next: the time a floppy's reads and writes take
 (SimRabbit, which breeds files: 90 on the Mac by its screen, 65,536 on
 MacLoom, whose volume also never says it is full); the clock's seconds against its ticks (Super Munchers, Hexnake --
 whose snake's path a second's seed decides, not yet found); the time the

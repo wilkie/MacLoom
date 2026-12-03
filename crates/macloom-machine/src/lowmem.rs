@@ -64,6 +64,9 @@ pub const CUR_MAP: u32 = 0xA5A;
 /// The last Resource Manager error, a word.
 /// Seen: `$0000`.
 pub const RES_ERR: u32 = 0xA60;
+/// `HWCfgFlags`: the hardware's bits -- 15, a SCSI port; 14, the clock
+/// chip.
+pub const HW_CFG_FLAGS: u32 = 0xB22;
 /// TextEdit's hooks: `TEDoText`, its drawing, measuring and hit-testing,
 /// and `TERecal`, its line breaking. -1 from the boot until `TEInit`.
 pub const TE_DO_TEXT: u32 = 0xA70;

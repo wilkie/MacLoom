@@ -24,6 +24,9 @@ begins:
   value is in `crates/macloom-machine/src/lowmem.rs`.
 - [[measured]] `WindowList` is `$FFFFFFFF` before `InitWindows`, not nil, and
   0 after; `MenuList` is 0 before `InitMenus`.
+- [[measured]] `HWCfgFlags` ($B22) is $C000: a SCSI port (bit 15) and the
+  clock chip (14). Apple HD SC Setup tests the SCSI bit before it looks
+  for drives; with nought it said the Mac had no SCSI connector.
 - [[measured]] `Ticks` is 795 as `main` begins and 837 once the Toolbox is
   started: the emulated machine's own count.
 - [[refused]] `MemTop` as "the size of the application's stack": written

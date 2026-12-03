@@ -42,12 +42,27 @@ pub struct MacBus {
 /// bits' meanings, Guide to the Macintosh Family Hardware].
 pub const VIA_A: u8 = 0x6F;
 
-/// What the SCC's spaces read, and the spaces that read nought.
+/// What the SCC's spaces read, and the spaces that read nought: past the
+/// ROM's 128K from $420000 to the SCC's (the SCSI chip's $580000 among
+/// them) but for $420000's word, $FFFF, and $440000's, $AAAA [measured:
+/// `iospace` `far`].
+///
+/// The IWM's space reads the floppy's bytes as the disk turns, each
+/// read another, their top bits set ($9A, $D5, $FA ...) [measured:
+/// `iospace` `far`, two recordings apart]. Run as code -- Unicycle and
+/// Consecutive Four come to it through the spaces before -- the first
+/// F-line word among them is "coprocessor not installed" [observed: both
+/// programs' screens]. Here every read is $FF, the F-line word at once.
 fn chip_byte(address: u32) -> Option<u8> {
     let a = address & 0x00FF_FFFF;
     match a {
         0x0080_0000..=0x009F_FFFF => Some(if a & 5 == 0 { 0x54 } else { 0 }),
-        0x00A0_0000..=0x00BF_FFFF | 0x00E0_0000..=0x00E7_FFFF | 0x00F0_0000.. => Some(0),
+        0x00C0_0000..=0x00DF_FFFF | 0x0042_0000..=0x0042_0001 => Some(0xFF),
+        0x0044_0000..=0x0044_0001 => Some(0xAA),
+        0x0042_0002..=0x007F_FFFF
+        | 0x00A0_0000..=0x00BF_FFFF
+        | 0x00E0_0000..=0x00E7_FFFF
+        | 0x00F0_0000.. => Some(0),
         _ => None,
     }
 }

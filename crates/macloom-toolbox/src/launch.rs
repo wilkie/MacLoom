@@ -277,6 +277,7 @@ fn launch_at(app: Fork, name: &str, system: Option<Fork>, top: u32) -> Result<Ma
         pending: None,
         in_vbl: false,
         synth_channel: None,
+        sys_beep_state: 1,
         appletalk: None,
         io_pending: Vec::new(),
         script_vars: BTreeMap::new(),
@@ -305,6 +306,11 @@ fn launch_at(app: Fork, name: &str, system: Option<Fork>, top: u32) -> Result<Ma
     mac.set_long(lowmem::MEM_TOP, RAM as u32);
     // `HWCfgFlags`: SCSI and the clock chip [measured: `lowmem`, $C000].
     mac.set_word(lowmem::HW_CFG_FLAGS, 0xC000);
+    // `DAStrings` ($AA0), -1 until `InitDialogs` clears them [measured:
+    // `lowmem` `main`, read before the Toolbox is set up].
+    for i in 0..4 {
+        mac.set_long(0xAA0 + 4 * i, 0xFFFF_FFFF);
+    }
     // TextEdit's hooks, -1 until `TEInit` [measured: `lowmem`].
     mac.set_long(lowmem::TE_DO_TEXT, 0xFFFF_FFFF);
     mac.set_long(lowmem::TE_RECAL, 0xFFFF_FFFF);

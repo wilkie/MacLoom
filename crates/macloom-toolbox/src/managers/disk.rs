@@ -528,6 +528,7 @@ pub fn hfs_dispatch(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
         7 => get_wd_info(mac),
         8 => get_fcb_info(mac),
         9 => get_cat_info(mac),
+        10 => set_cat_info(mac),
         // System 7's selectors -- `PBHGetVolParms` (48), `PBHOpenDF` (26),
         // `PBHOpenRF` (27), the file IDs' (20 on) -- which System 6.0.8
         // does not have: `paramErr`, the block untouched [measured:
@@ -623,6 +624,37 @@ fn get_wd_info(mac: &mut Mac) -> Result<(), Stop> {
 /// it was asked for by name.
 fn get_cat_info(mac: &mut Mac) -> Result<(), Stop> {
     cat_info(mac, false, true)
+}
+
+/// `PBSetCatInfo` (selector 10): by name and `ioDirID` alone,
+/// `ioFDirIndex` passed over; an empty name, the folder itself. A file's
+/// Finder info, dates and extended Finder info are set, a folder's the
+/// same fields; nothing else is read and the block is left as it was
+/// [measured: `setcat`].
+fn set_cat_info(mac: &mut Mac) -> Result<(), Stop> {
+    let pb = mac.cpu.registers.a[0];
+    let vref = mac.word(pb + IO_VREF_NUM) as i16;
+    let dir = mac.long(pb + IO_DIR_ID);
+    let name = name_at(mac, pb);
+    let disk = mac.disk();
+    let id = match disk.resolve(vref, dir, &name) {
+        Ok((parent, last)) if last.is_empty() => {
+            disk.volume.by_id(parent).map(macloom_hfs::Entry::id)
+        }
+        Ok((parent, last)) => disk
+            .volume
+            .lookup(parent, &last)
+            .map(macloom_hfs::Entry::id),
+        Err(e) => return done(mac, e),
+    };
+    let Some(id) = id else {
+        return done(mac, FNF_ERR);
+    };
+    let user: [u8; 16] = mac.bytes(pb + 32, 16).try_into().expect("sixteen");
+    let finder: [u8; 16] = mac.bytes(pb + 84, 16).try_into().expect("sixteen");
+    let dates = [mac.long(pb + 72), mac.long(pb + 76), mac.long(pb + 80)];
+    mac.disk_mut().volume.set_cat_info(id, user, dates, finder);
+    done(mac, NO_ERR)
 }
 
 /// `GetCatInfo`'s work, or `GetFileInfo`'s (`files_only`: by index, files

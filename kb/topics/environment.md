@@ -77,6 +77,24 @@ for versions 1 and 2. 2 records, both agreeing.
   installs it [[probe:trapsurv]], and answers the Sound Manager 2.0, MACE
   1.0, sound input 1.0 final, and no input device (`siBadSoundInDevice`,
   -221) [[probe:snddispatch]].
+- [[read out]] Its dispatcher (in RAM, from the System) takes D0's low
+  word for a manager -- a table of nine through `ExpandMem`, 0 to 32: its
+  own (0), the MIDI Manager's (4, unset), the Sound Manager's (8), MACE's
+  (16), sound input's (20) -- and the high word for the routine, which
+  pops its own arguments: the glue's count in the top byte is never read.
+  An unset manager answers routine 0, its version, with nought and does
+  nothing at all for any other, its arguments left on the stack. The
+  dispatcher's routine 0 answers the version of the manager its word names
+  (its own, $01002001, for 0) -- Apple's Patch Bay asks so for the MIDI
+  Manager's. The Sound Manager's routines go by the low byte through a
+  table of 13 without a bound: past it ($20 on), a wild jump
+  [[probe:sndbeep]].
+- [[measured]] The system beep's state starts at 1. `SndSetSysBeepState`
+  ($1C) takes 0 or 1, and anything else is `paramErr`; AutoMask's Krack
+  Notes calls it without the argument count ($001C0008) and on the Mac it
+  works the same [[probe:sndbeep]].
+- [[measured]] `DAStrings` ($AA0 to $AAF) are -1 when a program starts,
+  until `InitDialogs` clears them [[probe:lowmem]].
 - [[documented]] `MountVol` on the mounted drive answers `volOnLinErr`
   (Inside Macintosh II-103); the empty drive's `offLinErr` is
   [[inferred]], not yet probed.

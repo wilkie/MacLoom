@@ -573,6 +573,33 @@ impl Volume {
         }
     }
 
+    /// `PBSetCatInfo`'s fields set, a file's or a folder's: its Finder info
+    /// (a folder's `DInfo`), its three dates, its extended Finder info.
+    pub fn set_cat_info(&mut self, id: Id, user: [u8; 16], dates: [u32; 3], finder: [u8; 16]) {
+        let [created, modified, backed_up] = dates;
+        match self.entry_mut(id).map(|e| &mut e.kind) {
+            Some(Kind::File(_)) => {
+                self.set_file_info(id, user, created, modified);
+                if let Some(Entry {
+                    kind: Kind::File(f),
+                    ..
+                }) = self.entry_mut(id)
+                {
+                    f.backed_up = backed_up;
+                    f.finder_info = finder;
+                }
+            }
+            Some(Kind::Folder(d)) => {
+                d.user_info = user;
+                d.created = created;
+                d.modified = modified;
+                d.backed_up = backed_up;
+                d.finder_info = finder;
+            }
+            None => {}
+        }
+    }
+
     /// An entry renamed.
     pub fn rename(&mut self, id: Id, name: &[u8]) {
         if let Some(e) = self.entry_mut(id) {

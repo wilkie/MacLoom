@@ -233,6 +233,11 @@ With collections J, V, X, Y, Z and the OS's surveyed too, 128 of 158.
 shapes (`penmodes`; Black Night's documents), the Notification Manager's
 queue (`notify`; AllWrite's mail helper), `CouldAlert`, `InitPack` and a
 SCSI selector past the Manager's (Anubis, viahttp) -- 136 of 158.
+`PBSetCatInfo` (`setcat`; the AppleFacts installer), `SoundDispatch` as
+the System's dispatcher has it, managers and routines, the beep's state
+(`sndbeep`; Krack Notes, Patch Bay), `ParamText` disposing of what
+`DAStrings` hold -- -1 until `InitDialogs` (Patch Bay's and Alchemy's
+address errors) -- 140 of 158.
 Next: the time a floppy's reads and writes take
 (SimRabbit, which breeds files: 90 on the Mac by its screen, 65,536 on
 MacLoom, whose volume also never says it is full); the clock's seconds against its ticks (Super Munchers, Hexnake --

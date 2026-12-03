@@ -679,21 +679,34 @@ pub fn close_dialog(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 
 /// `ParamText(param0, param1, param2, param3)` (`$A98B`): the texts `^0`
 /// to `^3` stand for in static text [measured: `dialogs`, every screen].
+/// Each is kept as a string's handle in `DAStrings`, where programs read
+/// them [documented: Inside Macintosh I-421; observed: Apple's Campus
+/// Installer puts ^0 in its own texts from there]. As the ROM does it
+/// ($414E0E), from the last to the first: a nil text leaves its handle as
+/// it was; any other disposes of the handle there and makes a new one. A
+/// program that never called `InitDialogs` has -1 there, as the System
+/// left it, and its `DisposHandle` is an address error [observed: Apple's
+/// Patch Bay].
 pub fn param_text(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
-    for i in 0..4 {
-        let at = args.long(mac);
-        let text = if at == 0 { Vec::new() } else { mac.pstring(at) };
-        // Each kept as a string's handle in `DAStrings`, where programs
-        // read them [documented: Inside Macintosh I-421; observed: Apple's
-        // Campus Installer puts ^0 in its own texts from there].
-        let slot = DA_STRINGS + 4 * i as u32;
-        let mut h = mac.long(slot);
-        if h == 0 {
-            h = mac.new_handle_of(text.len() as u32 + 1, false).unwrap_or(0);
-            mac.set_long(slot, h);
-        } else {
-            mac.resize_handle(h, text.len() as u32 + 1);
+    let texts: Vec<u32> = (0..4).map(|_| args.long(mac)).collect();
+    for i in (0..4).rev() {
+        let at = texts[i];
+        if at == 0 {
+            continue;
         }
+        let text = mac.pstring(at);
+        let slot = DA_STRINGS + 4 * i as u32;
+        let old = mac.long(slot);
+        if old != 0 {
+            if old & 1 != 0 {
+                return Err(mac.system_error(2));
+            }
+            let p = mac.deref(old);
+            mac.heap.blocks.remove(&p);
+            mac.set_long(old, 0);
+        }
+        let h = mac.new_handle_of(text.len() as u32 + 1, false).unwrap_or(0);
+        mac.set_long(slot, h);
         if h != 0 {
             let p = mac.deref(h);
             mac.set_byte(p, text.len() as u8);
@@ -916,6 +929,13 @@ const RESUME_PROC: u32 = 0xA8C;
 pub fn init_dialogs(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let resume = args.long(mac);
     mac.set_long(RESUME_PROC, resume);
+    // As the ROM's ($4148B6): `ACount` nought, `ANumber`'s high byte $FF,
+    // the four `DAStrings` nil, `DlgFont` nought.
+    mac.set_word(A_COUNT, 0);
+    mac.set_byte(A_NUMBER, 0xFF);
+    for i in 0..4 {
+        mac.set_long(DA_STRINGS + 4 * i, 0);
+    }
     mac.set_word(DLG_FONT, 0);
     for t in &mut mac.param_text {
         t.clear();

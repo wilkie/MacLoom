@@ -57,6 +57,14 @@ item, event and answer agreeing.
   `InitAllPacks` ($A9E5, $A9E6) a package's. MacLoom never purges them
   and finds a package at its call: nothing to do.
 
+- [[read out]] `ParamText` (the ROM's $414E0E) works from `^3` to `^0`:
+  a nil text leaves that handle in `DAStrings` as it was, and any other
+  `DisposHandle`s it and stores a new string's handle. `InitDialogs`
+  ($4148B6) clears the four handles, `ACount` and `DlgFont`, and sets
+  `ANumber`'s high byte to $FF. A program that skips `InitDialogs` still
+  has -1 in each, so its first `ParamText` is an address error -- Apple's
+  Patch Bay, putting up its "no MIDI Manager" alert.
+
 ## Clicks and keys
 
 On the same System, [[probe:dialogclick]]: one timeline through

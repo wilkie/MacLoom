@@ -1,0 +1,97 @@
+{
+  "probe": "sndbeep",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "395539ceffdd34c8530a1821d7d38b0f3eccf44d0acd98b97eacfabc938cc011"
+  },
+  "records": [
+    {
+      "function": "call",
+      "args": "02180008",
+      "result": "4 5555 3333 4444 0001"
+    },
+    {
+      "function": "call",
+      "args": "011C0008",
+      "result": "2 0000 3333 4444"
+    },
+    {
+      "function": "call",
+      "args": "02180008",
+      "result": "4 5555 3333 4444 0000"
+    },
+    {
+      "function": "call",
+      "args": "001C0008",
+      "result": "2 0000 3333 4444"
+    },
+    {
+      "function": "call",
+      "args": "02180008",
+      "result": "4 5555 3333 4444 0000"
+    },
+    {
+      "function": "call",
+      "args": "011C0008",
+      "result": "2 0000 3333 4444"
+    },
+    {
+      "function": "call",
+      "args": "02180008",
+      "result": "4 5555 3333 4444 0001"
+    },
+    {
+      "function": "call",
+      "args": "011C0008",
+      "result": "2 0000 3333 4444"
+    },
+    {
+      "function": "call",
+      "args": "011C0008",
+      "result": "2 FFCE 3333 4444"
+    },
+    {
+      "function": "call",
+      "args": "011C0008",
+      "result": "2 FFCE 3333 4444"
+    },
+    {
+      "function": "call",
+      "args": "00000000",
+      "result": "00000000 2 0100 2001 4444"
+    },
+    {
+      "function": "call",
+      "args": "00000000",
+      "result": "00040000 2 0000 0000 4444"
+    },
+    {
+      "function": "call",
+      "args": "00000000",
+      "result": "00000028 2 0000 0000 4444"
+    },
+    {
+      "function": "call",
+      "args": "00000004",
+      "result": "00040000 0 0000 0000 3333"
+    },
+    {
+      "function": "call",
+      "args": "00010004",
+      "result": "00040001 0 0000 5555 3333"
+    },
+    {
+      "function": "call",
+      "args": "00000018",
+      "result": "00180000 0 0000 0000 3333"
+    }
+  ]
+}

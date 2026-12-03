@@ -1228,6 +1228,21 @@
     "probe": "scsihd",
     "system": "System 6.0.8"
   },
+  "setcat": {
+    "functions": {
+      "info": {
+        "agree": 4,
+        "records": 4
+      },
+      "set": {
+        "agree": 6,
+        "records": 6
+      }
+    },
+    "machine": "plus",
+    "probe": "setcat",
+    "system": "System 6.0.8"
+  },
   "shapes": {
     "functions": {
       "line": {
@@ -1241,6 +1256,17 @@
     },
     "machine": "plus",
     "probe": "shapes",
+    "system": "System 6.0.8"
+  },
+  "sndbeep": {
+    "functions": {
+      "call": {
+        "agree": 16,
+        "records": 16
+      }
+    },
+    "machine": "plus",
+    "probe": "sndbeep",
     "system": "System 6.0.8"
   },
   "sndchannels": {

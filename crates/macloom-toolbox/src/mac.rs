@@ -105,6 +105,8 @@ pub struct Mac {
     /// The sound channel with a synthesizer, if one is open
     /// (`managers::sound`).
     pub synth_channel: Option<u32>,
+    /// The Sound Manager's system beep state: 1, on.
+    pub sys_beep_state: u16,
     /// `.MPP`'s variables, once it is open (`managers::appletalk`).
     pub appletalk: Option<u32>,
     /// Asynchronous calls not yet finished: the tick each is due, its

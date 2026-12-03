@@ -116,6 +116,15 @@ records, all agreed:
 - [[measured]] `SetVol` given reference 0 and no folder leaves the default
   as it is [corpus: Key Caps and the Scrapbook].
 
+- [[measured]] `PBSetCatInfo` (`HFSDispatch` 10) finds its file or
+  folder by `ioNamePtr` and `ioDirID` alone -- `ioFDirIndex` makes no
+  difference, and an empty name with a folder's ID is that folder -- and
+  sets bytes 32 to 47 (a file's `FInfo`, a folder's `DInfo`), the three
+  dates (72 to 83) and bytes 84 to 99 (the extended info). Nothing else
+  in the block is read and none of it is changed; a name not there is
+  `fnfErr` [[probe:setcat]]. The AppleFacts installer sets its own Finder
+  flags so.
+
 ## The driver's blocks
 
 - [[measured]] `_Read` to the volume's driver -- `ioRefNum` the VCB's

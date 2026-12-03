@@ -70,35 +70,102 @@ const WAVE_TABLE_HANG: &str =
 /// `notEnoughHardwareErr`.
 const NOT_ENOUGH_HARDWARE: i16 = -201;
 
-/// `SoundDispatch` (`$A800`): the Sound Manager's later routines, by the
-/// selector in D0 -- its top byte the arguments' size in words, popped;
-/// the result left in the room the caller made for it. As System 6.0.8
-/// answers on the Plus [measured: the `snddispatch` probe]: the Sound
-/// Manager 2.0, MACE 1.0 and sound input 1.0 (final), and no sound input
-/// device (`siBadSoundInDevice`).
+/// `SoundDispatch` (`$A800`), as System 6.0.8 installs it on the Plus
+/// [read out: its code in RAM, the `sndbeep` recording's]: D0's low word
+/// picks a manager from a table of nine (0 to 32), the high word one of its
+/// routines, each of which pops its own arguments -- the count in the top
+/// byte is the glue's, not read. The dispatcher's own (0); the Sound
+/// Manager 2.0 (8); MACE 1.0 (16); sound input 1.0 (20), with no device;
+/// the rest unset, the MIDI Manager's (4) among them [measured: the
+/// `snddispatch` and `sndbeep` probes].
 pub fn sound_dispatch(mac: &mut Mac) -> Result<(), Stop> {
     let selector = mac.cpu.registers.d[0];
     let sp = mac.cpu.registers.sp();
-    let pops = 2 * (selector >> 24);
-    let result = sp + pops;
-    match selector {
-        // SndSoundManagerVersion, MACEVersion, SPBVersion: a NumVersion.
-        0x000C_0008 => mac.set_long(result, 0x0200_6000),
-        0x0000_0010 => mac.set_long(result, 0x0100_0000),
-        0x0000_0014 => mac.set_long(result, 0x0100_8000),
-        // SPBGetIndexedDevice(count, deviceName, deviceIconHandle): OSErr.
-        0x0514_0014 => mac.set_word(result, SI_BAD_SOUND_IN_DEVICE as u16),
-        _ => {
-            return Err(Stop::Unsupported(format!(
-                "SoundDispatch's selector ${selector:08X} is not answered yet"
-            )));
+    let manager = selector & 0xFFFF;
+    let routine = selector >> 16;
+    let unsupported = || {
+        Err(Stop::Unsupported(format!(
+            "SoundDispatch's selector ${selector:08X} is not answered yet"
+        )))
+    };
+    let unset = |m: u32| matches!(m, 4 | 12 | 24 | 28 | 32);
+    let popped = match manager {
+        // The dispatcher's routine 0 (the others install and remove
+        // managers): the version of the manager its word names -- its
+        // own, $01002001, for 0; an unset one's or one past the table's,
+        // nought [measured: `sndbeep`].
+        0 if routine == 0 => {
+            let of = u32::from(mac.word(sp));
+            let (version, d0) = match of {
+                0 => (0x0100_2001, 0),
+                36.. => (0, of),
+                m if unset(m) => (0, m << 16),
+                _ => return unsupported(),
+            };
+            mac.set_long(sp + 2, version);
+            mac.cpu.registers.d[0] = d0;
+            mac.cpu.registers.set_sp(sp + 2);
+            return Ok(());
         }
-    }
-    mac.cpu.registers.set_sp(result);
+        // An unset manager: routine 0, its version, nought; any other,
+        // nothing at all, not even its arguments popped.
+        m if unset(m) => {
+            if routine == 0 {
+                mac.set_long(sp, 0);
+            }
+            0
+        }
+        // The Sound Manager: by the routine's low byte.
+        8 => match routine & 0xFF {
+            // SndSoundManagerVersion: a NumVersion.
+            0x0C => {
+                mac.set_long(sp, 0x0200_6000);
+                0
+            }
+            // SndGetSysBeepState(VAR state): a procedure.
+            0x18 => {
+                let at = mac.long(sp);
+                mac.set_word(at, mac.sys_beep_state);
+                4
+            }
+            // SndSetSysBeepState(state): OSErr; a state not 0 or 1,
+            // `paramErr`.
+            0x1C => {
+                let state = mac.word(sp);
+                let err = if state <= 1 {
+                    mac.sys_beep_state = state;
+                    0
+                } else {
+                    PARAM_ERR as u16
+                };
+                mac.set_word(sp + 2, err);
+                2
+            }
+            _ => return unsupported(),
+        },
+        // MACEVersion, SPBVersion: a NumVersion.
+        16 if routine == 0 => {
+            mac.set_long(sp, 0x0100_0000);
+            0
+        }
+        20 if routine == 0 => {
+            mac.set_long(sp, 0x0100_8000);
+            0
+        }
+        // SPBGetIndexedDevice(count, deviceName, deviceIconHandle): OSErr.
+        20 if routine == 0x0514 => {
+            mac.set_word(sp + 10, SI_BAD_SOUND_IN_DEVICE as u16);
+            10
+        }
+        _ => return unsupported(),
+    };
+    mac.cpu.registers.d[0] = selector.rotate_left(16);
+    mac.cpu.registers.set_sp(sp + popped);
     Ok(())
 }
 
-/// `siBadSoundInDevice`: no such sound input device.
+const PARAM_ERR: i16 = -50;
+
 const SI_BAD_SOUND_IN_DEVICE: i16 = -221;
 
 /// `SndDisposeChannel(chan, quietNow): OSErr` (`$A801`).

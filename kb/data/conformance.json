@@ -673,6 +673,21 @@
     "probe": "iospace",
     "system": "System 6.0.8"
   },
+  "mdpatch": {
+    "functions": {
+      "first": {
+        "agree": 1,
+        "records": 1
+      },
+      "hit": {
+        "agree": 1,
+        "records": 1
+      }
+    },
+    "machine": "plus",
+    "probe": "mdpatch",
+    "system": "System 6.0.8"
+  },
   "menus": {
     "functions": {
       "bar": {

@@ -74,6 +74,13 @@ item, event and answer agreeing.
   called with the number [[probe:alertstage]]. The first beep after a
   while takes a tick more.
 
+- [[measured]] `ModalDialog` calls `SystemTask` and `GetNextEvent` through
+  the trap table, so a program's patches of them run: once each before
+  the filter's first call, `GetNextEvent` given mask $017F and the very
+  record the filter is then passed [[probe:mdpatch]]. Fetch's busy-cursor
+  patches rely on it -- without them its watch comes back two seconds into
+  a dialog.
+
 ## Clicks and keys
 
 On the same System, [[probe:dialogclick]]: one timeline through

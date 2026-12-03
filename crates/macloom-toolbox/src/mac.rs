@@ -311,6 +311,14 @@ impl Mac {
         outcome.map(|()| value)
     }
 
+    /// Where a program has patched a trap, its patch: the entry, where it
+    /// is not MacLoom's own stub.
+    pub(crate) fn trap_patch(&self, word: u16) -> Option<u32> {
+        let trap = Trap::decode(word)?;
+        let target = self.long(Self::table_entry(trap));
+        (target != stub_address(trap)).then_some(target)
+    }
+
     /// The trap table entry a trap word reads.
     pub fn table_entry(trap: Trap) -> u32 {
         match trap {

@@ -346,8 +346,22 @@ impl Mac {
             // (`app1Evt` to `app4Evt`), which wait in the queue [read out:
             // the Plus ROM, $414BF4; observed: Black Night's posted event,
             // which its filter would act on].
-            let (_, e) = self.take_event(0x017F);
-            self.store_event(scratch, &e);
+            //
+            // `SystemTask` and `GetNextEvent` go through the trap table, as
+            // the ROM calls them: a program's patch runs [read out: $414BDA;
+            // observed: Fetch's busy cursor, whose `GetNextEvent` patch
+            // keeps the watch away].
+            if let Some(patch) = self.trap_patch(0xA9B4) {
+                self.call_guest(patch, &[], 0)?;
+            }
+            let e = if let Some(patch) = self.trap_patch(0xA970) {
+                self.call_guest(patch, &[Arg::Word(0x017F), Arg::Long(scratch)], 2)?;
+                self.read_event(scratch)
+            } else {
+                let (_, e) = self.take_event(0x017F);
+                self.store_event(scratch, &e);
+                e
+            };
             if filter != 0 {
                 self.set_word(scratch + 16, 0);
                 let result = self.call_guest(

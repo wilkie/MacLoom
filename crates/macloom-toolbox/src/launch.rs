@@ -494,6 +494,30 @@ fn machine_globals(mac: &mut Mac) {
     for vector in 2..=9u32 {
         mac.set_long(4 * vector, crate::mac::EXCEPTION_ADDRESS);
     }
+    // The rest as the booted Plus has them, read as data, never taken:
+    // MacLoom answers the A-line and F-line words and the interrupts
+    // itself. Mostly the ROM's handlers, each a `SysError`; level 1's, $64,
+    // the System's own in RAM. Jam Session, its event loop with no window
+    // open, reads `FrontWindow`'s nil plus 108 -- the level 3 vector's high
+    // word, $0040 -- as a window's kind, and above nought puts the arrow
+    // back [measured: `lowmem`, $28 to $7C and $C0 to $FC; observed: Jam
+    // Session's cursor]. The TRAP instructions' vectors, 32 to 47, MacLoom
+    // leaves nought, a program that takes one caught at the jump.
+    for (vector, address) in [
+        (10, 0x0040_1F52),
+        (11, 0x0040_113A),
+        (25, 0x0000_8D96),
+        (26, 0x0040_1A84),
+        (27, 0x0040_1AB4),
+    ] {
+        mac.set_long(4 * vector, address);
+    }
+    for vector in (12..=24).chain(48..=63) {
+        mac.set_long(4 * vector, 0x0040_113C);
+    }
+    for vector in 28..=31 {
+        mac.set_long(4 * vector, 0x0040_1140);
+    }
     // `LAPMgrPtr`: no AppleTalk LAP Manager, -1 -- the System's own is
     // installed as it boots, which MacLoom's launch does not do; a desk
     // accessory that finds -1 does without (the Chooser calls through it

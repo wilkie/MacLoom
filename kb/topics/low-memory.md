@@ -24,6 +24,14 @@ begins:
   value is in `crates/macloom-machine/src/lowmem.rs`.
 - [[measured]] `WindowList` is `$FFFFFFFF` before `InitWindows`, not nil, and
   0 after; `MenuList` is 0 before `InitMenus`.
+- [[measured]] The exception vectors: the ROM's handlers ($401128 on for
+  2 to 11, $40113C for most of the rest, $401140 for interrupt levels 4
+  to 7), level 1's the System's own in RAM ($8D96), level 2's and 3's the
+  VIA's and SCC's ($401A84, $401AB4) [[probe:lowmem]]. [[observed]] Jam
+  Session reads nil plus 108 -- level 3's high word, $0040 -- as a
+  window's kind when none is open, and puts the arrow back when it is
+  above nought. MacLoom writes the Mac's values but for the exceptions
+  it catches itself (2 to 9) and the TRAP instructions' (32 to 47).
 - [[measured]] `HWCfgFlags` ($B22) is $C000: a SCSI port (bit 15) and the
   clock chip (14). Apple HD SC Setup tests the SCSI bit before it looks
   for drives; with nought it said the Mac had no SCSI connector.

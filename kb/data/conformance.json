@@ -135,7 +135,7 @@
         "records": 4
       },
       "scale": {
-        "agree": 5,
+        "agree": 7,
         "records": 7
       }
     },
@@ -529,6 +529,25 @@
     },
     "machine": "plus",
     "probe": "finditem",
+    "system": "System 6.0.8"
+  },
+  "finfoindex": {
+    "functions": {
+      "hcat": {
+        "agree": 6,
+        "records": 6
+      },
+      "hindex": {
+        "agree": 4,
+        "records": 4
+      },
+      "wdindex": {
+        "agree": 4,
+        "records": 4
+      }
+    },
+    "machine": "plus",
+    "probe": "finfoindex",
     "system": "System 6.0.8"
   },
   "fixatan2": {
@@ -1531,7 +1550,7 @@
   "stretch": {
     "functions": {
       "cols": {
-        "agree": 63,
+        "agree": 64,
         "records": 64
       },
       "rows": {

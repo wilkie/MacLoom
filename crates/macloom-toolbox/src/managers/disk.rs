@@ -678,8 +678,12 @@ fn cat_info(mac: &mut Mac, files_only: bool, hfs: bool) -> Result<(), Stop> {
             let Some(folder) = folder else {
                 return done(mac, NSV_ERR);
             };
+            // `GetFileInfo` counts the files alone, the folders between
+            // them passed over [measured: `finfoindex`; observed: Jam
+            // Session, whose 80-byte block a folder's record overran].
             disk.volume
                 .children(folder)
+                .filter(is_file)
                 .nth(index as usize - 1)
                 .cloned()
         }

@@ -1,0 +1,87 @@
+{
+  "probe": "finfoindex",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "fd2934f08951dbd057631207dc563b8f70ec2bc30f82208c92a953ddd3f4cddd"
+  },
+  "records": [
+    {
+      "function": "hindex",
+      "args": "1",
+      "result": "0 b 00 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+    },
+    {
+      "function": "hindex",
+      "args": "2",
+      "result": "0 d 00 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+    },
+    {
+      "function": "hindex",
+      "args": "3",
+      "result": "-43  EE EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+    },
+    {
+      "function": "hindex",
+      "args": "4",
+      "result": "-43  EE EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+    },
+    {
+      "function": "wdindex",
+      "args": "1",
+      "result": "0 b 00 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+    },
+    {
+      "function": "wdindex",
+      "args": "2",
+      "result": "0 d 00 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+    },
+    {
+      "function": "wdindex",
+      "args": "3",
+      "result": "-43  EE EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+    },
+    {
+      "function": "wdindex",
+      "args": "4",
+      "result": "-43  EE EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+    },
+    {
+      "function": "hcat",
+      "args": "1",
+      "result": "0 a"
+    },
+    {
+      "function": "hcat",
+      "args": "2",
+      "result": "0 b"
+    },
+    {
+      "function": "hcat",
+      "args": "3",
+      "result": "0 c"
+    },
+    {
+      "function": "hcat",
+      "args": "4",
+      "result": "0 d"
+    },
+    {
+      "function": "hcat",
+      "args": "5",
+      "result": "0 e"
+    },
+    {
+      "function": "hcat",
+      "args": "6",
+      "result": "-43 "
+    }
+  ]
+}

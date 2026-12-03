@@ -10,8 +10,8 @@ screen.
 
 ## Observed behaviour
 
-On a Mac Plus under System 6.0.8, [[probe:copybits]] (29 records, 27
-agreeing) and [[probe:stretch]] (104 records, 103 agreeing):
+On a Mac Plus under System 6.0.8, [[probe:copybits]] (29 records, all
+agreeing) and [[probe:stretch]] (104 records, all agreeing):
 
 - [[measured]] The eight source modes are what their names say, at any bit
   alignment of source and destination.
@@ -36,9 +36,14 @@ agreeing) and [[probe:stretch]] (104 records, 103 agreeing):
   that land together are OR'd (black wins) -- a column where its centre
   falls, `floor((s + ½)·dst/src)`, a row at `round(s·dst/src)`, a half down.
   Every height from 1 to 40, every width from 1 to 64 but one.
-- [[measured]] The one: a stretch to exactly half again (32 to 48) rounds
-  its ties up, where every other width whose ties fall exactly rounds them
-  down. A special case, perhaps, not yet read.
+- [[read out]] The one: columns stretched to exactly half again (32 to
+  48), a ratio of $AAAA, take a table of their own ($40D584, the table at
+  $40D69E): each four source pixels make six, as 0, 1, 1, 2, 3, 3 -- the
+  ties rounded up, where every other width whose ties fall exactly rounds
+  them down. Its siblings, for ratios of 1/2, 1/4, 1/8, 1/16, 1/3 and 1/6,
+  repeat each pixel evenly, as the general rule does. Rows have no such
+  case [[probe:stretch]]. Bird Songs' stop icon, 32 drawn 48 wide, is the
+  Mac's so.
 - [[refused]] The same rules with exact ratios: 34 of 64 widths. Sampling
   every axis at the top-left: 2 of 7 `copybits` stretches. Drawing the map
   as one of QuickDraw's own lines: 3 of 64 widths.
@@ -60,5 +65,4 @@ agreeing) and [[probe:stretch]] (104 records, 103 agreeing):
 ## Implementation
 
 `copy_bits` and `stretch_map` in
-`crates/macloom-toolbox/src/managers/quickdraw.rs`; the width-48 stretch a
-known gap (`stretch:cols`, `copybits:scale`).
+`crates/macloom-toolbox/src/managers/quickdraw.rs`.

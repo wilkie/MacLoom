@@ -28,6 +28,12 @@ On a Mac Plus under System 6.0.8, booted from the oracle's own disk
   itself (the root's name is the volume's); by name it takes a name in a
   working directory, a full path from the volume's name, or a partial one
   from a colon, without regard to case, and leaves the name as given.
+- [[measured]] `GetFileInfo` by index (`$A00C` with a working
+  directory, `$A20C` with a directory ID) counts the folder's files alone,
+  its folders passed over, `fnfErr` past the last; nothing is written past
+  the block's 80 bytes [[probe:finfoindex]]. Jam Session keeps an 80-byte
+  block below its frame: a folder's 104-byte record wrote over its return
+  address.
 - [[documented]] A full path names its own volume, whatever the reference
   says, and `GetVolInfo` with no index takes a path's volume before the
   reference [Inside Macintosh IV-99, IV-104; observed: Mechanical Anarchy

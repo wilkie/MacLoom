@@ -1297,10 +1297,16 @@ impl Mac {
 /// - Stretching, a destination pixel takes the source pixel its centre falls
 ///   in, `floor((d + 1/2) * src/dst)`.
 ///
-/// Every row agrees, and every column width but 48 -- exactly half again,
-/// where the Mac rounds the ties of `(d + 1/2) * 2/3` up and the truncated
-/// ratio rounds them down (a known gap, `stretch:cols`).
+/// - Columns stretched to exactly half again (a ratio of $AAAA) take a
+///   table of their own: each four source pixels make six, as 0, 1, 1, 2,
+///   3, 3 -- the ties of `(d + 1/2) * 2/3` rounded up, where the truncated
+///   ratio would round them down [read out: the Plus ROM, `$40D584` and
+///   its table at `$40D69E`; measured: `stretch` `cols` 48]. Rows take
+///   the general rule.
 pub(crate) fn stretch_map(src: i32, dst: i32, columns: bool) -> Vec<Vec<i32>> {
+    if columns && 3 * src == 2 * dst {
+        return (0..dst).map(|d| vec![(2 * d + 1) / 3]).collect();
+    }
     let (src64, dst64) = (i64::from(src), i64::from(dst));
     if dst < src {
         let r = (dst64 << 16) / src64;

@@ -52,15 +52,6 @@ const KNOWN_GAPS: &[(&str, &str)] = &[
         "mpp:lookupName",
         "a lookup that finds no one takes its interval times its count, eight ticks each -- but the probe's first lookup (2,3) took 9 ticks more, and its (4,2) 8 more, which no rule yet found accounts for: 3 of 5 records",
     ),
-    // CopyBits' stretching (`managers::quickdraw::stretch_map`).
-    (
-        "stretch:cols",
-        "a stretch to exactly half again (32 columns to 48) rounds its ties up on the Mac, where the truncated 16.16 ratio rounds them down -- as it does, and the Mac with it, at every other width whose ties fall exactly (33, 34, 36, 38, 40 ...): a special case of QuickDraw's for 3:2, perhaps, not yet read: 63 of 64 records",
-    ),
-    (
-        "copybits:scale",
-        "as stretch:cols -- the two copies 48 wide: 5 of 7 records",
-    ),
     // Text (`managers::text`, `quickdraw::font`).
     (
         "fonts:widths",

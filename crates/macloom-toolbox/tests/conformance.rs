@@ -97,6 +97,10 @@ const KNOWN_GAPS: &[(&str, &str)] = &[
         "the File Manager's queues and tables are where each machine's memory put them: the Mac's addresses ($1822, $5CCA, ...) are not MacLoom's, and are recorded to be read, not matched; SFSaveDisk, CurDirStore and BootDrive in it agree: 0 of 1 records",
     ),
     (
+        "altscreen:global",
+        "HeapEnd is how far the heap has grown by the probe's records, the Toolbox's own allocations, which MacLoom's do not yet match ($2108 apart): 12 of 13 records",
+    ),
+    (
         "scriptvars:env",
         "smPrint (16) and smKeySwap (28) are a routine and a handle in the Mac's memory, which MacLoom has not got: answered 0: 34 of 36 records",
     ),

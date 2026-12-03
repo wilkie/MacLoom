@@ -64,6 +64,10 @@ pub const CUR_MAP: u32 = 0xA5A;
 /// The last Resource Manager error, a word.
 /// Seen: `$0000`.
 pub const RES_ERR: u32 = 0xA60;
+/// TextEdit's hooks: `TEDoText`, its drawing, measuring and hit-testing,
+/// and `TERecal`, its line breaking. -1 from the boot until `TEInit`.
+pub const TE_DO_TEXT: u32 = 0xA70;
+pub const TE_RECAL: u32 = 0xA74;
 /// The application's stack base. Seen: `$003F7748`, below the probe's
 /// globals.
 pub const CUR_STACK_BASE: u32 = 0x908;

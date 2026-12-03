@@ -1,0 +1,1612 @@
+{
+  "probe": "anglemath",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "a0fa5afc3186a2ef318db87e8cbfc5e42419311a17f9b33beff8f1a54c78e870"
+  },
+  "records": [
+    {
+      "function": "slope",
+      "args": "-360",
+      "result": "00000000"
+    },
+    {
+      "function": "slope",
+      "args": "-353",
+      "result": "FFFFE091"
+    },
+    {
+      "function": "slope",
+      "args": "-346",
+      "result": "FFFFC02C"
+    },
+    {
+      "function": "slope",
+      "args": "-339",
+      "result": "FFFF9DBB"
+    },
+    {
+      "function": "slope",
+      "args": "-332",
+      "result": "FFFF77E2"
+    },
+    {
+      "function": "slope",
+      "args": "-325",
+      "result": "FFFF4CBF"
+    },
+    {
+      "function": "slope",
+      "args": "-318",
+      "result": "FFFF197F"
+    },
+    {
+      "function": "slope",
+      "args": "-311",
+      "result": "FFFED981"
+    },
+    {
+      "function": "slope",
+      "args": "-304",
+      "result": "FFFE8477"
+    },
+    {
+      "function": "slope",
+      "args": "-297",
+      "result": "FFFE0992"
+    },
+    {
+      "function": "slope",
+      "args": "-290",
+      "result": "FFFD40A5"
+    },
+    {
+      "function": "slope",
+      "args": "-283",
+      "result": "FFFBAB25"
+    },
+    {
+      "function": "slope",
+      "args": "-276",
+      "result": "FFF67C53"
+    },
+    {
+      "function": "slope",
+      "args": "-269",
+      "result": "00394A30"
+    },
+    {
+      "function": "slope",
+      "args": "-262",
+      "result": "00071D88"
+    },
+    {
+      "function": "slope",
+      "args": "-255",
+      "result": "0003BB68"
+    },
+    {
+      "function": "slope",
+      "args": "-248",
+      "result": "0002799F"
+    },
+    {
+      "function": "slope",
+      "args": "-241",
+      "result": "0001CDD6"
+    },
+    {
+      "function": "slope",
+      "args": "-234",
+      "result": "0001605B"
+    },
+    {
+      "function": "slope",
+      "args": "-227",
+      "result": "00011287"
+    },
+    {
+      "function": "slope",
+      "args": "-220",
+      "result": "0000D6CF"
+    },
+    {
+      "function": "slope",
+      "args": "-213",
+      "result": "0000A640"
+    },
+    {
+      "function": "slope",
+      "args": "-206",
+      "result": "00007CDC"
+    },
+    {
+      "function": "slope",
+      "args": "-199",
+      "result": "00005826"
+    },
+    {
+      "function": "slope",
+      "args": "-192",
+      "result": "0000366A"
+    },
+    {
+      "function": "slope",
+      "args": "-185",
+      "result": "00001666"
+    },
+    {
+      "function": "slope",
+      "args": "-178",
+      "result": "FFFFF70F"
+    },
+    {
+      "function": "slope",
+      "args": "-171",
+      "result": "FFFFD774"
+    },
+    {
+      "function": "slope",
+      "args": "-164",
+      "result": "FFFFB698"
+    },
+    {
+      "function": "slope",
+      "args": "-157",
+      "result": "FFFF9356"
+    },
+    {
+      "function": "slope",
+      "args": "-150",
+      "result": "FFFF6C33"
+    },
+    {
+      "function": "slope",
+      "args": "-143",
+      "result": "FFFF3F17"
+    },
+    {
+      "function": "slope",
+      "args": "-136",
+      "result": "FFFF08C9"
+    },
+    {
+      "function": "slope",
+      "args": "-129",
+      "result": "FFFEC3DE"
+    },
+    {
+      "function": "slope",
+      "args": "-122",
+      "result": "FFFE6651"
+    },
+    {
+      "function": "slope",
+      "args": "-115",
+      "result": "FFFDDB02"
+    },
+    {
+      "function": "slope",
+      "args": "-108",
+      "result": "FFFCEC1D"
+    },
+    {
+      "function": "slope",
+      "args": "-101",
+      "result": "FFFADAFF"
+    },
+    {
+      "function": "slope",
+      "args": "-94",
+      "result": "FFF1B30B"
+    },
+    {
+      "function": "slope",
+      "args": "-87",
+      "result": "001314BD"
+    },
+    {
+      "function": "slope",
+      "args": "-80",
+      "result": "0005ABD9"
+    },
+    {
+      "function": "slope",
+      "args": "-73",
+      "result": "00034556"
+    },
+    {
+      "function": "slope",
+      "args": "-66",
+      "result": "00023EFC"
+    },
+    {
+      "function": "slope",
+      "args": "-59",
+      "result": "0001AA0E"
+    },
+    {
+      "function": "slope",
+      "args": "-52",
+      "result": "000147AA"
+    },
+    {
+      "function": "slope",
+      "args": "-45",
+      "result": "00010000"
+    },
+    {
+      "function": "slope",
+      "args": "-38",
+      "result": "0000C802"
+    },
+    {
+      "function": "slope",
+      "args": "-31",
+      "result": "000099D2"
+    },
+    {
+      "function": "slope",
+      "args": "-24",
+      "result": "000071FB"
+    },
+    {
+      "function": "slope",
+      "args": "-17",
+      "result": "00004E44"
+    },
+    {
+      "function": "slope",
+      "args": "-10",
+      "result": "00002D24"
+    },
+    {
+      "function": "slope",
+      "args": "-3",
+      "result": "00000D6B"
+    },
+    {
+      "function": "slope",
+      "args": "4",
+      "result": "FFFFEE19"
+    },
+    {
+      "function": "slope",
+      "args": "11",
+      "result": "FFFFCE3D"
+    },
+    {
+      "function": "slope",
+      "args": "18",
+      "result": "FFFFACD2"
+    },
+    {
+      "function": "slope",
+      "args": "25",
+      "result": "FFFF88A0"
+    },
+    {
+      "function": "slope",
+      "args": "32",
+      "result": "FFFF6009"
+    },
+    {
+      "function": "slope",
+      "args": "39",
+      "result": "FFFF30B2"
+    },
+    {
+      "function": "slope",
+      "args": "46",
+      "result": "FFFEF6E7"
+    },
+    {
+      "function": "slope",
+      "args": "53",
+      "result": "FFFEAC47"
+    },
+    {
+      "function": "slope",
+      "args": "60",
+      "result": "FFFE4498"
+    },
+    {
+      "function": "slope",
+      "args": "67",
+      "result": "FFFDA4E7"
+    },
+    {
+      "function": "slope",
+      "args": "74",
+      "result": "FFFC8339"
+    },
+    {
+      "function": "slope",
+      "args": "81",
+      "result": "FFF9AFAF"
+    },
+    {
+      "function": "slope",
+      "args": "88",
+      "result": "FFE35D29"
+    },
+    {
+      "function": "slope",
+      "args": "95",
+      "result": "000B6E17"
+    },
+    {
+      "function": "slope",
+      "args": "102",
+      "result": "0004B462"
+    },
+    {
+      "function": "slope",
+      "args": "109",
+      "result": "0002E77A"
+    },
+    {
+      "function": "slope",
+      "args": "116",
+      "result": "00020CE1"
+    },
+    {
+      "function": "slope",
+      "args": "123",
+      "result": "00018A35"
+    },
+    {
+      "function": "slope",
+      "args": "130",
+      "result": "00013117"
+    },
+    {
+      "function": "slope",
+      "args": "137",
+      "result": "0000EEB9"
+    },
+    {
+      "function": "slope",
+      "args": "144",
+      "result": "0000B9FF"
+    },
+    {
+      "function": "slope",
+      "args": "151",
+      "result": "00008DE7"
+    },
+    {
+      "function": "slope",
+      "args": "158",
+      "result": "0000676E"
+    },
+    {
+      "function": "slope",
+      "args": "165",
+      "result": "00004498"
+    },
+    {
+      "function": "slope",
+      "args": "172",
+      "result": "000023FA"
+    },
+    {
+      "function": "slope",
+      "args": "179",
+      "result": "00000478"
+    },
+    {
+      "function": "slope",
+      "args": "186",
+      "result": "FFFFE518"
+    },
+    {
+      "function": "slope",
+      "args": "193",
+      "result": "FFFFC4E6"
+    },
+    {
+      "function": "slope",
+      "args": "200",
+      "result": "FFFFA2D3"
+    },
+    {
+      "function": "slope",
+      "args": "207",
+      "result": "FFFF7D90"
+    },
+    {
+      "function": "slope",
+      "args": "214",
+      "result": "FFFF5353"
+    },
+    {
+      "function": "slope",
+      "args": "221",
+      "result": "FFFF2176"
+    },
+    {
+      "function": "slope",
+      "args": "228",
+      "result": "FFFEE3AF"
+    },
+    {
+      "function": "slope",
+      "args": "235",
+      "result": "FFFE9265"
+    },
+    {
+      "function": "slope",
+      "args": "242",
+      "result": "FFFE1E89"
+    },
+    {
+      "function": "slope",
+      "args": "249",
+      "result": "FFFD6519"
+    },
+    {
+      "function": "slope",
+      "args": "256",
+      "result": "FFFBFD3E"
+    },
+    {
+      "function": "slope",
+      "args": "263",
+      "result": "FFF7DB0D"
+    },
+    {
+      "function": "slope",
+      "args": "270",
+      "result": "80000001"
+    },
+    {
+      "function": "slope",
+      "args": "277",
+      "result": "000824F3"
+    },
+    {
+      "function": "slope",
+      "args": "284",
+      "result": "000402C2"
+    },
+    {
+      "function": "slope",
+      "args": "291",
+      "result": "00029AE7"
+    },
+    {
+      "function": "slope",
+      "args": "298",
+      "result": "0001E177"
+    },
+    {
+      "function": "slope",
+      "args": "305",
+      "result": "00016D9B"
+    },
+    {
+      "function": "slope",
+      "args": "312",
+      "result": "00011C51"
+    },
+    {
+      "function": "slope",
+      "args": "319",
+      "result": "0000DE8A"
+    },
+    {
+      "function": "slope",
+      "args": "326",
+      "result": "0000ACAD"
+    },
+    {
+      "function": "slope",
+      "args": "333",
+      "result": "00008270"
+    },
+    {
+      "function": "slope",
+      "args": "340",
+      "result": "00005D2D"
+    },
+    {
+      "function": "slope",
+      "args": "347",
+      "result": "00003B1A"
+    },
+    {
+      "function": "slope",
+      "args": "354",
+      "result": "00001AE8"
+    },
+    {
+      "function": "slope",
+      "args": "0",
+      "result": "00000000"
+    },
+    {
+      "function": "slope",
+      "args": "44",
+      "result": "FFFF08C9"
+    },
+    {
+      "function": "slope",
+      "args": "45",
+      "result": "FFFF0000"
+    },
+    {
+      "function": "slope",
+      "args": "63",
+      "result": "FFFE0992"
+    },
+    {
+      "function": "slope",
+      "args": "64",
+      "result": "FFFDF31F"
+    },
+    {
+      "function": "slope",
+      "args": "89",
+      "result": "FFC6B5D0"
+    },
+    {
+      "function": "slope",
+      "args": "90",
+      "result": "80000001"
+    },
+    {
+      "function": "slope",
+      "args": "91",
+      "result": "00394A30"
+    },
+    {
+      "function": "slope",
+      "args": "135",
+      "result": "00010000"
+    },
+    {
+      "function": "slope",
+      "args": "179",
+      "result": "00000478"
+    },
+    {
+      "function": "slope",
+      "args": "180",
+      "result": "00000000"
+    },
+    {
+      "function": "angle",
+      "args": "00000000",
+      "result": "180"
+    },
+    {
+      "function": "angle",
+      "args": "00000001",
+      "result": "180"
+    },
+    {
+      "function": "angle",
+      "args": "000001F3",
+      "result": "180"
+    },
+    {
+      "function": "angle",
+      "args": "000001F4",
+      "result": "180"
+    },
+    {
+      "function": "angle",
+      "args": "000001F5",
+      "result": "179"
+    },
+    {
+      "function": "angle",
+      "args": "000003E8",
+      "result": "179"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFFFFF",
+      "result": "0"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFFE0C",
+      "result": "0"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFFE0B",
+      "result": "1"
+    },
+    {
+      "function": "angle",
+      "args": "00010000",
+      "result": "135"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF0000",
+      "result": "45"
+    },
+    {
+      "function": "angle",
+      "args": "00008000",
+      "result": "153"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF8000",
+      "result": "27"
+    },
+    {
+      "function": "angle",
+      "args": "00020000",
+      "result": "116"
+    },
+    {
+      "function": "angle",
+      "args": "00100000",
+      "result": "93"
+    },
+    {
+      "function": "angle",
+      "args": "7FFFFFFF",
+      "result": "90"
+    },
+    {
+      "function": "angle",
+      "args": "80000000",
+      "result": "90"
+    },
+    {
+      "function": "angle",
+      "args": "80000001",
+      "result": "90"
+    },
+    {
+      "function": "angle",
+      "args": "00390000",
+      "result": "91"
+    },
+    {
+      "function": "angle",
+      "args": "00400000",
+      "result": "90"
+    },
+    {
+      "function": "angle",
+      "args": "001C0000",
+      "result": "92"
+    },
+    {
+      "function": "angle",
+      "args": "FFC70000",
+      "result": "89"
+    },
+    {
+      "function": "angle",
+      "args": "00000000",
+      "result": "180"
+    },
+    {
+      "function": "angle",
+      "args": "00000001",
+      "result": "180"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFFDA8",
+      "result": "1"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFF295",
+      "result": "3"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFF296",
+      "result": "3"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFF03D",
+      "result": "4"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFE518",
+      "result": "6"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFE519",
+      "result": "6"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFE2C0",
+      "result": "7"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFD774",
+      "result": "9"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFD775",
+      "result": "9"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFD51C",
+      "result": "10"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFC996",
+      "result": "12"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFC997",
+      "result": "12"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFC73E",
+      "result": "13"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFBB68",
+      "result": "15"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFBB69",
+      "result": "15"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFB910",
+      "result": "16"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFACD2",
+      "result": "18"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFACD3",
+      "result": "18"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFAA7A",
+      "result": "19"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF9DBB",
+      "result": "21"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF9DBC",
+      "result": "21"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF9B63",
+      "result": "22"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF8E05",
+      "result": "24"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF8E06",
+      "result": "24"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF8BAD",
+      "result": "25"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF7D90",
+      "result": "27"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF7D91",
+      "result": "27"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF7B38",
+      "result": "28"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF6C33",
+      "result": "30"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF6C34",
+      "result": "30"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF69DB",
+      "result": "31"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF59C0",
+      "result": "33"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF59C1",
+      "result": "33"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF5768",
+      "result": "34"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF4601",
+      "result": "36"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF4602",
+      "result": "36"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF43A9",
+      "result": "37"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF30B2",
+      "result": "39"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF30B3",
+      "result": "39"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF2E5A",
+      "result": "40"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF197F",
+      "result": "42"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF1980",
+      "result": "42"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF1727",
+      "result": "43"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF0000",
+      "result": "45"
+    },
+    {
+      "function": "angle",
+      "args": "FFFF0001",
+      "result": "45"
+    },
+    {
+      "function": "angle",
+      "args": "FFFEFDA8",
+      "result": "46"
+    },
+    {
+      "function": "angle",
+      "args": "FFFEE3AF",
+      "result": "48"
+    },
+    {
+      "function": "angle",
+      "args": "FFFEE3B0",
+      "result": "48"
+    },
+    {
+      "function": "angle",
+      "args": "FFFEE157",
+      "result": "49"
+    },
+    {
+      "function": "angle",
+      "args": "FFFEC3DE",
+      "result": "51"
+    },
+    {
+      "function": "angle",
+      "args": "FFFEC3DF",
+      "result": "51"
+    },
+    {
+      "function": "angle",
+      "args": "FFFEC186",
+      "result": "52"
+    },
+    {
+      "function": "angle",
+      "args": "FFFE9FA5",
+      "result": "54"
+    },
+    {
+      "function": "angle",
+      "args": "FFFE9FA6",
+      "result": "54"
+    },
+    {
+      "function": "angle",
+      "args": "FFFE9D4D",
+      "result": "55"
+    },
+    {
+      "function": "angle",
+      "args": "FFFE75CB",
+      "result": "57"
+    },
+    {
+      "function": "angle",
+      "args": "FFFE75CC",
+      "result": "57"
+    },
+    {
+      "function": "angle",
+      "args": "FFFE7373",
+      "result": "58"
+    },
+    {
+      "function": "angle",
+      "args": "FFFE4498",
+      "result": "60"
+    },
+    {
+      "function": "angle",
+      "args": "FFFE4499",
+      "result": "60"
+    },
+    {
+      "function": "angle",
+      "args": "FFFE4240",
+      "result": "61"
+    },
+    {
+      "function": "angle",
+      "args": "FFFE0992",
+      "result": "63"
+    },
+    {
+      "function": "angle",
+      "args": "FFFE0993",
+      "result": "63"
+    },
+    {
+      "function": "angle",
+      "args": "FFFE073A",
+      "result": "64"
+    },
+    {
+      "function": "angle",
+      "args": "FFFDC104",
+      "result": "66"
+    },
+    {
+      "function": "angle",
+      "args": "FFFDC105",
+      "result": "66"
+    },
+    {
+      "function": "angle",
+      "args": "FFFDBEAC",
+      "result": "67"
+    },
+    {
+      "function": "angle",
+      "args": "FFFD6519",
+      "result": "69"
+    },
+    {
+      "function": "angle",
+      "args": "FFFD651A",
+      "result": "69"
+    },
+    {
+      "function": "angle",
+      "args": "FFFD62C1",
+      "result": "70"
+    },
+    {
+      "function": "angle",
+      "args": "FFFCEC1D",
+      "result": "72"
+    },
+    {
+      "function": "angle",
+      "args": "FFFCEC1E",
+      "result": "72"
+    },
+    {
+      "function": "angle",
+      "args": "FFFCE9C5",
+      "result": "73"
+    },
+    {
+      "function": "angle",
+      "args": "FFFC4498",
+      "result": "75"
+    },
+    {
+      "function": "angle",
+      "args": "FFFC4499",
+      "result": "75"
+    },
+    {
+      "function": "angle",
+      "args": "FFFC4240",
+      "result": "76"
+    },
+    {
+      "function": "angle",
+      "args": "FFFB4B9E",
+      "result": "78"
+    },
+    {
+      "function": "angle",
+      "args": "FFFB4B9F",
+      "result": "78"
+    },
+    {
+      "function": "angle",
+      "args": "FFFB4946",
+      "result": "79"
+    },
+    {
+      "function": "angle",
+      "args": "FFF9AFAF",
+      "result": "81"
+    },
+    {
+      "function": "angle",
+      "args": "FFF9AFB0",
+      "result": "81"
+    },
+    {
+      "function": "angle",
+      "args": "FFF9AD57",
+      "result": "82"
+    },
+    {
+      "function": "angle",
+      "args": "FFF67C53",
+      "result": "84"
+    },
+    {
+      "function": "angle",
+      "args": "FFF67C54",
+      "result": "84"
+    },
+    {
+      "function": "angle",
+      "args": "FFF679FB",
+      "result": "85"
+    },
+    {
+      "function": "angle",
+      "args": "FFECEB43",
+      "result": "87"
+    },
+    {
+      "function": "angle",
+      "args": "FFECEB44",
+      "result": "87"
+    },
+    {
+      "function": "angle",
+      "args": "FFECE8EB",
+      "result": "88"
+    },
+    {
+      "function": "angle",
+      "args": "80000001",
+      "result": "90"
+    },
+    {
+      "function": "angle",
+      "args": "80000002",
+      "result": "90"
+    },
+    {
+      "function": "angle",
+      "args": "7FFFFDA9",
+      "result": "90"
+    },
+    {
+      "function": "angle",
+      "args": "001314BD",
+      "result": "93"
+    },
+    {
+      "function": "angle",
+      "args": "001314BE",
+      "result": "93"
+    },
+    {
+      "function": "angle",
+      "args": "00131265",
+      "result": "93"
+    },
+    {
+      "function": "angle",
+      "args": "000983AD",
+      "result": "96"
+    },
+    {
+      "function": "angle",
+      "args": "000983AE",
+      "result": "96"
+    },
+    {
+      "function": "angle",
+      "args": "00098155",
+      "result": "96"
+    },
+    {
+      "function": "angle",
+      "args": "00065051",
+      "result": "99"
+    },
+    {
+      "function": "angle",
+      "args": "00065052",
+      "result": "99"
+    },
+    {
+      "function": "angle",
+      "args": "00064DF9",
+      "result": "99"
+    },
+    {
+      "function": "angle",
+      "args": "0004B462",
+      "result": "102"
+    },
+    {
+      "function": "angle",
+      "args": "0004B463",
+      "result": "102"
+    },
+    {
+      "function": "angle",
+      "args": "0004B20A",
+      "result": "102"
+    },
+    {
+      "function": "angle",
+      "args": "0003BB68",
+      "result": "105"
+    },
+    {
+      "function": "angle",
+      "args": "0003BB69",
+      "result": "105"
+    },
+    {
+      "function": "angle",
+      "args": "0003B910",
+      "result": "105"
+    },
+    {
+      "function": "angle",
+      "args": "000313E3",
+      "result": "108"
+    },
+    {
+      "function": "angle",
+      "args": "000313E4",
+      "result": "108"
+    },
+    {
+      "function": "angle",
+      "args": "0003118B",
+      "result": "108"
+    },
+    {
+      "function": "angle",
+      "args": "00029AE7",
+      "result": "111"
+    },
+    {
+      "function": "angle",
+      "args": "00029AE8",
+      "result": "111"
+    },
+    {
+      "function": "angle",
+      "args": "0002988F",
+      "result": "111"
+    },
+    {
+      "function": "angle",
+      "args": "00023EFC",
+      "result": "114"
+    },
+    {
+      "function": "angle",
+      "args": "00023EFD",
+      "result": "114"
+    },
+    {
+      "function": "angle",
+      "args": "00023CA4",
+      "result": "114"
+    },
+    {
+      "function": "angle",
+      "args": "0001F66E",
+      "result": "117"
+    },
+    {
+      "function": "angle",
+      "args": "0001F66F",
+      "result": "117"
+    },
+    {
+      "function": "angle",
+      "args": "0001F416",
+      "result": "117"
+    },
+    {
+      "function": "angle",
+      "args": "0001BB68",
+      "result": "120"
+    },
+    {
+      "function": "angle",
+      "args": "0001BB69",
+      "result": "120"
+    },
+    {
+      "function": "angle",
+      "args": "0001B910",
+      "result": "120"
+    },
+    {
+      "function": "angle",
+      "args": "00018A35",
+      "result": "123"
+    },
+    {
+      "function": "angle",
+      "args": "00018A36",
+      "result": "123"
+    },
+    {
+      "function": "angle",
+      "args": "000187DD",
+      "result": "123"
+    },
+    {
+      "function": "angle",
+      "args": "0001605B",
+      "result": "126"
+    },
+    {
+      "function": "angle",
+      "args": "0001605C",
+      "result": "126"
+    },
+    {
+      "function": "angle",
+      "args": "00015E03",
+      "result": "126"
+    },
+    {
+      "function": "angle",
+      "args": "00013C22",
+      "result": "129"
+    },
+    {
+      "function": "angle",
+      "args": "00013C23",
+      "result": "129"
+    },
+    {
+      "function": "angle",
+      "args": "000139CA",
+      "result": "129"
+    },
+    {
+      "function": "angle",
+      "args": "00011C51",
+      "result": "132"
+    },
+    {
+      "function": "angle",
+      "args": "00011C52",
+      "result": "132"
+    },
+    {
+      "function": "angle",
+      "args": "000119F9",
+      "result": "132"
+    },
+    {
+      "function": "angle",
+      "args": "00010000",
+      "result": "135"
+    },
+    {
+      "function": "angle",
+      "args": "00010001",
+      "result": "135"
+    },
+    {
+      "function": "angle",
+      "args": "0000FDA8",
+      "result": "135"
+    },
+    {
+      "function": "angle",
+      "args": "0000E681",
+      "result": "138"
+    },
+    {
+      "function": "angle",
+      "args": "0000E682",
+      "result": "138"
+    },
+    {
+      "function": "angle",
+      "args": "0000E429",
+      "result": "138"
+    },
+    {
+      "function": "angle",
+      "args": "0000CF4E",
+      "result": "141"
+    },
+    {
+      "function": "angle",
+      "args": "0000CF4F",
+      "result": "141"
+    },
+    {
+      "function": "angle",
+      "args": "0000CCF6",
+      "result": "141"
+    },
+    {
+      "function": "angle",
+      "args": "0000B9FF",
+      "result": "144"
+    },
+    {
+      "function": "angle",
+      "args": "0000BA00",
+      "result": "144"
+    },
+    {
+      "function": "angle",
+      "args": "0000B7A7",
+      "result": "144"
+    },
+    {
+      "function": "angle",
+      "args": "0000A640",
+      "result": "147"
+    },
+    {
+      "function": "angle",
+      "args": "0000A641",
+      "result": "147"
+    },
+    {
+      "function": "angle",
+      "args": "0000A3E8",
+      "result": "147"
+    },
+    {
+      "function": "angle",
+      "args": "000093CD",
+      "result": "150"
+    },
+    {
+      "function": "angle",
+      "args": "000093CE",
+      "result": "150"
+    },
+    {
+      "function": "angle",
+      "args": "00009175",
+      "result": "150"
+    },
+    {
+      "function": "angle",
+      "args": "00008270",
+      "result": "153"
+    },
+    {
+      "function": "angle",
+      "args": "00008271",
+      "result": "153"
+    },
+    {
+      "function": "angle",
+      "args": "00008018",
+      "result": "153"
+    },
+    {
+      "function": "angle",
+      "args": "000071FB",
+      "result": "156"
+    },
+    {
+      "function": "angle",
+      "args": "000071FC",
+      "result": "156"
+    },
+    {
+      "function": "angle",
+      "args": "00006FA3",
+      "result": "156"
+    },
+    {
+      "function": "angle",
+      "args": "00006245",
+      "result": "159"
+    },
+    {
+      "function": "angle",
+      "args": "00006246",
+      "result": "159"
+    },
+    {
+      "function": "angle",
+      "args": "00005FED",
+      "result": "159"
+    },
+    {
+      "function": "angle",
+      "args": "0000532E",
+      "result": "162"
+    },
+    {
+      "function": "angle",
+      "args": "0000532F",
+      "result": "162"
+    },
+    {
+      "function": "angle",
+      "args": "000050D6",
+      "result": "162"
+    },
+    {
+      "function": "angle",
+      "args": "00004498",
+      "result": "165"
+    },
+    {
+      "function": "angle",
+      "args": "00004499",
+      "result": "165"
+    },
+    {
+      "function": "angle",
+      "args": "00004240",
+      "result": "165"
+    },
+    {
+      "function": "angle",
+      "args": "0000366A",
+      "result": "168"
+    },
+    {
+      "function": "angle",
+      "args": "0000366B",
+      "result": "168"
+    },
+    {
+      "function": "angle",
+      "args": "00003412",
+      "result": "168"
+    },
+    {
+      "function": "angle",
+      "args": "0000288C",
+      "result": "171"
+    },
+    {
+      "function": "angle",
+      "args": "0000288D",
+      "result": "171"
+    },
+    {
+      "function": "angle",
+      "args": "00002634",
+      "result": "171"
+    },
+    {
+      "function": "angle",
+      "args": "00001AE8",
+      "result": "174"
+    },
+    {
+      "function": "angle",
+      "args": "00001AE9",
+      "result": "174"
+    },
+    {
+      "function": "angle",
+      "args": "00001890",
+      "result": "174"
+    },
+    {
+      "function": "angle",
+      "args": "00000D6B",
+      "result": "177"
+    },
+    {
+      "function": "angle",
+      "args": "00000D6C",
+      "result": "177"
+    },
+    {
+      "function": "angle",
+      "args": "00000B13",
+      "result": "177"
+    },
+    {
+      "function": "angle",
+      "args": "00000000",
+      "result": "180"
+    },
+    {
+      "function": "angle",
+      "args": "00000001",
+      "result": "180"
+    },
+    {
+      "function": "angle",
+      "args": "FFFFFDA8",
+      "result": "1"
+    }
+  ]
+}

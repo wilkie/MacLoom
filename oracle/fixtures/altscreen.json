@@ -1,0 +1,102 @@
+{
+  "probe": "altscreen",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "e31f8097221b24a5f359d1c7e0725c3bd19acc21c9b003c0202dfa1276989472"
+  },
+  "records": [
+    {
+      "function": "global",
+      "args": "CurPageOption",
+      "result": "FFFF"
+    },
+    {
+      "function": "global",
+      "args": "BufPtr",
+      "result": "003FA700"
+    },
+    {
+      "function": "global",
+      "args": "MemTop",
+      "result": "00400000"
+    },
+    {
+      "function": "global",
+      "args": "ScrnBase",
+      "result": "003FA700"
+    },
+    {
+      "function": "global",
+      "args": "SoundBase",
+      "result": "003FFD00"
+    },
+    {
+      "function": "global",
+      "args": "CurrentA5",
+      "result": "003F26C8"
+    },
+    {
+      "function": "global",
+      "args": "CurStackBase",
+      "result": "003F1E8C"
+    },
+    {
+      "function": "global",
+      "args": "ApplLimit",
+      "result": "003EFE8C"
+    },
+    {
+      "function": "global",
+      "args": "HeapEnd",
+      "result": "001C1640"
+    },
+    {
+      "function": "global",
+      "args": "ApplZone",
+      "result": "00023A4C"
+    },
+    {
+      "function": "global",
+      "args": "vBufA",
+      "result": "48"
+    },
+    {
+      "function": "global",
+      "args": "sp",
+      "result": "003F1E54"
+    },
+    {
+      "function": "global",
+      "args": "screenBits",
+      "result": "003FA700"
+    },
+    {
+      "function": "hook",
+      "args": "TEDoText",
+      "result": "set"
+    },
+    {
+      "function": "hook",
+      "args": "TERecal",
+      "result": "set"
+    },
+    {
+      "function": "hook",
+      "args": "TEDoText",
+      "result": "even"
+    },
+    {
+      "function": "hook",
+      "args": "TERecal",
+      "result": "even"
+    }
+  ]
+}

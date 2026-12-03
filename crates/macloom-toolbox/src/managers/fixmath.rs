@@ -299,3 +299,85 @@ pub fn fix_atan2(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let y = args.long(mac) as i32;
     Ok(Answer::Long(fix_atan2_value(x, y) as u32))
 }
+
+/// The ROM's tangent tables (`$40B821`, `$40B83C`) [read out: the Plus
+/// ROM]: the whole part of tan for 64 to 90 degrees -- under 64 it is 0
+/// below 45 and 1 from there -- 90's $FF the largest; and the fraction, in
+/// 65536ths, for 0 to 90. Not tan computed: 14 entries differ from it by
+/// the ROM's own rounding.
+const TAN_WHOLE: [u8; 27] = [
+    0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x03, 0x03, 0x03, 0x03, 0x04, 0x04, 0x04, 0x05,
+    0x05, 0x06, 0x07, 0x08, 0x09, 0x0B, 0x0E, 0x13, 0x1C, 0x39, 0xFF,
+];
+const TAN_FRACTION: [u16; 91] = [
+    0x0000, 0x0478, 0x08F1, 0x0D6B, 0x11E7, 0x1666, 0x1AE8, 0x1F6F, 0x23FA, 0x288C, 0x2D24, 0x31C3,
+    0x366A, 0x3B1A, 0x3FD4, 0x4498, 0x4968, 0x4E44, 0x532E, 0x5826, 0x5D2D, 0x6245, 0x676E, 0x6CAA,
+    0x71FB, 0x7760, 0x7CDC, 0x8270, 0x881E, 0x8DE7, 0x93CD, 0x99D2, 0x9FF7, 0xA640, 0xACAD, 0xB341,
+    0xB9FF, 0xC0E9, 0xC802, 0xCF4E, 0xD6CF, 0xDE8A, 0xE681, 0xEEB9, 0xF737, 0x0000, 0x0919, 0x1287,
+    0x1C51, 0x267F, 0x3117, 0x3C22, 0x47AA, 0x53B9, 0x605B, 0x6D9B, 0x7B89, 0x8A35, 0x99AF, 0xAA0E,
+    0xBB68, 0xCDD6, 0xE177, 0xF66E, 0x0CE1, 0x24FE, 0x3EFC, 0x5B19, 0x799F, 0x9AE7, 0xBF5B, 0xE77A,
+    0x13E3, 0x4556, 0x7CC7, 0xBB68, 0x02C2, 0x54DB, 0xB462, 0x2501, 0xABD9, 0x5051, 0x1D88, 0x24F3,
+    0x83AD, 0x6E17, 0x4CF5, 0x14BD, 0xA2D7, 0x4A30, 0xFFFF,
+];
+
+/// A slope as the ROM makes one (`$40B7E6`): `angle` 0 to 180, `high` the
+/// result's high word to begin from (`$8000`, the sign, from
+/// `SlopeFromAngle`; nought from `AngleFromSlope`). Past 90 the sign is
+/// cleared and the angle taken from 180; then the whole part from the
+/// table, $FF as the largest; the sign, if left, negates.
+fn slope_at(mut angle: i16, mut high: u16) -> i32 {
+    if angle > 90 {
+        high = 0;
+        angle = 180 - angle;
+    }
+    let a = angle.clamp(0, 90) as usize;
+    if a >= 45 {
+        high = high.wrapping_add(1);
+        if a >= 64 {
+            let whole = TAN_WHOLE[a - 64];
+            high = (high & 0xFF00) | u16::from(whole);
+            if whole & 0x80 != 0 {
+                high |= 0x7F00;
+            }
+        }
+    }
+    let mut v = (u32::from(high) << 16) | u32::from(TAN_FRACTION[a]);
+    if v & 0x8000_0000 != 0 {
+        v = (v & 0x7FFF_FFFF).wrapping_neg();
+    }
+    v as i32
+}
+
+/// `SlopeFromAngle(angle): Fixed` as the ROM makes it (`$40B7CE`): the
+/// angle modulo 180, then its slope, negative to 90.
+pub(crate) fn slope_from_angle_value(angle: i16) -> i32 {
+    let mut a = angle % 180;
+    if a < 0 {
+        a += 180;
+    }
+    slope_at(a, 0x8000)
+}
+
+/// `AngleFromSlope(slope): INTEGER` as the ROM makes it (`$40B790`): the
+/// slope's magnitude less 500, the first angle from 0 whose slope is at
+/// least that; 180 less it for a slope not negative.
+pub(crate) fn angle_from_slope_value(slope: i32) -> i16 {
+    let target = slope.wrapping_abs().wrapping_sub(500);
+    let mut a = 0;
+    while a < 90 && target > slope_at(a, 0) {
+        a += 1;
+    }
+    if slope < 0 { a } else { 180 - a }
+}
+
+/// `SlopeFromAngle(angle: INTEGER): Fixed` (`$A8BC`).
+pub fn slope_from_angle(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let a = args.signed(mac);
+    Ok(Answer::Long(slope_from_angle_value(a) as u32))
+}
+
+/// `AngleFromSlope(slope: Fixed): INTEGER` (`$A8C4`).
+pub fn angle_from_slope(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let s = args.long(mac) as i32;
+    Ok(Answer::Word(angle_from_slope_value(s) as u16))
+}

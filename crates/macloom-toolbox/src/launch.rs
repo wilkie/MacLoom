@@ -51,6 +51,9 @@ pub struct Launch {
     /// Where the program is on its volume, launched from one: what
     /// `ExitToShell` launches again (`Mac::relaunch`).
     pub path: Vec<u8>,
+    /// A `_Launch` of the program itself: its configuration word, what
+    /// the relaunch makes `CurPageOption` (`Mac::relaunch`).
+    pub page_option: Option<i16>,
 }
 
 /// Why an application could not be launched.
@@ -71,13 +74,17 @@ pub enum LaunchError {
 /// open in the FCBs a booted Mac gives them.
 pub fn launch_from_disk(image: Vec<u8>, app_path: &[u8]) -> Result<Mac, LaunchError> {
     let volume = macloom_hfs::Volume::open(image).map_err(LaunchError::BadVolume)?;
-    let mut mac = launch_from_volume(volume, app_path)?;
+    let mut mac = launch_from_volume(volume, app_path, BUF_PTR)?;
     draw_welcome(&mut mac);
     Ok(mac)
 }
 
 /// The program at `app_path` launched from the volume as it stands.
-fn launch_from_volume(volume: macloom_hfs::Volume, app_path: &[u8]) -> Result<Mac, LaunchError> {
+fn launch_from_volume(
+    volume: macloom_hfs::Volume,
+    app_path: &[u8],
+    top: u32,
+) -> Result<Mac, LaunchError> {
     use macloom_hfs::{Fork as HfsFork, Kind};
     let entry = volume
         .path(app_path)
@@ -98,7 +105,7 @@ fn launch_from_volume(volume: macloom_hfs::Volume, app_path: &[u8]) -> Result<Ma
     });
     let system = system_bytes.as_ref().and_then(|b| Fork::parse(b).ok());
     let name = String::from_utf8_lossy(&entry.name).into_owned();
-    let mut mac = launch_with(app, &name, system)?;
+    let mut mac = launch_at(app, &name, system, top)?;
     mac.disk = Some(crate::managers::disk::Disk::mount(
         volume,
         entry.id(),
@@ -131,12 +138,32 @@ impl Mac {
         let Some(disk) = &self.disk else {
             return false;
         };
-        let Ok(mut new) = launch_from_volume(disk.volume.clone(), &self.launch.path) else {
+        // Launched by itself with the alternate screen (a negative
+        // configuration word), its A5 world goes below that screen,
+        // `BufPtr` as it was [measured: `altscreen`]; with the alternate
+        // sound buffer alone (positive), below that [inferred: Inside
+        // Macintosh II-11's layout].
+        let page_option = self.launch.page_option;
+        let top = match page_option {
+            Some(p) if p < 0 => ALT_SCREEN,
+            Some(p) if p > 0 => ALT_SOUND,
+            _ => BUF_PTR,
+        };
+        let Ok(mut new) = launch_from_volume(disk.volume.clone(), &self.launch.path, top) else {
             return false;
         };
+        new.set_word(CUR_PAGE_OPTION, page_option.unwrap_or(0) as u16);
         let screen = self.bytes(BUF_PTR, RAM - BUF_PTR as usize);
         new.set_bytes(BUF_PTR, &screen);
-        for at in [lowmem::TICKS, crate::devices::TIME, 0x828, 0x82C, 0x830] {
+        for at in [
+            lowmem::TICKS,
+            crate::devices::TIME,
+            0x828,
+            0x82C,
+            0x830,
+            lowmem::TE_DO_TEXT,
+            lowmem::TE_RECAL,
+        ] {
             new.set_long(at, self.long(at));
         }
         new.cpu.cycles = self.cpu.cycles + RELAUNCH_CYCLES;
@@ -200,11 +227,22 @@ pub fn launch(app: Fork, name: &str) -> Result<Mac, LaunchError> {
     launch_with(app, name, None)
 }
 
+/// `CurPageOption`, and the alternate screen and sound buffers' bases on a
+/// 4 MB Plus [documented: Inside Macintosh II-11, III-20].
+const CUR_PAGE_OPTION: u32 = 0x936;
+const ALT_SCREEN: u32 = BUF_PTR - 0x8000;
+const ALT_SOUND: u32 = 0x003F_A100;
+
 /// Launches an application with the System file's resource fork beside it.
+pub fn launch_with(app: Fork, name: &str, system: Option<Fork>) -> Result<Mac, LaunchError> {
+    launch_at(app, name, system, BUF_PTR)
+}
+
+/// Launches an application, its A5 world below `top`.
 // The machine laid out in one pass, field by field and global by global:
 // read top to bottom.
 #[allow(clippy::too_many_lines)]
-pub fn launch_with(app: Fork, name: &str, system: Option<Fork>) -> Result<Mac, LaunchError> {
+fn launch_at(app: Fork, name: &str, system: Option<Fork>, top: u32) -> Result<Mac, LaunchError> {
     let code0 = app
         .get(OsType::new(b"CODE"), 0)
         .ok_or(LaunchError::NoCode0)?
@@ -212,7 +250,7 @@ pub fn launch_with(app: Fork, name: &str, system: Option<Fork>) -> Result<Mac, L
         .clone();
     let jump_table = JumpTable::parse(&code0).map_err(LaunchError::BadCode0)?;
 
-    let a5 = (BUF_PTR - jump_table.above_a5) & !3;
+    let a5 = (top - jump_table.above_a5) & !3;
     let stack_base = a5 - jump_table.below_a5;
     let mut mac = Mac {
         cpu: Cpu::default(),
@@ -230,6 +268,7 @@ pub fn launch_with(app: Fork, name: &str, system: Option<Fork>) -> Result<Mac, L
             a5,
             jump_table,
             path: Vec::new(),
+            page_option: None,
         },
         open_region: None,
         open_lines: Vec::new(),
@@ -263,6 +302,12 @@ pub fn launch_with(app: Fork, name: &str, system: Option<Fork>) -> Result<Mac, L
     mac.set_long(0, 0x00F8_0000);
     mac.set_long(4, 0xFFFF_FFFF);
     mac.set_long(lowmem::MEM_TOP, RAM as u32);
+    // TextEdit's hooks, -1 until `TEInit` [measured: `lowmem`].
+    mac.set_long(lowmem::TE_DO_TEXT, 0xFFFF_FFFF);
+    mac.set_long(lowmem::TE_RECAL, 0xFFFF_FFFF);
+    // `SoundBase`: the main sound buffer, $300 below the top [measured:
+    // `altscreen`].
+    mac.set_long(0x266, RAM as u32 - 0x300);
     mac.set_long(lowmem::ROM_BASE, ROM_BASE);
     mac.set_word(lowmem::ROM85, 0x7FFF);
     mac.set_long(lowmem::ONE_ONE, 0x0001_0001);

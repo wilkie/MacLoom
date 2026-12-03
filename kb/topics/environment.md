@@ -102,6 +102,20 @@ for versions 1 and 2. 2 records, both agreeing.
   returns: 450 launches, logged by the oracle's `LAUNCH_LOG` (each write
   to `CurrentA5`). The first relaunch took 133. MacLoom charges each
   relaunch the steady time and not the first's.
+- [[measured]] A program launching its own name with `_Launch`'s
+  configuration word negative -- Vanlandingham, for its page flipping --
+  is launched again with the alternate screen: `CurPageOption` ($936)
+  -1, the VIA's page bits as they were ($48, the main screen and sound
+  shown), `BufPtr`, `ScrnBase` and `screenBits` still $3FA700, but its A5
+  world below the alternate screen, $8000 lower (`CurrentA5` $3F26C8)
+  [measured: `altscreen`]. `SoundBase` is $3FFD00, the main sound buffer.
+  A positive word, the alternate sound buffer alone, puts the A5 world
+  below that buffer [inferred: Inside Macintosh II-11's layout]. The
+  launch leaves TextEdit's hooks as they were [measured: `altscreen`
+  `hook`].
+- [[observed]] Vanlandingham never calls `TEInit`, and its `TextBox` meets
+  the hooks as the boot left them, -1: the Mac's system error 2, "address
+  error", over a white screen (see textedit.md). MacLoom shows the same.
 
 ## Implementation
 

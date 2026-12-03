@@ -32,6 +32,15 @@ from 1x1 to 24x24 and some long and large; and [[probe:drawing]]'s six.
   w²+h², w²h²/min, w²h²/max or w²h²/(w+h): no multiple fits every oval.
 - [[measured]] `FrameOval` is the oval less the oval of its rectangle inset
   by the pen, as every frame is (`kb/topics/drawing.md`).
+- [[measured]] `SlopeFromAngle` ($A8BC) and `AngleFromSlope` ($A8C4), the
+  arcs' angle arithmetic, agree with the ROM's own tables of tan, read out
+  of it: a whole part (0 below 45 degrees, 1 to 63, a byte from 64 on,
+  $FF the largest) and a fraction in 65536ths, 14 of them a unit or more
+  from tan computed. `SlopeFromAngle` takes the angle modulo 180 and is
+  negative to 90 (an angle from 12 o'clock, clockwise; y down).
+  `AngleFromSlope` takes the slope's magnitude less 500, the first angle
+  from 0 whose slope is at least that, and 180 less it for a slope not
+  negative [measured: `anglemath`, 319 of 319].
 
 ## Implementation
 

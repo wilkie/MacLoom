@@ -80,6 +80,16 @@ agreeing]:
   program may fill `hText` itself and call it -- TeachText reads a document
   so, and never writes `teLength` [corpus: `teachtext-notes`].
 
+- [[measured]] TextEdit's hooks `TEDoText` ($A70) and `TERecal` ($A74)
+  are -1 from the boot until `TEInit` sets them -- the ROM's code in the
+  System heap -- and a launch leaves them [measured: `lowmem`,
+  `altscreen`]. Without `TEInit`, `TextBox` returns through `TERecal` to
+  $FFFFFFFF, and the Mac shows the address error's alert [observed:
+  Vanlandingham; the ROM's saved frame at $3FFCCC, an `RTS`'s]. MacLoom's
+  `TEInit` points them at an F-line word of its own, which stops MacLoom
+  should a program call one; `TextBox` with an odd hook gives system
+  error 2. The other routines' use of the hooks is not yet measured.
+
 ## Styled TextEdit
 
 [[probe:testyle]] -- 70 records, 66 agreed:

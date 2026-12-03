@@ -1303,6 +1303,20 @@ pub fn launch(
             Kind::Folder(_) => None,
         }
     });
+    // The program itself: launched again, as `ExitToShell` launches it,
+    // its configuration word kept for the new launch (`Mac::relaunch`)
+    // [measured: `altscreen`].
+    let itself = mac.disk.as_ref().is_some_and(|d| {
+        let named = d
+            .resolve(0, 0, &name)
+            .ok()
+            .and_then(|(folder, last)| d.volume.lookup(folder, &last).map(macloom_hfs::Entry::id));
+        named.is_some() && named == d.volume.path(&mac.launch.path).map(macloom_hfs::Entry::id)
+    });
+    if itself {
+        mac.launch.page_option = Some(mac.word(block + 4) as i16);
+        return Err(Stop::ExitToShell);
+    }
     if file_type == Some(*b"APPL") {
         return Err(Stop::Unsupported(format!(
             "_Launch of the application {:?}: not done yet",

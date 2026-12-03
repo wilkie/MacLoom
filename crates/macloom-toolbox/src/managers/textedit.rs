@@ -115,12 +115,43 @@ impl Mac {
     }
 }
 
+/// `TEInit` (`$A9CC`): TextEdit's hooks set (`TE_HOOK_ADDRESS`), which
+/// the boot leaves -1 and a launch leaves as they were [measured:
+/// `altscreen` `hook`, `lowmem`].
+pub fn te_init(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
+    mac.set_long(
+        macloom_machine::lowmem::TE_DO_TEXT,
+        crate::mac::TE_HOOK_ADDRESS,
+    );
+    mac.set_long(
+        macloom_machine::lowmem::TE_RECAL,
+        crate::mac::TE_HOOK_ADDRESS,
+    );
+    Ok(Answer::Nothing)
+}
+
+impl Mac {
+    /// TextEdit's hooks, before work that goes through them: with no
+    /// `TEInit` they are -1, and the ROM's return through `TERecal` an
+    /// address error [observed: Vanlandingham's `TextBox`, the Mac's
+    /// saved frame an RTS to $FFFFFFFF].
+    pub(crate) fn te_hooks(&mut self) -> Result<(), Stop> {
+        if self.long(macloom_machine::lowmem::TE_RECAL) & 1 != 0
+            || self.long(macloom_machine::lowmem::TE_DO_TEXT) & 1 != 0
+        {
+            return Err(self.system_error(2));
+        }
+        Ok(())
+    }
+}
+
 /// `TETextBox(text, length, box, just)` (`$A9CE`, `TextBox`): the box
 /// erased, the text broken into lines to fit it (`Mac::lines`), each
 /// drawn at the box's left -- or centred, or at its right -- its first
 /// baseline the box's top and the font's ascent, the rest a line height
 /// (ascent, descent and leading) apart, clipped to the box.
 pub fn text_box(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    mac.te_hooks()?;
     let text_at = args.long(mac);
     let len = args.long(mac);
     let r = mac.rect(args.long(mac));

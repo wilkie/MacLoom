@@ -251,6 +251,8 @@ alert's stages, sounds and -1 as the ROM keeps them (`alertstage`),
 `SizeWindow`'s address error for an odd window, which Color QuickDraw's
 `CTab2Palette` wraps to on a Plus (Adventure Island, Country House) --
 147 of 158.
+A `CNTL` item's control at its `CNTL`'s size (`dlgcntl`; the Adobe Frame
+installer) -- 148 of 158.
 Next: the time a floppy's reads and writes take
 (SimRabbit, which breeds files: 90 on the Mac by its screen, 65,536 on
 MacLoom, whose volume also never says it is full); the clock's seconds against its ticks (Super Munchers, Hexnake --

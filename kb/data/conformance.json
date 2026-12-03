@@ -234,6 +234,17 @@
     "probe": "dialogs",
     "system": "System 6.0.8"
   },
+  "dlgcntl": {
+    "functions": {
+      "rect": {
+        "agree": 2,
+        "records": 2
+      }
+    },
+    "machine": "plus",
+    "probe": "dlgcntl",
+    "system": "System 6.0.8"
+  },
   "dlgte": {
     "functions": {
       "te": {

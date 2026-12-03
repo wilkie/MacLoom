@@ -81,6 +81,11 @@ item, event and answer agreeing.
   patches rely on it -- without them its watch comes back two seconds into
   a dialog.
 
+- [[measured]] A `CNTL` item's control keeps its `CNTL`'s size, moved to
+  the item's top left (`GetNewControl` then `MoveControl`, $41518E): the
+  item's own bottom and right are not used [[probe:dlgcntl]]. The Adobe
+  Frame installer's scroll bar is 16 wide in an item 17 wide.
+
 ## Clicks and keys
 
 On the same System, [[probe:dialogclick]]: one timeline through

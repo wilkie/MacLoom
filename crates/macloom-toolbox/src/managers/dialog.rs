@@ -244,13 +244,23 @@ impl Mac {
                     self.resource(*b"PICT", id).unwrap_or(0)
                 }
                 // From its `CNTL`: its value, limits, definition, reference
-                // and title, in the item's rectangle, visible as the others
-                // [documented: Inside Macintosh I-405].
+                // and title, visible as the others; its size the `CNTL`'s,
+                // moved to the item's top left -- `GetNewControl`, then
+                // `MoveControl` [measured: `dlgcntl`; read out: $41518E; observed:
+                // the Adobe Frame installer's scroll bar, 16 wide in an item
+                // 17 wide; documented: Inside Macintosh I-405].
                 RES_CTRL if item.data.len() >= 2 => {
                     let id = i16::from_be_bytes([item.data[0], item.data[1]]);
                     match self.resource(*b"CNTL", id) {
                         Some(c) => {
                             let p = self.deref(c);
+                            let own = self.rect(p);
+                            let rect = Rect {
+                                top: item.rect.top,
+                                left: item.rect.left,
+                                bottom: item.rect.top + (own.bottom - own.top),
+                                right: item.rect.left + (own.right - own.left),
+                            };
                             let value = self.word(p + 8) as i16;
                             let max = self.word(p + 12) as i16;
                             let min = self.word(p + 14) as i16;
@@ -259,7 +269,7 @@ impl Mac {
                             let title = self.pstring(p + 22);
                             self.make_control(
                                 d,
-                                item.rect,
+                                rect,
                                 &title,
                                 true,
                                 [value, min, max],

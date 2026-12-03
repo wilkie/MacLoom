@@ -20,10 +20,13 @@
 //! events to it, not to the program [documented: Inside Macintosh I, "The
 //! Desk Manager", "The Device Manager"].
 //!
-//! Not yet: drivers other than desk accessories (`Open`, `Control`,
-//! `Status`, `Prime` by a program), the unit table's own drivers (`.Sony`,
-//! `.Sound` ...), the queue of requests, dragging and closing a desk
-//! accessory's window from `SystemClick`.
+//! The ROM's Sound Driver and serial drivers MacLoom answers itself, as
+//! far as programs have asked them (`kb/topics/serial.md`).
+//!
+//! Not yet: other drivers (`Open`, `Control`, `Status`, `Prime` by a
+//! program), the rest of the unit table's own (`.Sony` ...), the queue of
+//! requests, dragging and closing a desk accessory's window from
+//! `SystemClick`.
 
 use macloom_machine::lowmem;
 
@@ -434,6 +437,134 @@ pub fn is_sound(name: &[u8]) -> bool {
     name.eq_ignore_ascii_case(b".Sound")
 }
 
+/// The ROM's serial drivers' reference numbers by name, case aside:
+/// `.AIn` -6, `.AOut` -7, `.BIn` -8, `.BOut` -9 -- the units 5 to 8 a
+/// Plus's unit table has from the start. Opened with nothing on the ports,
+/// each is `noErr` [measured: `serialdrv`].
+pub fn serial_refnum(name: &[u8]) -> Option<i16> {
+    [&b".AIn"[..], b".AOut", b".BIn", b".BOut"]
+        .iter()
+        .position(|n| name.eq_ignore_ascii_case(n))
+        .map(|i| -6 - i as i16)
+}
+
+/// A port's configuration before `SerReset`: 9600 baud, eight data bits,
+/// one stop bit, no parity [documented: Inside Macintosh II, "The Serial
+/// Drivers"].
+pub const SERIAL_DEFAULT: u16 = 0x4C0A;
+
+/// The cycles one byte takes on the line in a configuration: its start
+/// bit, data bits, parity bit and stop bits, each bit 32 × (code + 2)
+/// cycles of the SCC's 3.672 MHz clock, the code the configuration's low
+/// ten bits (94 for "1200": 1195 baud) [read out: the Plus ROM's
+/// `SerSetBaud`, $41BB8C; documented: Inside Macintosh II, "The Serial
+/// Drivers"].
+fn byte_cycles(config: u16) -> u64 {
+    let code = u64::from(config & 0x3FF) + 2;
+    let data = [10, 14, 12, 16][usize::from(config >> 10 & 3)];
+    let parity = if matches!(config >> 12 & 3, 0) { 0 } else { 2 };
+    let stop = [2, 2, 3, 4][usize::from(config >> 14 & 3)];
+    // Half-bits, to count a stop bit and a half; the 68000's 7.8336 MHz.
+    (2 + data + parity + stop) * 32 * code * 7_833_600 / (2 * 3_672_000)
+}
+
+/// The cycles a `Write` to a serial driver takes besides its bytes: the
+/// Device Manager's and the driver's own path [measured: `serialwrite`,
+/// 200 bytes a call each at 1200 baud 104 ticks -- 1,900 to 3,200 cycles a
+/// call beyond the line's].
+const SERIAL_WRITE_CYCLES: u64 = 2_500;
+
+/// The bit of `Mac::serial_open` a serial driver's reference number is.
+fn serial_bit(refnum: i16) -> Option<u8> {
+    (-9..=-6).contains(&refnum).then(|| 1 << (-6 - refnum))
+}
+
+/// `Open` of a serial driver: it opens.
+pub fn open_serial(mac: &mut Mac, refnum: i16) {
+    if let Some(bit) = serial_bit(refnum) {
+        mac.serial_open |= bit;
+    }
+}
+
+/// `Write` to a serial driver, if `refnum` is one: to an open output
+/// driver, `noErr`, every byte written. A byte waits for the one before it
+/// to be sent and for the call's own path, then goes out while the call
+/// returns [measured:
+/// `serialwrite`, runs of 1 to 200 bytes a call each at 1200 baud: 0, 0, 1,
+/// 1, 4, 20 and 104 ticks]. The rest stop MacLoom by name.
+pub fn write_serial(mac: &mut Mac, pb: u32, refnum: i16) -> Option<Result<i16, Stop>> {
+    let bit = serial_bit(refnum)?;
+    if matches!(refnum, -7 | -9) && mac.serial_open & bit != 0 {
+        let count = mac.long(pb + 36);
+        mac.set_long(pb + 40, count);
+        let port = usize::from(refnum == -9);
+        let each = byte_cycles(mac.serial_config[port]);
+        for _ in 0..count {
+            mac.cpu.cycles = mac.cpu.cycles.max(mac.serial_sent[port]) + SERIAL_WRITE_CYCLES;
+            mac.serial_sent[port] = mac.cpu.cycles + each;
+        }
+        return Some(Ok(0));
+    }
+    Some(Err(Stop::Unsupported(format!(
+        "Write to serial driver {refnum}, not an open output"
+    ))))
+}
+
+/// `Read` of a serial driver, if `refnum` is one: MacLoom has none yet.
+pub fn read_serial(refnum: i16) -> Option<Stop> {
+    serial_bit(refnum)?;
+    Some(Stop::Unsupported(format!("Read of serial driver {refnum}")))
+}
+
+/// `Close` of a serial driver, if `refnum` is one: `noErr`, open or not
+/// [measured: `serialdrv`, `.AIn` closed twice].
+pub fn close_serial(mac: &mut Mac, refnum: i16) -> Option<i16> {
+    let bit = serial_bit(refnum)?;
+    mac.serial_open &= !bit;
+    Some(0)
+}
+
+/// A `Control` or `Status` call to a serial driver, nothing on its port
+/// [measured: `serialdrv`, `serialwrite`]: closed, `notOpenErr` (-28).
+/// `Control`'s `SerReset` (8), `SerSetBuf` (9), `SerHShake` (10),
+/// `SerClrBrk` (12), the extended handshake (14) and 22, which ends an
+/// XOFF, are `noErr`; `SerSetBrk` (11) never comes back on the Mac. The
+/// driver has csCodes 8 to 27 and `KillIO`'s 1, any other `controlErr`
+/// (-17) [read out: the Plus ROM, $41BA4C; measured: 99, and `ZTerm`'s
+/// 19014]. `Status`'s `SerGetBuf` (2), no bytes waiting, and `SerStatus`
+/// (8), no errors or holds, are `noErr`, their answers nought; any other
+/// the driver's `statusErr` (-18) [read out: $41BA06; measured: 99] -- but
+/// 1, the Device Manager's own, the DCE's handle.
+fn serial_call(mac: &mut Mac, pb: u32, refnum: i16, control: bool) -> Result<i16, Stop> {
+    let bit = serial_bit(refnum).unwrap_or(0);
+    if mac.serial_open & bit == 0 {
+        return Ok(-28);
+    }
+    let code = mac.word(pb + 26);
+    match (control, code) {
+        (true, 8) => {
+            if matches!(refnum, -7 | -9) {
+                mac.serial_config[usize::from(refnum == -9)] = mac.word(pb + 28);
+            }
+            Ok(0)
+        }
+        (true, 9 | 10 | 12 | 14 | 22) => Ok(0),
+        (true, 11) => Err(Stop::Hang(
+            "serial driver SerSetBrk: on the Mac it never comes back",
+        )),
+        (true, 0 | 2..=7 | 28..) => Ok(-17),
+        (false, 2 | 8) => {
+            mac.set_bytes(pb + 28, &[0; 8]);
+            Ok(0)
+        }
+        (false, 0 | 3..=7 | 9..) => Ok(-18),
+        _ => Err(Stop::Unsupported(format!(
+            "serial driver {} csCode {code}",
+            if control { "Control" } else { "Status" }
+        ))),
+    }
+}
+
 /// A call to the Sound Driver: csCode 2, by `Control` or `Status`, is
 /// `noErr` [measured: `sounddrv`, as `NetTrek` makes it] -- on the Mac a
 /// `Control` of csCode 1 never comes back. Others MacLoom has not met.
@@ -448,8 +579,8 @@ fn sound_call(mac: &Mac, pb: u32) -> Result<i16, Stop> {
 
 /// `Control` (`$A004`) and `Status` (`$A005`): A0 a `CntrlParam` block, its
 /// `ioCRefNum` the driver; the driver's routine run on it where the driver
-/// is open, its answer in D0 and `ioResult`. MacLoom has none of the ROM's
-/// drivers (the disk, sound and serial ones): to those, as to any driver
+/// is open, its answer in D0 and `ioResult`. Of the ROM's drivers MacLoom
+/// answers the sound and serial ones itself; to the rest, as to any driver
 /// not open, `notOpenErr` (-28).
 fn control_or_status(mac: &mut Mac, which: u32, flags: u8) -> Result<(), Stop> {
     let pb = mac.cpu.registers.a[0];
@@ -460,6 +591,12 @@ fn control_or_status(mac: &mut Mac, which: u32, flags: u8) -> Result<(), Stop> {
         let err = mac.mpp_control(pb, flags & 2 != 0)?;
         mac.set_word(pb + IO_RESULT, err as u16);
         mac.cpu.registers.d[0] = if err > 0 { 0 } else { i32::from(err) as u32 };
+        return Ok(());
+    }
+    if serial_bit(refnum).is_some() {
+        let err = serial_call(mac, pb, refnum, which == DRVR_CTL)?;
+        mac.set_word(pb + IO_RESULT, err as u16);
+        mac.cpu.registers.d[0] = i32::from(err) as u32;
         return Ok(());
     }
     if refnum == SOUND_REFNUM {

@@ -89,6 +89,9 @@ pub fn open(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
             Some(mac.open_mpp()?)
         } else if crate::managers::device::is_sound(&name) {
             Some(crate::managers::device::SOUND_REFNUM)
+        } else if let Some(r) = crate::managers::device::serial_refnum(&name) {
+            crate::managers::device::open_serial(mac, r);
+            Some(r)
         } else {
             None
         };
@@ -114,6 +117,10 @@ pub fn open(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
 
 /// `_Close` (`$A001`).
 pub fn close(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let refnum = mac.word(mac.cpu.registers.a[0] + IO_REF_NUM) as i16;
+    if let Some(err) = crate::managers::device::close_serial(mac, refnum) {
+        return done(mac, err);
+    }
     if mac.disk.is_some() {
         return disk::close(mac);
     }
@@ -141,6 +148,11 @@ fn position(mac: &Mac, mark: u32, eof: u32) -> u32 {
 
 /// `_Write` (`$A003`).
 pub fn write(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let pb = mac.cpu.registers.a[0];
+    let refnum = mac.word(pb + IO_REF_NUM) as i16;
+    if let Some(err) = crate::managers::device::write_serial(mac, pb, refnum) {
+        return done(mac, err?);
+    }
     if mac.disk.is_some() {
         return disk::write(mac);
     }
@@ -167,6 +179,10 @@ pub fn write(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
 
 /// `_Read` (`$A002`).
 pub fn read(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let refnum = mac.word(mac.cpu.registers.a[0] + IO_REF_NUM) as i16;
+    if let Some(stop) = crate::managers::device::read_serial(refnum) {
+        return Err(stop);
+    }
     if mac.disk.is_some() {
         return disk::read(mac);
     }

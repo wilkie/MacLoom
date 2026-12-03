@@ -1,0 +1,172 @@
+{
+  "probe": "serialdrv",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "93e867d040667b8be0533453cda55de6a89783a91dddefc005660c64fc35db9f"
+  },
+  "records": [
+    {
+      "function": "open",
+      "args": ".AOut",
+      "result": "0 -7"
+    },
+    {
+      "function": "open",
+      "args": ".AIn",
+      "result": "0 -6"
+    },
+    {
+      "function": "open",
+      "args": ".BOut",
+      "result": "0 -9"
+    },
+    {
+      "function": "open",
+      "args": ".BIn",
+      "result": "0 -8"
+    },
+    {
+      "function": "open",
+      "args": ".ain",
+      "result": "0 -6"
+    },
+    {
+      "function": "open",
+      "args": ".AIn",
+      "result": "0 -6"
+    },
+    {
+      "function": "open",
+      "args": ".CIn",
+      "result": "-43 0"
+    },
+    {
+      "function": "status",
+      "args": "ain 2",
+      "result": "0 0000000000000000"
+    },
+    {
+      "function": "status",
+      "args": "ain 8",
+      "result": "0 0000000000000000"
+    },
+    {
+      "function": "status",
+      "args": "aout 8",
+      "result": "0 0000000000000000"
+    },
+    {
+      "function": "control",
+      "args": "ain 8",
+      "result": "0"
+    },
+    {
+      "function": "control",
+      "args": "aout 8",
+      "result": "0"
+    },
+    {
+      "function": "control",
+      "args": "ain 9",
+      "result": "0"
+    },
+    {
+      "function": "control",
+      "args": "aout 10",
+      "result": "0"
+    },
+    {
+      "function": "control",
+      "args": "aout 14",
+      "result": "0"
+    },
+    {
+      "function": "control",
+      "args": "ain 10",
+      "result": "0"
+    },
+    {
+      "function": "control",
+      "args": "aout 12",
+      "result": "0"
+    },
+    {
+      "function": "control",
+      "args": "ain 99",
+      "result": "-17"
+    },
+    {
+      "function": "status",
+      "args": "ain 2",
+      "result": "0 0000000000000000"
+    },
+    {
+      "function": "status",
+      "args": "ain 8",
+      "result": "0 0000000000000000"
+    },
+    {
+      "function": "status",
+      "args": "aout 2",
+      "result": "0 0000000000000000"
+    },
+    {
+      "function": "status",
+      "args": "ain 99",
+      "result": "-18 0000000000000000"
+    },
+    {
+      "function": "status",
+      "args": "aout 2",
+      "result": "0 0000000000000000"
+    },
+    {
+      "function": "control",
+      "args": "bout 8",
+      "result": "0"
+    },
+    {
+      "function": "status",
+      "args": "bin 2",
+      "result": "0 0000000000000000"
+    },
+    {
+      "function": "close",
+      "args": "ain",
+      "result": "0"
+    },
+    {
+      "function": "close",
+      "args": "aout",
+      "result": "0"
+    },
+    {
+      "function": "status",
+      "args": "ain 2",
+      "result": "-28 0000000000000000"
+    },
+    {
+      "function": "close",
+      "args": "ain",
+      "result": "0"
+    },
+    {
+      "function": "close",
+      "args": "bin",
+      "result": "0"
+    },
+    {
+      "function": "close",
+      "args": "bout",
+      "result": "0"
+    }
+  ]
+}

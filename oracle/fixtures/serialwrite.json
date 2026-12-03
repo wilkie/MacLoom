@@ -1,0 +1,142 @@
+{
+  "probe": "serialwrite",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "b95ec5e6fe14cc3b293c10b1a465dc1fa7aa349a5bc28b027ed30867b418f25b"
+  },
+  "records": [
+    {
+      "function": "control",
+      "args": "ain 10",
+      "result": "0"
+    },
+    {
+      "function": "control",
+      "args": "aout 10",
+      "result": "0"
+    },
+    {
+      "function": "control",
+      "args": "aout 8",
+      "result": "0"
+    },
+    {
+      "function": "control",
+      "args": "ain 8",
+      "result": "0"
+    },
+    {
+      "function": "control",
+      "args": "ain 9",
+      "result": "0"
+    },
+    {
+      "function": "control",
+      "args": "aout 19014",
+      "result": "-17"
+    },
+    {
+      "function": "control",
+      "args": "aout 22",
+      "result": "0"
+    },
+    {
+      "function": "control",
+      "args": "aout 14",
+      "result": "0"
+    },
+    {
+      "function": "write",
+      "args": "65",
+      "result": "0 1"
+    },
+    {
+      "function": "write",
+      "args": "84",
+      "result": "0 1"
+    },
+    {
+      "function": "write",
+      "args": "69",
+      "result": "0 1"
+    },
+    {
+      "function": "write",
+      "args": "49",
+      "result": "0 1"
+    },
+    {
+      "function": "write",
+      "args": "32",
+      "result": "0 1"
+    },
+    {
+      "function": "write",
+      "args": "86",
+      "result": "0 1"
+    },
+    {
+      "function": "write",
+      "args": "49",
+      "result": "0 1"
+    },
+    {
+      "function": "write",
+      "args": "13",
+      "result": "0 1"
+    },
+    {
+      "function": "run",
+      "args": "40",
+      "result": "20"
+    },
+    {
+      "function": "run",
+      "args": "2",
+      "result": "0"
+    },
+    {
+      "function": "run",
+      "args": "10",
+      "result": "4"
+    },
+    {
+      "function": "run",
+      "args": "200",
+      "result": "104"
+    },
+    {
+      "function": "run",
+      "args": "1",
+      "result": "0"
+    },
+    {
+      "function": "run",
+      "args": "3",
+      "result": "1"
+    },
+    {
+      "function": "run",
+      "args": "4",
+      "result": "1"
+    },
+    {
+      "function": "status",
+      "args": "aout 2",
+      "result": "0 0000000000000000"
+    },
+    {
+      "function": "status",
+      "args": "aout 8",
+      "result": "0 0000000000000000"
+    }
+  ]
+}

@@ -107,6 +107,13 @@ pub struct Mac {
     pub synth_channel: Option<u32>,
     /// The Sound Manager's system beep state: 1, on.
     pub sys_beep_state: u16,
+    /// Which of the serial drivers are open, a bit each by unit less 5
+    /// (`managers::device::serial_refnum`).
+    pub serial_open: u8,
+    /// Each port's output configuration, as `SerReset` last set it.
+    pub serial_config: [u16; 2],
+    /// Each port's output: the cycle at which its last byte is sent.
+    pub serial_sent: [u64; 2],
     /// `.MPP`'s variables, once it is open (`managers::appletalk`).
     pub appletalk: Option<u32>,
     /// Asynchronous calls not yet finished: the tick each is due, its

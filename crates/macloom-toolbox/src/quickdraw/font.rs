@@ -149,14 +149,21 @@ impl Choice {
     }
 }
 
-/// A `FONT` of the forks, searched in order (the program's, then the
-/// System's, as `GetResource` searches the chain), if it has a strike.
+/// A strike of the forks by ID: an `NFNT`, the forks searched in order
+/// (the program's, then the System's, as `GetResource` searches the
+/// chain), else a `FONT` the same way -- an `NFNT` and a `FONT` of one ID,
+/// the `NFNT` [measured: `nfnt`; ZTerm's font, all `NFNT`s]. One with no
+/// strike (a family's name, 0 bytes) is none.
 pub(crate) fn font_resource<'a>(forks: &[&'a Fork], id: i16) -> Option<&'a [u8]> {
-    forks
-        .iter()
-        .find_map(|f| f.get(OsType::new(b"FONT"), id))
-        .map(|r| r.data.as_slice())
-        .filter(|d| !d.is_empty())
+    [OsType::new(b"NFNT"), OsType::new(b"FONT")]
+        .into_iter()
+        .find_map(|kind| {
+            forks
+                .iter()
+                .find_map(|f| f.get(kind, id))
+                .map(|r| r.data.as_slice())
+                .filter(|d| !d.is_empty())
+        })
 }
 
 /// The sizes a family has, each with its `FONT`'s ID, smallest first: those

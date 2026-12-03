@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: Fonts and text
-probes: [fonts, scriptvars, charpix, textcopy, styles14]
+probes: [fonts, scriptvars, charpix, textcopy, styles14, nfnt]
 source: crates/macloom-toolbox/src/quickdraw/font.rs
 ---
 
@@ -17,6 +17,11 @@ every `CharWidth` for nine families at nine sizes, and 27 drawings.
 
 - [[measured]] Font 0 is Chicago; font 1, the application font, is Geneva;
   a family the System lacks (New York, 2) is drawn in Geneva.
+- [[measured]] A family's `FOND` names each size's strike by ID: an
+  `NFNT` of that ID, from anywhere in the resource chain, before a `FONT`
+  of it; a `FONT` where there is no `NFNT` [[probe:nfnt]], a family of the
+  probe's own. ZTerm's font is all `NFNT`s: found so, its 9 is 11 pixels a
+  line, its window 24 rows as the Mac's.
 - [[measured]] A size the family has is used as it is. Otherwise: half the
   size, doubled, where the family has it (Times 20 from 10, though 12 is
   nearer; Monaco 18 from 9); else the nearest size, a tie to the larger

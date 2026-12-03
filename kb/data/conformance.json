@@ -921,6 +921,25 @@
     "probe": "mpp",
     "system": "System 6.0.8"
   },
+  "nfnt": {
+    "functions": {
+      "fnum": {
+        "agree": 1,
+        "records": 1
+      },
+      "info": {
+        "agree": 3,
+        "records": 3
+      },
+      "real": {
+        "agree": 4,
+        "records": 4
+      }
+    },
+    "machine": "plus",
+    "probe": "nfnt",
+    "system": "System 6.0.8"
+  },
   "notify": {
     "functions": {
       "call": {
@@ -1451,6 +1470,52 @@
     },
     "machine": "plus",
     "probe": "scsihd",
+    "system": "System 6.0.8"
+  },
+  "serialdrv": {
+    "functions": {
+      "close": {
+        "agree": 5,
+        "records": 5
+      },
+      "control": {
+        "agree": 9,
+        "records": 9
+      },
+      "open": {
+        "agree": 7,
+        "records": 7
+      },
+      "status": {
+        "agree": 10,
+        "records": 10
+      }
+    },
+    "machine": "plus",
+    "probe": "serialdrv",
+    "system": "System 6.0.8"
+  },
+  "serialwrite": {
+    "functions": {
+      "control": {
+        "agree": 8,
+        "records": 8
+      },
+      "run": {
+        "agree": 7,
+        "records": 7
+      },
+      "status": {
+        "agree": 2,
+        "records": 2
+      },
+      "write": {
+        "agree": 8,
+        "records": 8
+      }
+    },
+    "machine": "plus",
+    "probe": "serialwrite",
     "system": "System 6.0.8"
   },
   "setcat": {

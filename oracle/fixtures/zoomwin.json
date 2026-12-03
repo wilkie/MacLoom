@@ -1,0 +1,57 @@
+{
+  "probe": "zoomwin",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "dcd4eac46fb91596e07f4b8a944a7ecd088a14ccb94dc8517c27c22e735e590c"
+  },
+  "records": [
+    {
+      "function": "state",
+      "args": "plain",
+      "result": "nil"
+    },
+    {
+      "function": "state",
+      "args": "a",
+      "result": "80,60,180,260 41,3,339,509"
+    },
+    {
+      "function": "zoom",
+      "args": "out",
+      "result": "60,40 0,0,190,360 60,40,250,400 F 1"
+    },
+    {
+      "function": "zoom",
+      "args": "in",
+      "result": "80,60 0,0,100,200 80,60,180,260 F 1"
+    },
+    {
+      "function": "update",
+      "args": "before-front",
+      "result": "10 120,100,310,460"
+    },
+    {
+      "function": "zoom",
+      "args": "front",
+      "result": "50,30 0,0,150,270 50,30,240,390 F -1"
+    },
+    {
+      "function": "update",
+      "args": "after-front",
+      "result": "10 50,30,240,390"
+    },
+    {
+      "function": "state",
+      "args": "b",
+      "result": "120,100,220,300 50,30,200,300"
+    }
+  ]
+}

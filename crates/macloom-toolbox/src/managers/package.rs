@@ -89,3 +89,14 @@ pub fn taken_before(
         "a _Pack trap reached the dispatch".into(),
     ))
 }
+
+/// `InitPack(packID)` (`$A9E5`) and `InitAllPacks` (`$A9E6`): a package, or
+/// each, made ready before its first call [documented: Inside Macintosh
+/// I-484]. MacLoom finds a package's resource at its call: nothing to do.
+pub fn init_pack(
+    mac: &mut Mac,
+    args: &mut crate::dispatch::Args,
+) -> Result<crate::dispatch::Answer, Stop> {
+    let _ = (mac, args);
+    Ok(crate::dispatch::Answer::Nothing)
+}

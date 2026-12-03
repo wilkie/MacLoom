@@ -31,6 +31,10 @@ records, every one agreeing, the whole screen at each step.
   (129) 16 pixels, the page-down area, the down arrow its last 16.
 - [[read out]] `CDEF` 1 calls `SetCtlValue` and `GetPattern` itself.
 
+- [[read out]] `UpdtControl` ($A953) is `DrawControls`' loop with a test:
+  only the controls whose rectangle `RectInRgn` finds in the region are
+  drawn (the ROM's $41324E).
+
 ## TrackControl
 
 On the same System, [[probe:trackcontrol]]: eight gestures played on the

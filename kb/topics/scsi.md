@@ -28,6 +28,9 @@ The SCSI bus as the oracle's Plus has it, and the SCSI Manager
   list, refused: "Your SoftLock ID is none" -- the same as the Mac's,
   every pixel.
 
+- [[observed]] A selector past the SCSI Manager's (0 to 12) -- viahttp's
+  readme calls 63 -- is the System's "unimplemented trap", error 12.
+
 ## Implementation
 
 - MacLoom keeps the bus's state between calls and answers the commands

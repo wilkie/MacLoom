@@ -118,7 +118,9 @@ fn fork(
     let out = methods::unpack(m, packed, len as usize)
         .map_err(|e| format!("{name}, its {which} fork: {e}"))?;
     if m != 15 && out.len() == len as usize && methods::crc16(&out) != crc {
-        return Err(format!("{name}, its {which} fork: its CRC does not agree"));
+        return Err(format!(
+            "{name}, its {which} fork (method {m}): its CRC does not agree"
+        ));
     }
     Ok(out)
 }

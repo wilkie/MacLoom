@@ -249,6 +249,39 @@ pub fn insert_menu_item(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> 
     Ok(Answer::Nothing)
 }
 
+/// `DelMenuItem(theMenu, item)` (`$A952`, `DeleteMenuItem`): the item taken
+/// out where there is one, the menu's size made -1 to be worked out again.
+/// The enable flags move down a bit above the item's whatever it is, the
+/// top bit kept: item 0's takes the menu's own bit, one past the last
+/// leaves them as they were [measured: `delmenu`].
+pub fn delete_menu_item(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let m = args.long(mac);
+    let n = args.signed(mac);
+    let (items, end) = mac.items(m);
+    if let Some(i) = usize::try_from(n).ok().and_then(|n| n.checked_sub(1))
+        && let Some(&at) = items.get(i)
+    {
+        {
+            let next = items.get(i + 1).copied().unwrap_or(end);
+            let size = mac.handle_size(m).unwrap_or(end + 1);
+            let p = mac.deref(m);
+            let tail = mac.bytes(p + next, (size - next) as usize);
+            mac.set_bytes(p + at, &tail);
+            mac.resize_handle(m, size - (next - at));
+        }
+    }
+    let p = mac.deref(m);
+    if (0..32).contains(&n) {
+        let flags = mac.long(p + ENABLE_FLAGS);
+        let low = (1u32 << n) - 1;
+        let high = (((flags as i32) >> (n + 1)) << n) as u32;
+        mac.set_long(p + ENABLE_FLAGS, (flags & low) | (high & !low));
+    }
+    mac.set_word(p + MENU_WIDTH, 0xFFFF);
+    mac.set_word(p + MENU_HEIGHT, 0xFFFF);
+    Ok(Answer::Nothing)
+}
+
 /// An item, as `AppendMenu` reads it.
 #[derive(Debug, Default)]
 struct Item {

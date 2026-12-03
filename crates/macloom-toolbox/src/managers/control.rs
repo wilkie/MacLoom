@@ -476,6 +476,22 @@ pub fn draw_controls(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     Ok(Answer::Nothing)
 }
 
+/// `UpdtControl(theWindow, updateRgn)` (`$A953`, `UpdateControls`): as
+/// `DrawControls`, but only the controls whose rectangle `RectInRgn` finds
+/// in the region, local to the window [read out: the Plus ROM, $41324E,
+/// `DrawControls`' own loop with the test].
+pub fn update_controls(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let w = args.long(mac);
+    let rgn = mac.region(args.long(mac));
+    for c in mac.controls(w).into_iter().rev() {
+        let r = mac.rect(mac.deref(c) + 8);
+        if rgn.touches(r) {
+            mac.draw_control(c)?;
+        }
+    }
+    Ok(Answer::Nothing)
+}
+
 /// `Draw1Control(theControl)` (`$A96D`).
 pub fn draw1_control(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let c = args.long(mac);

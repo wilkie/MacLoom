@@ -583,6 +583,38 @@ impl Mac {
         self.draw(shape, pattern, mode);
     }
 
+    /// A shape painted with the pen. In a source mode (0 to 7) a
+    /// rectangle, region or frame of one takes each pixel's own value for
+    /// the source -- `srcCopy` leaves it, `srcBic` and `srcXor` clear it,
+    /// `notSrcCopy` inverts it, `notSrcOr` and `notSrcXor` set it -- and
+    /// an oval, a rounded rectangle or a line draws nothing [measured:
+    /// `penmodes`; observed: Black Night's page buttons, dimmed by `srcBic`].
+    fn paint_shape(&mut self, shape: &Region, area: bool) {
+        let mode = self.word(self.the_port() + PN_MODE);
+        if mode >= 8 {
+            return self.paint(shape);
+        }
+        if !area {
+            return;
+        }
+        // f(old, old): the result depends on the mode alone, given the old.
+        // On a 1 bit: copy 1, or 1, xor 0, bic 0, notCopy 0, notOr 1,
+        // notXor 1, notBic 1; on a 0 bit: copy 0, or 0, xor 0, bic 0,
+        // notCopy 1, notOr 1, notXor 1, notBic 0.
+        let (on_one, on_zero) = match mode & 7 {
+            2 | 3 => (false, false),
+            4 => (false, true),
+            5 | 6 => (true, true),
+            _ => (true, false),
+        };
+        match (on_one, on_zero) {
+            (true, false) => {}
+            (false, false) => self.draw(shape, [0xFF; 8], 11),
+            (true, true) => self.draw(shape, [0xFF; 8], 9),
+            (false, true) => self.draw(shape, [0xFF; 8], 10),
+        }
+    }
+
     /// A shape erased in the current port, with its background pattern.
     pub(crate) fn erase_region_in_port(&mut self, shape: &Region) {
         self.erase(shape);
@@ -724,7 +756,7 @@ fn act(
         mac.call_guest(proc_at, &[Arg::Word(verb.number() << 8), Arg::Long(at)], 0)?;
         return Ok(Answer::Nothing);
     }
-    std_act(mac, verb, at, shape, inner);
+    std_act(mac, verb, at, shape, inner, proc_slot != OVAL_PROC);
     Ok(Answer::Nothing)
 }
 
@@ -736,12 +768,13 @@ fn std_act(
     at: u32,
     shape: fn(&Mac, u32) -> Region,
     inner: fn(&Mac, u32, i16, i16) -> Region,
+    area: bool,
 ) {
     let region = shape(mac, at);
     let (w, h) = mac.pen_size();
     let inner = inner(mac, at, w, h);
     let pattern = mac.the_port() + FILL_PAT;
-    act_on(mac, verb, &region, &inner, pattern);
+    act_on(mac, verb, &region, &inner, pattern, area);
 }
 
 /// A standard bottleneck called by a program: `(verb, shape)`.
@@ -752,26 +785,27 @@ fn std_shape(
     args: &mut Args,
     shape: fn(&Mac, u32) -> Region,
     inner: fn(&Mac, u32, i16, i16) -> Region,
+    area: bool,
 ) -> Result<Answer, Stop> {
     let verb = Verb::from_number(args.word(mac) >> 8);
     let at = args.long(mac);
-    std_act(mac, verb, at, shape, inner);
+    std_act(mac, verb, at, shape, inner, area);
     Ok(Answer::Nothing)
 }
 
 /// `StdRect(verb, r)` (`$A8A0`).
 pub fn std_rect(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
-    std_shape(mac, args, rect_shape, rect_inner)
+    std_shape(mac, args, rect_shape, rect_inner, true)
 }
 
 /// `StdOval(verb, r)` (`$A8B6`).
 pub fn std_oval(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
-    std_shape(mac, args, oval_shape, oval_inner)
+    std_shape(mac, args, oval_shape, oval_inner, false)
 }
 
 /// `StdRgn(verb, rgn)` (`$A8D1`).
 pub fn std_rgn(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
-    std_shape(mac, args, rgn_shape, rgn_inner)
+    std_shape(mac, args, rgn_shape, rgn_inner, true)
 }
 
 /// `StdRRect(verb, r, ovalWidth, ovalHeight)` (`$A8AF`).
@@ -784,7 +818,10 @@ pub fn std_rrect(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 }
 
 /// A shape, and its inset by the pen for a frame, acted on.
-fn act_on(mac: &mut Mac, verb: Verb, region: &Region, inner: &Region, pattern: u32) {
+/// `area`: a rectangle's, a region's or a polygon's, not a curve's (an
+/// oval, a rounded rectangle) -- which a source mode treats apart
+/// (`Mac::paint_shape`).
+fn act_on(mac: &mut Mac, verb: Verb, region: &Region, inner: &Region, pattern: u32, area: bool) {
     match verb {
         Verb::Frame => {
             if let Some(open) = mac.open_region.take() {
@@ -792,9 +829,9 @@ fn act_on(mac: &mut Mac, verb: Verb, region: &Region, inner: &Region, pattern: u
                 return;
             }
             let frame = shapes::frame(region, inner);
-            mac.paint(&frame);
+            mac.paint_shape(&frame, area);
         }
-        Verb::Paint => mac.paint(region),
+        Verb::Paint => mac.paint_shape(region, area),
         Verb::Erase => mac.erase(region),
         Verb::Invert => mac.invert(region),
         Verb::Fill => mac.fill(region, pattern),
@@ -843,7 +880,7 @@ fn std_round(mac: &mut Mac, verb: Verb, r: Rect, ow: i16, oh: i16) {
         shapes::round_rect(small, (ow - 2 * w).max(0), (oh - 2 * h).max(0))
     };
     let pattern = mac.the_port() + FILL_PAT;
-    act_on(mac, verb, &region, &inner, pattern);
+    act_on(mac, verb, &region, &inner, pattern, false);
 }
 
 /// `FrameRoundRect(r, ovalWidth, ovalHeight)` (`$A8B0`).
@@ -1173,7 +1210,7 @@ fn line_to(mac: &mut Mac, h: i16, v: i16) -> Result<Answer, Stop> {
     }
     let (w, ph) = mac.pen_size();
     let swept = shapes::line(h0, v0, h, v, w, ph);
-    mac.paint(&swept);
+    mac.paint_shape(&swept, false);
     set_pen_location(mac, h, v);
     Ok(Answer::Nothing)
 }
@@ -1750,7 +1787,7 @@ fn act_poly(mac: &mut Mac, args: &mut Args, verb: Verb) -> Result<Answer, Stop> 
         return Ok(Answer::Nothing);
     }
     let region = poly_region(mac, h);
-    act_on(mac, verb, &region, &Region::empty(), pattern);
+    act_on(mac, verb, &region, &Region::empty(), pattern, true);
     Ok(Answer::Nothing)
 }
 

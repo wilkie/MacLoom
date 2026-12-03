@@ -283,6 +283,7 @@ fn launch_at(app: Fork, name: &str, system: Option<Fork>, top: u32) -> Result<Ma
         time_tasks: Vec::new(),
         time_wake: BTreeMap::new(),
         scsi: crate::managers::scsi::Scsi::default(),
+        notifications: Vec::new(),
         events: crate::managers::event::Queue::new(),
         updating: crate::managers::event::Saved::new(),
         param_text: Default::default(),

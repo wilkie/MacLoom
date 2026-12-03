@@ -341,7 +341,12 @@ impl Mac {
             .ok_or_else(|| Stop::Unsupported("ModalDialog: no room".into()))?;
         let mut idle = 0;
         let hit = loop {
-            let (_, e) = self.take_event(0xFFFF);
+            // The ROM's mask, $017F: null, mouse, key, auto-key, update and
+            // activate events -- never a disk's or the program's own
+            // (`app1Evt` to `app4Evt`), which wait in the queue [read out:
+            // the Plus ROM, $414BF4; observed: Black Night's posted event,
+            // which its filter would act on].
+            let (_, e) = self.take_event(0x017F);
             self.store_event(scratch, &e);
             if filter != 0 {
                 self.set_word(scratch + 16, 0);
@@ -1063,6 +1068,13 @@ pub fn show_d_item(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 /// ejected [documented: Inside Macintosh I-415]. MacLoom never purges a
 /// resource: nothing to do.
 pub fn could_dialog(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let _id = args.signed(mac);
+    Ok(Answer::Nothing)
+}
+
+/// `CouldAlert(alertID)` (`$A989`) and `FreeAlert` (`$A98A`): the same for
+/// an alert's.
+pub fn could_alert(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let _id = args.signed(mac);
     Ok(Answer::Nothing)
 }

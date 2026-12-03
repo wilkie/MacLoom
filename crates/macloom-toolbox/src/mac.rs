@@ -119,6 +119,8 @@ pub struct Mac {
     pub time_wake: BTreeMap<u32, (u32, u64)>,
     /// The SCSI bus, between the SCSI Manager's calls.
     pub scsi: crate::managers::scsi::Scsi,
+    /// The Notification Manager's queue: each request's address.
+    pub notifications: Vec<u32>,
     /// The event queue (`managers::event`).
     pub events: crate::managers::event::Queue,
     /// Windows between `BeginUpdate` and `EndUpdate`: their visible regions

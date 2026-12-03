@@ -45,6 +45,18 @@ item, event and answer agreeing.
   out, disabled items as any other, as its number less one; -1 for none,
   an empty rectangle or a hidden item never (`finditem`, 36 of 36).
 
+- [[read out]] `ModalDialog` (the ROM's $414BDA) calls `SystemTask`,
+  `TEIdle` for an edit item, then `GetNextEvent` with mask $017F -- null,
+  mouse, key, auto-key, update and activate events, never a disk's or the
+  program's own (`app1Evt` to `app4Evt`) -- then the filter (the ROM's
+  own where none is given). Black Night posts an `app3Evt` that its filter
+  would act on, opening its terminal window; on the Mac it waits in the
+  queue while the registration dialog is up.
+- [[documented]] `CouldAlert` and `FreeAlert` ($A989, $A98A), like
+  `CouldDialog`, keep an alert's resources in memory, and `InitPack` and
+  `InitAllPacks` ($A9E5, $A9E6) a package's. MacLoom never purges them
+  and finds a package at its call: nothing to do.
+
 ## Clicks and keys
 
 On the same System, [[probe:dialogclick]]: one timeline through

@@ -35,6 +35,15 @@ Plus under System 6.0.8, all 44 of its records agreeing (ovals:
 - [[measured]] `SetOrigin` moves `portRect`, the bitmap's bounds and
   `visRgn` together, so the same pixels have new coordinates.
 
+- [[measured]] With the pen in a source mode (0 to 7), a rectangle, a
+  region or a rectangle's frame is drawn as if the source were each
+  pixel's own value: `srcCopy`, `srcOr` and `notSrcBic` leave it,
+  `srcXor` and `srcBic` clear it, `notSrcCopy` inverts it, `notSrcOr` and
+  `notSrcXor` set it, whatever the pen's pattern. An oval, a rounded
+  rectangle or a line draws nothing at all [[probe:penmodes]]. Black
+  Night's documents dim a button by `PaintRect` in `srcBic` with a gray
+  pen: on the Mac it goes white.
+
 ## Pictures
 
 - [[measured]] `DrawPicture` draws nothing until the picture's clip

@@ -12,6 +12,7 @@ pub mod fixmath;
 pub mod gestalt;
 pub mod memory;
 pub mod menu;
+pub mod notification;
 pub mod numbers;
 pub mod package;
 pub mod picture;

@@ -4,6 +4,13 @@
 
 use std::path::Path;
 
+/// Archives damaged as fetched, each failing its fork's CRC: Jaz Install
+/// 4.3's data fork (method 13, its codes the commonest layout) ends three
+/// bytes past its length with no end marker -- a flipped bit the code
+/// resynchronised after. Its MD5 is archive.org's own. Each must still
+/// fail so: one that reads comes off the list.
+const DAMAGED: &[&str] = &["Jaz_Install_4.3.img_.sit"];
+
 fn archives(dir: &Path, out: &mut Vec<std::path::PathBuf>) {
     let Ok(entries) = std::fs::read_dir(dir) else {
         return;
@@ -31,8 +38,14 @@ fn every_fetched_archive() {
     let mut failed = Vec::new();
     for p in &found {
         let bytes = std::fs::read(p).unwrap();
+        let damaged = p
+            .file_name()
+            .and_then(|n| n.to_str())
+            .is_some_and(|n| DAMAGED.contains(&n));
         match macloom_stuffit::read(&bytes) {
+            Ok(_) if damaged => failed.push(format!("{}: reads now", p.display())),
             Ok(files) => assert!(!files.is_empty(), "{}: no files", p.display()),
+            Err(e) if damaged && e.contains("CRC does not agree") => {}
             Err(e) => failed.push(format!("{}: {e}", p.display())),
         }
     }

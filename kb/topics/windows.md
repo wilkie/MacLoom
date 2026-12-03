@@ -64,6 +64,15 @@ ports, every one agreeing.
   more (content 3, drag 4 -- the frame's corner too -- grow 5, go-away 6);
   the drop shadow's corner is the desk (0), no window.
 
+- [[read out]] `ZoomWindow` ($A83A, the ROM's $411B18) takes the
+  rectangle from the `WStateData` in `dataHandle`: the user state for
+  `inZoomIn` (7), else the standard state, 8 bytes on. It moves the window
+  there, makes it that size, selects it if `front`, and then `InvalRect`s
+  its port rectangle -- in the current port, whichever that is. A
+  program zooming one window with another's port current puts the first's
+  rectangle in the second's update region [[probe:zoomwin]]. A plain
+  document window's `dataHandle` is nil.
+
 ## A new window's port
 
 - [[measured]] Its text is in the application font, family 1 -- Geneva,

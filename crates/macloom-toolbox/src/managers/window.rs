@@ -41,6 +41,7 @@ const STRUC_RGN: u32 = 114;
 const CONT_RGN: u32 = 118;
 const UPDATE_RGN: u32 = 122;
 const DEF_PROC: u32 = 126;
+const DATA_HANDLE: u32 = 130;
 const TITLE: u32 = 134;
 const TITLE_WIDTH: u32 = 138;
 const CONTROL_LIST: u32 = 140;
@@ -1112,6 +1113,32 @@ pub fn move_window(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
         // `hilited` left 1 [measured: `wincalls` `movefront`].
         select(mac, w)?;
         mac.set_byte(w + HILITED, 1);
+    }
+    Ok(Answer::Nothing)
+}
+
+/// `ZoomWindow(theWindow, partCode, front)` (`$A83A`), as the ROM does it
+/// ($411B18): the rectangle from the `WStateData` its `dataHandle` holds
+/// -- the user state for `inZoomIn` (7), else the standard state, 8 bytes
+/// on -- the window moved to its top left and made its size, brought to
+/// the front and made active if `front`, and its whole port rectangle
+/// invalidated -- in the current port [read out: the Plus ROM].
+pub fn zoom_window(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let w = args.long(mac);
+    let part = args.signed(mac);
+    let front = args.boolean(mac);
+    let state = mac.deref(mac.long(w + DATA_HANDLE)) + if part == 7 { 0 } else { 8 };
+    let r = mac.rect(state);
+    mac.reshape(w, r.top, r.left, r.right - r.left, r.bottom - r.top)?;
+    if front {
+        select(mac, w)?;
+    }
+    // `InvalRect` of its port rectangle in the current port, whichever
+    // that is: another window's, that one's update region takes it
+    // [measured: `zoomwin` `update`].
+    let whole = Region::rect(mac.rect(w + PORT_RECT));
+    if mac.windows().contains(&mac.the_port()) {
+        mac.inval_local(&whole);
     }
     Ok(Answer::Nothing)
 }

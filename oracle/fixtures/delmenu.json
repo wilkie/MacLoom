@@ -1,0 +1,47 @@
+{
+  "probe": "delmenu",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "da003f9414e2e1b1dc6bc244a77eb2ee7d0fa1604c476f3908c59ebd0ec03e71"
+  },
+  "records": [
+    {
+      "function": "del",
+      "args": "start",
+      "result": "6 FFFFFFDB 001C 0060 56 A/B/C/D/E/F"
+    },
+    {
+      "function": "del",
+      "args": "2",
+      "result": "5 FFFFFFEF FFFF FFFF 50 A/C/D/E/F"
+    },
+    {
+      "function": "del",
+      "args": "0",
+      "result": "5 FFFFFFF7 FFFF FFFF 50 A/C/D/E/F"
+    },
+    {
+      "function": "del",
+      "args": "9",
+      "result": "5 FFFFFFF7 FFFF FFFF 50 A/C/D/E/F"
+    },
+    {
+      "function": "del",
+      "args": "5",
+      "result": "4 FFFFFFF7 FFFF FFFF 44 A/C/D/E"
+    },
+    {
+      "function": "del",
+      "args": "1",
+      "result": "3 FFFFFFFB FFFF FFFF 38 C/D/E"
+    }
+  ]
+}

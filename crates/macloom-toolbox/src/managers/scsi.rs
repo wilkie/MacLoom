@@ -147,6 +147,10 @@ pub fn scsi_dispatch(mac: &mut Mac) -> Result<(), Stop> {
             let stat = mac.scsi.stat.unwrap_or_else(|| mac.scsi_start());
             (0, stat | if mac.scsi.taken { TAKEN } else { 0 })
         }
+        // Past the SCSI Manager's selectors (0 to 12): the System's
+        // dispatcher's "unimplemented trap" [observed: viahttp's readme,
+        // selector 63].
+        13.. => return Err(mac.system_error(12)),
         _ => {
             return Err(Stop::Unsupported(format!(
                 "SCSIDispatch's selector {selector} is not answered yet"

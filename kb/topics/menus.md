@@ -43,6 +43,12 @@ list; `MenuKey` of six characters; each menu drawn by its `MDEF` as
   after the `Init` calls, as `AtMenuBottom` is; a menu drawn before any
   `MenuSelect` is drawn from there, its scroll arrow showing.
 
+- [[measured]] `DelMenuItem` ($A952) takes the item out where there is
+  one and sets the menu's width and height to -1. The enable flags move
+  down a bit above the item's whatever the item is, the top bit kept:
+  deleting item 0 takes the menu's own bit, and an item past the last
+  leaves the flags as they were [[probe:delmenu]].
+
 ## MenuSelect
 
 On the same System, [[probe:menuselect]]: seven gestures played on the

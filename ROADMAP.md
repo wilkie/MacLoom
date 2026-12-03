@@ -227,6 +227,12 @@ Setup), a 68881's instructions and what the Plus reads past its ROM and in
 the IWM's space (`iospace` `far`; Consecutive Four, Unicycle), a map's
 handles cleared as a file opens (Artlantis) -- 88 of 101. A volume's blocks
 read through its driver (`drvread`, `drvreadhd`; 1st Aid HFS) -- 89 of 101.
+With collections J, V, X, Y, Z and the OS's surveyed too, 128 of 158.
+`DelMenuItem` (`delmenu`), `ZoomWindow` in the caller's port (`zoomwin`),
+`UpdtControl`, `ModalDialog`'s event mask (Black Night), the source modes'
+shapes (`penmodes`; Black Night's documents), the Notification Manager's
+queue (`notify`; AllWrite's mail helper), `CouldAlert`, `InitPack` and a
+SCSI selector past the Manager's (Anubis, viahttp) -- 136 of 158.
 Next: the time a floppy's reads and writes take
 (SimRabbit, which breeds files: 90 on the Mac by its screen, 65,536 on
 MacLoom, whose volume also never says it is full); the clock's seconds against its ticks (Super Munchers, Hexnake --

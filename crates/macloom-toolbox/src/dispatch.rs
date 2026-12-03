@@ -289,6 +289,11 @@ fn toolbox(number: u16) -> Option<Toolbox> {
         0x00F => resource::get1_ind_type,
         0x01C => resource::count1_types,
         0x179 => dialog::could_dialog,
+        0x189 | 0x18A => dialog::could_alert,
+        0x152 => menu::delete_menu_item,
+        0x03A => window::zoom_window,
+        0x153 => control::update_controls,
+        0x1E5 | 0x1E6 => crate::managers::package::init_pack,
         0x17A => dialog::free_dialog,
         0x168 => control::track_control,
         0x169 => control::draw_controls,
@@ -536,6 +541,8 @@ fn os(number: u8) -> Option<Os> {
         0x90 => trap_manager::sys_environs,
         0x47 => trap_manager::set_trap_address,
         0x55 => memory::strip_address,
+        0x5E => crate::managers::notification::nm_install,
+        0x5F => crate::managers::notification::nm_remove,
         _ => return None,
     })
 }

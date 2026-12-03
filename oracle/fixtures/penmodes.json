@@ -1,0 +1,322 @@
+{
+  "probe": "penmodes",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "f5712c3354e7166e7bf06f38fb61245b1a65ccd16d19e6b03b3b4bedc47d74fc"
+  },
+  "records": [
+    {
+      "function": "mode",
+      "args": "0",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "mode",
+      "args": "1",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "mode",
+      "args": "2",
+      "result": "0000 0000 0000"
+    },
+    {
+      "function": "mode",
+      "args": "3",
+      "result": "0000 0000 0000"
+    },
+    {
+      "function": "mode",
+      "args": "4",
+      "result": "0F0F 0F0F 0F0F"
+    },
+    {
+      "function": "mode",
+      "args": "5",
+      "result": "FFFF FFFF FFFF"
+    },
+    {
+      "function": "mode",
+      "args": "6",
+      "result": "FFFF FFFF FFFF"
+    },
+    {
+      "function": "mode",
+      "args": "7",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "mode",
+      "args": "8",
+      "result": "AAAA 5555 AAAA"
+    },
+    {
+      "function": "mode",
+      "args": "9",
+      "result": "FAFA F5F5 FAFA"
+    },
+    {
+      "function": "mode",
+      "args": "10",
+      "result": "5A5A A5A5 5A5A"
+    },
+    {
+      "function": "mode",
+      "args": "11",
+      "result": "5050 A0A0 5050"
+    },
+    {
+      "function": "mode",
+      "args": "12",
+      "result": "5555 AAAA 5555"
+    },
+    {
+      "function": "mode",
+      "args": "13",
+      "result": "F5F5 FAFA F5F5"
+    },
+    {
+      "function": "mode",
+      "args": "14",
+      "result": "A5A5 5A5A A5A5"
+    },
+    {
+      "function": "mode",
+      "args": "15",
+      "result": "A0A0 5050 A0A0"
+    },
+    {
+      "function": "oval",
+      "args": "0",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "oval",
+      "args": "1",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "oval",
+      "args": "2",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "oval",
+      "args": "3",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "oval",
+      "args": "4",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "oval",
+      "args": "5",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "oval",
+      "args": "6",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "oval",
+      "args": "7",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "oval",
+      "args": "11",
+      "result": "F050 E0A0 5050"
+    },
+    {
+      "function": "rrect",
+      "args": "0",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "rrect",
+      "args": "1",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "rrect",
+      "args": "2",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "rrect",
+      "args": "3",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "rrect",
+      "args": "4",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "rrect",
+      "args": "5",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "rrect",
+      "args": "6",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "rrect",
+      "args": "7",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "rrect",
+      "args": "11",
+      "result": "D050 A0A0 5050"
+    },
+    {
+      "function": "rgn",
+      "args": "0",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "rgn",
+      "args": "1",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "rgn",
+      "args": "2",
+      "result": "0000 0000 0000"
+    },
+    {
+      "function": "rgn",
+      "args": "3",
+      "result": "0000 0000 0000"
+    },
+    {
+      "function": "rgn",
+      "args": "4",
+      "result": "0F0F 0F0F 0F0F"
+    },
+    {
+      "function": "rgn",
+      "args": "5",
+      "result": "FFFF FFFF FFFF"
+    },
+    {
+      "function": "rgn",
+      "args": "6",
+      "result": "FFFF FFFF FFFF"
+    },
+    {
+      "function": "rgn",
+      "args": "7",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "rgn",
+      "args": "11",
+      "result": "5050 A0A0 5050"
+    },
+    {
+      "function": "frame",
+      "args": "0",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "frame",
+      "args": "1",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "frame",
+      "args": "2",
+      "result": "0000 70F0 70F0"
+    },
+    {
+      "function": "frame",
+      "args": "3",
+      "result": "0000 70F0 70F0"
+    },
+    {
+      "function": "frame",
+      "args": "4",
+      "result": "0F0F 70F1 70F1"
+    },
+    {
+      "function": "frame",
+      "args": "5",
+      "result": "FFFF F0F1 F0F1"
+    },
+    {
+      "function": "frame",
+      "args": "6",
+      "result": "FFFF F0F1 F0F1"
+    },
+    {
+      "function": "frame",
+      "args": "7",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "frame",
+      "args": "11",
+      "result": "5050 F0F0 70F0"
+    },
+    {
+      "function": "line",
+      "args": "0",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "line",
+      "args": "1",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "line",
+      "args": "2",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "line",
+      "args": "3",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "line",
+      "args": "4",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "line",
+      "args": "5",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "line",
+      "args": "6",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "line",
+      "args": "7",
+      "result": "F0F0 F0F0 F0F0"
+    },
+    {
+      "function": "line",
+      "args": "11",
+      "result": "50F0 A0F0 F050"
+    }
+  ]
+}

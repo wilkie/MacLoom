@@ -41,6 +41,12 @@ disposed of. 47 records, every one agreeing.
 - [[inferred]] `CurActivate` and `CurDeactive` hold the windows to
   report, -1 for none (`lowmem` has -1 after the `Init` calls).
 
+- [[measured]] `NMInstall` ($A05E) queues a request of `qType` 8
+  (`nmType`) and sets its `nmReserved` word to -1; another `qType` is
+  `nmTypErr` (-299). `NMRemove` ($A05F) takes it out; one not queued is
+  `qErr` (-1) [[probe:notify]]. A request with no mark, icon, sound or
+  string shows nothing.
+
 ## Implementation
 
 `crates/macloom-toolbox/src/managers/event.rs` and the Window Manager

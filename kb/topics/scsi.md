@@ -22,6 +22,10 @@ The SCSI bus as the oracle's Plus has it, and the SCSI Manager
   (the read `scPhaseErr`, 5) and status 2. The hard disk: its `INQUIRY`,
   ready, no sense, its capacity. Both refuse `READ DEFECT DATA` alike: no
   data, status 2. `SCSIComplete` gives the status and message 0.
+- [[measured]] `MODE SENSE`: both devices give every page ($3F); the hard
+  disk its page 3 too; page $20 both refuse, and page 3 the CD-ROM --
+  status 2, no data (the read `scPhaseErr`) [[probe:scsi]]
+  [[probe:scsihd]]. Vision asks the boot disk for page $20.
 - [[measured]] `SCSIStat`: $1800 free after a floppy's boot or a reset,
   $1000 after a transaction or the hard disk's boot, $40 more while taken.
 - [[observed]] ZipIt's SoftLock selects the boot disk and asks its defect

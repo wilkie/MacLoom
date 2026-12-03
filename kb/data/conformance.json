@@ -1073,6 +1073,21 @@
     "probe": "resinfo",
     "system": "System 6.0.8"
   },
+  "resmissing": {
+    "functions": {
+      "missing": {
+        "agree": 10,
+        "records": 10
+      },
+      "spoil": {
+        "agree": 1,
+        "records": 1
+      }
+    },
+    "machine": "plus",
+    "probe": "resmissing",
+    "system": "System 6.0.8"
+  },
   "rgnlines": {
     "functions": {
       "path": {
@@ -1291,6 +1306,18 @@
         "agree": 8,
         "records": 8
       },
+      "mode03": {
+        "agree": 2,
+        "records": 2
+      },
+      "mode20": {
+        "agree": 2,
+        "records": 2
+      },
+      "mode3f": {
+        "agree": 2,
+        "records": 2
+      },
       "reset": {
         "agree": 1,
         "records": 1
@@ -1329,6 +1356,18 @@
       "inquiry": {
         "agree": 8,
         "records": 8
+      },
+      "mode03": {
+        "agree": 2,
+        "records": 2
+      },
+      "mode20": {
+        "agree": 2,
+        "records": 2
+      },
+      "mode3f": {
+        "agree": 2,
+        "records": 2
       },
       "reset": {
         "agree": 1,

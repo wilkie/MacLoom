@@ -48,6 +48,13 @@ How resources are kept in memory, for the programs that look: the maps,
   `SizeResource` does, -1 and `resNotFound` for a handle no resource's
   [[probe:resinfo]].
 
+- [[measured]] A resource asked for by ID that is not there --
+  `GetResource` or `Get1Resource`, its type there or not, `ResLoad` true
+  or false -- is nil with `ResError` 0, not `resNotFound`; by name
+  (`GetNamedResource`, `Get1NamedResource`) it is -192
+  [[probe:resmissing]]. Vision's code loader goes on past a `CCOD` it
+  lacks so.
+
 - [[read out]] Opening a resource file clears every reference's handle
   in the map read into memory, whatever the file kept there ($4134A6),
   before the preloaded resources are read. Artlantis's file kept a stale

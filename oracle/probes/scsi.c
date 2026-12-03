@@ -19,6 +19,9 @@
  *   not taken), the status and message, the bytes (hex), SCSIStat after,
  *   and the ticks the select took, halved (the Mac's runs vary by one).
  *   `/` between the parts.
+ * * `mode20`, `mode3f`, `mode03` args the ID (3, 6): MODE SENSE of page
+ *   $20 (76 bytes, as Vision asks), $3F (all, 76) and 3 (36), as the
+ *   others.
  * * `reset`: SCSIReset's result, SCSIStat after.
  */
 
@@ -89,7 +92,9 @@ static char *skip(char *p)
     return p;
 }
 
-static unsigned char data[64];
+static unsigned char data[128];
+/* A MODE SENSE's page. */
+static unsigned char modePage;
 static short tib[14];
 
 static void transaction(const char *name, short id, unsigned char op, short len)
@@ -107,7 +112,9 @@ static void transaction(const char *name, short id, unsigned char op, short len)
         cmd[2] = 0x1D;
         cmd[8] = len;
     }
-    for (i = 0; i < 64; i++)
+    if (op == 0x1A)
+        cmd[2] = modePage;
+    for (i = 0; i < 128; i++)
         data[i] = 0xEE;
     /* scInc data len; scStop. */
     tib[0] = 1;
@@ -176,6 +183,14 @@ int main(void)
         transaction("sense", id, 0x03, 18);
         transaction("capacity", id, 0x25, 8);
         transaction("defect", id, 0x37, 4);
+    }
+    for (id = 3; id <= 6; id += 3) {
+        modePage = 0x20;
+        transaction("mode20", id, 0x1A, 0x4C);
+        modePage = 0x3F;
+        transaction("mode3f", id, 0x1A, 0x4C);
+        modePage = 0x03;
+        transaction("mode03", id, 0x1A, 0x24);
     }
     p = num(probeResult, scsi0(0));
     probeHex(p, (unsigned short)scsi0(10), 4);

@@ -1,0 +1,72 @@
+{
+  "probe": "resmissing",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "0e69cc97edd03f665f117fabcdbd1098f87bb65360ca0dec6f61b5935ea11f83"
+  },
+  "records": [
+    {
+      "function": "spoil",
+      "args": "",
+      "result": "-43"
+    },
+    {
+      "function": "missing",
+      "args": "get1 1",
+      "result": "nil 0"
+    },
+    {
+      "function": "missing",
+      "args": "get 1",
+      "result": "nil 0"
+    },
+    {
+      "function": "missing",
+      "args": "named 1",
+      "result": "nil -192"
+    },
+    {
+      "function": "missing",
+      "args": "named1 1",
+      "result": "nil -192"
+    },
+    {
+      "function": "missing",
+      "args": "get1type 1",
+      "result": "nil 0"
+    },
+    {
+      "function": "missing",
+      "args": "get1 0",
+      "result": "nil 0"
+    },
+    {
+      "function": "missing",
+      "args": "get 0",
+      "result": "nil 0"
+    },
+    {
+      "function": "missing",
+      "args": "named 0",
+      "result": "nil -192"
+    },
+    {
+      "function": "missing",
+      "args": "named1 0",
+      "result": "nil -192"
+    },
+    {
+      "function": "missing",
+      "args": "get1type 0",
+      "result": "nil 0"
+    }
+  ]
+}

@@ -169,16 +169,15 @@ impl Mac {
     }
 }
 
+/// A resource asked for by its ID: nil where there is none, `ResError`
+/// nought either way -- not `resNotFound`, as by name [measured:
+/// `resmissing`; observed: Vision's loader, which goes on past a `CCOD`
+/// it lacks].
 fn get(mac: &mut Mac, args: &mut Args) -> Answer {
     let kind = args.long(mac).to_be_bytes();
     let id = args.signed(mac);
-    if let Some(h) = mac.resource(kind, id) {
-        mac.res_err(0);
-        Answer::Long(h)
-    } else {
-        mac.res_err(RES_NOT_FOUND);
-        Answer::Long(0)
-    }
+    mac.res_err(0);
+    Answer::Long(mac.resource(kind, id).unwrap_or(0))
 }
 
 /// `GetResource(theType, theID): Handle` (`$A9A0`).
@@ -187,13 +186,14 @@ pub fn get_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 }
 
 /// `Get1Resource(theType, theID): Handle` (`$A81F`): the current file
-/// alone.
+/// alone; `ResError` nought, found or not, as `GetResource`.
 pub fn get1_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let kind = args.long(mac).to_be_bytes();
     let id = args.signed(mac);
     let current = mac.chain()[..1].to_vec();
     let h = mac.resource_in(kind, id, &current);
-    Ok(found(mac, h))
+    mac.res_err(0);
+    Ok(Answer::Long(h.unwrap_or(0)))
 }
 
 fn found(mac: &mut Mac, h: Option<u32>) -> Answer {

@@ -264,8 +264,8 @@ pub fn init_windows(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
     mac.set_long(lowmem::WMGR_PORT, port);
     mac.set_long(WINDOW_LIST, 0);
     mac.set_word(MBAR_HEIGHT, MENU_BAR as u16);
-    mac.set_long(CUR_ACTIVATE, NONE);
-    mac.set_long(CUR_DEACTIVE, NONE);
+    // `CurActivate` and `CurDeactive` left as they are: the ROM's sets
+    // neither [read out: $41157C; measured: `fscale`, nought after it].
     let pattern = mac
         .system
         .as_ref()

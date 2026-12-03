@@ -48,6 +48,12 @@ every `CharWidth` for nine families at nine sizes, and 27 drawings.
   `teachtext-da-alarm`]. In `srcOr`, `srcXor` and `srcBic` the glyphs'
   black alone.
 
+- [[measured]] `SetFScaleDisable` ($A834) puts 1 or nought in
+  `FScaleDisable` ($A63) and -1 in `LastSpExtra` ($B4C), each call, so
+  the width tables are made again [[probe:fscale]]. Color QuickDraw's
+  $AA34 wraps to it on a Plus (Virtus VR). MacLoom's fonts are not yet
+  scaled either way.
+
 ## The Script Manager
 
 - [[measured]] `_ScriptUtil` on the Plus, Roman alone [[probe:scriptvars]]:

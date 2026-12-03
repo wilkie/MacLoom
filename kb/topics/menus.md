@@ -49,6 +49,11 @@ list; `MenuKey` of six characters; each menu drawn by its `MDEF` as
   deleting item 0 takes the menu's own bit, and an item past the last
   leaves the flags as they were [[probe:delmenu]].
 
+- [[measured]] `GetItemStyle` ($A941) writes a word, the style in its low
+  byte and nought in its high; for an item the menu does not have, only
+  the high byte is cleared, the low left as it was [[probe:itemstyle]].
+  The Analytica installer calls it.
+
 ## MenuSelect
 
 On the same System, [[probe:menuselect]]: seven gestures played on the

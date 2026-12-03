@@ -4264,5 +4264,1145 @@
    "third-party",
    "survey"
   ]
+ },
+ {
+  "id": "3dfx-macvoodoo-smi",
+  "title": "MacVoodoo.smi, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_0",
+    "file": "3dfx.sit",
+    "sha256": "2421a65e0689faa45fc832d88323d18baa78e75102e53279433fd19af7755bdd",
+    "sit": "MacVoodoo.smi"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "actionfiles-action-files-installer",
+  "title": "ACTION Files Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "ActionFiles.sit",
+    "sha256": "f71cae650a06b062ac30ce784ac67cfb580e93c05b4a8247e9303adf45b26c80",
+    "sit": "ActionFiles:ACTION Files Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "actionfiles-action-files-manual",
+  "title": "ACTION Files Manual, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "ActionFiles.sit",
+    "sha256": "f71cae650a06b062ac30ce784ac67cfb580e93c05b4a8247e9303adf45b26c80",
+    "sit": "ActionFiles:ACTION Files Manual"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "actionfiles-purchase-action-utilities",
+  "title": "Purchase ACTION Utilities, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "ActionFiles.sit",
+    "sha256": "f71cae650a06b062ac30ce784ac67cfb580e93c05b4a8247e9303adf45b26c80",
+    "sit": "ActionFiles:Purchase ACTION Utilities"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "aldus-fetch-1-2-aldus-fetch-1-2",
+  "title": "Aldus Fetch 1.2, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "Aldus_Fetch_1.2.sit",
+    "sha256": "bfdda27037fc99f82c325ccb2f290b518cfd7399d0b2f2603dc1f91d0fe9f19f",
+    "sit": "Aldus Fetch 1.2:Aldus Fetch 1.2"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "amapistudio3-03installer-amapi-studio-3-",
+  "title": "Amapi Studio 3.03 Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "AmapiStudio3.03Installer.sit",
+    "sha256": "980c262f96254f4d94ea5b9767a68d5b454745a9b54bbb8b127f15ae6c40ae4a",
+    "sit": "Amapi Studio 3.03 Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "ambry-1-3-1-ambry-1-3-1",
+  "title": "Ambry? 1.3.1, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "Ambry_1.3.1.sit",
+    "sha256": "e847d95811e7385a1a541750ef64e14625349f95a9557dc4d6edd0548f64f0d8",
+    "sit": "Ambry?:Ambry? 1.3.1"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "ambry-1-3-1-register",
+  "title": "Register, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "Ambry_1.3.1.sit",
+    "sha256": "e847d95811e7385a1a541750ef64e14625349f95a9557dc4d6edd0548f64f0d8",
+    "sit": "Ambry?:Register"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "analytica-1-0-3-analytica-1-0-3-installe",
+  "title": "Analytica 1.0.3 Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "Analytica_1.0.3.sit",
+    "sha256": "ccb903c6fccff580606a9df265e1f2160cbbbbadcd9c711ce38d376f183b188e",
+    "sit": "Analytica 1.0.3:Analytica 1.0.3 Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "azimuth-2-1-azimuth-2-1",
+  "title": "Azimuth 2.1, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "Azimuth_2.1.sit",
+    "sha256": "9cae233a48a8356b82c5b43446d472b354f9c1381e13e172f0eb7e635bc645e8",
+    "sit": "Azimuth 2.1?:Azimuth 2.1"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "azimuth-2-1-pedit",
+  "title": "PEdit, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "Azimuth_2.1.sit",
+    "sha256": "9cae233a48a8356b82c5b43446d472b354f9c1381e13e172f0eb7e635bc645e8",
+    "sit": "Azimuth 2.1?:text file reader:PEdit"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "absynth-1-0-2-absynth-1-0-2-manual",
+  "title": "Absynth 1.0.2 Manual, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "absynth_1.0.2.sit",
+    "sha256": "57635829de04338488e5fad028d8218f955e01511c790c5e2a1eb09d417727c9",
+    "sit": "Absynth 1.0.2:Absynth 1.0.2 Manual"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "absynth-1-0-2-absynth-quick-reference-sr",
+  "title": "Absynth quick reference.srd, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "absynth_1.0.2.sit",
+    "sha256": "57635829de04338488e5fad028d8218f955e01511c790c5e2a1eb09d417727c9",
+    "sit": "Absynth 1.0.2:Absynth quick reference.srd"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "absynth-1-0-2-read-me",
+  "title": "Read Me, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "absynth_1.0.2.sit",
+    "sha256": "57635829de04338488e5fad028d8218f955e01511c790c5e2a1eb09d417727c9",
+    "sit": "Absynth 1.0.2:Read Me"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "absynth-1-0-2-0-absynth-1-0-2-manual",
+  "title": "Absynth 1.0.2 Manual, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "absynth_1.0.2_0.sit",
+    "sha256": "57635829de04338488e5fad028d8218f955e01511c790c5e2a1eb09d417727c9",
+    "sit": "Absynth 1.0.2:Absynth 1.0.2 Manual"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "absynth-1-0-2-0-absynth-quick-reference-",
+  "title": "Absynth quick reference.srd, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "absynth_1.0.2_0.sit",
+    "sha256": "57635829de04338488e5fad028d8218f955e01511c790c5e2a1eb09d417727c9",
+    "sit": "Absynth 1.0.2:Absynth quick reference.srd"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "absynth-1-0-2-0-read-me",
+  "title": "Read Me, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "absynth_1.0.2_0.sit",
+    "sha256": "57635829de04338488e5fad028d8218f955e01511c790c5e2a1eb09d417727c9",
+    "sit": "Absynth 1.0.2:Read Me"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "absynth-patches-make-absynth",
+  "title": " Make Absynth, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "absynth_patches.sit",
+    "sha256": "842d7b8e13c02cd2a03ced0fb272e1a068d17b378342961ce2df4662ed12144c",
+    "sit": "Absynth patches: Make Absynth"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "adobe-type-manager-4-6-atm-4-6-installer",
+  "title": "ATM?? 4.6 Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "adobe_type_manager_4.6.sit",
+    "sha256": "d1713a8e5087059b22ce6095f92ed211f58a48ce05a6982c72401c0bee861621",
+    "sit": "Adobe Type Manager 4.6:ATM?? 4.6 Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "aladdin-dropstuff-55-instal-aladdin-drop",
+  "title": "Aladdin DropStuff??? 5.5 Install, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "aladdin_dropstuff_55_instal.sit",
+    "sha256": "e705714b39d7db8159bd23f2a583bfde32fed439f589a98f21401c41204a2b4c",
+    "sit": "Aladdin DropStuff??? 5.5 Install"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "apple-media-tool-2-0-apple-media-tool",
+  "title": "Apple Media Tool, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "apple_media_tool_2.0.sit",
+    "sha256": "54e817ce3acd11c44e494c71d6f297e1562a05f05454e2fae9fd25d104c6403e",
+    "sit": "Apple Media Tool 2.0:Apple Media Tool"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "apple-media-tool-2-0-apple-media-tool-co",
+  "title": "Apple Media Tool Converter, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "apple_media_tool_2.0.sit",
+    "sha256": "54e817ce3acd11c44e494c71d6f297e1562a05f05454e2fae9fd25d104c6403e",
+    "sit": "Apple Media Tool 2.0:Apple Media Tool Converter"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "ati-os9-radeon-update-ati-os-9-driver-up",
+  "title": "ATI OS 9 Driver Update, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "ati_os9_radeon_update.sit",
+    "sha256": "49eff6acb89cc958d56beede6abff7a096df2756ebb41d5a861595ffe4507fdb",
+    "sit": "ATI OS9 RADEON Update:ATI OS 9 Driver Update"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "bbedit-updater-4-0-3-bbedit-custom-marku",
+  "title": "BBEdit Custom Markup Fixer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "BBEdit_Updater_4.0.3.sit",
+    "sha256": "b1fd099c2b9d92d58be53985469a8d641ad3938050b1b1ac3871151731c8c9d1",
+    "sit": "BBEdit 4.0.3 Update:Custom Markup Fixer:BBEdit Custom Markup Fixer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "bbedit-updater-4-0-3-update-bbedit-4-0-x",
+  "title": "Update BBEdit 4.0.x -> 4.0.3, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "BBEdit_Updater_4.0.3.sit",
+    "sha256": "b1fd099c2b9d92d58be53985469a8d641ad3938050b1b1ac3871151731c8c9d1",
+    "sit": "BBEdit 4.0.3 Update:Update BBEdit 4.0.x -> 4.0.3"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "bbedit-updater-4-0-4-bbedit-custom-marku",
+  "title": "BBEdit Custom Markup Fixer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "BBEdit_Updater_4.0.4.sit",
+    "sha256": "0c5beed55080dc24e6798653dd404110208d1206ce831b11d1b7bf2d061fd4f3",
+    "sit": "BBEdit 4.0.4 Update:Custom Markup Fixer:BBEdit Custom Markup Fixer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "bbedit-updater-4-0-4-update-bbedit-4-0-x",
+  "title": "Update BBEdit 4.0.x -> 4.0.4, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "BBEdit_Updater_4.0.4.sit",
+    "sha256": "0c5beed55080dc24e6798653dd404110208d1206ce831b11d1b7bf2d061fd4f3",
+    "sit": "BBEdit 4.0.4 Update:Update BBEdit 4.0.x -> 4.0.4"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "bbedit-updater-4-5-1-sea-bbedit-updater-",
+  "title": "BBEdit Updater 4.5.1.sea, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "BBEdit_Updater_4.5.1.sea_.sit",
+    "sha256": "204f34577b61ebadfb860d96704e24a11e58cfbac54afbbab7c8a7633ef7aebb",
+    "sit": "BBEdit Updater 4.5.1.sea"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "bbedit-updater-4-5-1a-update-bbedit-4-5-",
+  "title": "Update BBEdit 4.5 -> 4.5.1, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "BBEdit_Updater_4.5.1a.sit",
+    "sha256": "6b075c375747521db7babe3c352bc8e582469090b674e8df9b50452fa58c398d",
+    "sit": "BBEdit 4.5.1 Update:Update BBEdit 4.5 -> 4.5.1"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "bird-songs-bird-songs",
+  "title": "Bird Songs, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "Bird-Songs.sit",
+    "sha256": "1b01df55ec5379fa16ba73142d40e3dd72391b77ce2b7a15f6c372c5b8e0956d",
+    "sit": "Bird-Songs:Bird Songs"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "bbedit-lite-46-smi-bbedit-lite-4-6-smi",
+  "title": "BBEdit Lite 4.6.smi, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "bbedit-lite-46-smi.sit",
+    "sha256": "1e291250a682cdd0ecaf2bfb5080fabf013cb20b76b3f83243066bd0a14e978b",
+    "sit": "BBEdit Lite 4.6.smi"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "biblepromiseus-biblepromise-installer",
+  "title": "BiblePromise-Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "biblepromiseus.sit",
+    "sha256": "2812ce72c7a667dbe862f7e45717671a096d6c013edc79b06b7965abf8986751",
+    "sit": "BiblePromise-Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "bio8-biorhythms-8-installer",
+  "title": "Biorhythms 8 installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "bio8.sit",
+    "sha256": "e95a3c1f76ebd77df21b8d49a2c97d05253e9bc318f421c4b8f6e8524fb3b664",
+    "sit": "Biorhythms 8 installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "jmp-updater-3-2-2-jmp-3-2-2-patch-instal",
+  "title": "JMP 3.2.2 Patch Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_J",
+    "file": "JMP_Updater_3.2.2.sit",
+    "sha256": "4104e407243ee75905fc1a9afd4b318a241b9221fe74e9267de451bda82bec04",
+    "sit": "JMP 3.2.2:JMP 3.2.2 Patch Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "jamsession-jam-session",
+  "title": "Jam Session, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_J",
+    "file": "JamSession.sit",
+    "sha256": "520561bfab4db0988b66455112d3b60fe950753f2f526ce0526907e27682e414",
+    "sit": "Jam Session:Jam Session"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "japanese-wordmaster-2-0-5-japanese-wordm",
+  "title": "Japanese WordMaster? demo, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_J",
+    "file": "Japanese_WordMaster_2.0.5.sit",
+    "sha256": "4078d9e4a866e5ad4d0b96845af8af65e57fd49e711930cfa8515335a09583b5",
+    "sit": "Japanese WordMaster 2.0.5?:Japanese WordMaster? demo"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "joyportadb201-joyport-adb-docs",
+  "title": "Joyport ADB docs, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_J",
+    "file": "joyportadb201.sit",
+    "sha256": "e66e718d4ac608fde12c995f6cb80530aa2be3a288f1fb0bf800739ad54b9c84",
+    "sit": "JoyPort ADB 201:JoyPort ADB components:Joyport ADB docs"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "joyportadb201-joyport-adb-installer",
+  "title": "JoyPort ADB Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_J",
+    "file": "joyportadb201.sit",
+    "sha256": "e66e718d4ac608fde12c995f6cb80530aa2be3a288f1fb0bf800739ad54b9c84",
+    "sit": "JoyPort ADB 201:JoyPort ADB Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "vpc213u-virtual-pc-2-1-3-updater",
+  "title": "Virtual PC? 2.1.3 Updater, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_V",
+    "file": "VPC213U.sit",
+    "sha256": "8f9822d56f60b85e46041f8d917ebc88b78f107a9c5e483f97e8e763992bdbe1",
+    "sit": "Virtual PC? 2.1.3 Updater"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "vpc303a-virtual-pc-3-0-3a-update-copy-sm",
+  "title": "Virtual PC 3.0.3A Update copy.smi, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_V",
+    "file": "VPC303A.sit",
+    "sha256": "307de1df60a5679d34a6a4889bde88934cfead840dd9cfb4122ee01928a67c1b",
+    "sit": "Virtual PC 3.0.3A Update copy.smi"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "virtualpc-1-0b-virtual-pc-1-0b6",
+  "title": "Virtual PC 1.0b6, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_V",
+    "file": "VirtualPC_1.0B.sit",
+    "sha256": "da7e8869c21a8b1450c45b6bc77ca875aa811c0eae706d05283da6200fc2e399",
+    "sit": "VirtualPC1.0b6:Virtual PC 1.0b6"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "virtualpc-1-0b-virtual-pc-1-0b6-k-patch",
+  "title": "Virtual PC 1.0b6 [k] patch, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_V",
+    "file": "VirtualPC_1.0B.sit",
+    "sha256": "da7e8869c21a8b1450c45b6bc77ca875aa811c0eae706d05283da6200fc2e399",
+    "sit": "VirtualPC1.0b6:Virtual PC 1.0b6 [k] patch"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "virtus-vr-virtus-vr",
+  "title": "Virtus VR, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_V",
+    "file": "virtus_vr.sit",
+    "sha256": "c528e1f38c80a9eb29bff9e019e29b9acf0ebbefa056adc0f1de8de5371a3c8c",
+    "sit": "Virtus VR:Virtus VR"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "vision3j-vision-3-0-3j",
+  "title": "Vision 3.0.3J, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_V",
+    "file": "vision3j.sit",
+    "sha256": "3023ce4b5e743c8cc3278261c789b8c50497591d56827145235c512c67b932ca",
+    "sit": "Opcode:Vision:Vision 3.0.3J"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "vqplayer-250b2e-vqp250b2e-installer",
+  "title": "vqp250b2e_Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_V",
+    "file": "vqplayer-250b2e.sit",
+    "sha256": "71f32758609ce1aaec01e8204418251959b163381902c0a7b140b1d05368d639",
+    "sit": "vqp250b2e_Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "vst-firewire-cardbus-vst-firewire-cardbu",
+  "title": "VST FireWire CardBus Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_V",
+    "file": "vst_firewire_cardbus.sit",
+    "sha256": "c4013577bcc1f16e67fd38659229af39acd31e9d5718258fa79e0fb5420d884e",
+    "sit": "VST FireWire CardBus Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "yorick-1-4-sea-yorick-1-4-sea",
+  "title": "yorick-1.4.sea, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_Y",
+    "file": "yorick-1.4.sea_.sit",
+    "sha256": "7d2f9c57b561a11ecf2cc6f33310f68aff8f7cedf5fec8b8f61d98b38c7475f8",
+    "sit": "yorick-1.4.sea"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "yorick-doc-sea-yorick-doc-sea",
+  "title": "yorick-doc.sea, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_Y",
+    "file": "yorick-doc.sea_.sit",
+    "sha256": "0aeecfbb9654b5c2949a46b5da3b456f786c6de775d6c05874025e1916e97b08",
+    "sit": "yorick-doc.sea"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
  }
 ]

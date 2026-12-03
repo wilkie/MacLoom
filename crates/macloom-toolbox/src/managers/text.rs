@@ -475,6 +475,17 @@ pub fn set_font_lock(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     Ok(Answer::Nothing)
 }
 
+/// `SetFScaleDisable(fontScaleDisable)` (`$A834`): `FScaleDisable` ($A63)
+/// 1 or nought, and `LastSpExtra` ($B4C) -1, the width tables to be made
+/// again [measured: `fscale`]. MacLoom's fonts are not yet scaled either
+/// way.
+pub fn set_f_scale_disable(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let disable = args.boolean(mac);
+    mac.set_byte(0xA63, u8::from(disable));
+    mac.set_long(0xB4C, u32::MAX);
+    Ok(Answer::Nothing)
+}
+
 impl Mac {
     /// The font families by name: each `FOND`'s ID and name, and each
     /// size-0 `FONT`'s family (its ID / 128) and name -- the program's

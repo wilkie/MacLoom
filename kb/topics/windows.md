@@ -84,6 +84,10 @@ ports, every one agreeing.
   ($AB1D) wraps to it on a Plus: Adventure Island and Country House call
   it with a palette's handle and stop there, as on the Mac.
 
+- [[measured]] `InitWindows` leaves `CurActivate` ($A64) and
+  `CurDeactive` ($A68) as they were: nought for a program launched first
+  [[probe:fscale]], read out at $41157C.
+
 ## A new window's port
 
 - [[measured]] Its text is in the application font, family 1 -- Geneva,

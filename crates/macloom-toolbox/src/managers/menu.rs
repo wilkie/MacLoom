@@ -738,6 +738,21 @@ pub fn set_item_mark(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     Ok(Answer::Nothing)
 }
 
+/// `GetItemStyle(theMenu, item, VAR chStyle)` (`$A941`): the item's style
+/// in a word's low byte, its high byte nought; for an item not there, the
+/// high byte alone cleared, the low left [measured: `itemstyle`].
+pub fn get_item_style(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let m = args.long(mac);
+    let n = args.signed(mac);
+    let out = args.long(mac);
+    mac.set_byte(out, 0);
+    if let Some(at) = item_byte(mac, m, n, 3) {
+        let style = mac.byte(at);
+        mac.set_byte(out + 1, style);
+    }
+    Ok(Answer::Nothing)
+}
+
 /// `SetItemStyle(theMenu, item, chStyle)` (`$A942`).
 pub fn set_item_style(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let m = args.long(mac);

@@ -253,6 +253,10 @@ alert's stages, sounds and -1 as the ROM keeps them (`alertstage`),
 147 of 158.
 A `CNTL` item's control at its `CNTL`'s size (`dlgcntl`; the Adobe Frame
 installer) -- 148 of 158.
+The corpus widened to every StuffIt archive up to 2.5 MB (48 programs
+more); `DateToSeconds` (`date2secs`; Japanese WordMaster), `GetItemStyle`
+(`itemstyle`; the Analytica installer) and `SetFScaleDisable` (`fscale`)
+-- 182 of 206.
 Next: the time a floppy's reads and writes take
 (SimRabbit, which breeds files: 90 on the Mac by its screen, 65,536 on
 MacLoom, whose volume also never says it is full); the clock's seconds against its ticks (Super Munchers, Hexnake --

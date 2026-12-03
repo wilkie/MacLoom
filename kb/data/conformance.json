@@ -154,6 +154,17 @@
     "probe": "copymodes",
     "system": "System 6.0.8"
   },
+  "date2secs": {
+    "functions": {
+      "secs": {
+        "agree": 12,
+        "records": 12
+      }
+    },
+    "machine": "plus",
+    "probe": "date2secs",
+    "system": "System 6.0.8"
+  },
   "decstr": {
     "functions": {
       "cstr2dec": {
@@ -544,6 +555,21 @@
     "probe": "fonts",
     "system": "System 6.0.8"
   },
+  "fscale": {
+    "functions": {
+      "before": {
+        "agree": 1,
+        "records": 1
+      },
+      "set": {
+        "agree": 3,
+        "records": 3
+      }
+    },
+    "machine": "plus",
+    "probe": "fscale",
+    "system": "System 6.0.8"
+  },
   "fsdata": {
     "functions": {
       "drive": {
@@ -682,6 +708,17 @@
     },
     "machine": "plus",
     "probe": "iospace",
+    "system": "System 6.0.8"
+  },
+  "itemstyle": {
+    "functions": {
+      "style": {
+        "agree": 5,
+        "records": 5
+      }
+    },
+    "machine": "plus",
+    "probe": "itemstyle",
     "system": "System 6.0.8"
   },
   "mdpatch": {

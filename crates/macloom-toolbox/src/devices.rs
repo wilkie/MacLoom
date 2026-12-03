@@ -495,6 +495,33 @@ pub fn seconds_to_date(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> 
     Ok(Answer::Nothing)
 }
 
+/// `DateToSeconds` (`$A9C7`): the date-time record A0 points at as seconds
+/// since 1904, in D0 -- as the ROM reckons it, by words, so that a field
+/// out of its range wraps as there (the day of the week unread) [read
+/// out: the Plus ROM, $4170CA; measured: `date2secs`].
+#[allow(clippy::unnecessary_wraps)]
+pub fn date_to_seconds(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
+    let at = mac.cpu.registers.a[0];
+    let [year, month, day, hour, minute, second] =
+        std::array::from_fn(|i| mac.word(at + 2 * i as u32));
+    let mut secs = u32::from(second);
+    let hm = u32::from(hour) * 60;
+    secs = secs.wrapping_add(u32::from((hm as u16).wrapping_add(minute)) * 60);
+    let mut days = day.wrapping_sub(1);
+    let years = (u32::from(year.wrapping_sub(1904)) * 1461 + 3) >> 2;
+    days = days.wrapping_add(years as u16);
+    let mut m = month.wrapping_sub(1);
+    if m as i16 > 1 {
+        m = m.wrapping_sub(2);
+        days = days.wrapping_add(if year.trailing_zeros() >= 2 { 60 } else { 59 });
+    }
+    let into = ((u32::from(m) * 3917) as u16).wrapping_add(52) >> 7;
+    days = days.wrapping_add(into);
+    secs = secs.wrapping_add(u32::from(days) * 86_400);
+    mac.cpu.registers.d[0] = secs;
+    Ok(Answer::Nothing)
+}
+
 /// Seconds since 1 January 1904 as year, month, day, hour, minute, second
 /// and day of the week (1 Sunday; 1904 began on a Friday).
 pub fn date_of(secs: u32) -> [u16; 7] {

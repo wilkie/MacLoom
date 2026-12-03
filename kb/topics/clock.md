@@ -23,6 +23,12 @@ at a moment.
   SingleStepTests/m68000's per-test counts, all 317,500 tests in all 127
   files.
 
+- [[measured]] `DateToSeconds` (`Date2Secs`, $A9C7) works by words, as
+  the ROM's does ($4170CA): a day of 0, a month of 0, 13 or less than 0,
+  an hour of 25 or 1200, a minute of 75, a year before 1904 each wrap
+  rather than being put in range, and the day of the week is not read
+  [[probe:date2secs]]. Japanese WordMaster calls it.
+
 ## The Time Manager
 
 - [[measured]] `InsTime` ($A058) sets a task's `qType` 0, `InsXTime`

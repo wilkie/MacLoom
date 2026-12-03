@@ -157,12 +157,17 @@ impl Mac {
     }
 
     /// A resource's data, read from its file: its length word and its
-    /// bytes, the time the disk takes passed (`managers::disktime`).
-    fn resource_read(&mut self, kind: [u8; 4], id: i16, file: u16) -> Option<Vec<u8>> {
+    /// bytes, the time the disk takes passed (`managers::disktime`) -- but
+    /// for the System's MBDF, which a program finds in memory, the boot
+    /// having read it into the System heap, locked: `InitMenus` reads
+    /// nothing from the disk [measured: `sonytrack`, the floppy's head
+    /// where `InitWindows` left it; the ROM has no MBDF of its own].
+    pub(crate) fn resource_read(&mut self, kind: [u8; 4], id: i16, file: u16) -> Option<Vec<u8>> {
         let r = self.fork_of(file)?.get(macloom_rsrc::OsType(kind), id)?;
         let (data, at) = (r.data.clone(), r.offset);
+        let resident = file == SYSTEM_REFNUM && (&kind, id) == (b"MBDF", 0);
         let fork = self.disk.as_ref().and_then(|d| d.fork_at(file));
-        if let (Some((f, which)), true) = (fork, at != 0) {
+        if let (Some((f, which)), true) = (fork, at != 0 && !resident) {
             self.fork_read_time(f, which, at, 4 + data.len() as u32);
         }
         Some(data)

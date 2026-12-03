@@ -40,7 +40,15 @@ const CD_INQUIRY: [u8; 36] = *b"\x05\x80\x01\x01\x31\x00\x00\x00SONY    CD-ROM C
 const CD_SENSE: [u8; 18] = [
     0xF0, 0, 2, 0, 0, 0, 0, 0x0A, 0, 0, 0, 0, 0xB0, 0, 0, 0, 0, 0,
 ];
-const HD_INQUIRY: [u8; 36] = *b"\x00\x00\x05\x01\x34\x00\x00\x00 SEAGATE          ST225N1.00";
+/// The hard disk's INQUIRY data: 56 bytes, as its additional length ($34)
+/// says, the standard 36 and 20 more [measured: `scsihd` `inquiry`,
+/// `inquiry96`].
+const HD_INQUIRY: [u8; 56] = *b"\x00\x00\x05\x01\x34\x00\x00\x00 SEAGATE          ST225N1.00\x00\x08\x00\x99\xA0\x27\x34\x01\x04\xA0\x01\x18\x07\x00\xA0\x00\x00\xFF\x00\x00";
+/// The CD-ROM's past its first 36: as many as asked, these and then
+/// noughts [measured: `scsi`, `scsihd` `inquiry96`, alike].
+const CD_INQUIRY_MORE: [u8; 15] = [
+    0x00, 0x00, 0x00, 0xD0, 0x90, 0x27, 0x3E, 0x01, 0x04, 0x91, 0x00, 0x18, 0x06, 0xF0, 0xFE,
+];
 /// The oracle's hard disk's blocks [measured: `scsihd` `capacity`].
 const DISK_BLOCKS: u32 = 40_960;
 const HD_SENSE: [u8; 18] = [0xF0, 0, 0, 0, 0, 0, 0, 0x0A, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
@@ -161,8 +169,11 @@ pub fn scsi_dispatch(mac: &mut Mac) -> Result<(), Stop> {
                 (4, SC_PHASE_ERR as u16)
             } else {
                 let tib = mac.long(arg);
-                read(mac, tib)?;
-                (4, 0)
+                if read(mac, tib)? {
+                    (4, 0)
+                } else {
+                    (4, SC_PHASE_ERR as u16)
+                }
             }
         }
         // SCSIStat.
@@ -217,7 +228,18 @@ fn command(mac: &mut Mac, cmd: &[u8]) -> Result<(), Stop> {
     };
     let cd = id == CD_ROM;
     let (data, status): (Vec<u8>, u16) = match op {
-        0x12 => ((if cd { CD_INQUIRY } else { HD_INQUIRY }).to_vec(), 0),
+        // INQUIRY with EVPD set, a vital product page asked for: neither
+        // has one -- no data, status good, a read a phase error [measured:
+        // `scsi`, `scsihd` `evpd80`; observed: Vision's question of page
+        // $80].
+        0x12 if cmd.get(1).is_some_and(|b| b & 1 != 0) => (Vec::new(), 0),
+        0x12 if cd => {
+            let mut data = CD_INQUIRY.to_vec();
+            data.extend_from_slice(&CD_INQUIRY_MORE);
+            data.resize(data.len().max(length), 0);
+            (data, 0)
+        }
+        0x12 => (HD_INQUIRY.to_vec(), 0),
         0x00 => (Vec::new(), if cd { 2 } else { 0 }),
         0x03 => ((if cd { CD_SENSE } else { HD_SENSE }).to_vec(), 0),
         0x25 if cd => (Vec::new(), 2),
@@ -272,8 +294,11 @@ fn command(mac: &mut Mac, cmd: &[u8]) -> Result<(), Stop> {
 }
 
 /// A transfer instruction block run, the command's data read into the
-/// guest's memory: each instruction an opcode word and two longs.
-fn read(mac: &mut Mac, tib: u32) -> Result<(), Stop> {
+/// guest's memory: each instruction an opcode word and two longs. False
+/// where the device's data ran out first: the transfer ends there, the
+/// rest of the buffer as it was past one byte more, the read a phase error
+/// [measured: `scsihd` `inquiry96`, 56 bytes of 96].
+fn read(mac: &mut Mac, tib: u32) -> Result<bool, Stop> {
     let mut pc = tib;
     for _ in 0..10_000 {
         let op = mac.word(pc);
@@ -282,7 +307,15 @@ fn read(mac: &mut Mac, tib: u32) -> Result<(), Stop> {
             // scInc: p2 bytes to p1, p1 moved on past them.
             1 | 2 => {
                 for i in 0..p2 {
-                    let b = mac.scsi.data.get(mac.scsi.next).copied().unwrap_or(0);
+                    let Some(b) = mac.scsi.data.get(mac.scsi.next).copied() else {
+                        // One byte more, the status's, read as the bus
+                        // turns to the status phase [measured: `scsihd`
+                        // `inquiry96`: a 57th byte, nought, the status
+                        // good; inferred: that it is the status].
+                        let to = if op == 1 { p1 + i } else { p1 };
+                        mac.set_byte(to, mac.scsi.status as u8);
+                        return Ok(false);
+                    };
                     mac.scsi.next += 1;
                     let to = if op == 1 { p1 + i } else { p1 };
                     mac.set_byte(to, b);
@@ -307,7 +340,7 @@ fn read(mac: &mut Mac, tib: u32) -> Result<(), Stop> {
             // scNop.
             6 => {}
             // scStop.
-            7 => return Ok(()),
+            7 => return Ok(true),
             _ => {
                 return Err(Stop::Unsupported(format!(
                     "a SCSI transfer block's instruction {op} is not done yet"

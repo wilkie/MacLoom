@@ -26,6 +26,18 @@ The SCSI bus as the oracle's Plus has it, and the SCSI Manager
   disk its page 3 too; page $20 both refuse, and page 3 the CD-ROM --
   status 2, no data (the read `scPhaseErr`) [[probe:scsi]]
   [[probe:scsihd]]. Vision asks the boot disk for page $20.
+- [[measured]] `INQUIRY` of 96 bytes, as Vision asks: the CD-ROM gives
+  all 96, its 36 and 15 more, then noughts; the hard disk 56, as its
+  additional length ($34) says, then one byte more, nought -- taken to be
+  its status, read as the bus turns -- and the read is `scPhaseErr` (5),
+  the rest of the buffer as it was. With EVPD set, page $80 (the serial
+  number): neither has it -- no data, status good, the read `scPhaseErr`
+  [[probe:scsi]] [[probe:scsihd]].
+- [[observed]] Vision 3.0.3J asks the hard disk these every 2.5 seconds as
+  it decides whether it is authorised; MacLoom's answers are the Mac's,
+  yet it tells MacLoom "this copy is not authorised" and quits, where on
+  the Mac it went on (to 68020 code, an illegal instruction on a Plus).
+  Not yet found why.
 - [[measured]] `SCSIStat`: $1800 free after a floppy's boot or a reset,
   $1000 after a transaction or the hard disk's boot, $40 more while taken.
 - [[observed]] ZipIt's SoftLock selects the boot disk and asks its defect

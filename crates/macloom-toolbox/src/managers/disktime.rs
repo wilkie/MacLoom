@@ -138,6 +138,11 @@ fn sector_in(slot: u32, n: u32) -> u32 {
 }
 
 impl DiskClock {
+    /// The cylinder the floppy's head is over.
+    pub fn cylinder(&self) -> u32 {
+        self.cylinder
+    }
+
     /// The disk's angle at `t`, in turns. (Cycles to a double lose
     /// nothing short of 2^53, some 36 years of them.)
     #[allow(clippy::cast_precision_loss)]

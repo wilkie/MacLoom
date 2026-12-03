@@ -266,13 +266,13 @@ pub fn init_windows(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
     mac.set_word(MBAR_HEIGHT, MENU_BAR as u16);
     // `CurActivate` and `CurDeactive` left as they are: the ROM's sets
     // neither [read out: $41157C; measured: `fscale`, nought after it].
+    // The desktop's pattern, `PAT ` 16 (`GetPattern`), read from the
+    // System file -- the disk's time with it (`managers::disktime`): the
+    // floppy's head moves to where it lies [measured: `sonytrack`, 58 to
+    // 29 by `InitWindows`].
     let pattern = mac
-        .system
-        .as_ref()
-        .and_then(|s| s.get(macloom_rsrc::OsType::new(b"PAT "), 16))
-        .map_or(vec![0xAA, 0x55, 0xAA, 0x55, 0xAA, 0x55, 0xAA, 0x55], |r| {
-            r.data.clone()
-        });
+        .resource_read(*b"PAT ", 16, crate::managers::disk::SYSTEM_REFNUM)
+        .unwrap_or_else(|| vec![0xAA, 0x55, 0xAA, 0x55, 0xAA, 0x55, 0xAA, 0x55]);
     mac.set_bytes(DESK_PATTERN, &pattern[..8]);
     // `DragPattern`: black, `DragTheRgn`'s -- not `DragGrayRgn`'s, whose
     // outline is gray of its own [measured: `wmglobals`].

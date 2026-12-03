@@ -22,6 +22,8 @@
  * * `mode20`, `mode3f`, `mode03` args the ID (3, 6): MODE SENSE of page
  *   $20 (76 bytes, as Vision asks), $3F (all, 76) and 3 (36), as the
  *   others.
+ * * `inquiry96`, `evpd80` args the ID (3, 6): INQUIRY as Vision asks it,
+ *   96 bytes back; and with EVPD set, page $80 (the serial number), 68.
  * * `reset`: SCSIReset's result, SCSIStat after.
  */
 
@@ -93,8 +95,8 @@ static char *skip(char *p)
 }
 
 static unsigned char data[128];
-/* A MODE SENSE's page. */
-static unsigned char modePage;
+/* A MODE SENSE's page; an INQUIRY's EVPD byte and page. */
+static unsigned char modePage, inqEvpd, inqPage;
 static short tib[14];
 
 static void transaction(const char *name, short id, unsigned char op, short len)
@@ -114,6 +116,10 @@ static void transaction(const char *name, short id, unsigned char op, short len)
     }
     if (op == 0x1A)
         cmd[2] = modePage;
+    if (op == 0x12) {
+        cmd[1] = inqEvpd;
+        cmd[2] = inqPage;
+    }
     for (i = 0; i < 128; i++)
         data[i] = 0xEE;
     /* scInc data len; scStop. */
@@ -191,6 +197,14 @@ int main(void)
         transaction("mode3f", id, 0x1A, 0x4C);
         modePage = 0x03;
         transaction("mode03", id, 0x1A, 0x24);
+    }
+    for (id = 3; id <= 6; id += 3) {
+        transaction("inquiry96", id, 0x12, 96);
+        inqEvpd = 1;
+        inqPage = 0x80;
+        transaction("evpd80", id, 0x12, 68);
+        inqEvpd = 0;
+        inqPage = 0;
     }
     p = num(probeResult, scsi0(0));
     probeHex(p, (unsigned short)scsi0(10), 4);

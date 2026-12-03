@@ -599,6 +599,12 @@ fn control_or_status(mac: &mut Mac, which: u32, flags: u8) -> Result<(), Stop> {
         mac.cpu.registers.d[0] = i32::from(err) as u32;
         return Ok(());
     }
+    if refnum == SONY_REFNUM && which == DRVR_STATUS {
+        let err = sony_status(mac, pb);
+        mac.set_word(pb + IO_RESULT, err as u16);
+        mac.cpu.registers.d[0] = i32::from(err) as u32;
+        return Ok(());
+    }
     if refnum == SOUND_REFNUM {
         let err = sound_call(mac, pb)?;
         mac.set_word(pb + IO_RESULT, err as u16);
@@ -614,6 +620,58 @@ fn control_or_status(mac: &mut Mac, which: u32, flags: u8) -> Result<(), Stop> {
     mac.set_word(pb + IO_RESULT, err as u16);
     mac.cpu.registers.d[0] = i32::from(err) as u32;
     Ok(())
+}
+
+/// The floppy driver, `.Sony`.
+const SONY_REFNUM: i16 = -5;
+
+/// The floppy driver's `Status`: csCode 8, `DriveStatus`, the drive's
+/// `DrvSts` record -- the track the head is on, then its drive queue
+/// element as the boot left it, from the four bytes before it to
+/// `needsFlush`, and `diskErrs` nought. The boot floppy's track is where
+/// the head is (`managers::disktime`), 29 as the probe found it; the
+/// other drive's, empty, 0; booted from the hard disk, both empty and
+/// $FF00. Drive 0 is `nsDrvErr`; a drive it has not (3), `noErr` and
+/// "not installed" ($FF), the rest nought. Any other csCode `statusErr`
+/// [measured: `sonystatus`, `sonystatushd`; observed: Vision asks drive
+/// 1's before it goes on].
+fn sony_status(mac: &mut Mac, pb: u32) -> i16 {
+    const CS_PARAM: u32 = 28;
+    let drive = mac.word(pb + 22) as i16;
+    if mac.word(pb + 26) != 8 {
+        return -18;
+    }
+    if drive == 0 {
+        return -56;
+    }
+    let mut record = [0u8; 22];
+    let mut el = mac.long(0x308 + 2) & 0x00FF_FFFF;
+    let mut found = None;
+    while el != 0 {
+        if mac.word(el + 6) as i16 == drive && mac.word(el + 8) as i16 == SONY_REFNUM {
+            found = Some(el);
+            break;
+        }
+        el = mac.long(el) & 0x00FF_FFFF;
+    }
+    if let Some(el) = found {
+        let boot = mac
+            .disk
+            .as_ref()
+            .map(|d| (d.is_hard_disk(), d.clock.cylinder()));
+        let track: u16 = match boot {
+            Some((true, _)) | None => 0xFF00,
+            Some((false, cylinder)) if drive == 1 => cylinder as u16,
+            Some((false, _)) => 0,
+        };
+        record[..2].copy_from_slice(&track.to_be_bytes());
+        record[2..6].copy_from_slice(&mac.bytes(el - 4, 4));
+        record[6..20].copy_from_slice(&mac.bytes(el, 14));
+    } else {
+        record[4] = 0xFF;
+    }
+    mac.set_bytes(pb + CS_PARAM, &record);
+    0
 }
 
 /// `Control` (`$A004`).

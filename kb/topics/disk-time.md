@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: How long the disk takes
-probes: [disktime, disktime2, disktimehd, disktime2hd, filetime, filetimehd]
+probes: [disktime, disktime2, disktimehd, disktime2hd, filetime, filetimehd, sonytrack, sonystatus, sonystatushd]
 source: crates/macloom-toolbox/src/managers/disktime.rs
 ---
 
@@ -37,6 +37,18 @@ draws; MacLoom passes the same time on its clock.
   [[probe:filetime]] [[probe:filetimehd]].
 - [[measured]] Ten reads of a file's first 100 bytes: 1 tick, the block
   in the File Manager's cache [[probe:filetime]].
+- [[measured]] The floppy's head as a program starts: on its own code's
+  cylinder (58), moved by `InitWindows` reading the desktop's pattern
+  (`PAT ` 16, cylinder 29); `InitMenus` reads nothing -- the System's
+  MBDF is in memory from the boot, and the ROM has none of its own; nor
+  do `InitGraf`, `InitFonts`, `TEInit`, `InitDialogs`, `InitCursor`
+  [[probe:sonytrack]].
+- [[measured]] The floppy driver's `Status` csCode 8 (`DriveStatus`)
+  gives the drive's `DrvSts`: the head's track (booted from the hard
+  disk, $FF00; the empty second drive, 0), then its drive queue element's
+  flags and fields; drive 0 `nsDrvErr`, drive 3 "not installed" ($FF)
+  and `noErr`; any other csCode `statusErr`. It answers so booted from
+  the hard disk too [[probe:sonystatus]] [[probe:sonystatushd]].
 - [[observed]] SimRabbit saves its state on every event: some 110 times
   in its first 3000 ticks on the Mac; untimed, MacLoom saved 65,536 times
   and went on to quit and relaunch, its menu bar blinking.

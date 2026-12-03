@@ -1,0 +1,57 @@
+{
+  "probe": "sonytrack",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "704efdbe0b232a2cea47c0b9f1f644feccb3c1a90365803584de9bc8261f5250"
+  },
+  "records": [
+    {
+      "function": "track",
+      "args": "start",
+      "result": "58"
+    },
+    {
+      "function": "track",
+      "args": "InitGraf",
+      "result": "58"
+    },
+    {
+      "function": "track",
+      "args": "InitFonts",
+      "result": "58"
+    },
+    {
+      "function": "track",
+      "args": "InitWindows",
+      "result": "29"
+    },
+    {
+      "function": "track",
+      "args": "InitMenus",
+      "result": "29"
+    },
+    {
+      "function": "track",
+      "args": "TEInit",
+      "result": "29"
+    },
+    {
+      "function": "track",
+      "args": "InitDialogs",
+      "result": "29"
+    },
+    {
+      "function": "track",
+      "args": "InitCursor",
+      "result": "29"
+    }
+  ]
+}

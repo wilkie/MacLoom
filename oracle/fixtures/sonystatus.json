@@ -1,0 +1,52 @@
+{
+  "probe": "sonystatus",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "1b3368d010331038d0e761f1ab24bf00a0b8abbea2637a1bfcbde751aea663f3"
+  },
+  "records": [
+    {
+      "function": "status",
+      "args": "0 8",
+      "result": "-56 000000000000/0/000000000000000000000000"
+    },
+    {
+      "function": "status",
+      "args": "1 8",
+      "result": "0 001D000201FF/1/00000001FFFB0000FFFF0000"
+    },
+    {
+      "function": "status",
+      "args": "2 8",
+      "result": "0 0000000001FF/0/00000002FFFB000000FF0000"
+    },
+    {
+      "function": "status",
+      "args": "3 8",
+      "result": "0 00000000FF00/0/000000000000000000000000"
+    },
+    {
+      "function": "status",
+      "args": "1 6",
+      "result": "-18 000000000000/0/000000000000000000000000"
+    },
+    {
+      "function": "status",
+      "args": "1 9",
+      "result": "-18 000000000000/0/000000000000000000000000"
+    },
+    {
+      "function": "status",
+      "args": "1 99",
+      "result": "-18 000000000000/0/000000000000000000000000"
+    }
+  ]
+}

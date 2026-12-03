@@ -73,6 +73,11 @@ ports, every one agreeing.
   rectangle in the second's update region [[probe:zoomwin]]. A plain
   document window's `dataHandle` is nil.
 
+- [[read out]] `InitWindows` (the ROM's, which the System's patch goes on
+  to) ends with `ShowCursor`, after drawing the desktop: a cursor hidden
+  as the last program quit is up again ($411616). A program that quits at
+  once, before `InitWindows`, leaves it hidden.
+
 ## A new window's port
 
 - [[measured]] Its text is in the application font, family 1 -- Geneva,

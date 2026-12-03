@@ -720,8 +720,10 @@ fn cat_info(mac: &mut Mac, files_only: bool, hfs: bool) -> Result<(), Stop> {
             mac.set_long(pb + 76, d.modified);
             mac.set_long(pb + 80, d.backed_up);
             mac.set_bytes(pb + 84, &d.finder_info);
+            // A `DirInfo` ends here, at 104: nothing past it is written,
+            // and a program may keep just that on its stack [measured:
+            // `setcat` `tail`; observed: Ballade, its frame below].
             mac.set_long(pb + 100, entry.parent);
-            mac.set_long(pb + 104, 0);
         }
         Kind::File(f) => {
             let (refnum, attrib) = match open {

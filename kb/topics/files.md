@@ -124,6 +124,10 @@ records, all agreed:
   in the block is read and none of it is changed; a name not there is
   `fnfErr` [[probe:setcat]]. The AppleFacts installer sets its own Finder
   flags so.
+- [[measured]] `PBGetCatInfo` of a folder writes nothing past byte 104,
+  where a `DirInfo` ends; of a file, `ioFlClpSiz` at 104 too, to 108
+  [[probe:setcat]]. Ballade keeps a 104-byte block on its stack for a
+  folder's.
 
 ## The driver's blocks
 

@@ -933,6 +933,7 @@ pub fn init_dialogs(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     // the four `DAStrings` nil, `DlgFont` nought.
     mac.set_word(A_COUNT, 0);
     mac.set_byte(A_NUMBER, 0xFF);
+    mac.set_long(DA_BEEPER, SYSTEM_BEEPER);
     for i in 0..4 {
         mac.set_long(DA_STRINGS + 4 * i, 0);
     }
@@ -959,27 +960,61 @@ fn alert(mac: &mut Mac, args: &mut Args, icon: i16) -> Result<Answer, Stop> {
     let bounds = mac.rect(p);
     let ditl = mac.word(p + 8) as i16;
     let stages = mac.word(p + 10);
-    // The stage: the first for a new alert, one more each time the same
-    // alert comes again, to the fourth.
-    let count = if mac.word(A_NUMBER) as i16 == id {
-        (mac.word(A_COUNT) + 1).min(3)
-    } else {
-        0
-    };
-    mac.set_word(A_NUMBER, id as u16);
+    // As the ROM's ($414976): the stage `ACount` names, nought for an
+    // alert other than the last; its sound, through `DABeeper`, whether
+    // or not a box is drawn; and after, `ACount` one more, to 3. With no
+    // box the answer is -1 (`MinusOne`'s word) [read out; documented:
+    // Inside Macintosh I-419].
+    let mut count = mac.word(A_COUNT);
+    if mac.word(A_NUMBER) as i16 != id {
+        mac.set_word(A_NUMBER, id as u16);
+        count = 0;
+    }
     mac.set_word(A_COUNT, count);
-    let stage = (stages >> (4 * count)) & 0xF;
+    let stage = (stages >> (4 * count.min(3))) & 0xF;
     let bold = usize::from(stage & 8 != 0);
+    mac.alert_sound(stage & 3)?;
+    let next = (count + 1).min(3);
     if stage & 4 == 0 {
-        return Ok(Answer::Word(bold as u16 + 1));
+        mac.set_word(A_COUNT, next);
+        return Ok(Answer::Word(0xFFFF));
     }
     let d = new_dialog(mac, 0, bounds, b"", true, 1, 0xFFFF_FFFF, false, 0)?;
     mac.fill_items(d, ditl)?;
     mac.set_word(d + A_DEF_ITEM, bold as u16 + 1);
     mac.alert_extras.insert(d, (icon, bold));
+    // The count goes up as the box is drawn, before the dialog waits.
+    mac.set_word(A_COUNT, next);
     let hit = mac.modal_dialog(filter)?;
     mac.dispose_dialog(d, true)?;
     Ok(Answer::Word(hit as u16))
+}
+
+/// The System's alert sound procedure, in ROM: what `InitDialogs` puts in
+/// `DABeeper` [measured: `lowmem` `toolbox`, $004148E0].
+const SYSTEM_BEEPER: u32 = 0x0041_48E0;
+
+impl Mac {
+    /// An alert's sound, `n` of 0 to 3, through `DABeeper`: the System's
+    /// procedure beeps `n` times, `SysBeep(3)` then `Delay(6)` each [read
+    /// out: the Plus ROM, $4148E0]; a program's own (`ErrorSound`) is
+    /// called with it; nil, none.
+    fn alert_sound(&mut self, n: u16) -> Result<(), Stop> {
+        let beeper = self.long(DA_BEEPER);
+        if beeper == 0 {
+            return Ok(());
+        }
+        if beeper != SYSTEM_BEEPER {
+            self.call_guest(beeper, &[Arg::Word(n)], 0)?;
+            return Ok(());
+        }
+        for _ in 0..n {
+            // SysBeep(3): its duration and three more [measured: `beeptime`].
+            self.idle(3 + 3)?;
+            self.idle(6)?;
+        }
+        Ok(())
+    }
 }
 
 /// `Alert(alertID, filterProc): INTEGER` (`$A985`).

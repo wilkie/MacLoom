@@ -10,7 +10,7 @@
     "host": "mame 0.264 (unknown), macplus",
     "ram": "4M",
     "keyboard": "M0110A (U.S.)",
-    "probeSha256": "dd8278a6ceca96f8cfb8471640e0432a6fcb324e5c842cf2e0e353ad070a3c3a"
+    "probeSha256": "ec8a260bc33eebf164ef9d91e1dc485cbbcbe5328179d85e11fc4dc2bd811128"
   },
   "records": [
     {
@@ -62,6 +62,16 @@
       "function": "info",
       "args": "negative",
       "result": "0 0000000000000000303132333435363738393A3B3C3D3E3F0000001400000000000000000000000000000000000000005555555522222222333333339495969798999A9B9C9D9E9FA0A1A2A30000001000000000"
+    },
+    {
+      "function": "tail",
+      "args": "folder",
+      "result": "0 A0A1A2A300000010A5A5A5A5A5A5A5A5"
+    },
+    {
+      "function": "tail",
+      "args": "file",
+      "result": "0 A0A1A2A30000001000000000A5A5A5A5"
     }
   ]
 }

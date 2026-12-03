@@ -243,6 +243,9 @@ routine's flags read from D1, the Trap Manager's tables as the ROM picks
 them with bit 9 clear, `SetPtrSize` (`trapflags`): the programs that
 decompress their own `CODE` (the Apple Installers, Trivia Bingo) -- 143 of
 158.
+A folder's catalog block ending at 104 (`setcat` `tail`; Ballade), the
+alert's stages, sounds and -1 as the ROM keeps them (`alertstage`),
+`InitWindows`' `ShowCursor` -- 144 of 158.
 Next: the time a floppy's reads and writes take
 (SimRabbit, which breeds files: 90 on the Mac by its screen, 65,536 on
 MacLoom, whose volume also never says it is full); the clock's seconds against its ticks (Super Munchers, Hexnake --

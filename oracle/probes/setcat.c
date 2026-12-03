@@ -9,6 +9,9 @@
  *   it (hex).
  * * `info:<step>`: PBGetCatInfo afterwards: result, the block from 24 to
  *   108 (hex).
+ * * `tail` args `folder` or `file`: PBGetCatInfo of each, its block filled
+ *   with $A5 first: bytes 96 to 112 after (hex) -- whether it writes past
+ *   a DirInfo's 104 bytes, or a file's 108.
  */
 
 #include "probe.h"
@@ -124,6 +127,33 @@ int main(void)
     err = PBSetCatInfoSync(&pb);
     dump("set", "negative", err, &pb);
     info("negative", "Cat File", 0);
+
+    {
+        static unsigned char big[128];
+        static const char *names[] = { "Cat Folder", "Cat File" };
+        static const char *steps[] = { "folder", "file" };
+        short k, i;
+        char *p;
+        OSErr e;
+
+        for (k = 0; k < 2; k++) {
+            for (i = 0; i < 128; i++)
+                big[i] = 0xA5;
+            setname(names[k]);
+            ((CInfoPBRec *)big)->hFileInfo.ioCompletion = 0;
+            ((CInfoPBRec *)big)->hFileInfo.ioNamePtr = name;
+            ((CInfoPBRec *)big)->hFileInfo.ioVRefNum = 0;
+            ((CInfoPBRec *)big)->hFileInfo.ioFDirIndex = 0;
+            ((CInfoPBRec *)big)->hFileInfo.ioDirID = 0;
+            e = PBGetCatInfoSync((CInfoPBRec *)big);
+            p = probeNumber(probeResult, e);
+            *p++ = ' ';
+            for (i = 96; i < 112; i++)
+                p = probeHex(p, big[i], 2);
+            *p = '\0';
+            probe("tail", steps[k], probeResult);
+        }
+    }
 
     clear(&h, sizeof h);
     h.fileParam.ioNamePtr = (StringPtr)"\pCat File";

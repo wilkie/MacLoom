@@ -65,6 +65,15 @@ item, event and answer agreeing.
   has -1 in each, so its first `ParamText` is an address error -- Apple's
   Patch Bay, putting up its "no MIDI Manager" alert.
 
+- [[measured]] An alert's stage is the one `ACount` names, from nought for
+  an alert other than the last; its sound (0 to 3) goes to `DABeeper`
+  whether or not the stage draws a box, and `ACount` then goes up one, to
+  3. A stage with no box answers -1. `InitDialogs` puts the ROM's own
+  beeper in `DABeeper` ($4148E0), which beeps n times, `SysBeep(3)` then
+  `Delay(6)` each: 12 ticks a beep. A procedure given to `ErrorSound` is
+  called with the number [[probe:alertstage]]. The first beep after a
+  while takes a tick more.
+
 ## Clicks and keys
 
 On the same System, [[probe:dialogclick]]: one timeline through

@@ -1,4 +1,23 @@
 {
+  "alertstage": {
+    "functions": {
+      "alert": {
+        "agree": 5,
+        "records": 5
+      },
+      "beeper": {
+        "agree": 1,
+        "records": 1
+      },
+      "proc": {
+        "agree": 4,
+        "records": 4
+      }
+    },
+    "machine": "plus",
+    "probe": "alertstage",
+    "system": "System 6.0.8"
+  },
   "altscreen": {
     "functions": {
       "global": {
@@ -1237,6 +1256,10 @@
       "set": {
         "agree": 6,
         "records": 6
+      },
+      "tail": {
+        "agree": 2,
+        "records": 2
       }
     },
     "machine": "plus",

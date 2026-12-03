@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: Fonts and text
-probes: [fonts, scriptvars, charpix]
+probes: [fonts, scriptvars, charpix, textcopy, styles14]
 source: crates/macloom-toolbox/src/quickdraw/font.rs
 ---
 
@@ -46,7 +46,12 @@ every `CharWidth` for nine families at nine sizes, and 27 drawings.
   and the ascent to the descent, the glyphs' white over what was there --
   the Alarm Clock draws each second's digits so over the last [corpus:
   `teachtext-da-alarm`]. In `srcOr`, `srcXor` and `srcBic` the glyphs'
-  black alone.
+  black alone. The box is the font's ascent and descent whatever the
+  glyphs reach, plain or bold: Geneva 9, 12 and 14, Chicago, Times,
+  Monaco, and New York (absent, drawn in Geneva) [[probe:textcopy]].
+- [[measured]] A family the System lacks -- New York (2) on the oracle's
+  disk -- is drawn in Geneva, its metrics, widths and glyphs, every style
+  [[probe:styles14]].
 
 - [[measured]] `SetFScaleDisable` ($A834) puts 1 or nought in
   `FScaleDisable` ($A63) and -1 in `LastSpExtra` ($B4C), each call, so

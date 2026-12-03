@@ -1585,6 +1585,29 @@
     "probe": "styles",
     "system": "System 6.0.8"
   },
+  "styles14": {
+    "functions": {
+      "draw": {
+        "agree": 8,
+        "records": 8
+      },
+      "face": {
+        "agree": 8,
+        "records": 8
+      },
+      "info": {
+        "agree": 8,
+        "records": 8
+      },
+      "widths": {
+        "agree": 8,
+        "records": 8
+      }
+    },
+    "machine": "plus",
+    "probe": "styles14",
+    "system": "System 6.0.8"
+  },
   "tebreaks": {
     "functions": {
       "lines": {
@@ -1684,6 +1707,17 @@
     },
     "machine": "plus",
     "probe": "textbox",
+    "system": "System 6.0.8"
+  },
+  "textcopy": {
+    "functions": {
+      "box": {
+        "agree": 10,
+        "records": 10
+      }
+    },
+    "machine": "plus",
+    "probe": "textcopy",
     "system": "System 6.0.8"
   },
   "timemgr": {

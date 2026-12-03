@@ -28,11 +28,14 @@ static BitMap bits;
 static GrafPort port;
 static Rect all;
 
+#ifndef STYLES_OUT
+#define STYLES_OUT "\pstyles.out"
 static const short fonts[][2] = { { 0, 12 }, { 3, 9 }, { 3, 12 }, { 20, 12 }, { 4, 9 } };
 static const short faces[] = {
     0, 1, 2, 4, 8, 16, 32, 64,
     3, 5, 6, 9, 17, 24, 25, 33, 65, 66, 96, 127,
 };
+#endif
 
 static char *key(char *p, short family, short size, short face)
 {
@@ -100,7 +103,7 @@ int main(void)
     short f, s;
 
     probeInitToolbox();
-    probeOpen("\pstyles.out");
+    probeOpen(STYLES_OUT);
 
     store = (unsigned char *)NewPtrClear((long)ROW * HEIGHT);
     bits.baseAddr = (Ptr)store;

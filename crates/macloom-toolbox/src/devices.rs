@@ -32,6 +32,9 @@ pub const INTERRUPT: u64 = 1_390;
 const MTEMP: u32 = 0x828;
 const RAW_MOUSE: u32 = 0x82C;
 const MOUSE: u32 = 0x830;
+/// `CrsrVis` and `CrsrState`: the cursor drawn or not, and its hide level.
+const CRSR_VIS: u32 = 0x8CC;
+const CRSR_STATE: u32 = 0x8D0;
 const MB_STATE: u32 = 0x172;
 const SYS_EVT_MASK: u32 = 0x144;
 const KEY_MAP: u32 = 0x174;
@@ -75,10 +78,10 @@ pub struct Input {
     pub script: Vec<(u32, u16, u16, u16)>,
     script_next: usize,
     /// The cursor: its image, mask and hot spot, as a `Cursor` lays them
-    /// out (68 bytes); how many more `ShowCursor`s than `HideCursor`s, 0
-    /// shown; whether `ObscureCursor` has hidden it until the mouse moves.
+    /// out (68 bytes); whether `ObscureCursor` has hidden it until the
+    /// mouse moves. Its hide level is the Mac's own, in low memory
+    /// (`Mac::cursor_level`).
     pub cursor: Vec<u8>,
-    pub cursor_level: i16,
     pub obscured: bool,
     /// Ticks past a whole second, counting from the launch, at which `Time`
     /// goes on.
@@ -227,6 +230,7 @@ impl Mac {
         match kind {
             MOVE => {
                 self.input.obscured = false;
+                self.sync_cursor_vis();
                 let place = (u32::from(a) << 16) | u32::from(b);
                 for at in [MTEMP, RAW_MOUSE, MOUSE] {
                     self.set_long(at, place);
@@ -278,10 +282,29 @@ impl Mac {
     /// The screen as it stands: 342 rows of 64 bytes from `ScrnBase`, the
     /// cursor on it where it shows -- as the ROM draws it, `(screen AND NOT
     /// mask) XOR image` with its hot spot at the mouse.
+    /// `CrsrState` ($8D0): how many more `ShowCursor`s than `HideCursor`s,
+    /// 0 shown [measured: `crsrlaunch`].
+    pub(crate) fn cursor_level(&self) -> i16 {
+        self.word(CRSR_STATE) as i16
+    }
+
+    /// The hide level set, and `CrsrVis` ($8CC) with it: 1 while the
+    /// cursor is drawn, 0 not [measured: `crsrlaunch`].
+    pub(crate) fn set_cursor_level(&mut self, level: i16) {
+        self.set_word(CRSR_STATE, level as u16);
+        self.sync_cursor_vis();
+    }
+
+    /// `CrsrVis` as the level and `ObscureCursor` leave the cursor.
+    pub(crate) fn sync_cursor_vis(&mut self) {
+        let drawn = self.cursor_level() >= 0 && !self.input.obscured;
+        self.set_byte(CRSR_VIS, u8::from(drawn));
+    }
+
     pub fn screen(&self) -> Vec<u8> {
         let base = self.long(lowmem::SCRN_BASE) & 0x00FF_FFFF;
         let mut screen = self.bytes(base, 342 * 64);
-        if self.input.cursor_level >= 0 && !self.input.obscured && self.input.cursor.len() == 68 {
+        if self.cursor_level() >= 0 && !self.input.obscured && self.input.cursor.len() == 68 {
             let c = &self.input.cursor;
             let word = |at: usize| u16::from_be_bytes([c[at], c[at + 1]]);
             let (hv, hh) = (word(64) as i16, word(66) as i16);
@@ -418,8 +441,8 @@ pub fn init_cursor(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
     // `thePort`'s place.
     let globals = mac.long(mac.cpu.registers.a[5]);
     mac.input.cursor = mac.bytes(globals.wrapping_sub(108), 68);
-    mac.input.cursor_level = 0;
     mac.input.obscured = false;
+    mac.set_cursor_level(0);
     Ok(Answer::Nothing)
 }
 
@@ -433,7 +456,7 @@ pub fn set_cursor(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 /// `HideCursor` (`$A852`).
 #[allow(clippy::unnecessary_wraps)]
 pub fn hide_cursor(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
-    mac.input.cursor_level -= 1;
+    mac.set_cursor_level(mac.cursor_level() - 1);
     Ok(Answer::Nothing)
 }
 
@@ -441,7 +464,7 @@ pub fn hide_cursor(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
 /// more than shown.
 #[allow(clippy::unnecessary_wraps)]
 pub fn show_cursor(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
-    mac.input.cursor_level = (mac.input.cursor_level + 1).min(0);
+    mac.set_cursor_level((mac.cursor_level() + 1).min(0));
     Ok(Answer::Nothing)
 }
 
@@ -449,6 +472,7 @@ pub fn show_cursor(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
 #[allow(clippy::unnecessary_wraps)]
 pub fn obscure_cursor(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
     mac.input.obscured = true;
+    mac.sync_cursor_vis();
     Ok(Answer::Nothing)
 }
 

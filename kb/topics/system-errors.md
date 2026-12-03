@@ -44,7 +44,8 @@ Grounded by the corpus, the Mac Plus under System 6.0.8:
   with globals of its own (the Fallout character editor's address error,
   before its `InitGraf`), over the screen as the boot left it: the desktop
   pattern inside the screen's rounded rectangle, black outside, no menu
-  bar, the arrow cursor showing -- which MacLoom now paints at launch.
+  bar, the arrow cursor showing (hidden at launch, shown by the alert's
+  `ShowCursor`) -- which MacLoom now paints at launch.
 - [[observed]] A package the System has not (`_Pack8`, Apple events, on
   6.0.8) is the handler's error 17 and the package's number: 25, whose
   text is "out of memory" (Slippy). MacLoom answers 4, 5 and 7 itself, as
@@ -129,9 +130,18 @@ Grounded by the corpus, the Mac Plus under System 6.0.8:
   desktop: Cluster Works and Tic-Tac-Mac, which find the Plus wanting and
   quit at once, leave it there on the Mac. MacLoom draws it at launch as
   it draws the error alerts, and puts back all but the screen.
-- [[inferred]] After `ExitToShell` the cursor is hidden: on the oracle the
-  shell is the program again, relaunched, and its screen shows no arrow
-  where a launch leaves it showing.
+- [[measured]] A program starts with the cursor hidden once (`CrsrState`
+  -1, `CrsrVis` 0), after a floppy's boot or the hard disk's; `InitWindows`
+  shows it [[probe:crsrlaunch]] [[probe:crsrlaunchhd]]. The error alert's
+  `ShowCursor` so shows it for a program that crashes before
+  `InitWindows` -- but not for Apple Media Tool, which hid it once more
+  (`$AA52`, `HideCursor` wrapped) and stays at -1 under its Segment
+  Loader error, no arrow, on the Mac as on MacLoom.
+- [[measured]] `ExitToShell` and the relaunch leave the level as the
+  program left it: -2 stays -2, 0 stays 0 [[probe:crsrrelaunch]]
+  [[probe:crsrrelaunch0]]. Cluster Works and Tic-Tac-Mac, quitting before
+  `InitWindows`, never show it; SimRabbit, anarcho, Joliet Volume Access
+  and Make Absynth, after, keep it up between launches.
 
 ## Implementation
 

@@ -302,7 +302,7 @@ pub fn init_windows(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
     // again [read out: the Plus ROM's `InitWindows`, $411616, which the
     // System's patch goes on to; observed: Joliet Volume Access, which
     // relaunches without `InitCursor`, its arrow up on the Mac].
-    mac.input.cursor_level = (mac.input.cursor_level + 1).min(0);
+    mac.set_cursor_level((mac.cursor_level() + 1).min(0));
     Ok(Answer::Nothing)
 }
 

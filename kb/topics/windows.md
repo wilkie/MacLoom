@@ -75,8 +75,9 @@ ports, every one agreeing.
 
 - [[read out]] `InitWindows` (the ROM's, which the System's patch goes on
   to) ends with `ShowCursor`, after drawing the desktop: a cursor hidden
-  as the last program quit is up again ($411616). A program that quits at
-  once, before `InitWindows`, leaves it hidden.
+  as the boot or the last program left it is up again ($411616): -1 at a
+  launch to 0 [[probe:crsrlaunch]]. A program that quits at once, before
+  `InitWindows`, leaves it hidden.
 
 - [[read out]] `SizeWindow` with a width and height other than nought
   adds the window's port rectangle in by words, so an odd window pointer

@@ -54,11 +54,11 @@ pub fn shut_down(_mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
 
 /// `ExitToShell` (`$A9F4`): the run ends. On the Mac the shell is launched
 /// in the program's place -- in the oracle's runs the program itself again,
-/// its startup application -- and the cursor is hidden from then on
-/// [inferred: the screens of Cluster Works and Tic-Tac-Mac, which quit at
-/// once, the arrow gone where a launch leaves it showing].
-pub fn exit_to_shell(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
-    mac.input.cursor_level = mac.input.cursor_level.min(0) - 1;
+/// its startup application -- the cursor's hide level as the program left
+/// it, shown or hidden, until the next `InitWindows` shows it once more
+/// [measured: `crsrrelaunch`, `crsrrelaunch0`].
+#[allow(clippy::unnecessary_wraps)]
+pub fn exit_to_shell(_mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
     Err(Stop::ExitToShell)
 }
 

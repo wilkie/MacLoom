@@ -154,6 +154,50 @@
     "probe": "copymodes",
     "system": "System 6.0.8"
   },
+  "crsrlaunch": {
+    "functions": {
+      "cursor": {
+        "agree": 10,
+        "records": 10
+      }
+    },
+    "machine": "plus",
+    "probe": "crsrlaunch",
+    "system": "System 6.0.8"
+  },
+  "crsrlaunchhd": {
+    "functions": {
+      "cursor": {
+        "agree": 10,
+        "records": 10
+      }
+    },
+    "machine": "plus",
+    "probe": "crsrlaunchhd",
+    "system": "System 6.0.8"
+  },
+  "crsrrelaunch": {
+    "functions": {
+      "cursor": {
+        "agree": 4,
+        "records": 4
+      }
+    },
+    "machine": "plus",
+    "probe": "crsrrelaunch",
+    "system": "System 6.0.8"
+  },
+  "crsrrelaunch0": {
+    "functions": {
+      "cursor": {
+        "agree": 4,
+        "records": 4
+      }
+    },
+    "machine": "plus",
+    "probe": "crsrrelaunch0",
+    "system": "System 6.0.8"
+  },
   "date2secs": {
     "functions": {
       "secs": {

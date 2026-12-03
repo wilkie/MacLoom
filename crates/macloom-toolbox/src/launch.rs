@@ -166,6 +166,10 @@ impl Mac {
         ] {
             new.set_long(at, self.long(at));
         }
+        // The cursor's state, `CrsrVis` to `CrsrObscure` ($8CC to $8D2):
+        // its hide level as the program left it [measured:
+        // `crsrrelaunch`, `crsrrelaunch0`].
+        new.set_bytes(0x8CC, &self.bytes(0x8CC, 8));
         new.cpu.cycles = self.cpu.cycles + RELAUNCH_CYCLES;
         new.cpu.instructions = self.cpu.instructions;
         new.bus.via = self.bus.via;
@@ -341,13 +345,15 @@ fn launch_at(app: Fork, name: &str, system: Option<Fork>, top: u32) -> Result<Ma
     mac.set_long(0x2F4, 32);
     mac.set_long(lowmem::SCRN_BASE, BUF_PTR);
     paint_boot_screen(&mut mac);
-    // The arrow, shown, as the boot leaves the cursor [observed: the Fallout
-    // character editor's screen, before its `InitCursor`].
+    // The arrow, hidden once, as the boot leaves the cursor for the startup
+    // application -- `InitWindows` shows it, and the System error alert's
+    // `ShowCursor` [measured: `crsrlaunch`, `crsrlaunchhd`; observed: the
+    // Fallout character editor's screen, before its `InitCursor`].
     mac.input.cursor = crate::managers::quickdraw::ARROW
         .iter()
         .flat_map(|w| w.to_be_bytes())
         .collect();
-    mac.input.cursor_level = 0;
+    mac.set_cursor_level(-1);
     mac.set_long(lowmem::BUF_PTR, BUF_PTR);
     mac.set_long(lowmem::SYS_ZONE, 0x1400);
     mac.set_long(lowmem::APPL_ZONE, APPL_ZONE);

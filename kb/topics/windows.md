@@ -78,6 +78,12 @@ ports, every one agreeing.
   as the last program quit is up again ($411616). A program that quits at
   once, before `InitWindows`, leaves it hidden.
 
+- [[read out]] `SizeWindow` with a width and height other than nought
+  adds the window's port rectangle in by words, so an odd window pointer
+  is the 68000's address error ($411ADA). Color QuickDraw's `CTab2Palette`
+  ($AB1D) wraps to it on a Plus: Adventure Island and Country House call
+  it with a palette's handle and stop there, as on the Mac.
+
 ## A new window's port
 
 - [[measured]] Its text is in the application font, family 1 -- Geneva,

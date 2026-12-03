@@ -248,6 +248,9 @@ alert's stages, sounds and -1 as the ROM keeps them (`alertstage`),
 `InitWindows`' `ShowCursor` -- 144 of 158.
 `ModalDialog` calling a patched `GetNextEvent` and `SystemTask`
 (`mdpatch`; Fetch's busy cursor) -- 145 of 158.
+`SizeWindow`'s address error for an odd window, which Color QuickDraw's
+`CTab2Palette` wraps to on a Plus (Adventure Island, Country House) --
+147 of 158.
 Next: the time a floppy's reads and writes take
 (SimRabbit, which breeds files: 90 on the Mac by its screen, 65,536 on
 MacLoom, whose volume also never says it is full); the clock's seconds against its ticks (Super Munchers, Hexnake --

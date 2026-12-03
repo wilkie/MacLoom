@@ -1157,6 +1157,13 @@ pub fn size_window(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     if width == 0 || height == 0 {
         return Ok(Answer::Nothing);
     }
+    // The ROM's adds the window's port rectangle in by words: an odd
+    // window is the 68000's address error [read out: $411ADA; observed:
+    // Adventure Island's `CTab2Palette` ($AB1D), whose number wraps to
+    // this, with its palette's handle and a colour table's].
+    if w & 1 != 0 {
+        return Err(mac.system_error(2));
+    }
     let bounds = mac.rect(w + PORT_BITS + 6);
     mac.reshape(w, -bounds.top, -bounds.left, width, height)?;
     Ok(Answer::Nothing)

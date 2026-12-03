@@ -307,8 +307,7 @@ impl Mac {
                 let skip = match word {
                     0x00FF => break Ok(()),
                     0x0C00 => Some(24),
-                    0x001C | 0x001E | 0x8000..=0x80FF => Some(0),
-                    0x001A | 0x001B | 0x001D | 0x001F => Some(6),
+                    0x8000..=0x80FF => Some(0),
                     0x0100..=0x7FFF => Some(2 * usize::from(word >> 8)),
                     0x8100..=0xFFFF => Some(4 + long_at(pic, at) as usize),
                     _ => None,
@@ -431,6 +430,30 @@ impl Mac {
                 self.call_with(if op == 0x0E { 0xA862 } else { 0xA863 }, &[P::L(l)])?;
                 *at += 4;
             }
+            // RGBFgCol and RGBBkCol: the colour as the old QuickDraw's
+            // nearest, by `ForeColor` and `BackColor` -- each component's
+            // top bit picking among the eight (white, red, ...); on a Plus
+            // all but white draw black. HiliteMode, HiliteColor, DefHilite
+            // and OpColor change nothing it draws [measured: `pictcolor`,
+            // red and white and black; inferred: the others' nearest].
+            0x1A | 0x1B => {
+                let bit = |i: usize| -> Result<u8, Stop> { Ok(u8::from(word(pic, at0 + i)? >= 0x8000)) };
+                let classic = match (bit(0)?, bit(2)?, bit(4)?) {
+                    (0, 0, 0) => 33,
+                    (1, 1, 1) => 30,
+                    (1, 0, 0) => 205,
+                    (0, 1, 0) => 341,
+                    (0, 0, 1) => 409,
+                    (0, 1, 1) => 273,
+                    (1, 0, 1) => 137,
+                    _ => 69,
+                };
+                self.call_with(if op == 0x1A { 0xA862 } else { 0xA863 }, &[P::L(classic)])?;
+                *at += 6;
+            }
+            0x1C | 0x1E | 0x17..=0x19 => {}
+            0x15 | 0x16 => *at += 2,
+            0x1D | 0x1F => *at += 6,
             0x10 => *at += 8,
             // Lines: from at0 point, or from the pen; short ones by bytes.
             0x20..=0x23 => {

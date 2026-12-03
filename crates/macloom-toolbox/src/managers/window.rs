@@ -354,7 +354,11 @@ impl Mac {
             mac.allocate(WINDOW_SIZE, true)
                 .ok_or_else(|| Stop::Unsupported("NewWindow: no room".into()))?
         } else {
-            storage
+            // The storage's high byte dropped: a locked handle's block, its
+            // flags in that byte, is the window at its address -- in the
+            // list, `CurActivate` and the result [measured: `growactive`
+            // `flagged`; observed: Apple Personal Diagnostics' guide].
+            storage & 0x00FF_FFFF
         };
         let saved = mac.the_port();
         open_port_at(mac, w)?;

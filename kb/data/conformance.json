@@ -801,6 +801,17 @@
     "probe": "grafprocs",
     "system": "System 6.0.8"
   },
+  "growactive": {
+    "functions": {
+      "grow": {
+        "agree": 3,
+        "records": 3
+      }
+    },
+    "machine": "plus",
+    "probe": "growactive",
+    "system": "System 6.0.8"
+  },
   "hidepen": {
     "functions": {
       "drawn": {
@@ -1031,6 +1042,17 @@
     },
     "machine": "plus",
     "probe": "penmodes",
+    "system": "System 6.0.8"
+  },
+  "pictcolor": {
+    "functions": {
+      "draw": {
+        "agree": 9,
+        "records": 9
+      }
+    },
+    "machine": "plus",
+    "probe": "pictcolor",
     "system": "System 6.0.8"
   },
   "pixpict": {

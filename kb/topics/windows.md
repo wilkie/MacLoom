@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: Windows
-probes: [windows]
+probes: [windows, growactive]
 source: crates/macloom-toolbox/src/managers/window.rs
 ---
 
@@ -99,6 +99,13 @@ ports, every one agreeing.
   by `ApFontID` ($984, 3) -- not `OpenPort`'s system font [probe:
   `testyle`: `TEStylNew` in a new window keeps font 1, and its text
   measures as Geneva 12's].
+
+- [[measured]] `NewWindow`'s storage loses its high byte: given a pointer
+  with its top bit set (a locked handle's block, the flags left on), the
+  window, `WindowList` and `CurActivate` are the plain address, so the
+  window's activate event comes when the one in front goes -- a negative
+  `CurActivate` is one already reported [[probe:growactive]] `flagged`;
+  Apple Personal Diagnostics' guide draws its grow icon on that event.
 
 ## Dragging and closing
 

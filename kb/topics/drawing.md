@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: Drawing
-probes: [drawing, fontname, pixpict]
+probes: [drawing, fontname, pixpict, pictcolor]
 source: crates/macloom-toolbox/src/managers/quickdraw.rs
 ---
 
@@ -64,6 +64,16 @@ Plus under System 6.0.8, all 44 of its records agreeing (ovals:
   pixmap's pixels are black where their colour is dark: white and a mid
   grey ($8000) white, black black, by the table whichever index. ZipIt's
   picture, a pixmap in `transparent`, is then the same as the Mac's.
+- [[measured]] A version 2 picture's `RGBFgCol` ($1A) and `RGBBkCol` ($1B)
+  are the old colours: red as the foreground draws black, white as it
+  draws nothing, red or black as the background fills the erased part
+  black; the port's own `fgColor` and `bkColor` are back after.
+  `HiliteMode` ($1C), `HiliteColor` ($1D), `DefHilite` ($1E) and `OpColor`
+  ($1F) change nothing drawn [[probe:pictcolor]]. Which of the eight old
+  colours each RGB is taken as (each component's top bit) is inferred.
+  `PnLocHFrac` ($15) and `ChExtra` ($16), a word each, and $17 to $19,
+  none, are passed over [inferred: Apple Personal Diagnostics' guide has
+  $15, and its screen is then the Mac's].
 
 ## Implementation
 

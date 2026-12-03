@@ -5404,5 +5404,955 @@
    "third-party",
    "survey"
   ]
+ },
+ {
+  "id": "3dworld2-3d-world-2-0-installer",
+  "title": "3D World? 2.0 Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_0",
+    "file": "3dworld2.sit",
+    "sha256": "bbea45c27e1c9b2de40550a6712bc9cb8113f1d49aac9be263fd71fd3c629825",
+    "sit": "3D World? 2.0:3D World? 2.0 Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "3dworld2-librarian",
+  "title": "Librarian, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_0",
+    "file": "3dworld2.sit",
+    "sha256": "bbea45c27e1c9b2de40550a6712bc9cb8113f1d49aac9be263fd71fd3c629825",
+    "sit": "3D World? 2.0:Librarian"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "ahed-american-heritage-dictionary",
+  "title": "American Heritage Dictionary, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "AHED.sit",
+    "sha256": "12fcbae106d22174b69dd8003b6af0efbccfa21bf41c3e86e410fe0552fded6a",
+    "sit": "AHED:American Heritage Dictionary"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "adobestreamline-4-0-install-adobe-stream",
+  "title": "Install Adobe Streamline?, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "AdobeStreamline_4.0.sit",
+    "sha256": "40c485c2284ae63d386d698f18c5d2d8b40da784a0c7d10153517fafa0f19acf",
+    "sit": "Streamline 4.0.:Adobe Streamline 4.0:Install Adobe Streamline?"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "adobe-framereader-5-0-framereader-instal",
+  "title": "FrameReader Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "Adobe_FrameReader_5.0.sit",
+    "sha256": "689f40e3e4fd5afde80c5c3f7115c4966b2ea8c6eb88883a6373df8e96ec73fa",
+    "sit": "FrameReader 5.0?:Disk 1:FrameReader Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "airport-1-2-smi-0-airport-1-2-smi",
+  "title": "AirPort 1.2.smi, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "AirPort_1.2.smi__0.sit",
+    "sha256": "6dac6deea5c03feea7989d6093a5fd475be4d44e2e8c2613bb11861347e46a4c",
+    "sit": "AirPort 1.2.smi"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "airport-1-3-1-smi-0-airport-1-3-1-smi",
+  "title": "AirPort 1.3.1.smi, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "AirPort_1.3.1.smi__0.sit",
+    "sha256": "d4f1101c0d485ed8543490c0cdf9b07e39d009eeb7114920c5977e54edd8eb3b",
+    "sit": "AirPort 1.3.1.smi"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "appleshare-4-2-2-as-extension-4-2-1-4-2-",
+  "title": "AS Extension 4.2.1->4.2.2, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "AppleShare_4.2.2.sit",
+    "sha256": "e28ecac86d3ef85e2ba6ef980efd3c817df67871f1ec043961dcd7349eff0f99",
+    "sit": "AppleShare 4.2.1:AppleShare 4.2.2 Update:AS Extension 4.2.1->4.2.2"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "appleshare-4-2-2-disk-image-mounter",
+  "title": "Disk Image Mounter, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "AppleShare_4.2.2.sit",
+    "sha256": "e28ecac86d3ef85e2ba6ef980efd3c817df67871f1ec043961dcd7349eff0f99",
+    "sit": "AppleShare 4.2.1:Disk Image Mounter 2.0:Disk Image Mounter"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "arabic-language-kit-1-0-installer",
+  "title": "Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "Arabic_Language_Kit_1.0.sit",
+    "sha256": "cc06706877b35865408b7da93126df6f1a34f0a97fd9856f79001d50a1f044ac",
+    "sit": "Arabic + Persian Language Kit:WorldScript Updater 1.1:WorldScript Updater 1.1 Install:Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "avidvideoshop2-0-3j-avid-cataloger",
+  "title": "Avid Cataloger?, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "AvidVideoShop2.0.3J.sit",
+    "sha256": "7cf879838bf54f747c7131621dd4370a6066dca21acae18e1d4e9c09c030bce1",
+    "sit": "Avid VideoShop:Avid Cataloger?"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "avidvideoshop2-0-3j-avid-videoshop",
+  "title": "Avid VideoShop, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "AvidVideoShop2.0.3J.sit",
+    "sha256": "7cf879838bf54f747c7131621dd4370a6066dca21acae18e1d4e9c09c030bce1",
+    "sit": "Avid VideoShop:Avid VideoShop"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "adobe-screenready-screenready-1-0-instal",
+  "title": "ScreenReady 1.0 Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "adobe_screenready.sit",
+    "sha256": "978ebc03e979a6d94ba67fb421483543541a5420cda15af80b64ed6b252aac61",
+    "sit": "Adobe ScreenReady??? 1.0:ScreenReady 1.0 Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "after-dark-3-0d-double-click-me-to-insta",
+  "title": "Double-Click Me To Install, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "after_dark_3.0d.sit",
+    "sha256": "b2b79a90b75ce9c9fc6d6d958601e527c596a4b61179e4e36294b5b86a61f642",
+    "sit": "After Dark 3.0d:Double-Click Me To Install"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "aldus-personal-press-2-0-2-personal-pres",
+  "title": "Personal Press??? 2.0.2, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "aldus_personal_press_2.0.2.sit",
+    "sha256": "d9b9308f1ebd0545b163f5a72f4b9e5777ad33de3c866e2cb13c85edfc599607",
+    "sit": "Aldus Personal Press 2.0.2:Personal Press??? 2.0:Personal Press??? 2.0.2"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "andromeda-4-andromeda-installer",
+  "title": "Andromeda Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "andromeda_4.sit",
+    "sha256": "232be2ffb729f1534f143ad329cc1e1bcd306fa9732d9fb6e766002d462745ec",
+    "sit": "Andromeda 4:Andromeda Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "apple-personal-diagnostics-1-1-1-apple-p",
+  "title": "Apple Personal Diagnostics, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "apple_personal_diagnostics_1.1.1.sit",
+    "sha256": "0b46b03b93027de7150fd5c4763ac413d33ce0ff2b1410eb891ac3225a12739e",
+    "sit": "Apple Personal Diag 1.1.1:Apple Personal Diagnostics:Apple Personal Diagnostics"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "apple-personal-diagnostics-1-1-1-apd-use",
+  "title": "APD User's Guide, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "apple_personal_diagnostics_1.1.1.sit",
+    "sha256": "0b46b03b93027de7150fd5c4763ac413d33ce0ff2b1410eb891ac3225a12739e",
+    "sit": "Apple Personal Diag 1.1.1:Manual:APD User's Guide"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "apple-personal-diagnostics-1-1-1-apd-1-1",
+  "title": "APD 1.1 Auto/Manual Demo, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "apple_personal_diagnostics_1.1.1.sit",
+    "sha256": "0b46b03b93027de7150fd5c4763ac413d33ce0ff2b1410eb891ac3225a12739e",
+    "sit": "Apple Personal Diag 1.1.1:Sales Tools:APD 1.1 Auto/Manual Demo"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "atm-3-8-2-atm-3-8-2-installer",
+  "title": "ATM??? 3.8.2 Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_A",
+    "file": "atm_3.8.2.sit",
+    "sha256": "cbb2174bcbd4352e326684e6dfa33b55cf837871333afb68fea1e6cab1940dbc",
+    "sit": "ATM 3.8.2:ATM??? 3.8.2 Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "beyond-cyberpunk-v1-5-hypercard",
+  "title": "HyperCard, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "Beyond_Cyberpunk_v1-5.sit",
+    "sha256": "d3c634d9dc2d9626e079522aeab7879ea2b572ea64d0343bb842a957bd2348a8",
+    "sit": "Beyond Cyberpunk! (v.1.5):HyperCard"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "beyond-cyberpunk-v1-5-macromind-player",
+  "title": "MacroMind Player, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "Beyond_Cyberpunk_v1-5.sit",
+    "sha256": "d3c634d9dc2d9626e079522aeab7879ea2b572ea64d0343bb842a957bd2348a8",
+    "sit": "Beyond Cyberpunk! (v.1.5):MacroMind Player"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "bryce2-install-docs-bryce-2-0-patch",
+  "title": "Bryce 2.0 patch, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "Bryce2_Install__Docs_.sit",
+    "sha256": "9f34129c4b03e458b94781c2a8f63aab0780f52c104bd1049d80ef5d27cecac9",
+    "sit": "Bryce2 Install & Docs??:Bryce 2.0 patch"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "bryce2-install-docs-deep-features-refere",
+  "title": "Deep Features Reference Guide, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "Bryce2_Install__Docs_.sit",
+    "sha256": "9f34129c4b03e458b94781c2a8f63aab0780f52c104bd1049d80ef5d27cecac9",
+    "sit": "Bryce2 Install & Docs??:Bryce2 Docs:Deep Features Reference Guide"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "bryce2-install-docs-bryce2-install",
+  "title": "Bryce2 Install, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_B",
+    "file": "Bryce2_Install__Docs_.sit",
+    "sha256": "9f34129c4b03e458b94781c2a8f63aab0780f52c104bd1049d80ef5d27cecac9",
+    "sit": "Bryce2 Install & Docs??:Bryce2 Install"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "videoshop-4-5-install-videoshop-4-5",
+  "title": "Install VideoShop? 4.5 , its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_V",
+    "file": "VideoShop_4_5.sit",
+    "sha256": "977da227e9785db1425500160225ef1ab936c7fbf7b92f3c18fd34f3a523304b",
+    "sit": "VideoShop 4.5 Installer:Install VideoShop? 4.5 "
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "virtual-pctm-1-0-dropstuff-w-ee-4-0-inst",
+  "title": "DropStuff w/EE? 4.0 Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_V",
+    "file": "Virtual_PCtm_1.0.sit",
+    "sha256": "47e04848cbb32d3cc82363f9cbc6b2ed012b0fb32693cc8f319685207a2c00db",
+    "sit": "Virtual PC? 1.0?:Virtual PC?:Extras:DropStuff w/EE? 4.0 Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "virtual-pctm-1-0-virtual-pc-hd-utility",
+  "title": "Virtual PC HD Utility, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_V",
+    "file": "Virtual_PCtm_1.0.sit",
+    "sha256": "47e04848cbb32d3cc82363f9cbc6b2ed012b0fb32693cc8f319685207a2c00db",
+    "sit": "Virtual PC? 1.0?:Virtual PC?:Extras:HD Utility:Virtual PC HD Utility"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "virtual-pctm-1-0-stuffit-expander-401-in",
+  "title": "StuffIt Expander? 401 Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_V",
+    "file": "Virtual_PCtm_1.0.sit",
+    "sha256": "47e04848cbb32d3cc82363f9cbc6b2ed012b0fb32693cc8f319685207a2c00db",
+    "sit": "Virtual PC? 1.0?:Virtual PC?:Extras:StuffIt Expander? 401 Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "virtual-pctm-1-0-virtual-pc",
+  "title": "Virtual PC?, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_V",
+    "file": "Virtual_PCtm_1.0.sit",
+    "sha256": "47e04848cbb32d3cc82363f9cbc6b2ed012b0fb32693cc8f319685207a2c00db",
+    "sit": "Virtual PC? 1.0?:Virtual PC?:Virtual PC?"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "virtual-pctm-1-0-virtual-pc-installer",
+  "title": "Virtual PC? Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_V",
+    "file": "Virtual_PCtm_1.0.sit",
+    "sha256": "47e04848cbb32d3cc82363f9cbc6b2ed012b0fb32693cc8f319685207a2c00db",
+    "sit": "Virtual PC? 1.0?:Virtual PC? Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "vqencoder-252b7e-vqe252b7e-installer",
+  "title": "vqe252b7e_Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_V",
+    "file": "vqencoder-252b7e.sit",
+    "sha256": "09475923d5f1bb23576699c3b6740d16fd8202aedf3386888ffbdbccd88eb13b",
+    "sit": "vqe252b7e_Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "yellowview-2-1-2-openme-first",
+  "title": "OpenMe First, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_Y",
+    "file": "YellowView_2.1.2.sit",
+    "sha256": "ecbe0165ea79776492a5e728417ea24d3f2e7279c23712e8c282e666a75dc6c5",
+    "sit": "YellowView 2.1.2:OpenMe First"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "yellowview-2-1-2-register",
+  "title": "Register, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_Y",
+    "file": "YellowView_2.1.2.sit",
+    "sha256": "ecbe0165ea79776492a5e728417ea24d3f2e7279c23712e8c282e666a75dc6c5",
+    "sit": "YellowView 2.1.2:Registrations:Register"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "yellowview-2-1-2-uscashonlyregistration",
+  "title": "USCashOnlyRegistration, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_Y",
+    "file": "YellowView_2.1.2.sit",
+    "sha256": "ecbe0165ea79776492a5e728417ea24d3f2e7279c23712e8c282e666a75dc6c5",
+    "sit": "YellowView 2.1.2:Registrations:USCashOnlyRegistration"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "yellowview-2-1-2-serial-info",
+  "title": "Serial Info, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_Y",
+    "file": "YellowView_2.1.2.sit",
+    "sha256": "ecbe0165ea79776492a5e728417ea24d3f2e7279c23712e8c282e666a75dc6c5",
+    "sit": "YellowView 2.1.2:Serial Info"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "yellowview-2-1-2-yellowsoft-bookmarks",
+  "title": "Yellowsoft Bookmarks, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_Y",
+    "file": "YellowView_2.1.2.sit",
+    "sha256": "ecbe0165ea79776492a5e728417ea24d3f2e7279c23712e8c282e666a75dc6c5",
+    "sit": "YellowView 2.1.2:Support:Yellowsoft Bookmarks"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "yellowview-2-1-2-yellowsoft-download",
+  "title": "Yellowsoft Download, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_Y",
+    "file": "YellowView_2.1.2.sit",
+    "sha256": "ecbe0165ea79776492a5e728417ea24d3f2e7279c23712e8c282e666a75dc6c5",
+    "sit": "YellowView 2.1.2:Support:Yellowsoft Download"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "yellowview-2-1-2-yellowview-builder-2-1-",
+  "title": "YellowView (Builder) 2.1.2 FAT, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_Y",
+    "file": "YellowView_2.1.2.sit",
+    "sha256": "ecbe0165ea79776492a5e728417ea24d3f2e7279c23712e8c282e666a75dc6c5",
+    "sit": "YellowView 2.1.2:YellowView (Builder) 2.1.2 FAT"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
+ },
+ {
+  "id": "zonkers-zonkers-installer",
+  "title": "Zonkers! Installer, its first screen (survey)",
+  "source": {
+   "archive": {
+    "item": "Macintosh_Garden_Apps_Collection_Z",
+    "file": "zonkers.sit",
+    "sha256": "a89376eaaacf189001a066ef5c9d576cb2252716119d83d8e468841c69cc243b",
+    "sit": "Zonkers! Installer"
+   }
+  },
+  "machine": "plus",
+  "system": "6.0.8",
+  "disk": "hd",
+  "screen": {
+   "seconds": 90,
+   "ticks": 600,
+   "mouse": "330,500"
+  },
+  "exercises": [
+   "third-party",
+   "survey"
+  ]
  }
 ]

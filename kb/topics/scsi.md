@@ -33,11 +33,16 @@ The SCSI bus as the oracle's Plus has it, and the SCSI Manager
   the rest of the buffer as it was. With EVPD set, page $80 (the serial
   number): neither has it -- no data, status good, the read `scPhaseErr`
   [[probe:scsi]] [[probe:scsihd]].
-- [[observed]] Vision 3.0.3J asks the hard disk these every 2.5 seconds as
-  it decides whether it is authorised; MacLoom's answers are the Mac's,
-  yet it tells MacLoom "this copy is not authorised" and quits, where on
-  the Mac it went on (to 68020 code, an illegal instruction on a Plus).
-  Not yet found why.
+- [[observed]] Vision 3.0.3J asks the hard disk these as its copy
+  protection starts (code of its own, `CCOD` -123 and -122, its dialogs
+  "ME: ..."): it looks for "Key.Vision 3.0 0" to "50" on each volume,
+  writes "xtern MSF 0" (824 bytes on the Mac, two fields its clock's), and
+  asks the floppy drive's `DriveStatus`. In MacLoom it ends in "this copy
+  is not authorised, insert the master disk" (a negative error at its
+  switch) and quits, to start again; on the Mac it went on to the
+  program's own code (CODE 1, 53, 15) and 68020 code, an illegal
+  instruction on a Plus, by 45 seconds. The SCSI and drive answers are
+  the Mac's; where the two part is not yet found.
 - [[measured]] `SCSIStat`: $1800 free after a floppy's boot or a reset,
   $1000 after a transaction or the hard disk's boot, $40 more while taken.
 - [[observed]] ZipIt's SoftLock selects the boot disk and asks its defect

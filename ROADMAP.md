@@ -238,6 +238,11 @@ the System's dispatcher has it, managers and routines, the beep's state
 (`sndbeep`; Krack Notes, Patch Bay), `ParamText` disposing of what
 `DAStrings` hold -- -1 until `InitDialogs` (Patch Bay's and Alchemy's
 address errors) -- 140 of 158.
+A patched OS trap called as the ROM's dispatcher calls it, an OS
+routine's flags read from D1, the Trap Manager's tables as the ROM picks
+them with bit 9 clear, `SetPtrSize` (`trapflags`): the programs that
+decompress their own `CODE` (the Apple Installers, Trivia Bingo) -- 143 of
+158.
 Next: the time a floppy's reads and writes take
 (SimRabbit, which breeds files: 90 on the Mac by its screen, 65,536 on
 MacLoom, whose volume also never says it is full); the clock's seconds against its ticks (Super Munchers, Hexnake --

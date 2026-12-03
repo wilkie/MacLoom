@@ -5,12 +5,18 @@ use crate::mac::{Mac, Stop};
 use crate::traps::{OS_TABLE, TOOLBOX_ENTRIES, TOOLBOX_TABLE};
 
 /// The table entry `GetTrapAddress` and `SetTrapAddress` read, by number and
-/// the trap word's flag bits, as measured (`kb/topics/trap-tables.md`):
-/// neither bit, the OS table below `$50` and the Toolbox table above;
-/// bit 9 alone, the OS table; bits 9 and 10, the Toolbox table.
+/// the trap word's flag bits, as measured (`kb/topics/trap-tables.md`) and
+/// as the Plus ROM decides ($401FBA): bit 9 clear, whatever bit 10, the
+/// number's low nine bits name the OS table up to $4F and at $54 and $57,
+/// the Toolbox table otherwise [read out; observed: the Apple Installer
+/// patches `GetTrapAddress` as $A046 with bit 10 set]; bit 9 set, bit 10
+/// picks the Toolbox table, else the OS table.
 fn entry(number: u32, flags: u8) -> u32 {
     let toolbox = match flags & 3 {
-        0 => number & 0x3FF >= 0x50,
+        0 | 2 => {
+            let n = number & 0x1FF;
+            !(n <= 0x4F || n == 0x54 || n == 0x57)
+        }
         1 => false,
         _ => true,
     };

@@ -201,6 +201,7 @@ pub static KEPT: &[Kept] = &[
     // The Memory Manager.
     y(os(0xA11E, "_NewPtr")),
     y(os(0xA01F, "_DisposPtr")),
+    y(os(0xA020, "_SetPtrSize")),
     y(os(0xA021, "_GetPtrSize")),
     y(os(0xA058, "_InsTime")),
     y(os(0xA059, "_RmvTime")),

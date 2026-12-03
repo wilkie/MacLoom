@@ -1514,6 +1514,29 @@
     "probe": "trackcontrol",
     "system": "System 6.0.8"
   },
+  "trapflags": {
+    "functions": {
+      "d1": {
+        "agree": 6,
+        "records": 6
+      },
+      "patch": {
+        "agree": 2,
+        "records": 2
+      },
+      "ptrsize": {
+        "agree": 6,
+        "records": 6
+      },
+      "table": {
+        "agree": 15,
+        "records": 15
+      }
+    },
+    "machine": "plus",
+    "probe": "trapflags",
+    "system": "System 6.0.8"
+  },
   "vinfohd": {
     "functions": {
       "vinfo": {

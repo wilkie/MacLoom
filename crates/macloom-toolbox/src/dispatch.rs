@@ -517,6 +517,7 @@ fn os(number: u8) -> Option<Os> {
         0x23 => memory::dispose_handle,
         0x24 => memory::set_handle_size,
         0x25 => memory::get_handle_size,
+        0x20 => memory::set_ptr_size,
         0x21 => memory::get_ptr_size,
         0x58 => crate::managers::time::ins_time,
         0x59 => crate::managers::time::rmv_time,

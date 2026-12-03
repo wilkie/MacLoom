@@ -28,6 +28,23 @@ On a Mac Plus (ROM v3, 4 MiB) under System 6.0.8:
   the same trap with flag bits 9 and 10, read each table by its own numbers:
   so OS `$AD`, `_Gestalt`, is at `$0000CF20` in RAM, while `GetTrapAddress`
   of `$AD` is the Toolbox's `PtInRect`.
+- [[measured]] More exactly, with bit 9 clear the Trap Manager reads no
+  other flag: bit 10 alone (`$A546`, `$A447`) is the same call. The
+  number's low nine bits name the OS table up to `$4F` and at `$54` and
+  `$57`, the Toolbox table otherwise -- `$A055`, `StripAddress`, reads the
+  Toolbox's [[probe:trapflags]]. The Apple Installer, patching System 7's
+  traps so, puts `AliasDispatch` ($A823) over `DisposHandle` and its own
+  dispatcher over `CopyBits` on a Plus.
+- [[measured]] An OS routine reads its flag bits from D1, where the
+  dispatcher puts the trap word: called by its address, as a patch calls
+  the original, it reads whatever D1 holds [[probe:trapflags]].
+- [[measured]] A patched OS trap is called with D1's low word the trap
+  word (its high word kept), D2's low word the entry's offset (the number,
+  bit 8 cleared, times 4), A2 the routine, and on the stack above its
+  return A0 and A1 (A1 alone where bit 8 makes A0 a result), D1, D2 and A2,
+  a spare word -- left as whatever was there -- the SR, and the caller's
+  PC. Back from it, those registers are as they were and the condition
+  codes are `TST.W D0`'s [[probe:trapflags]].
 - [[measured]] `_Unimplemented` is `$00400806`, in ROM; 96 OS numbers and 16
   Toolbox numbers lead to it. 656 traps are implemented: 475 in ROM and 181 in
   RAM, the System file's patches (`SectRect`, `_LoadSeg`) and additions
@@ -45,7 +62,12 @@ On a Mac Plus (ROM v3, 4 MiB) under System 6.0.8:
 
 ## Inside the ROM
 
-Not yet read.
+- [[read out]] The dispatcher at `$401F52`: a Toolbox trap's entry is
+  pushed and returned to (the auto-pop bit dropping the caller's return);
+  an OS trap's routine is called with `JSR` between the saves and restores
+  above, and returned from by `RTS` after `TST.W D0`, the exception's SR
+  discarded. The Trap Manager's table choice is at `$401FBA` and
+  `$401FE4`.
 
 ## Implementation
 

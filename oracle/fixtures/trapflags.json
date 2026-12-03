@@ -1,0 +1,162 @@
+{
+  "probe": "trapflags",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "f91cb4711c06b28c4dd68ad68cb1e0e4277a6b932dacd220d9d89a38ba36b8c3"
+  },
+  "records": [
+    {
+      "function": "table",
+      "args": "A823",
+      "result": "os"
+    },
+    {
+      "function": "table",
+      "args": "A822",
+      "result": "os"
+    },
+    {
+      "function": "table",
+      "args": "A846",
+      "result": "os"
+    },
+    {
+      "function": "table",
+      "args": "A0EC",
+      "result": "tool"
+    },
+    {
+      "function": "table",
+      "args": "A04F",
+      "result": "os"
+    },
+    {
+      "function": "table",
+      "args": "A050",
+      "result": "tool"
+    },
+    {
+      "function": "table",
+      "args": "A054",
+      "result": "os"
+    },
+    {
+      "function": "table",
+      "args": "A055",
+      "result": "tool"
+    },
+    {
+      "function": "table",
+      "args": "A057",
+      "result": "os"
+    },
+    {
+      "function": "table",
+      "args": "A058",
+      "result": "tool"
+    },
+    {
+      "function": "table",
+      "args": "A9A0",
+      "result": "tool"
+    },
+    {
+      "function": "table",
+      "args": "0023",
+      "result": "os"
+    },
+    {
+      "function": "table",
+      "args": "01A0",
+      "result": "tool"
+    },
+    {
+      "function": "table",
+      "args": "A0FF",
+      "result": "tool"
+    },
+    {
+      "function": "table",
+      "args": "A100",
+      "result": "tool"
+    },
+    {
+      "function": "d1",
+      "args": "A746 0023",
+      "result": "tool"
+    },
+    {
+      "function": "d1",
+      "args": "A346 0023",
+      "result": "os"
+    },
+    {
+      "function": "d1",
+      "args": "A146 0023",
+      "result": "os"
+    },
+    {
+      "function": "d1",
+      "args": "A546 0023",
+      "result": "os"
+    },
+    {
+      "function": "d1",
+      "args": "0000 00EC",
+      "result": "tool"
+    },
+    {
+      "function": "d1",
+      "args": "A346 A9A0",
+      "result": "os"
+    },
+    {
+      "function": "patch",
+      "args": "a0kept",
+      "result": "1111A055 0154 y 30303030 31313131 11111111 22222222 32323232 2004 PC | 00008000 30303030 31313131 11111111 22222222 32323232 08"
+    },
+    {
+      "function": "patch",
+      "args": "a0result",
+      "result": "1111A155 0154 y 31313131 11111111 22222222 32323232 2000 PC | 00008000 50505050 31313131 11111111 22222222 32323232 08"
+    },
+    {
+      "function": "ptrsize",
+      "args": "shrink",
+      "result": "0 0 40"
+    },
+    {
+      "function": "ptrsize",
+      "args": "regrow",
+      "result": "0 0 100"
+    },
+    {
+      "function": "ptrsize",
+      "args": "grow",
+      "result": "-108 -108 100"
+    },
+    {
+      "function": "ptrsize",
+      "args": "growlast",
+      "result": "0 0 400"
+    },
+    {
+      "function": "ptrsize",
+      "args": "huge",
+      "result": "-108 -108 400"
+    },
+    {
+      "function": "ptrsize",
+      "args": "zero",
+      "result": "0 0 0"
+    }
+  ]
+}

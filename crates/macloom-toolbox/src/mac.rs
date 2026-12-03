@@ -356,10 +356,59 @@ impl Mac {
                 self.cpu.registers.pc = target;
                 Ok(())
             }
-            Trap::Os { .. } => Err(Stop::Unsupported(format!(
-                "OS trap ${word:04X} patched to ${target:08X}: calling an OS trap's patch is not done yet"
-            ))),
+            Trap::Os { .. } => self.call_os_patch(word, target, pc.wrapping_add(2)),
         }
+    }
+
+    /// A patched OS trap, called as the Plus ROM's dispatcher ($401F52)
+    /// calls it: on the stack the exception's PC and SR, a spare word, D1,
+    /// D2 and A2, then A0 and A1 -- A1 alone where the trap's bit 8 says A0
+    /// is a result -- then the return; D1 the trap word, D2 its entry's
+    /// offset in the table, A2 the routine. Back from it, those are
+    /// restored, the flags set by `TST.W D0`, and the caller resumed.
+    fn call_os_patch(&mut self, word: u16, target: u32, resume: u32) -> Result<(), Stop> {
+        let keep_a0 = word & 0x0100 == 0;
+        let r = &self.cpu.registers;
+        let (d1, d2, a0, a1, a2, sr) = (r.d[1], r.d[2], r.a[0], r.a[1], r.a[2], r.sr);
+        self.push_long(resume);
+        let sp = self.cpu.registers.sp().wrapping_sub(4);
+        self.cpu.registers.set_sp(sp);
+        self.set_word(sp + 2, sr);
+        self.set_word(sp, 0);
+        self.push_long(a2);
+        self.push_long(d2);
+        self.push_long(d1);
+        if keep_a0 {
+            self.push_long(a1);
+            self.push_long(a0);
+        } else {
+            self.push_long(a1);
+        }
+        let regs = &mut self.cpu.registers;
+        regs.d[1] = (d1 & 0xFFFF_0000) | u32::from(word);
+        regs.d[2] = (d2 & 0xFFFF_0000) | (u32::from(word & 0xFF) << 2);
+        regs.a[2] = target;
+        self.push_long(RETURN_ADDRESS);
+        self.cpu.registers.pc = target;
+        self.run_until(500_000_000, true)?;
+        if keep_a0 {
+            self.cpu.registers.a[0] = self.pop_long();
+        }
+        self.cpu.registers.a[1] = self.pop_long();
+        self.cpu.registers.d[1] = self.pop_long();
+        self.cpu.registers.d[2] = self.pop_long();
+        self.cpu.registers.a[2] = self.pop_long();
+        let sp = self.cpu.registers.sp().wrapping_add(4);
+        self.cpu.registers.set_sp(sp);
+        let pc = self.pop_long();
+        let d0 = self.cpu.registers.d[0] as u16;
+        let regs = &mut self.cpu.registers;
+        // N and Z by D0's word, V and C clear, X kept.
+        regs.sr = (regs.sr & !0x0F)
+            | if d0 == 0 { 0x04 } else { 0 }
+            | if d0 & 0x8000 != 0 { 0x08 } else { 0 };
+        regs.pc = pc;
+        Ok(())
     }
 
     /// A stub reached through its address, as a patch calls the trap it
@@ -374,8 +423,14 @@ impl Mac {
             // instructions].
             return Err(self.system_error(10));
         }
+        // An OS routine reads its flag bits (9 and 10) from D1, where the
+        // dispatcher put the trap word: a patch calling the original sets
+        // them there as it likes [read out: the Plus ROM's
+        // `GetTrapAddress`, $401FBA; observed: the Apple Installer's
+        // `SetTrapAddress` patch, which sets D1 to reach the Toolbox
+        // table].
         let trap_word = if index < 256 {
-            0xA000 | index as u16
+            0xA000 | (self.cpu.registers.d[1] as u16 & 0x0600) | index as u16
         } else {
             0xA800 | (index - 256) as u16
         };

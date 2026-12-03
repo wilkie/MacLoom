@@ -73,6 +73,10 @@ for versions 1 and 2. 2 records, both agreeing.
   Super Munchers measures its heap from `bkLim` and `PurgeSpace` before it
   starts. `PurgeSpace` and `PurgeMem` purge nothing: what is free is what
   there is.
+- [[measured]] `SetPtrSize` ($A020) shrinks a block where it is and grows
+  it only into free room after it: a block with another just after it
+  stays as it was, `memFullErr` (-108) in D0 and `MemErr` [[probe:trapflags]].
+  The Apple Installer's resource decompressor sizes its buffers so.
 - [[measured]] `SoundDispatch` ($A800) is there on the Plus: System 6.0.8
   installs it [[probe:trapsurv]], and answers the Sound Manager 2.0, MACE
   1.0, sound input 1.0 final, and no input device (`siBadSoundInDevice`,

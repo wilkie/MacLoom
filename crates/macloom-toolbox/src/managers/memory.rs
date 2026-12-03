@@ -271,6 +271,43 @@ pub fn get_ptr_size(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     Ok(())
 }
 
+/// `SetPtrSize` (`$A020`): A0 a nonrelocatable block, D0 its new size. A
+/// block that cannot move: smaller, it shrinks where it is; larger, it
+/// grows into the room up to the next block (or the heap's end), and where
+/// there is not that room, `memFullErr` [documented: Inside Macintosh
+/// II-37]; a pointer to no block, `memWZErr`.
+pub fn set_ptr_size(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let p = mac.cpu.registers.a[0] & 0x00FF_FFFF;
+    let size = mac.cpu.registers.d[0];
+    let Some(old) = mac.heap.blocks.get(&p).copied() else {
+        mac.set_mem_err(-111);
+        return Ok(());
+    };
+    let end = p + ((size + 3) & !3);
+    if size > old {
+        let room = mac
+            .heap
+            .blocks
+            .range(p + 1..)
+            .next()
+            .map_or(mac.heap.limit, |(&b, _)| b - 8);
+        if end > room {
+            mac.set_mem_err(MEM_FULL);
+            return Ok(());
+        }
+        if end > mac.heap.next {
+            mac.heap.next = end;
+            if end > mac.long(lowmem::HEAP_END) {
+                mac.set_zone_end(end);
+            }
+        }
+    }
+    mac.heap.blocks.insert(p, size);
+    mac.set_long(p - 8, size);
+    mac.set_mem_err(0);
+    Ok(())
+}
+
 impl Mac {
     /// A handle's block made `size` bytes: kept where it is if it shrinks,
     /// moved to a new block if it grows, the master pointer's flags kept.

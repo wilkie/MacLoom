@@ -7,8 +7,9 @@
 //! A function `KNOWN_GAPS` names is excused, and fails the moment every one
 //! of its records agrees, so the list only shrinks. A fixture `SURVEYS`
 //! names is not replayed: it records the real machine's own addresses, not
-//! behaviour MacLoom should reproduce. A probe not built is said so and
-//! skipped. A full run writes `kb/data/conformance.json`.
+//! behaviour MacLoom should reproduce. A fixture `TIMED` names records
+//! how long the disk takes, which a model holds to a tolerance it states,
+//! not tick for tick. A probe not built is said so and skipped. A full run writes `kb/data/conformance.json`.
 //!
 //! `CONFORMANCE_DETAIL=<probe>` prints that probe's every record, the Mac's
 //! and MacLoom's.
@@ -38,6 +39,95 @@ const SURVEYS: &[(&str, &str)] = &[
         "the real Mac's trap addresses: which traps exist is held by tests/survey.rs and survey.rs, the addresses themselves are the real ROM's",
     ),
 ];
+
+/// How near a `TIMED` fixture's ticks must come.
+#[derive(Clone, Copy)]
+enum Tolerance {
+    /// Its records' ticks, summed, within this many percent of the Mac's.
+    Sum(u32),
+    /// Each record's within this many ticks.
+    Each(u32),
+}
+
+/// Fixtures that time the disk (`managers::disktime`): the floppy's single
+/// reads turn on where the disk is in its turn, which no model holds to the
+/// tick, so its fixtures are held as a sum; the hard disk's reads, each
+/// record. The File Manager's calls (`filetime`) are timed by the call, the
+/// floppy's varying run to run (`close` 57 ticks, then 44), held as sums.
+const TIMED: &[(&str, Tolerance)] = &[
+    ("disktime", Tolerance::Sum(10)),
+    ("disktime2", Tolerance::Sum(10)),
+    ("disktimehd", Tolerance::Each(1)),
+    ("disktime2hd", Tolerance::Each(1)),
+    ("filetime", Tolerance::Sum(10)),
+    ("filetimehd", Tolerance::Sum(10)),
+];
+
+/// The ticks a timing record's result ends with.
+fn ticks_of(result: &str) -> Option<i64> {
+    result.split(' ').next_back()?.parse().ok()
+}
+
+/// A `TIMED` fixture held to its tolerance: every record the Mac's function
+/// and arguments, its ticks near enough. `Err` says how not.
+fn timed(
+    fixture: &serde_json::Value,
+    ours: &[Record],
+    tolerance: Tolerance,
+) -> Result<String, String> {
+    let theirs = fixture["records"].as_array().unwrap();
+    if theirs.len() != ours.len() {
+        return Err(format!(
+            "{} records, the Mac's {}",
+            ours.len(),
+            theirs.len()
+        ));
+    }
+    let (mut mac, mut ml, mut worst) = (0, 0, 0);
+    for (record, mine) in theirs.iter().zip(ours) {
+        let function = record["function"].as_str().unwrap();
+        let args = record["args"].as_str().unwrap();
+        let result = record["result"].as_str().unwrap();
+        let (Some(theirs), Some(ticks)) = (ticks_of(result), ticks_of(&mine.result)) else {
+            return Err(format!(
+                "{function} {args}: no ticks in {result} or {}",
+                mine.result
+            ));
+        };
+        if mine.function != function || mine.args != args {
+            return Err(format!(
+                "{function} {args}: MacLoom's record is {} {}",
+                mine.function, mine.args
+            ));
+        }
+        // What comes before the ticks (`read`'s result code) exactly.
+        if result.rsplit_once(' ').map(|x| x.0) != mine.result.rsplit_once(' ').map(|x| x.0) {
+            return Err(format!(
+                "{function} {args}: Mac {result}, MacLoom {}",
+                mine.result
+            ));
+        }
+        mac += theirs;
+        ml += ticks;
+        worst = worst.max((theirs - ticks).abs());
+        if let Tolerance::Each(n) = tolerance
+            && (theirs - ticks).abs() > i64::from(n)
+        {
+            return Err(format!(
+                "{function} {args}: Mac {theirs} ticks, MacLoom {ticks}"
+            ));
+        }
+    }
+    if let Tolerance::Sum(percent) = tolerance
+        && (ml - mac).abs() * 100 > mac * i64::from(percent)
+    {
+        return Err(format!("{ml} ticks in all, the Mac's {mac}"));
+    }
+    Ok(format!(
+        " {} records, {ml} ticks in all (the Mac's {mac}), the most one is off {worst}",
+        theirs.len()
+    ))
+}
 
 /// Fixtures replayed only in the release profile: their probes run long on
 /// the debug build's 68000 (`shapes` scans its bitmap after each of 956
@@ -257,6 +347,36 @@ fn conformance() {
                 continue;
             }
         };
+        if let Some(&(_, tolerance)) = TIMED.iter().find(|(f, _)| *f == name) {
+            if std::env::var("CONFORMANCE_DETAIL").is_ok_and(|d| d == name) {
+                let theirs = fixture["records"].as_array().unwrap();
+                for (t, o) in theirs.iter().zip(&ours) {
+                    println!(
+                        "{name} {} {}: Mac {}, MacLoom {}",
+                        t["function"].as_str().unwrap_or(""),
+                        t["args"].as_str().unwrap_or(""),
+                        t["result"].as_str().unwrap_or(""),
+                        o.result
+                    );
+                }
+            }
+            match timed(&fixture, &ours, tolerance) {
+                Ok(line) => {
+                    println!("{name}: timed:{line}");
+                    report.insert(
+                        name,
+                        serde_json::json!({
+                            "probe": probe,
+                            "machine": fixture["machine"],
+                            "system": fixture["source"]["system"],
+                            "timed": line.trim(),
+                        }),
+                    );
+                }
+                Err(why) => failures.push(format!("{name}: timed: {why}")),
+            }
+            continue;
+        }
         let mut functions: BTreeMap<String, Counts> = BTreeMap::new();
         let mut first = BTreeMap::new();
         // `CONFORMANCE_DETAIL=<probe>`: every record of it, the Mac's and

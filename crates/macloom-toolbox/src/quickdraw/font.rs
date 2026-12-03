@@ -152,7 +152,7 @@ impl Choice {
 /// A strike of the forks by ID: an `NFNT`, the forks searched in order
 /// (the program's, then the System's, as `GetResource` searches the
 /// chain), else a `FONT` the same way -- an `NFNT` and a `FONT` of one ID,
-/// the `NFNT` [measured: `nfnt`; ZTerm's font, all `NFNT`s]. One with no
+/// the `NFNT` [measured: `nfnt`; a terminal program's font, all `NFNT`s]. One with no
 /// strike (a family's name, 0 bytes) is none.
 pub(crate) fn font_resource<'a>(forks: &[&'a Fork], id: i16) -> Option<&'a [u8]> {
     [OsType::new(b"NFNT"), OsType::new(b"FONT")]

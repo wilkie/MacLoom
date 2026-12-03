@@ -51,6 +51,9 @@ pub struct Resource {
     /// resPreload 4, resChanged 2.
     pub attributes: u8,
     pub data: Vec<u8>,
+    /// Where in the fork its data's length word is: what reading it reads
+    /// from. Nought for one made in memory.
+    pub offset: u32,
 }
 
 /// A resource fork, read whole.
@@ -152,6 +155,7 @@ impl Fork {
                     name,
                     attributes,
                     data,
+                    offset: data_offset as u32,
                 });
             }
         }

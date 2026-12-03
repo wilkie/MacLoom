@@ -59,4 +59,4 @@ each tick); the run loop (`mac.rs`) runs the core to the next tick by
 cycles (`Cpu::run_to`). Not yet: the time the ROM's own routines take --
 a trap MacLoom answers natively costs only the part's exception (34
 cycles), so a program that leans on the Toolbox runs faster than on the
-Mac; and the time disk access takes.
+Mac. The disk's time is [[disk-time]]'s.

@@ -1,0 +1,102 @@
+{
+  "probe": "filetimehd",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "9b9610e158689eec8fa2394420c91f8f53319483d9b0060d5421504b00967a74"
+  },
+  "records": [
+    {
+      "function": "time",
+      "args": "create 10",
+      "result": "0 16"
+    },
+    {
+      "function": "time",
+      "args": "setinfo 10",
+      "result": "0 5"
+    },
+    {
+      "function": "time",
+      "args": "open 10",
+      "result": "0 4"
+    },
+    {
+      "function": "time",
+      "args": "setfpos 10",
+      "result": "0 0"
+    },
+    {
+      "function": "time",
+      "args": "write 10",
+      "result": "0 2"
+    },
+    {
+      "function": "time",
+      "args": "close 10",
+      "result": "0 6"
+    },
+    {
+      "function": "time",
+      "args": "flushvol 10",
+      "result": "0 18"
+    },
+    {
+      "function": "time",
+      "args": "rewrite 10",
+      "result": "0 16"
+    },
+    {
+      "function": "time",
+      "args": "write512 10",
+      "result": "0 3"
+    },
+    {
+      "function": "time",
+      "args": "write4096 10",
+      "result": "0 11"
+    },
+    {
+      "function": "time",
+      "args": "close 1",
+      "result": "0 0"
+    },
+    {
+      "function": "time",
+      "args": "flushvol 1",
+      "result": "0 1"
+    },
+    {
+      "function": "time",
+      "args": "read 10",
+      "result": "0 1"
+    },
+    {
+      "function": "time",
+      "args": "delete 10",
+      "result": "0 14"
+    },
+    {
+      "function": "time",
+      "args": "openclose 10",
+      "result": "0 4"
+    },
+    {
+      "function": "time",
+      "args": "flushvol 1",
+      "result": "0 2"
+    },
+    {
+      "function": "time",
+      "args": "flushclean 10",
+      "result": "0 2"
+    }
+  ]
+}

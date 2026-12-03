@@ -1,0 +1,117 @@
+{
+  "probe": "disktime2",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "28687cd0cb6c74242751a7183d67df93ec8b3086cbde529bcb3af150b5e2b043"
+  },
+  "records": [
+    {
+      "function": "same",
+      "args": "100",
+      "result": "183"
+    },
+    {
+      "function": "same",
+      "args": "500",
+      "result": "168"
+    },
+    {
+      "function": "same",
+      "args": "900",
+      "result": "151"
+    },
+    {
+      "function": "same",
+      "args": "1200",
+      "result": "137"
+    },
+    {
+      "function": "same",
+      "args": "1500",
+      "result": "122"
+    },
+    {
+      "function": "alt",
+      "args": "100 101",
+      "result": "91"
+    },
+    {
+      "function": "alt",
+      "args": "100 112",
+      "result": "174"
+    },
+    {
+      "function": "alt",
+      "args": "100 124",
+      "result": "177"
+    },
+    {
+      "function": "alt",
+      "args": "100 220",
+      "result": "177"
+    },
+    {
+      "function": "alt",
+      "args": "100 340",
+      "result": "178"
+    },
+    {
+      "function": "alt",
+      "args": "500 700",
+      "result": "80"
+    },
+    {
+      "function": "alt",
+      "args": "100 500",
+      "result": "80"
+    },
+    {
+      "function": "alt",
+      "args": "100 1500",
+      "result": "116"
+    },
+    {
+      "function": "seq",
+      "args": "0 48",
+      "result": "73"
+    },
+    {
+      "function": "seq",
+      "args": "400 44",
+      "result": "48"
+    },
+    {
+      "function": "seq",
+      "args": "1400 32",
+      "result": "47"
+    },
+    {
+      "function": "cold",
+      "args": "300",
+      "result": "10"
+    },
+    {
+      "function": "cold",
+      "args": "301",
+      "result": "5"
+    },
+    {
+      "function": "cold",
+      "args": "1300",
+      "result": "8"
+    },
+    {
+      "function": "cold",
+      "args": "50",
+      "result": "7"
+    }
+  ]
+}

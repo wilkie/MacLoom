@@ -1,0 +1,127 @@
+{
+  "probe": "disktimehd",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "b235ac1ac3623aa1b53c43249b75b0958b82d4a21cf7a95c4fb5ff9e42beea70"
+  },
+  "records": [
+    {
+      "function": "read",
+      "args": "100 1",
+      "result": "0 0"
+    },
+    {
+      "function": "read",
+      "args": "100 1",
+      "result": "0 1"
+    },
+    {
+      "function": "read",
+      "args": "101 1",
+      "result": "0 0"
+    },
+    {
+      "function": "read",
+      "args": "0 12",
+      "result": "0 1"
+    },
+    {
+      "function": "read",
+      "args": "0 24",
+      "result": "0 3"
+    },
+    {
+      "function": "read",
+      "args": "0 48",
+      "result": "0 4"
+    },
+    {
+      "function": "read",
+      "args": "0 96",
+      "result": "0 9"
+    },
+    {
+      "function": "read",
+      "args": "0 1",
+      "result": "0 0"
+    },
+    {
+      "function": "read",
+      "args": "1590 1",
+      "result": "0 1"
+    },
+    {
+      "function": "read",
+      "args": "0 1",
+      "result": "0 0"
+    },
+    {
+      "function": "read",
+      "args": "800 1",
+      "result": "0 0"
+    },
+    {
+      "function": "read",
+      "args": "801 1",
+      "result": "0 1"
+    },
+    {
+      "function": "read",
+      "args": "0 1",
+      "result": "0 0"
+    },
+    {
+      "function": "read",
+      "args": "0 48",
+      "result": "0 4"
+    },
+    {
+      "function": "read",
+      "args": "400 48",
+      "result": "0 4"
+    },
+    {
+      "function": "read",
+      "args": "700 48",
+      "result": "0 5"
+    },
+    {
+      "function": "read",
+      "args": "1000 48",
+      "result": "0 4"
+    },
+    {
+      "function": "read",
+      "args": "1300 48",
+      "result": "0 5"
+    },
+    {
+      "function": "read",
+      "args": "1550 48",
+      "result": "0 4"
+    },
+    {
+      "function": "read",
+      "args": "0 96",
+      "result": "0 8"
+    },
+    {
+      "function": "read",
+      "args": "0 96",
+      "result": "0 8"
+    },
+    {
+      "function": "read",
+      "args": "500 96",
+      "result": "0 9"
+    }
+  ]
+}

@@ -237,8 +237,10 @@ pub fn mount_vol(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     done(mac, err)
 }
 
-/// `_FlushVol` (`$A013`): nothing held back to write.
+/// `_FlushVol` (`$A013`): nothing held back to write -- but the time the
+/// Mac takes writing what it held (`managers::disktime`).
 pub fn flush_vol(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    mac.file_time(crate::managers::disktime::FileOp::Flush);
     done(mac, NO_ERR)
 }
 

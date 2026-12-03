@@ -20,6 +20,7 @@
 use macloom_hfs::{Fork, Id, Kind, ROOT, Volume};
 
 use crate::mac::{Mac, Stop};
+use crate::managers::disktime::FileOp;
 
 // Results.
 const NO_ERR: i16 = 0;
@@ -89,6 +90,7 @@ fn driver_read(mac: &mut Mac, pb: u32) -> Result<(), Stop> {
     }
     mac.set_bytes(mac.long(pb + IO_BUFFER), &bytes);
     mac.set_long(pb + IO_ACT_COUNT, got as u32);
+    mac.disk_read_time((at / 512) as u32, (there / 512) as u32);
     done(mac, if there < count { PARAM_ERR } else { NO_ERR })
 }
 
@@ -127,6 +129,9 @@ struct Fcb {
     mark: u32,
     /// Opened for writing: any permission but `fsRdPerm`.
     writable: bool,
+    /// Its last write ended partway through a block, which the File
+    /// Manager holds until the fork is closed (`managers::disktime`).
+    pending: bool,
     /// Allocation blocks held while it is open: its length's, rounded up to
     /// the volume's clump, and not given back until it is closed
     /// [measured: `writes`: 100 bytes take 4 blocks, 3000 take 8, and
@@ -154,6 +159,8 @@ pub struct Disk {
     /// The drive it is in, and its driver (`drive_of`).
     drive: i16,
     driver: i16,
+    /// Its head, and what its driver keeps (`managers::disktime`).
+    pub clock: crate::managers::disktime::DiskClock,
 }
 
 impl Disk {
@@ -184,6 +191,7 @@ impl Disk {
             wds: vec![wd(-32765, 0x1528), wd(-32749, 0), wd(BOOT_WD, FINDER_PROC)],
             default: BOOT_WD,
             vcb: 0,
+            clock: crate::managers::disktime::DiskClock::default(),
         };
         if let Some(system) = system {
             disk.open_fork(system, Fork::Resource, Some(SYSTEM_REFNUM));
@@ -215,10 +223,19 @@ impl Disk {
                 data,
                 mark: 0,
                 writable: false,
+                pending: false,
                 reserved: 0,
             },
         ));
         Some(refnum)
+    }
+
+    /// The file and fork a path open names.
+    pub fn fork_at(&self, refnum: u16) -> Option<(Id, Fork)> {
+        self.fcbs
+            .iter()
+            .find(|(n, _)| *n == refnum)
+            .map(|(_, f)| (f.file, f.fork))
     }
 
     fn fcb(&mut self, refnum: u16) -> Option<&mut Fcb> {
@@ -800,6 +817,7 @@ pub fn open(mac: &mut Mac, flags: u8, fork: Fork) -> Result<(), Stop> {
     mac.disk_mut().fcb(refnum).expect("open").writable = writable;
     mac.set_word(pb + IO_REF_NUM, refnum);
     mac.write_file_tables();
+    mac.file_time(FileOp::Open);
     done(mac, NO_ERR)
 }
 
@@ -834,6 +852,7 @@ pub fn read(mac: &mut Mac) -> Result<(), Stop> {
     let got = want.min(fcb.data.len() - at);
     let buffer = mac.long(pb + IO_BUFFER);
     mac.set_bytes(buffer, &fcb.data[at..at + got]);
+    mac.fork_read_time(fcb.file, fcb.fork, at as u32, got as u32);
     let mark = (at + got) as u32;
     mac.disk_mut().fcb(refnum).expect("open").mark = mark;
     mac.set_long(pb + IO_ACT_COUNT, got as u32);
@@ -873,10 +892,15 @@ pub fn write(mac: &mut Mac) -> Result<(), Stop> {
     }
     f.data[at..end].copy_from_slice(&bytes);
     f.mark = end as u32;
+    f.pending = !end.is_multiple_of(512);
     disk.commit(refnum);
     mac.write_file_tables();
     mac.set_long(pb + IO_ACT_COUNT, count);
     mac.set_long(pb + IO_POS_OFFSET, end as u32);
+    mac.file_time(FileOp::Write {
+        at: at as u32,
+        end: end as u32,
+    });
     done(mac, NO_ERR)
 }
 
@@ -932,6 +956,7 @@ pub fn create(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
     }
     let now = mac.long(TIME);
     mac.disk_mut().volume.create_file(parent, &name, now);
+    mac.file_time(FileOp::Create);
     done(mac, NO_ERR)
 }
 
@@ -1015,6 +1040,7 @@ pub fn delete(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
         return done(mac, F_BSY_ERR);
     }
     disk.volume.delete(id);
+    mac.file_time(FileOp::Delete);
     done(mac, NO_ERR)
 }
 
@@ -1061,6 +1087,7 @@ pub fn set_file_info(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
     mac.disk_mut()
         .volume
         .set_file_info(entry.id(), finfo, created, modified);
+    mac.file_time(FileOp::SetInfo);
     done(mac, NO_ERR)
 }
 
@@ -1070,6 +1097,7 @@ pub fn close(mac: &mut Mac) -> Result<(), Stop> {
     let refnum = mac.word(pb + IO_REF_NUM);
     let disk = mac.disk_mut();
     let before = disk.fcbs.len();
+    let pending = disk.fcb(refnum).is_some_and(|f| f.pending);
     disk.fcbs.retain(|(n, _)| *n != refnum);
     let err = if disk.fcbs.len() < before {
         NO_ERR
@@ -1077,6 +1105,9 @@ pub fn close(mac: &mut Mac) -> Result<(), Stop> {
         RF_NUM_ERR
     };
     mac.write_file_tables();
+    if pending {
+        mac.file_time(FileOp::Close);
+    }
     done(mac, err)
 }
 

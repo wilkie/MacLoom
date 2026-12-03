@@ -289,6 +289,30 @@
     "probe": "dialogs",
     "system": "System 6.0.8"
   },
+  "disktime": {
+    "machine": "plus",
+    "probe": "disktime",
+    "system": "System 6.0.8",
+    "timed": "22 records, 714 ticks in all (the Mac's 693), the most one is off 13"
+  },
+  "disktime2": {
+    "machine": "plus",
+    "probe": "disktime2",
+    "system": "System 6.0.8",
+    "timed": "20 records, 2140 ticks in all (the Mac's 2032), the most one is off 23"
+  },
+  "disktime2hd": {
+    "machine": "plus",
+    "probe": "disktime2hd",
+    "system": "System 6.0.8",
+    "timed": "20 records, 81 ticks in all (the Mac's 79), the most one is off 1"
+  },
+  "disktimehd": {
+    "machine": "plus",
+    "probe": "disktimehd",
+    "system": "System 6.0.8",
+    "timed": "22 records, 66 ticks in all (the Mac's 71), the most one is off 1"
+  },
   "dlgcntl": {
     "functions": {
       "rect": {
@@ -519,6 +543,18 @@
     "machine": "plus",
     "probe": "files",
     "system": "System 6.0.8"
+  },
+  "filetime": {
+    "machine": "plus",
+    "probe": "filetime",
+    "system": "System 6.0.8",
+    "timed": "17 records, 645 ticks in all (the Mac's 649), the most one is off 9"
+  },
+  "filetimehd": {
+    "machine": "plus",
+    "probe": "filetimehd",
+    "system": "System 6.0.8",
+    "timed": "17 records, 104 ticks in all (the Mac's 105), the most one is off 1"
   },
   "finditem": {
     "functions": {

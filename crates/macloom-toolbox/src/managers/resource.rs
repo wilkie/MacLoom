@@ -115,11 +115,7 @@ impl Mac {
                     }
                 };
             }
-            let data = self
-                .fork_of(file)?
-                .get(macloom_rsrc::OsType(kind), id)?
-                .data
-                .clone();
+            let data = self.resource_read(kind, id, file)?;
             let block = self.allocate(data.len() as u32, false)?;
             self.set_bytes(block, &data);
             self.set_long(h, block);
@@ -149,11 +145,7 @@ impl Mac {
             self.note_resource_handle(kind, id, file, h);
             return Some(h);
         }
-        let data = self
-            .fork_of(file)?
-            .get(macloom_rsrc::OsType(kind), id)?
-            .data
-            .clone();
+        let data = self.resource_read(kind, id, file)?;
         let h = self.new_handle_of(data.len() as u32, false)?;
         let block = self.deref(h);
         self.set_bytes(block, &data);
@@ -162,6 +154,18 @@ impl Mac {
         self.resources.insert((kind, id, file), h);
         self.note_resource_handle(kind, id, file, h);
         Some(h)
+    }
+
+    /// A resource's data, read from its file: its length word and its
+    /// bytes, the time the disk takes passed (`managers::disktime`).
+    fn resource_read(&mut self, kind: [u8; 4], id: i16, file: u16) -> Option<Vec<u8>> {
+        let r = self.fork_of(file)?.get(macloom_rsrc::OsType(kind), id)?;
+        let (data, at) = (r.data.clone(), r.offset);
+        let fork = self.disk.as_ref().and_then(|d| d.fork_at(file));
+        if let (Some((f, which)), true) = (fork, at != 0) {
+            self.fork_read_time(f, which, at, 4 + data.len() as u32);
+        }
+        Some(data)
     }
 
     fn res_err(&mut self, err: i16) {
@@ -564,6 +568,7 @@ pub fn add_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
         name: (!name.is_empty()).then_some(name),
         attributes: 0x02,
         data,
+        offset: 0,
     });
     mac.resources.insert((kind, id, file), h);
     let flags = mac.byte(h) | RESOURCE;

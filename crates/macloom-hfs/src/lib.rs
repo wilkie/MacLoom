@@ -296,15 +296,15 @@ impl Volume {
         Ok(volume)
     }
 
-    /// The bytes of a fork, its extents in order -- the first three, then
-    /// the overflow file's -- cut to its logical length.
-    fn read_extents(&self, fork: &ForkInfo, which: Fork, id: Id) -> Result<Vec<u8>, Error> {
-        let block = self.info.block_size as usize;
-        let base = usize::from(self.info.first_block) * 512;
+    /// A fork's extents in order -- the first three, then the overflow
+    /// file's -- as many as its logical length takes, none empty.
+    fn extents_of(&self, fork: &ForkInfo, which: Fork, id: Id) -> Result<Vec<(u16, u16)>, Error> {
+        let block = u64::from(self.info.block_size);
         let mut out = Vec::new();
         let mut runs: Vec<(u16, u16)> = fork.extents.to_vec();
         let mut covered: u32 = fork.extents.iter().map(|e| u32::from(e.1)).sum();
-        while (out.len() as u64) < u64::from(fork.length) {
+        let mut have: u64 = 0;
+        while have < u64::from(fork.length) {
             let Some((start, count)) = runs.first().copied() else {
                 // Past the extents held so far: the overflow file's next.
                 let Some((_, more)) = self.overflow.iter().find(|((f, file, at), _)| {
@@ -320,12 +320,66 @@ impl Volume {
             if count == 0 {
                 continue;
             }
+            have += u64::from(count) * block;
+            out.push((start, count));
+        }
+        Ok(out)
+    }
+
+    /// The bytes of a fork, its extents in order, cut to its logical length.
+    fn read_extents(&self, fork: &ForkInfo, which: Fork, id: Id) -> Result<Vec<u8>, Error> {
+        let block = self.info.block_size as usize;
+        let base = usize::from(self.info.first_block) * 512;
+        let mut out = Vec::new();
+        for (start, count) in self.extents_of(fork, which, id)? {
             let from = base + usize::from(start) * block;
             let to = from + usize::from(count) * block;
             out.extend_from_slice(self.image.get(from..to).ok_or(Error::Truncated)?);
         }
         out.truncate(fork.length as usize);
         Ok(out)
+    }
+
+    /// Where `len` bytes of a fork from `at` lie on the volume: runs of its
+    /// 512-byte blocks, each a first block and a count, in the fork's order.
+    /// None for a fork written since the volume was read (its bytes are not
+    /// the image's), or bytes past its end.
+    pub fn fork_blocks(&self, file: Id, which: Fork, at: u32, len: u32) -> Vec<(u32, u32)> {
+        if len == 0 || self.written.iter().any(|(k, _)| *k == (file, which)) {
+            return Vec::new();
+        }
+        let Some(Entry {
+            kind: Kind::File(f),
+            ..
+        }) = self.by_id(file)
+        else {
+            return Vec::new();
+        };
+        let info = match which {
+            Fork::Data => &f.data,
+            Fork::Resource => &f.resource,
+        };
+        let Ok(extents) = self.extents_of(info, which, file) else {
+            return Vec::new();
+        };
+        let per = self.info.block_size / 512;
+        let base = u32::from(self.info.first_block);
+        let (first, last) = (at / 512, (at + len - 1) / 512);
+        let mut out: Vec<(u32, u32)> = Vec::new();
+        let mut fork_block = 0;
+        for (start, count) in extents {
+            let n = u32::from(count) * per;
+            let (lo, hi) = (first.max(fork_block), last.min(fork_block + n - 1));
+            if lo <= hi {
+                let volume_block = base + u32::from(start) * per + (lo - fork_block);
+                match out.last_mut() {
+                    Some((s, c)) if *s + *c == volume_block => *c += hi - lo + 1,
+                    _ => out.push((volume_block, hi - lo + 1)),
+                }
+            }
+            fork_block += n;
+        }
+        out
     }
 
     /// Bytes of the image as they are: the master directory block's, for

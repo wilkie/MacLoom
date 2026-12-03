@@ -6,6 +6,7 @@ pub mod control;
 pub mod device;
 pub mod dialog;
 pub mod disk;
+pub mod disktime;
 pub mod event;
 pub mod file;
 pub mod fixmath;

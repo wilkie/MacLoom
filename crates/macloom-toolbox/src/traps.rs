@@ -538,6 +538,7 @@ pub static KEPT: &[Kept] = &[
     // The Event Manager.
     y(tb(0xA970, "_GetNextEvent", 6, 2)),
     y(tb(0xA8B5, "_ScriptUtil", 4, 0)),
+    y(sel(0xA815, "_SCSIDispatch")),
     y(tb(0xA91E, "_TrackGoAway", 8, 2)),
     y(tb(0xA905, "_DragGrayRgn", 22, 4)),
     y(tb(0xA925, "_DragWindow", 12, 0)),

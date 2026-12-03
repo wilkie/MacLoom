@@ -1,0 +1,377 @@
+{
+  "probe": "pixpict",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "017aedbe744c79aa46e6694b36212ebd5acc76ab32636c9a1710b0c720591256"
+  },
+  "records": [
+    {
+      "function": "bits",
+      "args": "0",
+      "result": "3333"
+    },
+    {
+      "function": "bits",
+      "args": "1",
+      "result": "BBBB"
+    },
+    {
+      "function": "bits",
+      "args": "2",
+      "result": "9999"
+    },
+    {
+      "function": "bits",
+      "args": "3",
+      "result": "8888"
+    },
+    {
+      "function": "bits",
+      "args": "4",
+      "result": "CCCC"
+    },
+    {
+      "function": "bits",
+      "args": "5",
+      "result": "EEEE"
+    },
+    {
+      "function": "bits",
+      "args": "6",
+      "result": "6666"
+    },
+    {
+      "function": "bits",
+      "args": "7",
+      "result": "2222"
+    },
+    {
+      "function": "bits",
+      "args": "32",
+      "result": "3333"
+    },
+    {
+      "function": "bits",
+      "args": "33",
+      "result": "8888"
+    },
+    {
+      "function": "bits",
+      "args": "34",
+      "result": "9999"
+    },
+    {
+      "function": "bits",
+      "args": "35",
+      "result": "BBBB"
+    },
+    {
+      "function": "bits",
+      "args": "36",
+      "result": "BBBB"
+    },
+    {
+      "function": "bits",
+      "args": "37",
+      "result": "8888"
+    },
+    {
+      "function": "bits",
+      "args": "38",
+      "result": "9999"
+    },
+    {
+      "function": "bits",
+      "args": "39",
+      "result": "BBBB"
+    },
+    {
+      "function": "bits",
+      "args": "50",
+      "result": "9999"
+    },
+    {
+      "function": "bits",
+      "args": "64",
+      "result": "3333"
+    },
+    {
+      "function": "pix",
+      "args": "wb:0",
+      "result": "3333"
+    },
+    {
+      "function": "pix",
+      "args": "wb:1",
+      "result": "BBBB"
+    },
+    {
+      "function": "pix",
+      "args": "wb:2",
+      "result": "9999"
+    },
+    {
+      "function": "pix",
+      "args": "wb:3",
+      "result": "8888"
+    },
+    {
+      "function": "pix",
+      "args": "wb:4",
+      "result": "CCCC"
+    },
+    {
+      "function": "pix",
+      "args": "wb:5",
+      "result": "EEEE"
+    },
+    {
+      "function": "pix",
+      "args": "wb:6",
+      "result": "6666"
+    },
+    {
+      "function": "pix",
+      "args": "wb:7",
+      "result": "2222"
+    },
+    {
+      "function": "pix",
+      "args": "wb:32",
+      "result": "3333"
+    },
+    {
+      "function": "pix",
+      "args": "wb:33",
+      "result": "8888"
+    },
+    {
+      "function": "pix",
+      "args": "wb:34",
+      "result": "9999"
+    },
+    {
+      "function": "pix",
+      "args": "wb:35",
+      "result": "BBBB"
+    },
+    {
+      "function": "pix",
+      "args": "wb:36",
+      "result": "BBBB"
+    },
+    {
+      "function": "pix",
+      "args": "wb:37",
+      "result": "8888"
+    },
+    {
+      "function": "pix",
+      "args": "wb:38",
+      "result": "9999"
+    },
+    {
+      "function": "pix",
+      "args": "wb:39",
+      "result": "BBBB"
+    },
+    {
+      "function": "pix",
+      "args": "wb:50",
+      "result": "9999"
+    },
+    {
+      "function": "pix",
+      "args": "wb:64",
+      "result": "3333"
+    },
+    {
+      "function": "pix",
+      "args": "bw:0",
+      "result": "CCCC"
+    },
+    {
+      "function": "pix",
+      "args": "bw:1",
+      "result": "EEEE"
+    },
+    {
+      "function": "pix",
+      "args": "bw:2",
+      "result": "6666"
+    },
+    {
+      "function": "pix",
+      "args": "bw:3",
+      "result": "2222"
+    },
+    {
+      "function": "pix",
+      "args": "bw:4",
+      "result": "3333"
+    },
+    {
+      "function": "pix",
+      "args": "bw:5",
+      "result": "BBBB"
+    },
+    {
+      "function": "pix",
+      "args": "bw:6",
+      "result": "9999"
+    },
+    {
+      "function": "pix",
+      "args": "bw:7",
+      "result": "8888"
+    },
+    {
+      "function": "pix",
+      "args": "bw:32",
+      "result": "CCCC"
+    },
+    {
+      "function": "pix",
+      "args": "bw:33",
+      "result": "2222"
+    },
+    {
+      "function": "pix",
+      "args": "bw:34",
+      "result": "6666"
+    },
+    {
+      "function": "pix",
+      "args": "bw:35",
+      "result": "EEEE"
+    },
+    {
+      "function": "pix",
+      "args": "bw:36",
+      "result": "EEEE"
+    },
+    {
+      "function": "pix",
+      "args": "bw:37",
+      "result": "2222"
+    },
+    {
+      "function": "pix",
+      "args": "bw:38",
+      "result": "6666"
+    },
+    {
+      "function": "pix",
+      "args": "bw:39",
+      "result": "EEEE"
+    },
+    {
+      "function": "pix",
+      "args": "bw:50",
+      "result": "6666"
+    },
+    {
+      "function": "pix",
+      "args": "bw:64",
+      "result": "CCCC"
+    },
+    {
+      "function": "pix",
+      "args": "grey:0",
+      "result": "0000"
+    },
+    {
+      "function": "pix",
+      "args": "grey:1",
+      "result": "AAAA"
+    },
+    {
+      "function": "pix",
+      "args": "grey:2",
+      "result": "AAAA"
+    },
+    {
+      "function": "pix",
+      "args": "grey:3",
+      "result": "AAAA"
+    },
+    {
+      "function": "pix",
+      "args": "grey:4",
+      "result": "FFFF"
+    },
+    {
+      "function": "pix",
+      "args": "grey:5",
+      "result": "FFFF"
+    },
+    {
+      "function": "pix",
+      "args": "grey:6",
+      "result": "5555"
+    },
+    {
+      "function": "pix",
+      "args": "grey:7",
+      "result": "0000"
+    },
+    {
+      "function": "pix",
+      "args": "grey:32",
+      "result": "0000"
+    },
+    {
+      "function": "pix",
+      "args": "grey:33",
+      "result": "AAAA"
+    },
+    {
+      "function": "pix",
+      "args": "grey:34",
+      "result": "AAAA"
+    },
+    {
+      "function": "pix",
+      "args": "grey:35",
+      "result": "AAAA"
+    },
+    {
+      "function": "pix",
+      "args": "grey:36",
+      "result": "AAAA"
+    },
+    {
+      "function": "pix",
+      "args": "grey:37",
+      "result": "AAAA"
+    },
+    {
+      "function": "pix",
+      "args": "grey:38",
+      "result": "AAAA"
+    },
+    {
+      "function": "pix",
+      "args": "grey:39",
+      "result": "AAAA"
+    },
+    {
+      "function": "pix",
+      "args": "grey:50",
+      "result": "AAAA"
+    },
+    {
+      "function": "pix",
+      "args": "grey:64",
+      "result": "0000"
+    }
+  ]
+}

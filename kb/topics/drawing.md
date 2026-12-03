@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: Drawing
-probes: [drawing, fontname]
+probes: [drawing, fontname, pixpict]
 source: crates/macloom-toolbox/src/managers/quickdraw.rs
 ---
 
@@ -47,6 +47,14 @@ Plus under System 6.0.8, all 44 of its records agreeing (ovals:
   `txFont` ID as it is, whatever name the opcode gives it: Monaco's ID
   named "Geneva" draws Monaco [[probe:fontname]]. ZTerm's pictures, version
   1, carry both.
+- [[measured]] A picture's bits are drawn in boolean modes, where
+  `CopyBits` itself would take the colour modes' low bits: `blend` (32) and
+  `ditherCopy` (64) copy; `addPin` (33) and `adMax` (37) clear; `addOver`
+  (34), `subOver` (38) and `hilite` (50) invert; `subPin` (35),
+  `transparent` (36) and `adMin` (39) or [[probe:pixpict]]. An 8-bit
+  pixmap's pixels are black where their colour is dark: white and a mid
+  grey ($8000) white, black black, by the table whichever index. ZipIt's
+  picture, a pixmap in `transparent`, is then the same as the Mac's.
 
 ## Implementation
 

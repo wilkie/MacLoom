@@ -117,6 +117,11 @@ pub struct Disk {
 }
 
 impl Disk {
+    /// Whether it is the SCSI hard disk (drive 8), not a floppy.
+    pub fn is_hard_disk(&self) -> bool {
+        self.drive == 8
+    }
+
     /// The volume mounted as a booted Plus has it, the program at `app`
     /// launched: its resource fork and the System's open, the default
     /// directory its folder's.

@@ -215,7 +215,9 @@ opcode and its font names skipped (`fontname`); `SetResInfo`,
 error alert's Continue, its buttons' titles and cursor as the ROM draws
 them: Analytica the same, ZTerm to its first dialog -- 77 of 101. The
 Time Manager, `InsXTime` too (`timemgr`): Kagi's three register programs
-the same -- 80 of 101. Next: the time a floppy's reads and writes take
+the same -- 80 of 101. The SCSI Manager and the oracle's bus (`scsi`,
+`scsihd`), `CopyBits`' modes (`copymodes`), a picture's colour modes and
+pixmaps (`pixpict`): ZipIt the same -- 81 of 101. Next: the time a floppy's reads and writes take
 (SimRabbit, which breeds files: 90 on the Mac by its screen, 65,536 on
 MacLoom, whose volume also never says it is full); the clock's seconds against its ticks (Super Munchers, Hexnake --
 whose snake's path a second's seed decides, not yet found); the time the

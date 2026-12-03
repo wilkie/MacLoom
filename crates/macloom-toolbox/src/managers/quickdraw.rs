@@ -1396,8 +1396,13 @@ fn copy_bits_inner(
             }
         }
     }
+    // The mode's low four bits: a pattern mode (8 to 15) as though the
+    // pattern were black, the source not read [measured: `copymodes`,
+    // each mode 0 to 127 as its low four bits are].
+    let pattern = mode & 8 != 0;
     for (x, y, s) in writes {
         let d = mac.pixel(dst, x, y).unwrap_or(false);
+        let s = if pattern { true } else { s };
         let on = match mode & 7 {
             0 => s,
             1 => d || s,

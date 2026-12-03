@@ -117,6 +117,8 @@ pub struct Mac {
     /// run: its `tmWakeUp` and the cycle (`managers::time`).
     pub time_tasks: Vec<crate::managers::time::Primed>,
     pub time_wake: BTreeMap<u32, (u32, u64)>,
+    /// The SCSI bus, between the SCSI Manager's calls.
+    pub scsi: crate::managers::scsi::Scsi,
     /// The event queue (`managers::event`).
     pub events: crate::managers::event::Queue,
     /// Windows between `BeginUpdate` and `EndUpdate`: their visible regions

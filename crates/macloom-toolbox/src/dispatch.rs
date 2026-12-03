@@ -555,6 +555,7 @@ type SelectorFn = fn(&mut Mac) -> Result<(), Stop>;
 fn toolbox_selector(number: u16) -> Option<SelectorFn> {
     Some(match number {
         0x000 => crate::managers::sound::sound_dispatch,
+        0x015 => crate::managers::scsi::scsi_dispatch,
         0x032 => toolbox_flush_events,
         _ => return None,
     })

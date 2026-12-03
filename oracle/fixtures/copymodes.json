@@ -1,0 +1,657 @@
+{
+  "probe": "copymodes",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "9448e3d6a4358287ba612fef0968b5fdbf958f6744b5de439aa67d8995d64b52"
+  },
+  "records": [
+    {
+      "function": "mode",
+      "args": "0",
+      "result": "CC"
+    },
+    {
+      "function": "mode",
+      "args": "1",
+      "result": "EE"
+    },
+    {
+      "function": "mode",
+      "args": "2",
+      "result": "66"
+    },
+    {
+      "function": "mode",
+      "args": "3",
+      "result": "22"
+    },
+    {
+      "function": "mode",
+      "args": "4",
+      "result": "33"
+    },
+    {
+      "function": "mode",
+      "args": "5",
+      "result": "BB"
+    },
+    {
+      "function": "mode",
+      "args": "6",
+      "result": "99"
+    },
+    {
+      "function": "mode",
+      "args": "7",
+      "result": "88"
+    },
+    {
+      "function": "mode",
+      "args": "8",
+      "result": "FF"
+    },
+    {
+      "function": "mode",
+      "args": "9",
+      "result": "FF"
+    },
+    {
+      "function": "mode",
+      "args": "10",
+      "result": "55"
+    },
+    {
+      "function": "mode",
+      "args": "11",
+      "result": "00"
+    },
+    {
+      "function": "mode",
+      "args": "12",
+      "result": "00"
+    },
+    {
+      "function": "mode",
+      "args": "13",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "14",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "15",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "16",
+      "result": "CC"
+    },
+    {
+      "function": "mode",
+      "args": "17",
+      "result": "EE"
+    },
+    {
+      "function": "mode",
+      "args": "18",
+      "result": "66"
+    },
+    {
+      "function": "mode",
+      "args": "19",
+      "result": "22"
+    },
+    {
+      "function": "mode",
+      "args": "20",
+      "result": "33"
+    },
+    {
+      "function": "mode",
+      "args": "21",
+      "result": "BB"
+    },
+    {
+      "function": "mode",
+      "args": "22",
+      "result": "99"
+    },
+    {
+      "function": "mode",
+      "args": "23",
+      "result": "88"
+    },
+    {
+      "function": "mode",
+      "args": "24",
+      "result": "FF"
+    },
+    {
+      "function": "mode",
+      "args": "25",
+      "result": "FF"
+    },
+    {
+      "function": "mode",
+      "args": "26",
+      "result": "55"
+    },
+    {
+      "function": "mode",
+      "args": "27",
+      "result": "00"
+    },
+    {
+      "function": "mode",
+      "args": "28",
+      "result": "00"
+    },
+    {
+      "function": "mode",
+      "args": "29",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "30",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "31",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "32",
+      "result": "CC"
+    },
+    {
+      "function": "mode",
+      "args": "33",
+      "result": "EE"
+    },
+    {
+      "function": "mode",
+      "args": "34",
+      "result": "66"
+    },
+    {
+      "function": "mode",
+      "args": "35",
+      "result": "22"
+    },
+    {
+      "function": "mode",
+      "args": "36",
+      "result": "33"
+    },
+    {
+      "function": "mode",
+      "args": "37",
+      "result": "BB"
+    },
+    {
+      "function": "mode",
+      "args": "38",
+      "result": "99"
+    },
+    {
+      "function": "mode",
+      "args": "39",
+      "result": "88"
+    },
+    {
+      "function": "mode",
+      "args": "40",
+      "result": "FF"
+    },
+    {
+      "function": "mode",
+      "args": "41",
+      "result": "FF"
+    },
+    {
+      "function": "mode",
+      "args": "42",
+      "result": "55"
+    },
+    {
+      "function": "mode",
+      "args": "43",
+      "result": "00"
+    },
+    {
+      "function": "mode",
+      "args": "44",
+      "result": "00"
+    },
+    {
+      "function": "mode",
+      "args": "45",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "46",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "47",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "48",
+      "result": "CC"
+    },
+    {
+      "function": "mode",
+      "args": "49",
+      "result": "EE"
+    },
+    {
+      "function": "mode",
+      "args": "50",
+      "result": "66"
+    },
+    {
+      "function": "mode",
+      "args": "51",
+      "result": "22"
+    },
+    {
+      "function": "mode",
+      "args": "52",
+      "result": "33"
+    },
+    {
+      "function": "mode",
+      "args": "53",
+      "result": "BB"
+    },
+    {
+      "function": "mode",
+      "args": "54",
+      "result": "99"
+    },
+    {
+      "function": "mode",
+      "args": "55",
+      "result": "88"
+    },
+    {
+      "function": "mode",
+      "args": "56",
+      "result": "FF"
+    },
+    {
+      "function": "mode",
+      "args": "57",
+      "result": "FF"
+    },
+    {
+      "function": "mode",
+      "args": "58",
+      "result": "55"
+    },
+    {
+      "function": "mode",
+      "args": "59",
+      "result": "00"
+    },
+    {
+      "function": "mode",
+      "args": "60",
+      "result": "00"
+    },
+    {
+      "function": "mode",
+      "args": "61",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "62",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "63",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "64",
+      "result": "CC"
+    },
+    {
+      "function": "mode",
+      "args": "65",
+      "result": "EE"
+    },
+    {
+      "function": "mode",
+      "args": "66",
+      "result": "66"
+    },
+    {
+      "function": "mode",
+      "args": "67",
+      "result": "22"
+    },
+    {
+      "function": "mode",
+      "args": "68",
+      "result": "33"
+    },
+    {
+      "function": "mode",
+      "args": "69",
+      "result": "BB"
+    },
+    {
+      "function": "mode",
+      "args": "70",
+      "result": "99"
+    },
+    {
+      "function": "mode",
+      "args": "71",
+      "result": "88"
+    },
+    {
+      "function": "mode",
+      "args": "72",
+      "result": "FF"
+    },
+    {
+      "function": "mode",
+      "args": "73",
+      "result": "FF"
+    },
+    {
+      "function": "mode",
+      "args": "74",
+      "result": "55"
+    },
+    {
+      "function": "mode",
+      "args": "75",
+      "result": "00"
+    },
+    {
+      "function": "mode",
+      "args": "76",
+      "result": "00"
+    },
+    {
+      "function": "mode",
+      "args": "77",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "78",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "79",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "80",
+      "result": "CC"
+    },
+    {
+      "function": "mode",
+      "args": "81",
+      "result": "EE"
+    },
+    {
+      "function": "mode",
+      "args": "82",
+      "result": "66"
+    },
+    {
+      "function": "mode",
+      "args": "83",
+      "result": "22"
+    },
+    {
+      "function": "mode",
+      "args": "84",
+      "result": "33"
+    },
+    {
+      "function": "mode",
+      "args": "85",
+      "result": "BB"
+    },
+    {
+      "function": "mode",
+      "args": "86",
+      "result": "99"
+    },
+    {
+      "function": "mode",
+      "args": "87",
+      "result": "88"
+    },
+    {
+      "function": "mode",
+      "args": "88",
+      "result": "FF"
+    },
+    {
+      "function": "mode",
+      "args": "89",
+      "result": "FF"
+    },
+    {
+      "function": "mode",
+      "args": "90",
+      "result": "55"
+    },
+    {
+      "function": "mode",
+      "args": "91",
+      "result": "00"
+    },
+    {
+      "function": "mode",
+      "args": "92",
+      "result": "00"
+    },
+    {
+      "function": "mode",
+      "args": "93",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "94",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "95",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "96",
+      "result": "CC"
+    },
+    {
+      "function": "mode",
+      "args": "97",
+      "result": "EE"
+    },
+    {
+      "function": "mode",
+      "args": "98",
+      "result": "66"
+    },
+    {
+      "function": "mode",
+      "args": "99",
+      "result": "22"
+    },
+    {
+      "function": "mode",
+      "args": "100",
+      "result": "33"
+    },
+    {
+      "function": "mode",
+      "args": "101",
+      "result": "BB"
+    },
+    {
+      "function": "mode",
+      "args": "102",
+      "result": "99"
+    },
+    {
+      "function": "mode",
+      "args": "103",
+      "result": "88"
+    },
+    {
+      "function": "mode",
+      "args": "104",
+      "result": "FF"
+    },
+    {
+      "function": "mode",
+      "args": "105",
+      "result": "FF"
+    },
+    {
+      "function": "mode",
+      "args": "106",
+      "result": "55"
+    },
+    {
+      "function": "mode",
+      "args": "107",
+      "result": "00"
+    },
+    {
+      "function": "mode",
+      "args": "108",
+      "result": "00"
+    },
+    {
+      "function": "mode",
+      "args": "109",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "110",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "111",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "112",
+      "result": "CC"
+    },
+    {
+      "function": "mode",
+      "args": "113",
+      "result": "EE"
+    },
+    {
+      "function": "mode",
+      "args": "114",
+      "result": "66"
+    },
+    {
+      "function": "mode",
+      "args": "115",
+      "result": "22"
+    },
+    {
+      "function": "mode",
+      "args": "116",
+      "result": "33"
+    },
+    {
+      "function": "mode",
+      "args": "117",
+      "result": "BB"
+    },
+    {
+      "function": "mode",
+      "args": "118",
+      "result": "99"
+    },
+    {
+      "function": "mode",
+      "args": "119",
+      "result": "88"
+    },
+    {
+      "function": "mode",
+      "args": "120",
+      "result": "FF"
+    },
+    {
+      "function": "mode",
+      "args": "121",
+      "result": "FF"
+    },
+    {
+      "function": "mode",
+      "args": "122",
+      "result": "55"
+    },
+    {
+      "function": "mode",
+      "args": "123",
+      "result": "00"
+    },
+    {
+      "function": "mode",
+      "args": "124",
+      "result": "00"
+    },
+    {
+      "function": "mode",
+      "args": "125",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "126",
+      "result": "AA"
+    },
+    {
+      "function": "mode",
+      "args": "127",
+      "result": "AA"
+    }
+  ]
+}

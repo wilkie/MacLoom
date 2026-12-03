@@ -1,0 +1,268 @@
+//! The SCSI Manager (`_SCSIDispatch`, `$A815`), as the oracle's Plus has
+//! it: on its bus an Apple CD-ROM, no disc in it, at ID 3; the hard disk
+//! at 6 where the Mac boots from one -- a Seagate ST225N, as MAME has it --
+//! else nothing there; the Mac itself at 7 [measured: `scsi`, `scsihd`].
+//!
+//! A transaction is `SCSIGet` (the bus taken: `SCSIGet` again before a
+//! select is `scMgrBusyErr`), `SCSISelect` of an ID, `SCSICmd`, the data
+//! by a transfer instruction block (`SCSIRead`, `SCSIRBlind`), and
+//! `SCSIComplete`, which gives the status and message and frees the bus.
+//! An ID no device answers fails the select, `scCommErr`, some 14.5 ticks
+//! on, the bus freed. The CD-ROM answers `INQUIRY` (a Sony CDU-8002),
+//! `TEST UNIT READY` (status 2, check condition: no disc), `REQUEST
+//! SENSE` (not ready), and `READ CAPACITY` with no data -- the read a
+//! phase error -- and status 2. The hard disk answers the four, its
+//! capacity the oracle's 20 MB disk's. Both refuse `READ DEFECT DATA`
+//! the same way: no data, status 2. `SCSIStat` is the bus's state as the Mac gave
+//! it: $1800 free after a floppy's boot or a reset, $1000 after a
+//! transaction or a hard disk's boot, $40 more while taken.
+//!
+//! Not yet: the hard disk's reads and writes, the other commands, and the
+//! block's instructions past `scInc`, `scNoInc`, `scAdd`, `scLoop`,
+//! `scNop` and `scStop`; each stops MacLoom by name.
+
+use crate::mac::{Mac, Stop};
+
+/// The selectors' results.
+const SC_COMM_ERR: i16 = 2;
+const SC_PHASE_ERR: i16 = 5;
+const SC_MGR_BUSY_ERR: i16 = 7;
+
+/// The bus's states, as `SCSIStat` gives them.
+const FREE: u16 = 0x1800;
+const DONE: u16 = 0x1000;
+const TAKEN: u16 = 0x0040;
+
+/// The devices' IDs, and what they answer [measured: `scsi`, `scsihd`].
+const CD_ROM: u16 = 3;
+const HARD_DISK: u16 = 6;
+const CD_INQUIRY: [u8; 36] = *b"\x05\x80\x01\x01\x31\x00\x00\x00SONY    CD-ROM CDU-8002 1.8g";
+const CD_SENSE: [u8; 18] = [
+    0xF0, 0, 2, 0, 0, 0, 0, 0x0A, 0, 0, 0, 0, 0xB0, 0, 0, 0, 0, 0,
+];
+const HD_INQUIRY: [u8; 36] = *b"\x00\x00\x05\x01\x34\x00\x00\x00 SEAGATE          ST225N1.00";
+/// The oracle's hard disk's blocks [measured: `scsihd` `capacity`].
+const DISK_BLOCKS: u32 = 40_960;
+const HD_SENSE: [u8; 18] = [0xF0, 0, 0, 0, 0, 0, 0, 0x0A, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+/// The bus, as the SCSI Manager leaves it between calls.
+#[derive(Clone, Debug, Default)]
+pub struct Scsi {
+    /// `SCSIGet` has taken it.
+    taken: bool,
+    /// The device selected.
+    selected: Option<u16>,
+    /// What the command gives back, the next byte to be read, and its
+    /// status; whether it had none to give, a read then a phase error.
+    data: Vec<u8>,
+    next: usize,
+    status: u16,
+    no_data: bool,
+    /// `SCSIStat`'s answer, `TAKEN` aside; none yet, the boot's.
+    stat: Option<u16>,
+}
+
+impl Mac {
+    /// Whether a device answers at the ID.
+    fn scsi_device(&self, id: u16) -> bool {
+        id == CD_ROM
+            || (id == HARD_DISK
+                && self
+                    .disk
+                    .as_ref()
+                    .is_some_and(crate::managers::disk::Disk::is_hard_disk))
+    }
+
+    /// The bus's state as the boot left it.
+    fn scsi_start(&self) -> u16 {
+        if self.scsi_device(HARD_DISK) {
+            DONE
+        } else {
+            FREE
+        }
+    }
+}
+
+/// `_SCSIDispatch`: the selector a word on top, its arguments under it,
+/// room for an `OSErr` (or `SCSIStat`'s word) under them.
+pub fn scsi_dispatch(mac: &mut Mac) -> Result<(), Stop> {
+    let sp = mac.cpu.registers.sp();
+    let selector = mac.word(sp);
+    let arg = sp + 2;
+    let (pops, result): (u32, u16) = match selector {
+        // SCSIReset.
+        0 => {
+            mac.scsi = Scsi {
+                stat: Some(FREE),
+                ..Scsi::default()
+            };
+            (0, 0)
+        }
+        // SCSIGet.
+        1 => {
+            if mac.scsi.taken {
+                (0, SC_MGR_BUSY_ERR as u16)
+            } else {
+                mac.scsi.taken = true;
+                (0, 0)
+            }
+        }
+        // SCSISelect(targetID).
+        2 => {
+            let id = mac.word(arg);
+            (2, select(mac, id)?)
+        }
+        // SCSICmd(buffer, count).
+        3 => {
+            let count = mac.word(arg);
+            let buffer = mac.long(arg + 2);
+            let cmd = mac.bytes(buffer, usize::from(count));
+            command(mac, &cmd)?;
+            (6, 0)
+        }
+        // SCSIComplete(VAR stat, VAR message, wait).
+        4 => {
+            let message = mac.long(arg + 4);
+            let stat = mac.long(arg + 8);
+            mac.set_word(stat, mac.scsi.status);
+            mac.set_word(message, 0);
+            mac.scsi = Scsi {
+                stat: Some(DONE),
+                ..Scsi::default()
+            };
+            (12, 0)
+        }
+        // SCSIRead(tibPtr), SCSIRBlind(tibPtr).
+        5 | 8 => {
+            if mac.scsi.no_data {
+                (4, SC_PHASE_ERR as u16)
+            } else {
+                let tib = mac.long(arg);
+                read(mac, tib)?;
+                (4, 0)
+            }
+        }
+        // SCSIStat.
+        10 => {
+            let stat = mac.scsi.stat.unwrap_or_else(|| mac.scsi_start());
+            (0, stat | if mac.scsi.taken { TAKEN } else { 0 })
+        }
+        _ => {
+            return Err(Stop::Unsupported(format!(
+                "SCSIDispatch's selector {selector} is not answered yet"
+            )));
+        }
+    };
+    let at = sp + 2 + pops;
+    mac.set_word(at, result);
+    mac.cpu.registers.set_sp(at);
+    Ok(())
+}
+
+/// A select: a device's ID selected; another, after the Mac's wait, the
+/// bus freed and `scCommErr`.
+fn select(mac: &mut Mac, id: u16) -> Result<u16, Stop> {
+    if mac.scsi_device(id) {
+        mac.scsi.selected = Some(id);
+        return Ok(0);
+    }
+    // Some 14.5 ticks [measured: `scsi`, 14 and 15 alike].
+    mac.idle(14)?;
+    mac.cpu.cycles += crate::devices::TICK / 2;
+    mac.scsi = Scsi {
+        stat: Some(FREE),
+        ..Scsi::default()
+    };
+    Ok(SC_COMM_ERR as u16)
+}
+
+/// A command to the device selected: its data and status made ready.
+fn command(mac: &mut Mac, cmd: &[u8]) -> Result<(), Stop> {
+    let Some(id) = mac.scsi.selected else {
+        return Err(Stop::Unsupported("SCSICmd with no device selected".into()));
+    };
+    let op = cmd.first().copied().unwrap_or(0);
+    // A six-byte command's allocation length; a ten-byte's, all of it.
+    let length = if op < 0x20 {
+        usize::from(cmd.get(4).copied().unwrap_or(0))
+    } else {
+        usize::MAX
+    };
+    let cd = id == CD_ROM;
+    let (data, status): (Vec<u8>, u16) = match op {
+        0x12 => ((if cd { CD_INQUIRY } else { HD_INQUIRY }).to_vec(), 0),
+        0x00 => (Vec::new(), if cd { 2 } else { 0 }),
+        0x03 => ((if cd { CD_SENSE } else { HD_SENSE }).to_vec(), 0),
+        0x25 if cd => (Vec::new(), 2),
+        // READ DEFECT DATA: refused by both, check condition.
+        0x37 => (Vec::new(), 2),
+        // The last block and the block's size: the whole disk's, as the
+        // oracle's is -- 20 MB, made by `install-hd.mjs`, its partition map
+        // and driver before the volume MacLoom is given.
+        0x25 => {
+            let mut c = (DISK_BLOCKS - 1).to_be_bytes().to_vec();
+            c.extend_from_slice(&512u32.to_be_bytes());
+            (c, 0)
+        }
+        _ => {
+            return Err(Stop::Unsupported(format!(
+                "SCSI command {cmd:02X?} to ID {id} is not answered yet"
+            )));
+        }
+    };
+    mac.scsi.no_data = data.is_empty();
+    mac.scsi.data = data[..data.len().min(length)].to_vec();
+    mac.scsi.next = 0;
+    mac.scsi.status = status;
+    Ok(())
+}
+
+/// A transfer instruction block run, the command's data read into the
+/// guest's memory: each instruction an opcode word and two longs.
+fn read(mac: &mut Mac, tib: u32) -> Result<(), Stop> {
+    let mut pc = tib;
+    for _ in 0..10_000 {
+        let op = mac.word(pc);
+        let (p1, p2) = (mac.long(pc + 2), mac.long(pc + 6));
+        match op {
+            // scInc: p2 bytes to p1, p1 moved on past them.
+            1 | 2 => {
+                for i in 0..p2 {
+                    let b = mac.scsi.data.get(mac.scsi.next).copied().unwrap_or(0);
+                    mac.scsi.next += 1;
+                    let to = if op == 1 { p1 + i } else { p1 };
+                    mac.set_byte(to, b);
+                }
+                if op == 1 {
+                    mac.set_long(pc + 2, p1 + p2);
+                }
+            }
+            // scAdd: p2 added to the long at p1.
+            3 => {
+                let v = mac.long(p1).wrapping_add(p2);
+                mac.set_long(p1, v);
+            }
+            // scLoop: back p1 bytes, p2 times.
+            5 => {
+                if p2 > 1 {
+                    mac.set_long(pc + 6, p2 - 1);
+                    pc = pc.wrapping_add(p1);
+                    continue;
+                }
+            }
+            // scNop.
+            6 => {}
+            // scStop.
+            7 => return Ok(()),
+            _ => {
+                return Err(Stop::Unsupported(format!(
+                    "a SCSI transfer block's instruction {op} is not done yet"
+                )));
+            }
+        }
+        pc += 10;
+    }
+    Err(Stop::Unsupported(
+        "a SCSI transfer block that never stops".into(),
+    ))
+}

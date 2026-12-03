@@ -94,6 +94,17 @@
     "probe": "copybits",
     "system": "System 6.0.8"
   },
+  "copymodes": {
+    "functions": {
+      "mode": {
+        "agree": 128,
+        "records": 128
+      }
+    },
+    "machine": "plus",
+    "probe": "copymodes",
+    "system": "System 6.0.8"
+  },
   "decstr": {
     "functions": {
       "cstr2dec": {
@@ -641,6 +652,21 @@
     "probe": "mpp",
     "system": "System 6.0.8"
   },
+  "pixpict": {
+    "functions": {
+      "bits": {
+        "agree": 18,
+        "records": 18
+      },
+      "pix": {
+        "agree": 54,
+        "records": 54
+      }
+    },
+    "machine": "plus",
+    "probe": "pixpict",
+    "system": "System 6.0.8"
+  },
   "qdglobals": {
     "functions": {
       "globals": {
@@ -978,6 +1004,84 @@
     },
     "machine": "plus",
     "probe": "scriptvars",
+    "system": "System 6.0.8"
+  },
+  "scsi": {
+    "functions": {
+      "capacity": {
+        "agree": 8,
+        "records": 8
+      },
+      "defect": {
+        "agree": 8,
+        "records": 8
+      },
+      "idle": {
+        "agree": 1,
+        "records": 1
+      },
+      "inquiry": {
+        "agree": 8,
+        "records": 8
+      },
+      "reset": {
+        "agree": 1,
+        "records": 1
+      },
+      "sense": {
+        "agree": 8,
+        "records": 8
+      },
+      "tur": {
+        "agree": 8,
+        "records": 8
+      },
+      "twice": {
+        "agree": 1,
+        "records": 1
+      }
+    },
+    "machine": "plus",
+    "probe": "scsi",
+    "system": "System 6.0.8"
+  },
+  "scsihd": {
+    "functions": {
+      "capacity": {
+        "agree": 8,
+        "records": 8
+      },
+      "defect": {
+        "agree": 8,
+        "records": 8
+      },
+      "idle": {
+        "agree": 1,
+        "records": 1
+      },
+      "inquiry": {
+        "agree": 8,
+        "records": 8
+      },
+      "reset": {
+        "agree": 1,
+        "records": 1
+      },
+      "sense": {
+        "agree": 8,
+        "records": 8
+      },
+      "tur": {
+        "agree": 8,
+        "records": 8
+      },
+      "twice": {
+        "agree": 1,
+        "records": 1
+      }
+    },
+    "machine": "plus",
+    "probe": "scsihd",
     "system": "System 6.0.8"
   },
   "shapes": {

@@ -309,7 +309,6 @@ impl Mac {
                     0x0C00 => Some(24),
                     0x001C | 0x001E | 0x8000..=0x80FF => Some(0),
                     0x001A | 0x001B | 0x001D | 0x001F => Some(6),
-                    0x002C => Some(2 + usize::from(self::word(pic, at)?)),
                     0x0100..=0x7FFF => Some(2 * usize::from(word >> 8)),
                     0x8100..=0xFFFF => Some(4 + long_at(pic, at) as usize),
                     _ => None,
@@ -685,7 +684,7 @@ impl Mac {
             bounds,
             src_rect,
             map.rect(dst_rect),
-            mode,
+            boolean_mode(mode),
             mask,
         );
         if mask != 0 {
@@ -768,6 +767,22 @@ pub fn draw_picture(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let pic = mac.bytes(mac.deref(h), size);
     mac.draw_picture(&pic, dst)?;
     Ok(Answer::Nothing)
+}
+
+/// A picture's colour modes as a Plus draws its bits: each a boolean mode
+/// -- where `CopyBits` itself takes the mode's low bits (`copymodes`).
+/// `blend` and `ditherCopy` copy; `addPin` and `adMax` clear; `addOver`,
+/// `subOver` and `hilite` invert; `subPin`, `transparent` and `adMin` or
+/// [measured: `pixpict` `bits`, `pix`]. `ZipIt`'s picture is a pixmap in
+/// `transparent`.
+fn boolean_mode(mode: u16) -> u16 {
+    match mode {
+        32 | 64 => 0,
+        35 | 36 | 39 => 1,
+        34 | 38 | 50 => 2,
+        33 | 37 => 3,
+        m => m,
+    }
 }
 
 #[cfg(test)]

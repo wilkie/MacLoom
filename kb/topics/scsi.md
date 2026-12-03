@@ -1,0 +1,37 @@
+---
+kind: topic
+name: The SCSI Manager
+probes: [scsi, scsihd]
+source: crates/macloom-toolbox/src/managers/scsi.rs
+---
+
+The SCSI bus as the oracle's Plus has it, and the SCSI Manager
+(`_SCSIDispatch`, `$A815`) a program asks of it.
+
+## Observed behaviour
+
+- [[measured]] MAME's Plus has an Apple CD-ROM, no disc, at ID 3; its hard
+  disk at 6 where it boots from one (a Seagate ST225N, 40,960 blocks of 512
+  -- the 20 MB disk `install-hd.mjs` makes), else nothing at 6; the Mac at
+  7. No other ID answers [[probe:scsi]] [[probe:scsihd]].
+- [[measured]] `SCSIGet` takes the bus; again before a select,
+  `scMgrBusyErr` (7). `SCSISelect` of an ID nothing answers fails,
+  `scCommErr` (2), 14 or 15 ticks on, the bus free again.
+- [[measured]] The CD-ROM: `INQUIRY` "SONY CD-ROM CDU-8002 1.8g"; `TEST
+  UNIT READY` status 2; `REQUEST SENSE` not ready; `READ CAPACITY` no data
+  (the read `scPhaseErr`, 5) and status 2. The hard disk: its `INQUIRY`,
+  ready, no sense, its capacity. Both refuse `READ DEFECT DATA` alike: no
+  data, status 2. `SCSIComplete` gives the status and message 0.
+- [[measured]] `SCSIStat`: $1800 free after a floppy's boot or a reset,
+  $1000 after a transaction or the hard disk's boot, $40 more while taken.
+- [[observed]] ZipIt's SoftLock selects the boot disk and asks its defect
+  list, refused: "Your SoftLock ID is none" -- the same as the Mac's,
+  every pixel.
+
+## Implementation
+
+- MacLoom keeps the bus's state between calls and answers the commands
+  above from tables of the Mac's bytes; the transfer blocks' `scInc`,
+  `scNoInc`, `scAdd`, `scLoop`, `scNop` and `scStop` are run. The hard
+  disk's reads and writes, other commands, and the other selectors stop
+  MacLoom by name.

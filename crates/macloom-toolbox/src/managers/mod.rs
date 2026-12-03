@@ -22,6 +22,7 @@ pub mod resource;
 pub mod sane;
 pub mod scrap;
 pub mod script;
+pub mod scsi;
 pub mod segment;
 pub mod sound;
 pub mod syserror;

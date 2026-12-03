@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: CopyBits
-probes: [copybits, stretch]
+probes: [copybits, stretch, copymodes]
 source: crates/macloom-toolbox/src/managers/quickdraw.rs
 ---
 
@@ -15,6 +15,11 @@ agreeing) and [[probe:stretch]] (104 records, 103 agreeing):
 
 - [[measured]] The eight source modes are what their names say, at any bit
   alignment of source and destination.
+- [[measured]] Any mode is taken by its low four bits: 36 is `notSrcCopy`,
+  64 `srcCopy`. The pattern modes (8 to 15) act as though the pattern were
+  black, the source unread: `patCopy` and `patOr` set, `patXor` inverts,
+  `patBic` and `notPatCopy` clear, the rest leave the destination
+  [[probe:copymodes]], every mode 0 to 127.
 - [[measured]] The destination is clipped to its bitmap and to `maskRgn`,
   and to the port's `visRgn` and `clipRgn` only where it is the current
   port's own bitmap: copied into another bitmap, the port's clip does not

@@ -1,0 +1,232 @@
+{
+  "probe": "scsihd",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "a11439f9bb1d852c91f4338af14c0ad55ae870241f9fc9125f9e95f397e51518"
+  },
+  "records": [
+    {
+      "function": "idle",
+      "args": "",
+      "result": "1000"
+    },
+    {
+      "function": "twice",
+      "args": "",
+      "result": "0,1040,7,1040,2"
+    },
+    {
+      "function": "inquiry",
+      "args": "0",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE/1800/7"
+    },
+    {
+      "function": "tur",
+      "args": "0",
+      "result": "0,2,-,-,-/-1,-1//1800/7"
+    },
+    {
+      "function": "sense",
+      "args": "0",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE/1800/7"
+    },
+    {
+      "function": "capacity",
+      "args": "0",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEEEEEEEEEE/1800/7"
+    },
+    {
+      "function": "defect",
+      "args": "0",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEE/1800/7"
+    },
+    {
+      "function": "inquiry",
+      "args": "1",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE/1800/7"
+    },
+    {
+      "function": "tur",
+      "args": "1",
+      "result": "0,2,-,-,-/-1,-1//1800/7"
+    },
+    {
+      "function": "sense",
+      "args": "1",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE/1800/7"
+    },
+    {
+      "function": "capacity",
+      "args": "1",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEEEEEEEEEE/1800/7"
+    },
+    {
+      "function": "defect",
+      "args": "1",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEE/1800/7"
+    },
+    {
+      "function": "inquiry",
+      "args": "2",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE/1800/7"
+    },
+    {
+      "function": "tur",
+      "args": "2",
+      "result": "0,2,-,-,-/-1,-1//1800/7"
+    },
+    {
+      "function": "sense",
+      "args": "2",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE/1800/7"
+    },
+    {
+      "function": "capacity",
+      "args": "2",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEEEEEEEEEE/1800/7"
+    },
+    {
+      "function": "defect",
+      "args": "2",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEE/1800/7"
+    },
+    {
+      "function": "inquiry",
+      "args": "3",
+      "result": "0,0,0,0,0/0,0/0580010131000000534F4E592020202043442D524F4D204344552D3830303220312E3867/1000/0"
+    },
+    {
+      "function": "tur",
+      "args": "3",
+      "result": "0,0,0,-,0/2,0//1000/0"
+    },
+    {
+      "function": "sense",
+      "args": "3",
+      "result": "0,0,0,0,0/0,0/F00002000000000A00000000B00000000000/1000/0"
+    },
+    {
+      "function": "capacity",
+      "args": "3",
+      "result": "0,0,0,5,0/2,0/EEEEEEEEEEEEEEEE/1000/0"
+    },
+    {
+      "function": "defect",
+      "args": "3",
+      "result": "0,0,0,5,0/2,0/EEEEEEEE/1000/0"
+    },
+    {
+      "function": "inquiry",
+      "args": "4",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE/1800/7"
+    },
+    {
+      "function": "tur",
+      "args": "4",
+      "result": "0,2,-,-,-/-1,-1//1800/7"
+    },
+    {
+      "function": "sense",
+      "args": "4",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE/1800/7"
+    },
+    {
+      "function": "capacity",
+      "args": "4",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEEEEEEEEEE/1800/7"
+    },
+    {
+      "function": "defect",
+      "args": "4",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEE/1800/7"
+    },
+    {
+      "function": "inquiry",
+      "args": "5",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE/1800/7"
+    },
+    {
+      "function": "tur",
+      "args": "5",
+      "result": "0,2,-,-,-/-1,-1//1800/7"
+    },
+    {
+      "function": "sense",
+      "args": "5",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE/1800/7"
+    },
+    {
+      "function": "capacity",
+      "args": "5",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEEEEEEEEEE/1800/7"
+    },
+    {
+      "function": "defect",
+      "args": "5",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEE/1800/7"
+    },
+    {
+      "function": "inquiry",
+      "args": "6",
+      "result": "0,0,0,0,0/0,0/000005013400000020534541474154452020202020202020202053543232354E312E3030/1000/0"
+    },
+    {
+      "function": "tur",
+      "args": "6",
+      "result": "0,0,0,-,0/0,0//1000/0"
+    },
+    {
+      "function": "sense",
+      "args": "6",
+      "result": "0,0,0,0,0/0,0/F00000000000000A00000000000000000000/1000/0"
+    },
+    {
+      "function": "capacity",
+      "args": "6",
+      "result": "0,0,0,0,0/0,0/00009FFF00000200/1000/0"
+    },
+    {
+      "function": "defect",
+      "args": "6",
+      "result": "0,0,0,5,0/2,0/EEEEEEEE/1000/0"
+    },
+    {
+      "function": "inquiry",
+      "args": "7",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE/1800/7"
+    },
+    {
+      "function": "tur",
+      "args": "7",
+      "result": "0,2,-,-,-/-1,-1//1800/7"
+    },
+    {
+      "function": "sense",
+      "args": "7",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE/1800/7"
+    },
+    {
+      "function": "capacity",
+      "args": "7",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEEEEEEEEEE/1800/7"
+    },
+    {
+      "function": "defect",
+      "args": "7",
+      "result": "0,2,-,-,-/-1,-1/EEEEEEEE/1800/7"
+    },
+    {
+      "function": "reset",
+      "args": "",
+      "result": "0,1800"
+    }
+  ]
+}

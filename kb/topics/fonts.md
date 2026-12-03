@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: Fonts and text
-probes: [fonts, scriptvars, charpix, textcopy, styles14, nfnt]
+probes: [fonts, scriptvars, charpix, textcopy, styles14, nfnt, glyphstate]
 source: crates/macloom-toolbox/src/quickdraw/font.rs
 ---
 
@@ -73,6 +73,25 @@ every `CharWidth` for nine families at nine sizes, and 27 drawings.
 - [[measured]] `SetFractEnable` ($A814) sets `FractEnable` ($BF4) as
   `SetFScaleDisable` sets its flag, and `LastSpExtra` -1
   [[probe:fscale]].
+- [[measured]] With `FractEnable` set, text moves by the family's `FOND`
+  widths (4.12 ems) times the size made: the table for the style's bold
+  and italic where the `FOND` has one (Times has all four), and the
+  `FOND`'s property for each other style (outline 1/16 em). Each glyph is
+  drawn where the pen rounds to -- bold smeared as ever, no wider; the
+  pen and `StringWidth` end at the total with its fraction dropped (Times
+  12 "ACTION Files": 71.65, 71), the underline at it rounded (72). A
+  scaled size is laid out so at the size made, then stretched (Times 72
+  from 12: the pen 426 on). Every pixel of Times 12 plain, bold, italic,
+  both, underline and outline, and 24, 48 and 72 [[probe:glyphstate]].
+- [[measured]] A scaled size in a style is the line styled at the size
+  made, its extra that size's, then stretched: Times bold 48 is bold 12
+  four times over, the pen 8 + 82 x 4 [[probe:glyphstate]] (MacLoom had
+  drawn it plain).
+- [[measured]] A picture's glyphState opcode ($002E) changes nothing a
+  Plus draws: fractional widths in it or not, the text is as without it,
+  and `FractEnable` as it was [[probe:glyphstate]]. ACTION Files sets
+  `FractEnable` itself, by its low memory, and its manual's title is
+  drawn in fractions [corpus: `actionfiles-action-files-manual`].
 
 ## The Script Manager
 

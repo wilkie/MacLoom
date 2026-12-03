@@ -775,6 +775,21 @@
     "probe": "gestalta0hd",
     "system": "System 6.0.8"
   },
+  "glyphstate": {
+    "functions": {
+      "draw": {
+        "agree": 18,
+        "records": 18
+      },
+      "width": {
+        "agree": 4,
+        "records": 4
+      }
+    },
+    "machine": "plus",
+    "probe": "glyphstate",
+    "system": "System 6.0.8"
+  },
   "grafprocs": {
     "functions": {
       "calls": {

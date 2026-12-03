@@ -21,6 +21,8 @@ const TX_FACE: u32 = 70;
 const TX_MODE: u32 = 72;
 const TX_SIZE: u32 = 74;
 const SP_EXTRA: u32 = 76;
+/// `FractEnable`: fractional widths on (`SetFractEnable`).
+const FRACT_ENABLE: u32 = 0xBF4;
 
 impl Mac {
     /// The font the current port draws in, and how it is scaled.
@@ -56,14 +58,59 @@ impl Mac {
 
     /// What the current style adds to every advance, for the current font.
     fn style_extra(&self, choice: Choice) -> i16 {
+        self.style_extra_at(choice.family, choice.asked)
+    }
+
+    /// What the current style adds to every advance, a family at a size.
+    fn style_extra_at(&self, family: i16, size: i16) -> i16 {
         let face = self.face();
         let extras = self.system.as_ref().map_or([1, 0, 0, 1, 2, -1, 1], |s| {
-            style_extras(&[&self.app, s], choice.family, choice.asked)
+            style_extras(&[&self.app, s], family, size)
         });
         (0..7)
             .filter(|k| face & (1 << k) != 0)
             .map(|k| extras[k])
             .sum()
+    }
+
+    /// With `FractEnable` ($0BF4) set, text's advances in 16.16 fixed,
+    /// at the size the font was made: each the family's `FOND` width in
+    /// the table for the style's bold and italic (Times has all four), the
+    /// plain one where it lacks it and the `FOND`'s property for each of
+    /// those styles added; and the property for each other style, outline
+    /// 1/16 em -- times the size. The pen moves by them and each glyph is
+    /// drawn where the pen rounds to, bold's glyph smeared as ever but no
+    /// wider; the pen and a width left at the total, its fraction dropped
+    /// (71.65 is 71) [measured: `glyphstate`, Times 12 "ACTION Files"
+    /// plain, bold, italic, both, underline and outline, `width`]. None
+    /// otherwise: the strike's whole advances.
+    fn fract_advances(&self, choice: Choice) -> Option<Vec<i32>> {
+        if self.byte(FRACT_ENABLE) == 0 {
+            return None;
+        }
+        let system = self.system.as_ref()?;
+        let forks = [&self.app, system];
+        let face = u16::from(self.face());
+        let props = crate::quickdraw::font::fond_properties(&forks, choice.family)?;
+        let (widths, covered) =
+            match crate::quickdraw::font::fond_widths(&forks, choice.family, face & 3) {
+                Some(w) => (w, face & 3),
+                None => (
+                    crate::quickdraw::font::fond_widths(&forks, choice.family, 0)?,
+                    0,
+                ),
+            };
+        let extra: i32 = (0..7)
+            .filter(|&k| face & (1 << k) != 0 && covered & (1 << k) == 0)
+            .map(|k| i32::from(props[k]))
+            .sum();
+        let size = i32::from(choice.made);
+        Some(
+            widths
+                .iter()
+                .map(|&w| ((i32::from(w) + extra) * size) << 4)
+                .collect(),
+        )
     }
 
     /// The current port's style.
@@ -99,6 +146,10 @@ impl Mac {
 
     pub(crate) fn text_width(&mut self, bytes: &[u8]) -> Result<i16, Stop> {
         let (choice, font) = self.current_font()?;
+        if let Some(fract) = self.fract_advances(choice) {
+            let total: i32 = bytes.iter().map(|&c| fract[usize::from(c)]).sum();
+            return Ok(choice.scale_width((total >> 16) as i16));
+        }
         let extra = self.style_extra(choice);
         Ok(bytes
             .iter()
@@ -121,22 +172,13 @@ impl Mac {
             self.word(port + PN_LOC + 2) as i16,
             self.word(port + PN_LOC) as i16,
         );
-        // The line at the size made: its pixels, from the pen's left.
-        let mut pixels = Vec::new();
-        let mut x = 0i16;
-        for &c in bytes {
-            let g = font.glyph(c);
-            let start = x + font.kern_max + g.offset;
-            for row in 0..font.height {
-                for col in 0..g.image_width {
-                    if font.strike_pixel(g.column + col, row) {
-                        pixels.push((start + col as i16, row as i16));
-                    }
-                }
-            }
-            x += g.advance;
-        }
-        let width = x;
+        let fract = self.fract_advances(choice);
+        // The pen at a character, from the line's start, rounded; and the
+        // whole line's, its fraction dropped (`fract_advances`).
+        let at = |f: &[i32], i: usize| -> i16 {
+            let sum: i32 = bytes[..i].iter().map(|&c| f[usize::from(c)]).sum();
+            ((sum + 0x8000) >> 16) as i16
+        };
         let bits = self.bitmap_of(port + PORT_BITS);
         // A hidden pen draws nothing: the line clipped away whole, the pen
         // still moved past it [measured: `hidepen`].
@@ -147,51 +189,68 @@ impl Mac {
         } else {
             crate::quickdraw::region::Region::empty()
         };
-        let put = |mac: &mut Self, x: i16, y: i16| {
-            if clip.contains(crate::quickdraw::rect::Point { v: y, h: x }) {
-                mac.text_pixel(bits, x, y, mode);
-            }
-        };
+        // The line at the size made, styled: each glyph styled on its own,
+        // relative to the pen and the baseline, and all of them OR'd -- a
+        // style's extra that size's [measured: `glyphstate` `bold48`, Times
+        // bold 12 stretched four times].
         let face = self.face();
-        let extra = self.style_extra(choice);
-        if choice.made == choice.asked {
-            // Each glyph styled on its own, relative to the pen and the
-            // baseline, and all of them OR'd.
-            let mut drawn: HashSet<(i16, i16)> = HashSet::new();
-            let mut x = 0i16;
-            for &c in bytes {
-                let g = font.glyph(c);
-                let start = x + font.kern_max + g.offset;
-                let mut glyph: HashSet<(i16, i16)> = HashSet::new();
-                for row in 0..font.height {
-                    for col in 0..g.image_width {
-                        if font.strike_pixel(g.column + col, row) {
-                            glyph.insert((start + col as i16, row as i16 - font.ascent));
-                        }
+        let extra = self.style_extra_at(choice.family, choice.made);
+        let mut drawn: HashSet<(i16, i16)> = HashSet::new();
+        let mut x = 0i16;
+        for (i, &c) in bytes.iter().enumerate() {
+            if let Some(f) = &fract {
+                x = at(f, i);
+            }
+            let g = font.glyph(c);
+            let start = x + font.kern_max + g.offset;
+            let mut glyph: HashSet<(i16, i16)> = HashSet::new();
+            for row in 0..font.height {
+                for col in 0..g.image_width {
+                    if font.strike_pixel(g.column + col, row) {
+                        glyph.insert((start + col as i16, row as i16 - font.ascent));
                     }
                 }
-                drawn.extend(slanted(&glyph, face, font.descent));
-                x += g.advance + extra;
             }
-            // The underline joins the line before it is hollowed, and is
-            // outlined and shadowed with it [measured: `styles`, 25, 127].
-            if face & UNDERLINE != 0 {
-                let gaps = underline(&drawn, x);
-                drawn.extend(gaps.into_iter().map(|x| (x, 1)));
-            }
-            let drawn = hollowed(&drawn, face);
+            drawn.extend(slanted(&glyph, face, font.descent));
+            x += g.advance + extra;
+        }
+        // In fractions the underline runs to the total rounded, the pen to
+        // it with its fraction dropped [measured: `glyphstate`
+        // `underline12f`, 72 and 71].
+        let mut line_end = x;
+        if let Some(f) = &fract {
+            line_end = at(f, bytes.len());
+            x = (bytes.iter().map(|&c| f[usize::from(c)]).sum::<i32>() >> 16) as i16;
+        }
+        // The underline joins the line before it is hollowed, and is
+        // outlined and shadowed with it [measured: `styles`, 25, 127].
+        if face & UNDERLINE != 0 {
+            let gaps = underline(&drawn, line_end);
+            drawn.extend(gaps.into_iter().map(|x| (x, 1)));
+        }
+        let drawn = hollowed(&drawn, face);
+        if choice.made == choice.asked {
             if mode.trailing_zeros() >= 2 {
                 self.copy_text_box(&drawn, (h, v), x, &font, bits, &clip, mode);
             } else {
                 for &(px, py) in &drawn {
-                    put(self, h + px, v + py);
+                    if clip.contains(crate::quickdraw::rect::Point {
+                        v: v + py,
+                        h: h + px,
+                    }) {
+                        self.text_pixel(bits, h + px, v + py, mode);
+                    }
                 }
             }
             self.set_word(port + PN_LOC + 2, (h + x) as u16);
             return Ok(());
         }
-        let on: HashSet<(i16, i16)> = pixels.into_iter().collect();
-        self.draw_scaled(&on, choice, &font, width, (h, v), mode, bits, &clip);
+        // Scaled: from the top of the font's rectangle.
+        let on: HashSet<(i16, i16)> = drawn
+            .into_iter()
+            .map(|(px, py)| (px, py + font.ascent))
+            .collect();
+        self.draw_scaled(&on, choice, &font, x, (h, v), mode, bits, &clip);
         Ok(())
     }
 
@@ -526,10 +585,10 @@ pub fn set_f_scale_disable(mac: &mut Mac, args: &mut Args) -> Result<Answer, Sto
 
 /// `SetFractEnable(fractEnable)` (`$A814`): `FractEnable` ($BF4) 1 or
 /// nought, and `LastSpExtra` -1, as `SetFScaleDisable` [measured:
-/// `fscale`]. MacLoom's text is not yet measured in fractions either way.
+/// `fscale`]. Text in fractions: `Mac::fract_advances`.
 pub fn set_fract_enable(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let enable = args.boolean(mac);
-    mac.set_byte(0xBF4, u8::from(enable));
+    mac.set_byte(FRACT_ENABLE, u8::from(enable));
     mac.set_long(0xB4C, u32::MAX);
     Ok(Answer::Nothing)
 }

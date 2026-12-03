@@ -256,6 +256,60 @@ pub fn choose(forks: &[&Fork], family: i16, size: i16) -> Option<Choice> {
     })
 }
 
+/// A family's fractional widths in a style, from its `FOND`'s width
+/// table: each character's advance in ems, 4.12 fixed -- the table at the
+/// long at offset 16, its count less one, then for each style it has a
+/// style word and a width for each of `ffFirstChar` (offset 4) to
+/// `ffLastChar` (6) and two more, the missing character's among them; a
+/// character outside the range takes the missing one's [documented: Inside
+/// Macintosh IV-37]. Times has plain, bold, italic and both. None where
+/// the family has no `FOND`, no table, or none for the style.
+pub fn fond_widths(forks: &[&Fork], family: i16, style: u16) -> Option<[u16; 256]> {
+    let fond = forks
+        .iter()
+        .find_map(|f| f.get(OsType::new(b"FOND"), family))?;
+    let d = &fond.data;
+    let word = |i: usize| d.get(i..i + 2).map(|b| u16::from_be_bytes([b[0], b[1]]));
+    let long = |i: usize| {
+        d.get(i..i + 4)
+            .map(|b| u32::from_be_bytes([b[0], b[1], b[2], b[3]]))
+    };
+    let at = long(16)? as usize;
+    if at == 0 {
+        return None;
+    }
+    let (first, last) = (word(4)? as i16, word(6)? as i16);
+    if first < 0 || last < first || last > 255 {
+        return None;
+    }
+    let count = usize::from(word(at)?) + 1;
+    let each = (last - first) as usize + 3;
+    let table = (0..count)
+        .map(|k| at + 2 + k * (2 + 2 * each))
+        .find(|&t| word(t) == Some(style))?;
+    let missing = word(table + 2 + 2 * (each - 2))?;
+    let mut out = [missing; 256];
+    for c in first..=last {
+        out[c as usize] = word(table + 2 + 2 * (c - first) as usize)?;
+    }
+    Some(out)
+}
+
+/// A family's style properties, from its `FOND` (offset 28, 4.12 ems):
+/// what bold, italic, underline, outline, shadow, condense and extend each
+/// add to an advance. None without a `FOND`.
+pub fn fond_properties(forks: &[&Fork], family: i16) -> Option<[i16; 7]> {
+    let fond = forks
+        .iter()
+        .find_map(|f| f.get(OsType::new(b"FOND"), family))?;
+    let mut out = [0; 7];
+    for (k, v) in out.iter_mut().enumerate() {
+        let at = 28 + 2 * (k + 1);
+        *v = i16::from_be_bytes(fond.data.get(at..at + 2)?.try_into().ok()?);
+    }
+    Some(out)
+}
+
 /// What each style adds to a character's advance, for a family at a size:
 /// bold, italic, underline, outline, shadow, condense, extend, in order.
 ///

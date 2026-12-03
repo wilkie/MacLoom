@@ -1,0 +1,127 @@
+{
+  "probe": "glyphstate",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "862e8053cad2c1c001b6dde141afd0e58ab54f458fd4a7c07302849455f5d842"
+  },
+  "records": [
+    {
+      "function": "draw",
+      "args": "pic12",
+      "result": "8-22 24-33 35-41 43-50 55-60 62-71 73-76 pen 0 fract 0"
+    },
+    {
+      "function": "draw",
+      "args": "pic12off",
+      "result": "8-22 24-33 35-41 43-50 55-60 62-71 73-76 pen 0 fract 0"
+    },
+    {
+      "function": "draw",
+      "args": "pic72",
+      "result": "8-97 104-163 170-211 218-265 290-325 332-391 398-421 pen 0 fract 0"
+    },
+    {
+      "function": "draw",
+      "args": "pic72off",
+      "result": "8-97 104-163 170-211 218-265 290-325 332-391 398-421 pen 0 fract 0"
+    },
+    {
+      "function": "draw",
+      "args": "pic72none",
+      "result": "8-97 104-163 170-211 218-265 290-325 332-391 398-421 pen 0 fract 0"
+    },
+    {
+      "function": "draw",
+      "args": "str12",
+      "result": "8-22 24-33 35-41 43-50 55-60 62-71 73-76 pen 78 fract 0"
+    },
+    {
+      "function": "draw",
+      "args": "str12f",
+      "result": "8-15 17-23 25-34 36-42 45-52 56-61 63-68 70-73 75-78 pen 79 fract 1"
+    },
+    {
+      "function": "draw",
+      "args": "str72",
+      "result": "8-97 104-163 170-211 218-265 290-325 332-391 398-421 pen 428 fract 0"
+    },
+    {
+      "function": "draw",
+      "args": "str72f",
+      "result": "8-55 62-103 110-169 176-217 230-277 296-331 338-373 380-403 410-433 pen 434 fract 1"
+    },
+    {
+      "function": "draw",
+      "args": "bold12f",
+      "result": "8-36 38-45 47-55 59-82 pen 82 fract 1"
+    },
+    {
+      "function": "draw",
+      "args": "bold48f",
+      "result": "8-123 128-159 164-199 212-307 pen 304 fract 1"
+    },
+    {
+      "function": "draw",
+      "args": "bold24f",
+      "result": "8-65 68-83 86-103 110-157 pen 156 fract 1"
+    },
+    {
+      "function": "draw",
+      "args": "italic12f",
+      "result": "9-20 22-39 41-80 pen 77 fract 1"
+    },
+    {
+      "function": "draw",
+      "args": "bolditalic12f",
+      "result": "9-84 pen 80 fract 1"
+    },
+    {
+      "function": "draw",
+      "args": "underline12f",
+      "result": "8-79 pen 79 fract 1"
+    },
+    {
+      "function": "draw",
+      "args": "outline12f",
+      "result": "7-56 61-87 pen 88 fract 1"
+    },
+    {
+      "function": "draw",
+      "args": "bold12",
+      "result": "8-24 26-37 39-46 48-56 62-68 70-82 84-88 pen 90 fract 0"
+    },
+    {
+      "function": "draw",
+      "args": "bold48",
+      "result": "8-75 80-127 132-163 168-203 224-251 256-307 312-331 pen 336 fract 0"
+    },
+    {
+      "function": "width",
+      "args": "12",
+      "result": "70"
+    },
+    {
+      "function": "width",
+      "args": "12f",
+      "result": "71"
+    },
+    {
+      "function": "width",
+      "args": "72",
+      "result": "420"
+    },
+    {
+      "function": "width",
+      "args": "72f",
+      "result": "426"
+    }
+  ]
+}

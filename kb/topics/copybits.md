@@ -36,6 +36,14 @@ agreeing) and [[probe:stretch]] (104 records, all agreeing):
   that land together are OR'd (black wins) -- a column where its centre
   falls, `floor((s + ½)·dst/src)`, a row at `round(s·dst/src)`, a half down.
   Every height from 1 to 40, every width from 1 to 64 but one.
+- [[read out]] Rows are stepped by an error term, not by centres
+  (`StretchBits`, $40D2D2 to $40D3A8): it starts at minus half the source's
+  height; each source row read adds the destination's height, further rows
+  OR'd in while it is not above nought; the row made is written, and
+  written again while taking away the source's height leaves it not below
+  nought. It agrees with every `stretch` `rows` record, and with the
+  stretched text of Chicago 18 and Monaco 10, where centres put a doubled
+  row one off.
 - [[read out]] The one: columns stretched to exactly half again (32 to
   48), a ratio of $AAAA, take a table of their own ($40D584, the table at
   $40D69E): each four source pixels make six, as 0, 1, 1, 2, 3, 3 -- the

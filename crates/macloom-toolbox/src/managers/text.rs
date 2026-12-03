@@ -111,10 +111,8 @@ impl Mac {
     /// In a font at the size it was made, each glyph is drawn from the
     /// strike and the pen moved by its advance [measured: `fonts` `draw`,
     /// every size the System has]. In a font scaled from another size, the
-    /// line is drawn at the size made, then stretched to the size asked as
-    /// `CopyBits` stretches (`stretch_map`), the pen moved by the whole
-    /// line's width scaled, the fraction dropped once at the end [inferred:
-    /// 12 of the 16 scaled lines' pens agree].
+    /// line is drawn at the size made, then stretched as `StdText` stretches
+    /// it (below) [measured: `fonts` `draw`, every scaled line].
     fn draw_text(&mut self, bytes: &[u8]) -> Result<(), Stop> {
         let (choice, font) = self.current_font()?;
         let port = self.the_port();
@@ -126,7 +124,6 @@ impl Mac {
         // The line at the size made: its pixels, from the pen's left.
         let mut pixels = Vec::new();
         let mut x = 0i16;
-        let (mut left, mut right) = (0i16, 0i16);
         for &c in bytes {
             let g = font.glyph(c);
             let start = x + font.kern_max + g.offset;
@@ -137,8 +134,6 @@ impl Mac {
                     }
                 }
             }
-            left = left.min(start);
-            right = right.max(start + g.image_width as i16);
             x += g.advance;
         }
         let width = x;
@@ -195,32 +190,75 @@ impl Mac {
             self.set_word(port + PN_LOC + 2, (h + x) as u16);
             return Ok(());
         }
-        // Scaled: the made line's box, from its leftmost to its rightmost
-        // pixel column and its whole height, stretched.
-        let made_w = i32::from(right - left).max(1);
-        let made_h = i32::from(font.height);
-        let asked_left = h + choice.scale_width(left);
-        let asked_w = i32::from(choice.scale_width(right) - choice.scale_width(left)).max(1);
-        let asked_top = v - choice.scale(font.ascent);
-        let asked_h = i32::from(choice.scale(font.ascent) + choice.scale(font.descent)).max(1);
-        let cols = crate::managers::quickdraw::stretch_map(made_w, asked_w, true);
-        let rows = crate::managers::quickdraw::stretch_map(made_h, asked_h, false);
         let on: HashSet<(i16, i16)> = pixels.into_iter().collect();
-        for (dy, ys) in rows.iter().enumerate() {
-            for (dx, xs) in cols.iter().enumerate() {
-                let set = ys.iter().any(|&sy| {
-                    xs.iter()
-                        .any(|&sx| on.contains(&(left + sx as i16, sy as i16)))
-                });
-                if set {
-                    put(self, asked_left + dx as i16, asked_top + dy as i16);
+        self.draw_scaled(&on, choice, &font, width, (h, v), mode, bits, &clip);
+        Ok(())
+    }
+
+    /// Scaled: the line drawn at the size made into a buffer, and its
+    /// rectangle -- the pen's h to h plus the line's width (32 more in
+    /// `srcOr`, `srcXor` and `srcBic`), the font's ascent above the
+    /// baseline to its rectangle's height -- stretched to that
+    /// rectangle mapped from the size made to the size asked about the
+    /// pen, as `MapRect` maps it; the pen moved by the width times the
+    /// sizes' ratio, the fraction dropped [read out: the Plus ROM's
+    /// `StdText`, $408F26 to $409652; `MapPt`, $40E596]. The ratio is
+    /// the Font Manager's, in 8.8, rounded: Geneva 11 from 12 is
+    /// 235/256, Monaco 10 from 9 284/256, Times 9 from 10 230/256
+    /// [measured: `fonts` `draw`, every line's pen and stretch].
+    #[allow(clippy::too_many_arguments)]
+    fn draw_scaled(
+        &mut self,
+        on: &HashSet<(i16, i16)>,
+        choice: Choice,
+        font: &Font,
+        width: i16,
+        (h, v): (i16, i16),
+        mode: u16,
+        bits: (u32, u32, crate::quickdraw::rect::Rect),
+        clip: &crate::quickdraw::region::Region,
+    ) {
+        let port = self.the_port();
+        let (to, from) = (i32::from(choice.asked), i32::from(choice.made));
+        let (numer, denom) = ((to * 512 + from) / (2 * from), 256);
+        let map = |d: i32| -> i16 {
+            let m = (d.abs() * numer + denom / 2) / denom;
+            (if d < 0 { -m } else { m }) as i16
+        };
+        let span = i32::from(width) + if (1..=3).contains(&(mode & 7)) { 32 } else { 0 };
+        let src_top = -font.ascent;
+        let src_h = i32::from(font.height).max(1);
+        let (dst_left, dst_right) = (h, h + map(span));
+        let (dst_top, dst_bottom) = (
+            v + map(i32::from(src_top)),
+            v + map(i32::from(src_top) + src_h),
+        );
+        let (dst_w, dst_h) = (
+            i32::from(dst_right - dst_left),
+            i32::from(dst_bottom - dst_top),
+        );
+        if span > 0 && dst_w > 0 && dst_h > 0 {
+            let cols = crate::managers::quickdraw::stretch_map(span, dst_w, true);
+            let rows = crate::managers::quickdraw::stretch_map(src_h, dst_h, false);
+            let copy = mode.trailing_zeros() >= 2;
+            for (dy, ys) in rows.iter().enumerate() {
+                for (dx, xs) in cols.iter().enumerate() {
+                    let set = ys
+                        .iter()
+                        .any(|&sy| xs.iter().any(|&sx| on.contains(&(sx as i16, sy as i16))));
+                    let (x, y) = (dst_left + dx as i16, dst_top + dy as i16);
+                    if copy {
+                        if clip.contains(crate::quickdraw::rect::Point { v: y, h: x }) {
+                            self.text_copy_pixel(bits, x, y, set != (mode & 4 != 0));
+                        }
+                    } else if set && clip.contains(crate::quickdraw::rect::Point { v: y, h: x }) {
+                        self.text_pixel(bits, x, y, mode);
+                    }
                 }
             }
         }
-        let advance =
-            (i64::from(width) * i64::from(choice.asked) * 65536 / i64::from(choice.made)) >> 16;
-        self.set_word(port + PN_LOC + 2, (i64::from(h) + advance) as u16);
-        Ok(())
+        let advance = i32::from(width) * numer / denom;
+        self.set_word(port + PN_LOC + 2, (i32::from(h) + advance) as u16);
     }
 
     /// A bitmap's base, row bytes and bounds.

@@ -1307,6 +1307,9 @@ pub(crate) fn stretch_map(src: i32, dst: i32, columns: bool) -> Vec<Vec<i32>> {
     if columns && 3 * src == 2 * dst {
         return (0..dst).map(|d| vec![(2 * d + 1) / 3]).collect();
     }
+    if !columns {
+        return stretch_rows(src, dst);
+    }
     let (src64, dst64) = (i64::from(src), i64::from(dst));
     if dst < src {
         let r = (dst64 << 16) / src64;
@@ -1333,6 +1336,39 @@ pub(crate) fn stretch_map(src: i32, dst: i32, columns: bool) -> Vec<Vec<i32>> {
             .map(|d| vec![(((2 * d + 1) * r) >> 17).min(src64 - 1) as i32])
             .collect()
     }
+}
+
+/// Rows, as the ROM steps them: an error term from minus half the source's
+/// height; each source row read adds the destination's height, and further
+/// rows are OR'd in while it is not above nought; the row made is written,
+/// and written again while taking the source's height leaves it not below
+/// nought [read out: the Plus ROM's `StretchBits`, $40D2D2 to $40D3A8;
+/// measured: `stretch` `rows`, every height; `fonts` `draw`, Chicago 18 and
+/// Monaco 10, where rounding the centres put a doubled row one off].
+fn stretch_rows(src: i32, dst: i32) -> Vec<Vec<i32>> {
+    let mut out: Vec<Vec<i32>> = Vec::new();
+    let mut err = -(src >> 1);
+    let mut s = 0;
+    while s < src && (out.len() as i32) < dst {
+        let mut row = vec![s];
+        err += dst;
+        s += 1;
+        while err <= 0 && s < src {
+            row.push(s);
+            err += dst;
+            s += 1;
+        }
+        out.push(row.clone());
+        err -= src;
+        while err >= 0 && (out.len() as i32) < dst {
+            out.push(row.clone());
+            err -= src;
+        }
+    }
+    while (out.len() as i32) < dst {
+        out.push(vec![src - 1]);
+    }
+    out
 }
 
 /// `CopyBits(srcBits, dstBits, srcRect, dstRect, mode, maskRgn)` (`$A8EC`):

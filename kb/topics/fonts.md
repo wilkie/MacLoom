@@ -34,12 +34,18 @@ every `CharWidth` for nine families at nine sizes, and 27 drawings.
 - [[measured]] Text in a size the System has is each glyph drawn from the
   strike, `kernMax` and its offset from the pen, the pen moved by its
   advance: every pixel of all 18 such drawings, and of New York's.
-- [[inferred]] Text in a scaled size is drawn at the size made, then
-  stretched as `CopyBits` stretches; the pen moves by the whole line's width
-  scaled, the fraction dropped once at the end -- not by the scaled widths
-  added up (Chicago 9: 263, where they add to 254). The doubled sizes agree
-  in every pixel; the rest agree in their pens but for three lines, and
-  nearly in their pixels: how the stretch is placed is not yet found.
+- [[measured]] Text in a scaled size is drawn as `StdText` draws it (the
+  Plus ROM, $408F26 to $409652): the line at the size made, in a buffer
+  whose rectangle runs from the pen's h for the line's width (32 more in
+  `srcOr`, `srcXor` and `srcBic`), and from the ascent above the baseline
+  for the font's rectangle height; that rectangle mapped about the pen
+  from the size made to the size asked, as `MapPt` ($40E596) maps it,
+  rounding; and the buffer stretched into it as `CopyBits` stretches. The
+  ratio is the Font Manager's, in 8.8, rounded (Geneva 11 from 12:
+  235/256; Monaco 10 from 9: 284/256; Times 9 from 10: 230/256); the pen
+  moves by the line's width times it, the fraction dropped -- not by the
+  scaled widths added up (Chicago 9: 263, where they add to 254). Every
+  pixel and pen of all 27 drawings agree.
 
 - [[measured]] Text in `srcCopy` is drawn as `StdText` draws it, the line
   made in a buffer and copied whole: its box, the pen's start to its end

@@ -48,4 +48,4 @@ and all seven -- 400 records, every one agreeing.
 `slanted`, `hollowed`, `underline` and `style_extra` in
 `crates/macloom-toolbox/src/managers/text.rs`; `style_extras` in
 `crates/macloom-toolbox/src/quickdraw/font.rs`. Styles in a scaled size are
-not yet drawn as the Mac draws them (`kb/topics/fonts.md`).
+not yet probed (`kb/topics/fonts.md`).

@@ -57,10 +57,6 @@ const KNOWN_GAPS: &[(&str, &str)] = &[
         "fonts:widths",
         "Geneva 16's four glyphs 18 wide in Geneva 18, which it is made from: 16 on the Mac, 15 by the rounded 16.16 ratio every other width of every scaled size fits: 78 of 81 records",
     ),
-    (
-        "fonts:draw",
-        "text in a scaled size by an uneven ratio (Chicago 9 and 18, Geneva 11, Times 9 and 14, Monaco 10): drawn at the size made and stretched, as the Mac's pens and near-alike glyphs say, but not yet placed as the Mac places the stretch, glyph by glyph or by line; and the pens of Times 9's first line and Monaco 10's a pixel short of the line's width scaled: 21 of 27 records",
-    ),
     // The Dialog Manager (`managers::dialog`).
     (
         "dialogs:dlg",

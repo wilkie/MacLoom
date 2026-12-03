@@ -617,7 +617,7 @@
   "fonts": {
     "functions": {
       "draw": {
-        "agree": 21,
+        "agree": 27,
         "records": 27
       },
       "info": {

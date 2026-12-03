@@ -254,6 +254,44 @@
     "probe": "drawing",
     "system": "System 6.0.8"
   },
+  "drvread": {
+    "functions": {
+      "drive": {
+        "agree": 2,
+        "records": 2
+      },
+      "mdb": {
+        "agree": 16,
+        "records": 16
+      },
+      "read": {
+        "agree": 9,
+        "records": 9
+      }
+    },
+    "machine": "plus",
+    "probe": "drvread",
+    "system": "System 6.0.8"
+  },
+  "drvreadhd": {
+    "functions": {
+      "drive": {
+        "agree": 2,
+        "records": 2
+      },
+      "mdb": {
+        "agree": 16,
+        "records": 16
+      },
+      "read": {
+        "agree": 9,
+        "records": 9
+      }
+    },
+    "machine": "plus",
+    "probe": "drvreadhd",
+    "system": "System 6.0.8"
+  },
   "elems": {
     "functions": {
       "annuity": {

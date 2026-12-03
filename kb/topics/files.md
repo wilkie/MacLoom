@@ -116,6 +116,24 @@ records, all agreed:
 - [[measured]] `SetVol` given reference 0 and no folder leaves the default
   as it is [corpus: Key Caps and the Scrapbook].
 
+## The driver's blocks
+
+- [[measured]] `_Read` to the volume's driver -- `ioRefNum` the VCB's
+  `vcbDRefNum`, -5 for the floppy's Sony driver, -39 for the SCSI disk's
+  at ID 6 -- reads the volume's blocks: the position from its start, taken
+  to its block; `ioPosOffset` left as given. A count not a whole number of
+  blocks is `paramErr` (-50), nothing read; a read past the end the same.
+  One crossing the end is `paramErr` as well, the Sony driver having read
+  the blocks there are, the SCSI driver none [[probe:drvread]]
+  [[probe:drvreadhd]].
+- [[measured]] The master directory block reads as the mount wrote it:
+  `drAtrb`'s bit 8 (unmounted cleanly) cleared, `drAllocPtr` nought,
+  `drWrCnt` one more than the disk had [[probe:drvread]]
+  [[probe:drvreadhd]].
+- [[observed]] 1st Aid HFS reads the boot blocks, the master directory
+  block and its copy at the volume's end so; refused (MacLoom's
+  `rfNumErr`), it named the disk "Damaged Disk".
+
 ## System 7's selectors
 
 - [[measured]] `_HFSDispatch` with a selector System 7 added -- 20 (file

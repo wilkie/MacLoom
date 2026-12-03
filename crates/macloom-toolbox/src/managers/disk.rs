@@ -52,6 +52,46 @@ const TIME: u32 = 0x20C;
 
 /// The volume's reference number, its drive and its driver's.
 pub const VREF: i16 = -1;
+/// `_Read` to the volume's driver: its blocks as the image holds them
+/// (the volume as it was read, not what MacLoom has written to it since)
+/// but for the master directory block's mount.
+/// A count not a whole number of blocks is `paramErr`, nothing read; the
+/// position counts from the start, taken to its block, and `ioPosOffset`
+/// is left as it was given. A read past the end is `paramErr`; one that
+/// crosses it, `paramErr` too, the Sony driver's having read the blocks
+/// there are, the SCSI disk's none [measured: `drvread`, `drvreadhd`].
+fn driver_read(mac: &mut Mac, pb: u32) -> Result<(), Stop> {
+    const PARAM_ERR: i16 = -50;
+    let count = mac.long(pb + IO_REQ_COUNT) as usize;
+    let at = (mac.long(pb + IO_POS_OFFSET) as usize) & !511;
+    let (len, hard) = {
+        let d = mac.disk_mut();
+        (d.volume.image_len(), d.is_hard_disk())
+    };
+    if !count.is_multiple_of(512) {
+        mac.set_long(pb + IO_ACT_COUNT, 0);
+        return done(mac, PARAM_ERR);
+    }
+    let there = count.min(len.saturating_sub(at));
+    let got = if there < count && hard { 0 } else { there };
+    let mut bytes = mac.disk_mut().volume.image_bytes(at, got);
+    // The master directory block as the mount wrote it: `drAtrb`'s
+    // "unmounted" bit ($0100) cleared, `drAllocPtr` nought, `drWrCnt` one
+    // more [measured: `drvread` `mdb`, `drvreadhd` `mdb`].
+    if let Some(mdb) = (1024usize)
+        .checked_sub(at)
+        .and_then(|o| bytes.get_mut(o..o + 512))
+    {
+        mdb[10] &= !0x01;
+        mdb[16..18].fill(0);
+        let count = u32::from_be_bytes(mdb[70..74].try_into().expect("four")).wrapping_add(1);
+        mdb[70..74].copy_from_slice(&count.to_be_bytes());
+    }
+    mac.set_bytes(mac.long(pb + IO_BUFFER), &bytes);
+    mac.set_long(pb + IO_ACT_COUNT, got as u32);
+    done(mac, if there < count { PARAM_ERR } else { NO_ERR })
+}
+
 /// The drive a volume is in, and its driver's reference number: a
 /// floppy's (1440K or less) the internal drive, 1, and the Sony driver,
 /// -5; a larger volume the oracle's SCSI hard disk, drive 8 and the SCSI
@@ -744,6 +784,9 @@ fn position(mac: &Mac, mark: u32, eof: u32) -> u32 {
 pub fn read(mac: &mut Mac) -> Result<(), Stop> {
     let pb = mac.cpu.registers.a[0];
     let refnum = mac.word(pb + IO_REF_NUM);
+    if refnum as i16 == mac.disk_mut().driver {
+        return driver_read(mac, pb);
+    }
     let Some(fcb) = mac.disk_mut().fcb(refnum).cloned() else {
         return done(mac, RF_NUM_ERR);
     };

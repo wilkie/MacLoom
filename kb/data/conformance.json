@@ -502,6 +502,21 @@
     "probe": "fixatan2",
     "system": "System 6.0.8"
   },
+  "fixdiv": {
+    "functions": {
+      "fix": {
+        "agree": 25,
+        "records": 25
+      },
+      "frac": {
+        "agree": 25,
+        "records": 25
+      }
+    },
+    "machine": "plus",
+    "probe": "fixdiv",
+    "system": "System 6.0.8"
+  },
   "fixmath": {
     "functions": {
       "Fix2X": {
@@ -560,6 +575,10 @@
       "before": {
         "agree": 1,
         "records": 1
+      },
+      "fract": {
+        "agree": 3,
+        "records": 3
       },
       "set": {
         "agree": 3,
@@ -633,6 +652,28 @@
     },
     "machine": "plus",
     "probe": "gestalt",
+    "system": "System 6.0.8"
+  },
+  "gestalta0": {
+    "functions": {
+      "a0": {
+        "agree": 6,
+        "records": 6
+      }
+    },
+    "machine": "plus",
+    "probe": "gestalta0",
+    "system": "System 6.0.8"
+  },
+  "gestalta0hd": {
+    "functions": {
+      "a0": {
+        "agree": 6,
+        "records": 6
+      }
+    },
+    "machine": "plus",
+    "probe": "gestalta0hd",
     "system": "System 6.0.8"
   },
   "grafprocs": {
@@ -1621,6 +1662,36 @@
     },
     "machine": "plus",
     "probe": "trapflags",
+    "system": "System 6.0.8"
+  },
+  "truncstr": {
+    "functions": {
+      "raw": {
+        "agree": 1,
+        "records": 1
+      },
+      "trunc": {
+        "agree": 200,
+        "records": 200
+      }
+    },
+    "machine": "plus",
+    "probe": "truncstr",
+    "system": "System 6.0.8"
+  },
+  "variant": {
+    "functions": {
+      "control": {
+        "agree": 8,
+        "records": 8
+      },
+      "window": {
+        "agree": 10,
+        "records": 10
+      }
+    },
+    "machine": "plus",
+    "probe": "variant",
     "system": "System 6.0.8"
   },
   "vinfohd": {

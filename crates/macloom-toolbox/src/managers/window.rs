@@ -384,9 +384,13 @@ impl Mac {
             let h = mac.new_region()?;
             mac.set_long(w + at, h);
         }
+        // A definition there is no `WDEF` for: the standard one, `WDEF` 0,
+        // its variation kept [read out: the Plus ROM, $4116C4; observed:
+        // Action Files' order form, `WDEF` 128].
         let wdef = mac
             .resource(*b"WDEF", proc_id >> 4)
-            .ok_or_else(|| Stop::Unsupported(format!("NewWindow: no WDEF {}", proc_id >> 4)))?;
+            .or_else(|| mac.resource(*b"WDEF", 0))
+            .ok_or_else(|| Stop::Unsupported("NewWindow: no WDEF 0".into()))?;
         let flags = mac.byte(wdef) | crate::managers::memory::LOCKED;
         mac.set_byte(wdef, flags);
         mac.set_long(
@@ -1255,8 +1259,8 @@ pub fn show_hide(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 }
 
 /// `GetWVariant(theWindow): INTEGER` (`$A80A`): its variation code, kept in
-/// the high byte of its `windowDefProc` [documented: Inside Macintosh
-/// V-207].
+/// the high byte of its `windowDefProc` [measured: `variant`; documented:
+/// Inside Macintosh V-207].
 pub fn get_w_variant(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let w = args.long(mac);
     Ok(Answer::Word(u16::from(

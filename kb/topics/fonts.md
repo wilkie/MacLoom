@@ -54,6 +54,10 @@ every `CharWidth` for nine families at nine sizes, and 27 drawings.
   $AA34 wraps to it on a Plus (Virtus VR). MacLoom's fonts are not yet
   scaled either way.
 
+- [[measured]] `SetFractEnable` ($A814) sets `FractEnable` ($BF4) as
+  `SetFScaleDisable` sets its flag, and `LastSpExtra` -1
+  [[probe:fscale]].
+
 ## The Script Manager
 
 - [[measured]] `_ScriptUtil` on the Plus, Roman alone [[probe:scriptvars]]:
@@ -72,6 +76,10 @@ every `CharWidth` for nine families at nine sizes, and 27 drawings.
   `leftSide` true where that is the left edge; at or before 0, offset 0
   and false; past the end, the end and true [[probe:charpix]], Geneva and
   Monaco 9.
+
+- [[measured]] `TruncString` ($8208FFE0) is not in this System's Script
+  Manager: the string is left whole, the answer 0, the parameters popped
+  [[probe:truncstr]].
 
 ## Implementation
 

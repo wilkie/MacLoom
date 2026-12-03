@@ -22,7 +22,12 @@ for versions 1 and 2. 2 records, both agreeing.
 
 - [[measured]] `Gestalt` on the Plus under 6.0.8 [[probe:gestalt]]: `sysv`
   $0607 (6.0.8 says 6.0.7), `mach` 4, `proc` 1, no FPU or MMU, `qd` 0,
-  `ram` 4 MB, `kbd` 3, `hdwr` $3891; an unknown selector -5551, A0 $6626.
+  `ram` 4 MB, `kbd` 3, `hdwr` $3891; an unknown selector -5551, A0 an
+  address in the System heap whatever it held before: $6626 booted from
+  the floppy, $7D70 from the hard disk [[probe:gestalta0]]
+  [[probe:gestalta0hd]]. A program that reads the response anyway sees
+  its bits: Absynth's manual takes $7D70 for an `'os  '` without
+  temporary memory, where $6626 would have sent it to `TempNewHandle`.
   `tabl` and `xttt` are the Mac's own table addresses (a known gap);
   `te  ` 4 (styled TextEdit, which Big Race USA's patcher then uses),
   `tmgr` 3, `ser ` 0; `sysa`, `pcmc`, `fold`, `fndr`, `expm`, `cmnu`,

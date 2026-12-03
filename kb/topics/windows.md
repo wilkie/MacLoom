@@ -88,6 +88,10 @@ ports, every one agreeing.
   `CurDeactive` ($A68) as they were: nought for a program launched first
   [[probe:fscale]], read out at $41157C.
 
+- [[read out]] `NewWindow` with a procID whose `WDEF` there is none of
+  takes `WDEF` 0, the variation kept ($4116C4): Action Files' order form
+  asks for `WDEF` 128.
+
 ## A new window's port
 
 - [[measured]] Its text is in the application font, family 1 -- Geneva,

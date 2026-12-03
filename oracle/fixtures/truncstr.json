@@ -1,0 +1,1022 @@
+{
+  "probe": "truncstr",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "efac94db0123164b8bfbc6d16183ac2e6081929cf2c0ca8b8b23642dc0198e8a"
+  },
+  "records": [
+    {
+      "function": "raw",
+      "args": "",
+      "result": "0000 0"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 500 e 0",
+      "result": "0 151 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 500 m 0",
+      "result": "0 151 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 120 e 0",
+      "result": "0 151 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 120 m 0",
+      "result": "0 151 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 80 e 0",
+      "result": "0 151 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 80 m 0",
+      "result": "0 151 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 40 e 0",
+      "result": "0 151 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 40 m 0",
+      "result": "0 151 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 20 e 0",
+      "result": "0 151 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 20 m 0",
+      "result": "0 151 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 12 e 0",
+      "result": "0 151 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 12 m 0",
+      "result": "0 151 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 8 e 0",
+      "result": "0 151 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 8 m 0",
+      "result": "0 151 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 1 e 0",
+      "result": "0 151 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 1 m 0",
+      "result": "0 151 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 0 e 0",
+      "result": "0 151 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 0 m 0",
+      "result": "0 151 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "sys -5 e 0",
+      "result": "0 151 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "sys -5 m 0",
+      "result": "0 151 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 500 e 1",
+      "result": "0 202 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 500 m 1",
+      "result": "0 202 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 120 e 1",
+      "result": "0 202 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 120 m 1",
+      "result": "0 202 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 80 e 1",
+      "result": "0 202 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 80 m 1",
+      "result": "0 202 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 40 e 1",
+      "result": "0 202 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 40 m 1",
+      "result": "0 202 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 20 e 1",
+      "result": "0 202 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 20 m 1",
+      "result": "0 202 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 12 e 1",
+      "result": "0 202 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 12 m 1",
+      "result": "0 202 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 8 e 1",
+      "result": "0 202 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 8 m 1",
+      "result": "0 202 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 1 e 1",
+      "result": "0 202 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 1 m 1",
+      "result": "0 202 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 0 e 1",
+      "result": "0 202 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 0 m 1",
+      "result": "0 202 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "sys -5 e 1",
+      "result": "0 202 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "sys -5 m 1",
+      "result": "0 202 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 500 e 2",
+      "result": "0 24 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 500 m 2",
+      "result": "0 24 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 120 e 2",
+      "result": "0 24 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 120 m 2",
+      "result": "0 24 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 80 e 2",
+      "result": "0 24 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 80 m 2",
+      "result": "0 24 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 40 e 2",
+      "result": "0 24 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 40 m 2",
+      "result": "0 24 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 20 e 2",
+      "result": "0 24 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 20 m 2",
+      "result": "0 24 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 12 e 2",
+      "result": "0 24 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 12 m 2",
+      "result": "0 24 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 8 e 2",
+      "result": "0 24 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 8 m 2",
+      "result": "0 24 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 1 e 2",
+      "result": "0 24 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 1 m 2",
+      "result": "0 24 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 0 e 2",
+      "result": "0 24 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 0 m 2",
+      "result": "0 24 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "sys -5 e 2",
+      "result": "0 24 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "sys -5 m 2",
+      "result": "0 24 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 500 e 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "sys 500 m 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "sys 120 e 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "sys 120 m 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "sys 80 e 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "sys 80 m 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "sys 40 e 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "sys 40 m 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "sys 20 e 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "sys 20 m 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "sys 12 e 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "sys 12 m 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "sys 8 e 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "sys 8 m 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "sys 1 e 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "sys 1 m 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "sys 0 e 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "sys 0 m 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "sys -5 e 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "sys -5 m 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "sys 500 e 4",
+      "result": "0 179 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 500 m 4",
+      "result": "0 179 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 120 e 4",
+      "result": "0 179 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 120 m 4",
+      "result": "0 179 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 80 e 4",
+      "result": "0 179 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 80 m 4",
+      "result": "0 179 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 40 e 4",
+      "result": "0 179 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 40 m 4",
+      "result": "0 179 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 20 e 4",
+      "result": "0 179 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 20 m 4",
+      "result": "0 179 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 12 e 4",
+      "result": "0 179 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 12 m 4",
+      "result": "0 179 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 8 e 4",
+      "result": "0 179 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 8 m 4",
+      "result": "0 179 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 1 e 4",
+      "result": "0 179 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 1 m 4",
+      "result": "0 179 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 0 e 4",
+      "result": "0 179 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "sys 0 m 4",
+      "result": "0 179 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "sys -5 e 4",
+      "result": "0 179 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "sys -5 m 4",
+      "result": "0 179 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 500 e 0",
+      "result": "0 110 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 500 m 0",
+      "result": "0 110 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 120 e 0",
+      "result": "0 110 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 120 m 0",
+      "result": "0 110 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 80 e 0",
+      "result": "0 110 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 80 m 0",
+      "result": "0 110 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 40 e 0",
+      "result": "0 110 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 40 m 0",
+      "result": "0 110 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 20 e 0",
+      "result": "0 110 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 20 m 0",
+      "result": "0 110 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 12 e 0",
+      "result": "0 110 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 12 m 0",
+      "result": "0 110 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 8 e 0",
+      "result": "0 110 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 8 m 0",
+      "result": "0 110 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 1 e 0",
+      "result": "0 110 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 1 m 0",
+      "result": "0 110 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 0 e 0",
+      "result": "0 110 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 0 m 0",
+      "result": "0 110 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 -5 e 0",
+      "result": "0 110 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 -5 m 0",
+      "result": "0 110 Select ?System Folder?"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 500 e 1",
+      "result": "0 135 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 500 m 1",
+      "result": "0 135 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 120 e 1",
+      "result": "0 135 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 120 m 1",
+      "result": "0 135 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 80 e 1",
+      "result": "0 135 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 80 m 1",
+      "result": "0 135 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 40 e 1",
+      "result": "0 135 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 40 m 1",
+      "result": "0 135 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 20 e 1",
+      "result": "0 135 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 20 m 1",
+      "result": "0 135 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 12 e 1",
+      "result": "0 135 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 12 m 1",
+      "result": "0 135 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 8 e 1",
+      "result": "0 135 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 8 m 1",
+      "result": "0 135 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 1 e 1",
+      "result": "0 135 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 1 m 1",
+      "result": "0 135 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 0 e 1",
+      "result": "0 135 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 0 m 1",
+      "result": "0 135 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 -5 e 1",
+      "result": "0 135 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 -5 m 1",
+      "result": "0 135 An interesting document name"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 500 e 2",
+      "result": "0 16 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 500 m 2",
+      "result": "0 16 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 120 e 2",
+      "result": "0 16 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 120 m 2",
+      "result": "0 16 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 80 e 2",
+      "result": "0 16 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 80 m 2",
+      "result": "0 16 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 40 e 2",
+      "result": "0 16 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 40 m 2",
+      "result": "0 16 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 20 e 2",
+      "result": "0 16 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 20 m 2",
+      "result": "0 16 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 12 e 2",
+      "result": "0 16 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 12 m 2",
+      "result": "0 16 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 8 e 2",
+      "result": "0 16 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 8 m 2",
+      "result": "0 16 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 1 e 2",
+      "result": "0 16 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 1 m 2",
+      "result": "0 16 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 0 e 2",
+      "result": "0 16 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 0 m 2",
+      "result": "0 16 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 -5 e 2",
+      "result": "0 16 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 -5 m 2",
+      "result": "0 16 WW"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 500 e 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 500 m 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 120 e 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 120 m 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 80 e 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 80 m 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 40 e 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 40 m 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 20 e 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 20 m 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 12 e 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 12 m 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 8 e 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 8 m 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 1 e 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 1 m 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 0 e 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 0 m 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 -5 e 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 -5 m 3",
+      "result": "0 0 "
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 500 e 4",
+      "result": "0 122 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 500 m 4",
+      "result": "0 122 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 120 e 4",
+      "result": "0 122 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 120 m 4",
+      "result": "0 122 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 80 e 4",
+      "result": "0 122 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 80 m 4",
+      "result": "0 122 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 40 e 4",
+      "result": "0 122 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 40 m 4",
+      "result": "0 122 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 20 e 4",
+      "result": "0 122 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 20 m 4",
+      "result": "0 122 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 12 e 4",
+      "result": "0 122 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 12 m 4",
+      "result": "0 122 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 8 e 4",
+      "result": "0 122 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 8 m 4",
+      "result": "0 122 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 1 e 4",
+      "result": "0 122 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 1 m 4",
+      "result": "0 122 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 0 e 4",
+      "result": "0 122 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 0 m 4",
+      "result": "0 122 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 -5 e 4",
+      "result": "0 122 a b c d e f g h i j k l m n o p"
+    },
+    {
+      "function": "trunc",
+      "args": "gen9 -5 m 4",
+      "result": "0 122 a b c d e f g h i j k l m n o p"
+    }
+  ]
+}

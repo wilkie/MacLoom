@@ -486,6 +486,16 @@ pub fn set_f_scale_disable(mac: &mut Mac, args: &mut Args) -> Result<Answer, Sto
     Ok(Answer::Nothing)
 }
 
+/// `SetFractEnable(fractEnable)` (`$A814`): `FractEnable` ($BF4) 1 or
+/// nought, and `LastSpExtra` -1, as `SetFScaleDisable` [measured:
+/// `fscale`]. MacLoom's text is not yet measured in fractions either way.
+pub fn set_fract_enable(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let enable = args.boolean(mac);
+    mac.set_byte(0xBF4, u8::from(enable));
+    mac.set_long(0xB4C, u32::MAX);
+    Ok(Answer::Nothing)
+}
+
 impl Mac {
     /// The font families by name: each `FOND`'s ID and name, and each
     /// size-0 `FONT`'s family (its ID / 128) and name -- the program's

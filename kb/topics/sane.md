@@ -76,6 +76,12 @@ records; 6092 agree, the rest a known gap (below).
   Mac's power of ten is a unit or two from this one's -- below for 4932,
   above for 300; something in the multiplication is not yet read.
 
+- [[measured]] `FixDiv` ($A84D) and `FracDiv` ($A84B) are the System's
+  on a Plus, not the ROM's: the same long division, but at 32 places a
+  dividend smaller than the divisor is taken, its first step skipped,
+  where the ROM's overflows [[probe:fixdiv]]. Azimuth calls `FracDiv`
+  as $AC4B.
+
 ## Decimal strings (`PACK 7`)
 
 The Binary-Decimal Conversion Package's selectors 2 to 4, in a Plus's ROM,

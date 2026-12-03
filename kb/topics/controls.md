@@ -35,6 +35,10 @@ records, every one agreeing, the whole screen at each step.
   only the controls whose rectangle `RectInRgn` finds in the region are
   drawn (the ROM's $41324E).
 
+- [[measured]] `GetCVariant` ($A809), like `GetWVariant` ($A80A), is the
+  high byte of the definition procedure's field, the procID's low four
+  bits [[probe:variant]].
+
 ## TrackControl
 
 On the same System, [[probe:trackcontrol]]: eight gestures played on the

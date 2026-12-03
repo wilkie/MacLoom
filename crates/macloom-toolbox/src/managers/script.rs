@@ -178,8 +178,11 @@ pub fn script_util(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
             offset as u32
         }
         // FontScript, IntlScript, KeyScript, Font2Script: Roman; CharByte:
-        // a one-byte character.
-        0x0000 | 0x0002 | 0x0004 | 0x0006 | 0x0010 => 0,
+        // a one-byte character. TruncString ($FFE0), which this System's
+        // Script Manager has not: the string left whole, the answer
+        // nought, the parameters popped [measured: `truncstr`; observed:
+        // the BBEdit updaters' "Select" button].
+        0x0000 | 0x0002 | 0x0004 | 0x0006 | 0x0010 | 0xFFE0 => 0,
         _ => {
             return Err(Stop::Unsupported(format!(
                 "_ScriptUtil selector ${selector:08X}"

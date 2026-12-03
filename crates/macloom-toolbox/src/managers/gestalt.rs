@@ -5,7 +5,11 @@
 //! The Plus's own answers: a Plus (`mach` 4), a 68000, no FPU or MMU, the
 //! original QuickDraw, 4 MB, and System 6.0.8 saying it is 6.0.7 (`sysv`
 //! $0607). A selector it does not know is `gestaltUndefSelectorErr`
-//! (-5551), A0 left $6626 -- as the ROM's leaves it, every time.
+//! (-5551), A0 left at a block of the System heap's, whatever it was
+//! before: $6626 booted from the floppy, $7D70 from the hard disk
+//! [measured: `gestalta0`, `gestalta0hd`]. A program that takes the
+//! response as it comes reads that address's bits (Absynth's manual, for
+//! `'os  '`).
 //!
 //! Not as the Mac: `tabl` and `xttt`, the addresses of tables in its RAM
 //! and ROM, which are not MacLoom's (a known gap, `gestalt:gestalt`).
@@ -40,7 +44,11 @@ pub fn gestalt(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
         mac.cpu.registers.a[0] = v;
         mac.cpu.registers.d[0] = 0;
     } else {
-        mac.cpu.registers.a[0] = 0x6626;
+        let hard_disk = mac
+            .disk
+            .as_ref()
+            .is_some_and(super::disk::Disk::is_hard_disk);
+        mac.cpu.registers.a[0] = if hard_disk { 0x7D70 } else { 0x6626 };
         mac.cpu.registers.d[0] = i32::from(UNDEFINED) as u32;
     }
     Ok(())

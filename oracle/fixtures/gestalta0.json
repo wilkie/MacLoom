@@ -1,0 +1,47 @@
+{
+  "probe": "gestalta0",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "a67dcfffa95f936904ae1030cf1a5e63c7f1897d71c1a660642b72fc8f1bfb53"
+  },
+  "records": [
+    {
+      "function": "a0",
+      "args": "00000000 os",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "a0",
+      "args": "12345678 os",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "a0",
+      "args": "003F0000 os",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "a0",
+      "args": "00000001 drag",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "a0",
+      "args": "FFFFFFFF zzzz",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "a0",
+      "args": "12345678 sysv",
+      "result": "0 00000607"
+    }
+  ]
+}

@@ -123,6 +123,15 @@ impl Mac {
     }
 }
 
+/// `GetCVariant(theControl): INTEGER` (`$A809`): its variation code, kept
+/// in the high byte of its `contrlDefProc` [measured: `variant`; observed:
+/// Action Files' order form].
+pub fn get_c_variant(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let c = args.long(mac);
+    let p = mac.deref(c);
+    Ok(Answer::Word(u16::from(mac.byte(p + DEF_PROC))))
+}
+
 /// `NewControl(theWindow, boundsRect, title, visible, value, min, max,
 /// procID, refCon): ControlHandle` (`$A954`): put at the head of the
 /// window's list, its definition procedure the System's `CDEF` `procID /

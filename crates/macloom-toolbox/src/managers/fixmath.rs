@@ -285,6 +285,80 @@ pub(crate) fn fix_atan2_value(x: i32, y: i32) -> i32 {
     angle
 }
 
+/// `FracDiv` and `FixDiv` as the System's patch makes them ($AE4C and
+/// $AE56 on a Plus, for the ROM's): `x` over `y`, the magnitudes moved up
+/// until their top bits are set, the places counted from `start` (31 for
+/// a `Fract`, 17 for a `Fixed`), long division and the last bit rounding.
+/// Unlike the ROM's, 32 places are taken where the dividend is the
+/// smaller, its first step skipped [read out: the System's code, in RAM].
+/// By nought, the largest of the sign; nought over anything, or a quotient
+/// under the last place, nought.
+fn system_div_value(x: i32, y: i32, start: i32) -> i32 {
+    let (mut divisor, mut dividend, negative) = magnitudes(y, x);
+    if divisor == 0 {
+        return signed(None, negative);
+    }
+    let mut places = start;
+    while divisor & 0x8000_0000 == 0 {
+        places += 1;
+        divisor <<= 1;
+    }
+    if dividend == 0 {
+        return 0;
+    }
+    while dividend & 0x8000_0000 == 0 {
+        places -= 1;
+        dividend <<= 1;
+    }
+    if places <= 0 {
+        return 0;
+    }
+    // The first step: a comparison, or none at 32 places.
+    let mut compare = true;
+    if places >= 32 {
+        if places > 32 || dividend >= divisor {
+            return signed(None, negative);
+        }
+        compare = false;
+    }
+    let mut quotient: u32 = 0;
+    let mut subtract = false;
+    loop {
+        if subtract || (compare && dividend >= divisor) {
+            dividend = dividend.wrapping_sub(divisor);
+            quotient = quotient.wrapping_add(1);
+        }
+        places -= 1;
+        if places < 0 {
+            break;
+        }
+        quotient = quotient.wrapping_add(quotient);
+        subtract = dividend & 0x8000_0000 != 0;
+        dividend = dividend.wrapping_add(dividend);
+        compare = true;
+    }
+    let round = quotient & 1 != 0;
+    quotient >>= 1;
+    if round {
+        quotient = quotient.wrapping_add(1);
+    }
+    signed(Some(quotient), negative)
+}
+
+/// `FracDiv(x, y: Fract): Fract` (`$A84B`), as the System makes it.
+pub fn frac_div(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let x = args.long(mac) as i32;
+    let y = args.long(mac) as i32;
+    Ok(Answer::Long(system_div_value(x, y, 31) as u32))
+}
+
+/// `FixDiv(x, y: Fixed): Fixed` (`$A84D`), as the System makes it.
+pub fn fix_div(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let x = args.long(mac) as i32;
+    let y = args.long(mac) as i32;
+    Ok(Answer::Long(system_div_value(x, y, 17) as u32))
+}
+
 /// `FracMul(x, y: Fract): Fract` (`$A84A`).
 pub fn frac_mul(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let x = args.long(mac) as i32;

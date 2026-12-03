@@ -1,0 +1,267 @@
+{
+  "probe": "fixdiv",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "1f48b987e8cefdcc244c4d5a2a93f3a0b0c3d463015009cebd44d8791058c938"
+  },
+  "records": [
+    {
+      "function": "fix",
+      "args": "00010000 00010000",
+      "result": "00010000"
+    },
+    {
+      "function": "fix",
+      "args": "00030000 00020000",
+      "result": "00018000"
+    },
+    {
+      "function": "fix",
+      "args": "00010000 00030000",
+      "result": "00005555"
+    },
+    {
+      "function": "fix",
+      "args": "FFFF0000 00030000",
+      "result": "FFFFAAAB"
+    },
+    {
+      "function": "fix",
+      "args": "00010000 FFFD0000",
+      "result": "FFFFAAAB"
+    },
+    {
+      "function": "fix",
+      "args": "00010000 00000000",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "fix",
+      "args": "FFFF0000 00000000",
+      "result": "80000000"
+    },
+    {
+      "function": "fix",
+      "args": "00000000 00050000",
+      "result": "00000000"
+    },
+    {
+      "function": "fix",
+      "args": "7FFFFFFF 00000001",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "fix",
+      "args": "7FFFFFFF 00010000",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "fix",
+      "args": "40000000 00008000",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "fix",
+      "args": "3FFFFFFF 00008000",
+      "result": "7FFFFFFE"
+    },
+    {
+      "function": "fix",
+      "args": "00007FFF 00010000",
+      "result": "00007FFF"
+    },
+    {
+      "function": "fix",
+      "args": "00000001 7FFFFFFF",
+      "result": "00000000"
+    },
+    {
+      "function": "fix",
+      "args": "00000001 00020000",
+      "result": "00000000"
+    },
+    {
+      "function": "fix",
+      "args": "00000001 00030000",
+      "result": "00000000"
+    },
+    {
+      "function": "fix",
+      "args": "40000000 40000000",
+      "result": "00010000"
+    },
+    {
+      "function": "fix",
+      "args": "3FFFFFFF 40000000",
+      "result": "00010000"
+    },
+    {
+      "function": "fix",
+      "args": "40000000 3FFFFFFF",
+      "result": "00010000"
+    },
+    {
+      "function": "fix",
+      "args": "80000000 00010000",
+      "result": "80000000"
+    },
+    {
+      "function": "fix",
+      "args": "80000000 80000000",
+      "result": "00010000"
+    },
+    {
+      "function": "fix",
+      "args": "12345678 00ABCDEF",
+      "result": "001B2036"
+    },
+    {
+      "function": "fix",
+      "args": "00000003 00000002",
+      "result": "00018000"
+    },
+    {
+      "function": "fix",
+      "args": "7FFFFFFF 7FFFFFFE",
+      "result": "00010000"
+    },
+    {
+      "function": "fix",
+      "args": "00000002 00000003",
+      "result": "0000AAAB"
+    },
+    {
+      "function": "frac",
+      "args": "00010000 00010000",
+      "result": "40000000"
+    },
+    {
+      "function": "frac",
+      "args": "00030000 00020000",
+      "result": "60000000"
+    },
+    {
+      "function": "frac",
+      "args": "00010000 00030000",
+      "result": "15555555"
+    },
+    {
+      "function": "frac",
+      "args": "FFFF0000 00030000",
+      "result": "EAAAAAAB"
+    },
+    {
+      "function": "frac",
+      "args": "00010000 FFFD0000",
+      "result": "EAAAAAAB"
+    },
+    {
+      "function": "frac",
+      "args": "00010000 00000000",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "frac",
+      "args": "FFFF0000 00000000",
+      "result": "80000000"
+    },
+    {
+      "function": "frac",
+      "args": "00000000 00050000",
+      "result": "00000000"
+    },
+    {
+      "function": "frac",
+      "args": "7FFFFFFF 00000001",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "frac",
+      "args": "7FFFFFFF 00010000",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "frac",
+      "args": "40000000 00008000",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "frac",
+      "args": "3FFFFFFF 00008000",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "frac",
+      "args": "00007FFF 00010000",
+      "result": "1FFFC000"
+    },
+    {
+      "function": "frac",
+      "args": "00000001 7FFFFFFF",
+      "result": "00000001"
+    },
+    {
+      "function": "frac",
+      "args": "00000001 00020000",
+      "result": "00002000"
+    },
+    {
+      "function": "frac",
+      "args": "00000001 00030000",
+      "result": "00001555"
+    },
+    {
+      "function": "frac",
+      "args": "40000000 40000000",
+      "result": "40000000"
+    },
+    {
+      "function": "frac",
+      "args": "3FFFFFFF 40000000",
+      "result": "3FFFFFFF"
+    },
+    {
+      "function": "frac",
+      "args": "40000000 3FFFFFFF",
+      "result": "40000001"
+    },
+    {
+      "function": "frac",
+      "args": "80000000 00010000",
+      "result": "80000000"
+    },
+    {
+      "function": "frac",
+      "args": "80000000 80000000",
+      "result": "40000000"
+    },
+    {
+      "function": "frac",
+      "args": "12345678 00ABCDEF",
+      "result": "7FFFFFFF"
+    },
+    {
+      "function": "frac",
+      "args": "00000003 00000002",
+      "result": "60000000"
+    },
+    {
+      "function": "frac",
+      "args": "7FFFFFFF 7FFFFFFE",
+      "result": "40000001"
+    },
+    {
+      "function": "frac",
+      "args": "00000002 00000003",
+      "result": "2AAAAAAB"
+    }
+  ]
+}

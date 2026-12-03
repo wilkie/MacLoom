@@ -29,6 +29,13 @@ begins:
   for drives; with nought it said the Mac had no SCSI connector.
 - [[measured]] `Ticks` is 795 as `main` begins and 837 once the Toolbox is
   started: the emulated machine's own count.
+- [[read out]] At power-on the ROM fills all of RAM with $FF before it
+  sizes it ($400352). [[observed]] In every Mac RAM dump taken under a
+  program (20 of them), its heap above what has been used is still $FF;
+  below its stack, the space the boot used before it mostly is not.
+  MacLoom fills the application heap so, not the stack: Tara's
+  unanswered `$AA32`, which reads a result never written from the stack,
+  is the Mac's only so. No program's first screen changes by it.
 - [[refused]] `MemTop` as "the size of the application's stack": written
   first from memory; its value, 4 MiB, is the end of RAM.
 

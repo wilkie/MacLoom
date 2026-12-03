@@ -303,6 +303,15 @@ fn launch_at(app: Fork, name: &str, system: Option<Fork>, top: u32) -> Result<Ma
         dialogs: std::collections::BTreeSet::new(),
     };
 
+    // Memory nothing has written since the power came on: the ROM's
+    // start fills all of it with $FF before it sizes it, and the boot
+    // leaves the application's heap alone -- not its stack, which the boot
+    // used before it [read out: the Plus ROM, $400352; measured: the Mac's
+    // RAM, every program's heap above what it has used $FF, the space
+    // below its stack mostly not; SimpleText's stray `FixMul` and Tara's
+    // unanswered `$AA32` the Mac's so].
+    let limit = stack_base - STACK;
+    mac.set_bytes(APPL_ZONE, &vec![0xFF; (limit - APPL_ZONE) as usize]);
     // Low memory.
     machine_globals(&mut mac);
     // The 68000's first two vectors, the reset's, as the Plus leaves

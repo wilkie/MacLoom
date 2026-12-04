@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: The environment
-probes: [environs, gestalt, xpram, initzone]
+probes: [environs, gestalt, xpram, initzone, hugealloc]
 source: crates/macloom-toolbox/src/managers/trap_manager.rs
 ---
 
@@ -136,6 +136,14 @@ for versions 1 and 2. 2 records, both agreeing.
   routine of its own in the header's `sparePtr`, which MacLoom leaves
   nought; the probe leaves it out.
 
+- [[measured]] `NewHandle` and `NewPtr` refuse a size no heap could
+  hold -- -11424 ($FFFFD360), $80000000, $800000, half the machine --
+  `memFullErr` and nil; $FFFFFFFF, rounded up past the top, is a block of
+  nothing and given [[probe:hugealloc]]. Animation Toolkit asks for
+  -11424: MacLoom's sum wrapped, gave a block reaching round memory, and
+  the program wrote over everything. (A refused request grows and
+  compacts the Mac's zone, `FreeMem` after it more or less than before,
+  which MacLoom's heap does not do.)
 - [[measured]] A jump into low memory runs what is there. At nought the
   booted Plus has $00F8, illegal on a 68000, and the System's alert says
   "illegal instruction": Aaron's, BeView's and Virtual's Register, their

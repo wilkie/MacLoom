@@ -890,6 +890,21 @@
     "probe": "hiermenus",
     "system": "System 6.0.8"
   },
+  "hugealloc": {
+    "functions": {
+      "handle": {
+        "agree": 8,
+        "records": 8
+      },
+      "ptr": {
+        "agree": 8,
+        "records": 8
+      }
+    },
+    "machine": "plus",
+    "probe": "hugealloc",
+    "system": "System 6.0.8"
+  },
   "initzone": {
     "functions": {
       "alloc": {
@@ -1701,6 +1716,17 @@
     "probe": "scsihd",
     "system": "System 6.0.8"
   },
+  "selecthidden": {
+    "functions": {
+      "sel": {
+        "agree": 4,
+        "records": 4
+      }
+    },
+    "machine": "plus",
+    "probe": "selecthidden",
+    "system": "System 6.0.8"
+  },
   "serialdrv": {
     "functions": {
       "close": {
@@ -1853,6 +1879,17 @@
     },
     "machine": "plus",
     "probe": "sonystatushd",
+    "system": "System 6.0.8"
+  },
+  "sonytags": {
+    "functions": {
+      "tags": {
+        "agree": 7,
+        "records": 7
+      }
+    },
+    "machine": "plus",
+    "probe": "sonytags",
     "system": "System 6.0.8"
   },
   "sonytrack": {

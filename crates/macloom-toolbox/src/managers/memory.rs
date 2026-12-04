@@ -95,7 +95,14 @@ impl Mac {
     /// reuses its free blocks (a program that makes and disposes regions
     /// all its life runs on).
     pub fn allocate(&mut self, size: u32, clear: bool) -> Option<u32> {
-        let rounded = (size + 3) & !3;
+        // Rounded as the Mac's arithmetic does it, wrapping: $FFFFFFFF is
+        // a block of nothing, and given; a size no heap could hold is
+        // `memFullErr` before any address is worked out from it
+        // [measured: `hugealloc`, Animation Toolkit's -11424].
+        let rounded = size.wrapping_add(3) & !3;
+        if rounded >= 0x0080_0000 {
+            return None;
+        }
         if let Some(z) = self.current_zone() {
             return self.zone_allocate(z, rounded, size);
         }

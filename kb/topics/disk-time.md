@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: How long the disk takes
-probes: [disktime, disktime2, disktimehd, disktime2hd, filetime, filetimehd, sonytrack, sonystatus, sonystatushd]
+probes: [disktime, disktime2, disktimehd, disktime2hd, filetime, filetimehd, sonytrack, sonystatus, sonystatushd, sonytags]
 source: crates/macloom-toolbox/src/managers/disktime.rs
 ---
 
@@ -49,6 +49,13 @@ draws; MacLoom passes the same time on its clock.
   flags and fields; drive 0 `nsDrvErr`, drive 3 "not installed" ($FF)
   and `noErr`; any other csCode `statusErr`. It answers so booted from
   the hard disk too [[probe:sonystatus]] [[probe:sonystatushd]].
+- [[measured]] The floppy driver's `Control` takes csCode 8,
+  `SetTagBuffer` (csParam the buffer, nil none), and 5 and 9, each
+  `noErr`; 99 `controlErr`. Each read leaves the blocks' tags, twelve
+  bytes a block, in `BufTgFNum` ($2FC) and in the tag buffer where one is
+  set -- nought, the oracle's images having none [[probe:sonytags]].
+  Animation Toolkit's copy protection reads block 33 so; MacLoom answered
+  `notOpenErr`.
 - [[observed]] SimRabbit saves its state on every event: some 110 times
   in its first 3000 ticks on the Mac; untimed, MacLoom saved 65,536 times
   and went on to quit and relaunch, its menu bar blinking.

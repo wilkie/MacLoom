@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: Windows
-probes: [windows, growactive, saveold, clipabove, paintbehind, calcvis, moveorigin]
+probes: [windows, growactive, saveold, clipabove, paintbehind, calcvis, moveorigin, selecthidden]
 source: crates/macloom-toolbox/src/managers/window.rs
 ---
 
@@ -140,6 +140,17 @@ Grounded by the corpus (the Calculator, from TeachText) and
 
 ## The low-level calls
 
+- [[measured]] `SelectWindow` takes as the active window the first
+  visible one (`FrontWindow`), not the list's first: it brings the window
+  to the front of the list, before any invisible one -- even an invisible
+  window it is given, which it highlights all the same; unhighlights the
+  one active before and makes it `CurDeactive`, unless a deactivate not
+  yet taken waits there; and makes the window `CurActivate`, but not when
+  it was the active one already. `ShowWindow` of a window no visible one
+  is in front of selects it first, so it goes before the invisible ones
+  [[probe:selecthidden]] (the Plus ROM's $411BF4 and $411812 read so).
+  Animation Toolkit keeps an invisible window in front of the rest; its
+  first shown window was left highlighted beside the one it selected.
 - [[measured]] `MoveWindow(w, h, v)` puts the port rectangle's top left
   at (h, v), global, wherever `SetOrigin` left the origin: `portBits.bounds`
   is the rectangle's top left less the place. A hidden window's regions,

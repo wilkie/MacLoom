@@ -592,37 +592,53 @@ pub fn select_window(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     Ok(Answer::Nothing)
 }
 
-/// `SelectWindow`'s work.
+/// `SelectWindow`'s work, as the ROM's: the window brought to the front
+/// of the list, visible or not; the window that was active -- the first
+/// visible (`FrontWindow`), not the list's first -- unhighlighted and
+/// made `CurDeactive`, unless a deactivate not yet taken is waiting there;
+/// then the window highlighted and made `CurActivate` -- not when it was
+/// the active one already, highlighted all the same [measured:
+/// `selecthidden`; read: the Plus ROM's `SelectWindow`, $411BF4].
 pub(crate) fn select(mac: &mut Mac, w: u32) -> Result<(), Stop> {
     let list = mac.windows();
-    let Some(&front) = list.first() else {
-        return Ok(());
-    };
-    if front == w {
-        mac.hilite(w, 0xFF)?;
-        return Ok(());
-    }
     let Some(i) = list.iter().position(|&x| x == w) else {
         return Ok(());
     };
-    mac.hilite(front, 0)?;
-    mac.set_long(CUR_DEACTIVE, front);
-    mac.set_long(CUR_ACTIVATE, w);
-    let gray = mac.region(mac.long(GRAY_RGN));
-    let struc = mac.region(mac.long(w + STRUC_RGN));
-    let before = struc.sect(&gray).diff(&mac.in_front(w));
-    // Out of its place, into the front.
-    let next = mac.long(w + NEXT_WINDOW);
-    mac.set_long(list[i - 1] + NEXT_WINDOW, next);
-    mac.set_long(w + NEXT_WINDOW, front);
-    mac.set_long(WINDOW_LIST, w);
-    mac.calc_vis();
-    let exposed = struc.sect(&gray).diff(&before);
+    let old = list.iter().copied().find(|&x| mac.flag(x, VISIBLE));
+    if i > 0 {
+        let front = list[0];
+        let gray = mac.region(mac.long(GRAY_RGN));
+        let struc = mac.region(mac.long(w + STRUC_RGN));
+        let before = struc.sect(&gray).diff(&mac.in_front(w));
+        // Out of its place, into the front.
+        let next = mac.long(w + NEXT_WINDOW);
+        mac.set_long(list[i - 1] + NEXT_WINDOW, next);
+        mac.set_long(w + NEXT_WINDOW, front);
+        mac.set_long(WINDOW_LIST, w);
+        mac.calc_vis();
+        if mac.flag(w, VISIBLE) {
+            let exposed = struc.sect(&gray).diff(&before);
+            mac.paint_window(w, &exposed)?;
+        }
+    }
+    if let Some(old) = old
+        && old != w
+    {
+        mac.hilite(old, 0)?;
+        if mac.long(CUR_DEACTIVE) as i32 <= 0 {
+            mac.set_long(CUR_DEACTIVE, old);
+        }
+    }
+    if old != Some(w) {
+        mac.set_long(CUR_ACTIVATE, w);
+    }
     // Selected, `hilited` is $FF; made in front by `NewWindow`, 1
     // [measured: `windows` `port`].
+    let was = mac.flag(w, HILITED);
     mac.set_byte(w + HILITED, 0xFF);
-    mac.paint_window(w, &exposed)?;
-    mac.redraw_frame(w)?;
+    if i > 0 || !was {
+        mac.redraw_frame(w)?;
+    }
     Ok(())
 }
 
@@ -1122,26 +1138,26 @@ pub fn show_window(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     Ok(Answer::Nothing)
 }
 
-/// `ShowWindow`'s work.
+/// `ShowWindow`'s work, as the ROM's: a window no visible window is in
+/// front of is selected first (`SelectWindow`: to the front of the list,
+/// before any invisible window, highlighted, `CurActivate`); then it is
+/// made visible and drawn [measured: `selecthidden` `shown`; read: the
+/// Plus ROM's `ShowWindow`, $411812].
 pub(crate) fn show(mac: &mut Mac, w: u32) -> Result<(), Stop> {
     if mac.flag(w, VISIBLE) {
         return Ok(());
+    }
+    let first = mac
+        .windows()
+        .into_iter()
+        .find(|&x| x == w || mac.flag(x, VISIBLE));
+    if first == Some(w) {
+        select(mac, w)?;
     }
     // `visible` 1, where `NewWindow` makes it $FF [measured: `wincalls`
     // `shown`]; its regions made now.
     mac.set_byte(w + VISIBLE, 1);
     mac.call_wdef(w, W_CALC_RGNS, 0)?;
-    let front = mac.windows().into_iter().find(|&x| mac.flag(x, VISIBLE)) == Some(w);
-    if front {
-        for other in mac.windows().into_iter().skip(1) {
-            if mac.flag(other, HILITED) {
-                mac.set_long(CUR_DEACTIVE, other);
-            }
-            mac.hilite(other, 0)?;
-        }
-        mac.set_long(CUR_ACTIVATE, w);
-        mac.set_byte(w + HILITED, 0xFF);
-    }
     mac.calc_vis();
     let struc = mac.region(mac.long(w + STRUC_RGN));
     mac.paint_window(w, &struc)?;

@@ -90,6 +90,18 @@ fn driver_read(mac: &mut Mac, pb: u32) -> Result<(), Stop> {
     }
     mac.set_bytes(mac.long(pb + IO_BUFFER), &bytes);
     mac.set_long(pb + IO_ACT_COUNT, got as u32);
+    // The floppy driver's tags, twelve bytes a block: nought, as the
+    // oracle's images have none -- in `BufTgFNum` ($2FC) for each read,
+    // and in the tag buffer, a block's after another, where one is set
+    // [measured: `sonytags`; Animation Toolkit's copy protection reads
+    // them].
+    if !hard {
+        mac.set_bytes(0x2FC, &[0; 12]);
+        let tags = mac.disk_mut().tag_buffer;
+        if tags != 0 {
+            mac.set_bytes(tags, &vec![0; 12 * (got / 512)]);
+        }
+    }
     mac.disk_read_time((at / 512) as u32, (there / 512) as u32);
     done(mac, if there < count { PARAM_ERR } else { NO_ERR })
 }
@@ -161,6 +173,9 @@ pub struct Disk {
     driver: i16,
     /// Its head, and what its driver keeps (`managers::disktime`).
     pub clock: crate::managers::disktime::DiskClock,
+    /// Where the floppy driver puts each block's tags as it reads, if
+    /// anywhere (`Control` csCode 8, `device::sony_control`).
+    pub tag_buffer: u32,
 }
 
 impl Disk {
@@ -192,6 +207,7 @@ impl Disk {
             default: BOOT_WD,
             vcb: 0,
             clock: crate::managers::disktime::DiskClock::default(),
+            tag_buffer: 0,
         };
         if let Some(system) = system {
             disk.open_fork(system, Fork::Resource, Some(SYSTEM_REFNUM));

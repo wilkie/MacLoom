@@ -599,8 +599,12 @@ fn control_or_status(mac: &mut Mac, which: u32, flags: u8) -> Result<(), Stop> {
         mac.cpu.registers.d[0] = i32::from(err) as u32;
         return Ok(());
     }
-    if refnum == SONY_REFNUM && which == DRVR_STATUS {
-        let err = sony_status(mac, pb);
+    if refnum == SONY_REFNUM {
+        let err = if which == DRVR_STATUS {
+            sony_status(mac, pb)
+        } else {
+            sony_control(mac, pb)
+        };
         mac.set_word(pb + IO_RESULT, err as u16);
         mac.cpu.registers.d[0] = i32::from(err) as u32;
         return Ok(());
@@ -624,6 +628,26 @@ fn control_or_status(mac: &mut Mac, which: u32, flags: u8) -> Result<(), Stop> {
 
 /// The floppy driver, `.Sony`.
 const SONY_REFNUM: i16 = -5;
+
+/// The floppy driver's `Control`: csCode 8, `SetTagBuffer`, csParam the
+/// buffer its reads put each block's tags in (nil, none); 5 (verify) and 9
+/// (the track cache) `noErr`; an unknown csCode, as 99, `controlErr`
+/// [measured: `sonytags`]. Others (eject, format) are taken as unknown
+/// [inferred].
+fn sony_control(mac: &mut Mac, pb: u32) -> i16 {
+    const CS_PARAM: u32 = 28;
+    match mac.word(pb + 26) {
+        8 => {
+            let buffer = mac.long(pb + CS_PARAM) & 0x00FF_FFFF;
+            if let Some(disk) = mac.disk.as_mut() {
+                disk.tag_buffer = buffer;
+            }
+            0
+        }
+        5 | 9 => 0,
+        _ => -17,
+    }
+}
 
 /// The floppy driver's `Status`: csCode 8, `DriveStatus`, the drive's
 /// `DrvSts` record -- the track the head is on, then its drive queue

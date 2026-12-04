@@ -240,6 +240,45 @@ if launch_log then
   end)
 end
 
+-- TRAP_LOG (for looking into a run by hand): the traps the program calls,
+-- once it is launched, as the ROM's dispatcher reads their addresses from
+-- the trap tables (the OS's at $400, the Toolbox's at $C00), a line
+-- `ticks trap return` each in TRAP_LOG -- the return the caller's, from
+-- the stack, for an OS trap; GetTrapAddress's reads among them.
+local trap_log = os.getenv("TRAP_LOG")
+if trap_log then
+  local mem = manager.machine.devices[":maincpu"].spaces["program"]
+  local cpu = manager.machine.devices[":maincpu"]
+  local log = assert(io.open(trap_log, "w"))
+  local lines = 0
+  local function logged(base, trap_base)
+    return function(offset, data, mask)
+      if lines >= 200000 or offset % 4 ~= 0 or not is_launched(mem) then
+        return
+      end
+      lines = lines + 1
+      local sp = cpu.state["SP"].value & 0x00FFFFFF
+      log:write(string.format("%d %04x %x\n", mem:read_u32(0x016A), trap_base + (offset - base) // 4,
+        mem:read_u32(sp + 16) & 0x00FFFFFF))
+      log:flush()
+    end
+  end
+  local function install()
+    if trap_taps or manager.machine.time.seconds < 10 then
+      return
+    end
+    trap_taps = {
+      mem:install_read_tap(0x400, 0x7FF, "trap_log_os", logged(0x400, 0xA000)),
+      mem:install_read_tap(0xC00, 0x13FF, "trap_log_tb", logged(0xC00, 0xA800)),
+    }
+  end
+  if emu.add_machine_periodic_notifier then
+    trap_notifier = emu.add_machine_periodic_notifier(install)
+  else
+    emu.register_periodic(install)
+  end
+end
+
 -- WRITE_LOG and WRITE_RANGE (for looking into a run by hand): each write
 -- to the addresses WRITE_RANGE names (`start-end`, hex), a line `ticks pc
 -- address data return` in WRITE_LOG -- the return address the one A6's

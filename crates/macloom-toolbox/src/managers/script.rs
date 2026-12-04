@@ -262,7 +262,21 @@ fn long_date(mac: &mut Mac, at: u32, secs: u32) {
     let yday = before[usize::from(month - 1)] + day + u16::from(leap && month > 2);
     let jan1 = (weekday + 7 * 53 - (yday - 1) - 1) % 7 + 1;
     let week = (yday - 1 + jan1 - 1) / 7 + 1;
-    let words = [0, year, month, day, hour, minute, second, weekday, yday, week, u16::from(hour >= 12), 0, 0];
+    let words = [
+        0,
+        year,
+        month,
+        day,
+        hour,
+        minute,
+        second,
+        weekday,
+        yday,
+        week,
+        u16::from(hour >= 12),
+        0,
+        0,
+    ];
     for (i, w) in words.iter().enumerate() {
         mac.set_word(at + 2 * i as u32, *w);
     }

@@ -557,14 +557,13 @@ fn machine_globals(mac: &mut Mac) {
     // `table`]. `FMSwapFont` reads it.
     mac.set_bytes(
         0x9B6,
-        &[0, 1, 1, 1, 8, 0, 0, 0, 0, 5, 1, 1, 5, 2, 2, 0, 0, 0xFF, 0, 0, 1, 1, 1, 1],
+        &[
+            0, 1, 1, 1, 8, 0, 0, 0, 0, 5, 1, 1, 5, 2, 2, 0, 0, 0xFF, 0, 0, 1, 1, 1, 1,
+        ],
     );
     // `JSwapFont` ($8E0): `FMSwapFont`'s address, as the trap table has it
     // [measured: `swapfont`, every case]; HyperCard calls through it.
-    mac.set_long(
-        0x8E0,
-        stub_address(Trap::decode(0xA901).expect("a trap")),
-    );
+    mac.set_long(0x8E0, stub_address(Trap::decode(0xA901).expect("a trap")));
 }
 
 /// `Ticks` at a launch.

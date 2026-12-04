@@ -1346,7 +1346,10 @@ pub fn save_old(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let w = args.long(mac);
     let structure = mac.new_region()?;
     let content = mac.new_region()?;
-    let (s, c) = (mac.region(mac.long(w + STRUC_RGN)), mac.region(mac.long(w + CONT_RGN)));
+    let (s, c) = (
+        mac.region(mac.long(w + STRUC_RGN)),
+        mac.region(mac.long(w + CONT_RGN)),
+    );
     mac.write_region(structure, &s);
     mac.write_region(content, &c);
     mac.set_long(OLD_STRUCTURE, structure);

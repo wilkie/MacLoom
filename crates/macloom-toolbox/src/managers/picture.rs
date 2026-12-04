@@ -437,7 +437,8 @@ impl Mac {
             // and OpColor change nothing it draws [measured: `pictcolor`,
             // red and white and black; inferred: the others' nearest].
             0x1A | 0x1B => {
-                let bit = |i: usize| -> Result<u8, Stop> { Ok(u8::from(word(pic, at0 + i)? >= 0x8000)) };
+                let bit =
+                    |i: usize| -> Result<u8, Stop> { Ok(u8::from(word(pic, at0 + i)? >= 0x8000)) };
                 let classic = match (bit(0)?, bit(2)?, bit(4)?) {
                     (0, 0, 0) => 33,
                     (1, 1, 1) => 30,

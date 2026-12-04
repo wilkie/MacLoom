@@ -935,7 +935,9 @@ impl Mac {
             if hooked {
                 let ls = starts[i].max(from);
                 let le = starts[i + 1].min(text.len());
-                if let Err(e) = self.te_call_draw_hook(h, hook, &text, &runs, i, ls, le, top + ascent) {
+                if let Err(e) =
+                    self.te_call_draw_hook(h, hook, &text, &runs, i, ls, le, top + ascent)
+                {
                     result = Err(e);
                     break;
                 }

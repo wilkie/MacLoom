@@ -749,7 +749,10 @@ pub fn init_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     // Blocks of the application's heap that lay in the block are let go:
     // the zone is the program's now.
     mac.heap.zones.retain(|z| z.start != start);
-    mac.heap.zones.push(Zone { start, free_masters: Vec::new() });
+    mac.heap.zones.push(Zone {
+        start,
+        free_masters: Vec::new(),
+    });
     let z = mac.heap.zones.len() - 1;
     mac.set_long(lowmem::THE_ZONE, start);
     if masters > 0 && mac.zone_more_masters(z, masters).is_none() {

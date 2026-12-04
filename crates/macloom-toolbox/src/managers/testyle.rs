@@ -317,8 +317,17 @@ fn get_style(mac: &mut Mac, h: u32, offset: i16, style: u32, height: u32, ascent
         let styles = Styles::read(mac, mac.long(te + TX_FONT));
         // Held to the last character: at the end, or past it, its style.
         let at = (offset.max(0) as u16).min(length.saturating_sub(1));
-        let index = styles.runs.iter().rev().find(|r| r.0 <= at).map_or(0, |r| r.1);
-        styles.table.get(usize::from(index)).copied().unwrap_or([0; 18])
+        let index = styles
+            .runs
+            .iter()
+            .rev()
+            .find(|r| r.0 <= at)
+            .map_or(0, |r| r.1);
+        styles
+            .table
+            .get(usize::from(index))
+            .copied()
+            .unwrap_or([0; 18])
     } else {
         let mut e = [0u8; 18];
         e[2..4].copy_from_slice(&mac.word(te + LINE_HEIGHT).to_be_bytes());
@@ -348,8 +357,17 @@ fn continuous_style(mac: &mut Mac, h: u32, mode_at: u32, style_at: u32) -> u32 {
     let elements: Vec<[u8; 18]> = if is_styled {
         let styles = Styles::read(mac, mac.long(te + TX_FONT));
         let at = |c: u16| {
-            let index = styles.runs.iter().rev().find(|r| r.0 <= c).map_or(0, |r| r.1);
-            styles.table.get(usize::from(index)).copied().unwrap_or([0; 18])
+            let index = styles
+                .runs
+                .iter()
+                .rev()
+                .find(|r| r.0 <= c)
+                .map_or(0, |r| r.1);
+            styles
+                .table
+                .get(usize::from(index))
+                .copied()
+                .unwrap_or([0; 18])
         };
         if from >= to {
             vec![at(from.saturating_sub(1))]
@@ -358,7 +376,13 @@ fn continuous_style(mac: &mut Mac, h: u32, mode_at: u32, style_at: u32) -> u32 {
                 .runs
                 .iter()
                 .filter(|r| r.0 > from && r.0 < to)
-                .map(|r| styles.table.get(usize::from(r.1)).copied().unwrap_or([0; 18]))
+                .map(|r| {
+                    styles
+                        .table
+                        .get(usize::from(r.1))
+                        .copied()
+                        .unwrap_or([0; 18])
+                })
                 .collect();
             v.insert(0, at(from));
             v
@@ -374,7 +398,11 @@ fn continuous_style(mac: &mut Mac, h: u32, mode_at: u32, style_at: u32) -> u32 {
     };
     let first = elements[0];
     let face = elements.iter().fold(0xFF, |f, e| f & e[8]);
-    let same = |range: std::ops::Range<usize>| elements.iter().all(|e| e[range.clone()] == first[range.clone()]);
+    let same = |range: std::ops::Range<usize>| {
+        elements
+            .iter()
+            .all(|e| e[range.clone()] == first[range.clone()])
+    };
     let mut mode = mac.word(mode_at);
     let asked = mode;
     if !same(6..8) {

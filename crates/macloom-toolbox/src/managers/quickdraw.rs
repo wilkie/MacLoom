@@ -458,7 +458,9 @@ pub fn pin_rect(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let (v, h) = ((pt >> 16) as i16, pt as i16);
     let v = v.max(r.top).min(r.bottom.wrapping_sub(1));
     let h = h.max(r.left).min(r.right.wrapping_sub(1));
-    Ok(Answer::Long((u32::from(v as u16) << 16) | u32::from(h as u16)))
+    Ok(Answer::Long(
+        (u32::from(v as u16) << 16) | u32::from(h as u16),
+    ))
 }
 
 /// `DeltaPoint(ptA, ptB): LONGINT` (`$A94F`): ptA less ptB, v in the high

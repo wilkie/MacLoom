@@ -7,6 +7,9 @@
 //! `Char2Pixel` and `Pixel2Char` measure in the port's font [measured:
 //! `charpix`]; `direction` is passed over, as Roman's.
 //!
+//! `InitDateCache` fills its record as the Mac's does, as far as it is
+//! not the Script Manager's own [measured: `scriptsel`].
+//!
 //! Not yet: the other selectors that measure and draw text (`DrawJust`,
 //! `PortionText` ...), `CharType`, `Transliterate`, `FindWord`
 //! -- each stops MacLoom by name until a program asks for it.
@@ -177,6 +180,11 @@ pub fn script_util(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
             mac.set_byte(left_at, u8::from(left));
             offset as u32
         }
+        // InitDateCache(theCache).
+        0xFFF8 => {
+            init_date_cache(mac, long_at(mac, 4));
+            0
+        }
         // FontScript, IntlScript, KeyScript, Font2Script: Roman; CharByte:
         // a one-byte character. TruncString ($FFE0), which this System's
         // Script Manager has not: the string left whole, the answer
@@ -197,4 +205,65 @@ pub fn script_util(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     }
     mac.cpu.registers.set_sp(at);
     Ok(Answer::Nothing)
+}
+
+/// `InitDateCache(theCache)`: the record, 512 bytes, filled for
+/// `String2Date` and `String2Time` -- the clock's date as a `LongDateRec`
+/// at 2 (its last reserved word left), 1 January 1904 as one at 30, then
+/// from 58 the days' and months' names from the System's `INTL` 1 in
+/// capitals and its `INTL` 0's evening and morning strings, each a string
+/// in 16 bytes, the rest of each left [measured: `scriptsel`, the record
+/// read out by hand; the answer noErr, the record written]. What follows,
+/// the Script Manager's own, is not.
+fn init_date_cache(mac: &mut Mac, at: u32) {
+    long_date(mac, at + 2, mac.long(crate::devices::TIME));
+    long_date(mac, at + 30, 0);
+    let system = crate::managers::disk::SYSTEM_REFNUM;
+    let resource = |mac: &Mac, id: i16| {
+        mac.fork_of(system)
+            .and_then(|f| f.get(macloom_rsrc::OsType(*b"INTL"), id))
+            .map(|r| r.data.clone())
+            .unwrap_or_default()
+    };
+    let (intl0, intl1) = (resource(mac, 0), resource(mac, 1));
+    let mut names: Vec<Vec<u8>> = (0..19)
+        .map(|i| {
+            let s = intl1.get(i * 16..i * 16 + 16).unwrap_or(&[0; 16]);
+            let n = usize::from(s[0].min(15));
+            s[1..=n].to_vec()
+        })
+        .collect();
+    // mornStr at 12, eveStr at 16: four characters, " AM" and a nought
+    // in this System's; spaces and noughts left off either end.
+    for from in [16, 12] {
+        let s = intl0.get(from..from + 4).unwrap_or(&[0; 4]);
+        let blank = |c: &&u8| **c == b' ' || **c == 0;
+        let mut name: Vec<u8> = s.iter().skip_while(blank).copied().collect();
+        while name.last().is_some_and(|c| *c == b' ' || *c == 0) {
+            name.pop();
+        }
+        names.push(name);
+    }
+    for (i, name) in names.iter().enumerate() {
+        let to = at + 58 + 16 * i as u32;
+        mac.set_byte(to, name.len() as u8);
+        let upper: Vec<u8> = name.iter().map(u8::to_ascii_uppercase).collect();
+        mac.set_bytes(to + 1, &upper);
+    }
+}
+
+/// A `LongDateRec` for `secs`, all but its last reserved word: era,
+/// year, month, day, hour, minute, second, day of the week, day of the
+/// year, week of the year (the week 1 January is in the first), pm.
+fn long_date(mac: &mut Mac, at: u32, secs: u32) {
+    let [year, month, day, hour, minute, second, weekday] = crate::devices::date_of(secs);
+    let leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+    let before = [0u16, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+    let yday = before[usize::from(month - 1)] + day + u16::from(leap && month > 2);
+    let jan1 = (weekday + 7 * 53 - (yday - 1) - 1) % 7 + 1;
+    let week = (yday - 1 + jan1 - 1) / 7 + 1;
+    let words = [0, year, month, day, hour, minute, second, weekday, yday, week, u16::from(hour >= 12), 0, 0];
+    for (i, w) in words.iter().enumerate() {
+        mac.set_word(at + 2 * i as u32, *w);
+    }
 }

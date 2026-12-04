@@ -1420,6 +1420,17 @@
     "probe": "scrapinit",
     "system": "System 6.0.8"
   },
+  "scriptsel": {
+    "functions": {
+      "raw": {
+        "agree": 2,
+        "records": 2
+      }
+    },
+    "machine": "plus",
+    "probe": "scriptsel",
+    "system": "System 6.0.8"
+  },
   "scriptvars": {
     "functions": {
       "env": {

@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: Fonts and text
-probes: [fonts, scriptvars, charpix, textcopy, styles14, nfnt, glyphstate]
+probes: [fonts, scriptvars, charpix, textcopy, styles14, nfnt, glyphstate, scriptsel]
 source: crates/macloom-toolbox/src/quickdraw/font.rs
 ---
 
@@ -114,7 +114,19 @@ every `CharWidth` for nine families at nine sizes, and 27 drawings.
 
 - [[measured]] `TruncString` ($8208FFE0) is not in this System's Script
   Manager: the string is left whole, the answer 0, the parameters popped
-  [[probe:truncstr]].
+  [[probe:truncstr]]. Its selectors run from -28 to 14: one below -28 is
+  answered so; one between, the System's own [read out: the dispatcher's
+  bounds in the Script Manager's record, `$BA0` +86 and +88].
+- [[measured]] `InitDateCache` ($8204FFF8) answers noErr and fills its
+  512 bytes: the clock's date as a `LongDateRec` at 2 (hour 0 to 23, then
+  day of the week, day of the year, week of the year, pm), 1 January 1904
+  as one at 30, and from 58 the days' and months' names (`INTL` 1) in
+  capitals, then "PM" and "AM" (`INTL` 0's, " PM" and a nought, trimmed),
+  a string in each 16 bytes; past 394 it is the Script Manager's own --
+  addresses in the caller's stack among it -- and MacLoom leaves it
+  [[probe:scriptsel]], the record read out by hand. Each reserved word but
+  the last, nought; the bytes after a name, left. A record short of 512
+  bytes is overrun, and nil writes low memory: the Mac hangs.
 
 ## Implementation
 

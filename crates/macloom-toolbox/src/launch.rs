@@ -72,10 +72,23 @@ pub enum LaunchError {
 /// and the System file's (in the blessed folder) read from it, and the
 /// volume mounted for the File Manager (`managers::disk`), the two forks
 /// open in the FCBs a booted Mac gives them.
+/// The word `FlushEvents` ands its mask with (`managers::event`).
+pub(crate) const FLUSH_MASK: u32 = 0x25E;
+
 pub fn launch_from_disk(image: Vec<u8>, app_path: &[u8]) -> Result<Mac, LaunchError> {
     let volume = macloom_hfs::Volume::open(image).map_err(LaunchError::BadVolume)?;
     let mut mac = launch_from_volume(volume, app_path, BUF_PTR)?;
     draw_welcome(&mut mac);
+    // Booted from the SCSI disk, a disk-inserted event for it, drive 8,
+    // waits in the queue, posted 84 ticks before the program starts, the
+    // mouse where the ROM leaves it [measured: `launcheventshd`; from a
+    // floppy none, `launchevents`]. Art Importer's splash screen goes at
+    // the first event.
+    if mac.disk.as_ref().is_some_and(|d| d.is_hard_disk()) {
+        let mut e = mac.event_now(7, 8, 0x00F0);
+        e.when = e.when.wrapping_sub(84);
+        mac.events.push_back(e);
+    }
     Ok(mac)
 }
 
@@ -347,6 +360,10 @@ fn launch_at(app: Fork, name: &str, system: Option<Fork>, top: u32) -> Result<Ma
     // post: all but `keyUp` (`SysEvtMask`) [measured: `input` `after`].
     mac.set_byte(0x172, 0x80);
     mac.set_word(0x144, 0xFFEF);
+    // The word at $25E, the kinds `FlushEvents` may take: all but
+    // `diskEvt` [measured: `lowmem`; read: the Plus ROM's `FlushEvents`,
+    // $40281C, ands its mask with it].
+    mac.set_word(FLUSH_MASK, 0xFF7F);
     // `SEvtEnb`: `GetNextEvent` calls `SystemEvent` [inferred: Inside
     // Macintosh I-443, set but by programs that want desk accessories'
     // events themselves].

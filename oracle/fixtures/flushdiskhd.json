@@ -1,0 +1,32 @@
+{
+  "probe": "flushdiskhd",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "16767ea90f308e00192a2b809d9f5833b50889aef2f29520530be2fcb912b850"
+  },
+  "records": [
+    {
+      "function": "before",
+      "args": "",
+      "result": "disk"
+    },
+    {
+      "function": "after",
+      "args": "0",
+      "result": "7 00000008 -80"
+    },
+    {
+      "function": "after",
+      "args": "1",
+      "result": "end"
+    }
+  ]
+}

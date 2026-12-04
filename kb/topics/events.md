@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: Events
-probes: [events]
+probes: [events, launchevents, launcheventshd, flushdiskhd]
 source: crates/macloom-toolbox/src/managers/event.rs
 ---
 
@@ -31,6 +31,16 @@ disposed of. 47 records, every one agreeing.
   button up; the mouse is at (15, 15), where the ROM leaves it
   (`MTemp`, `RawMouse`, `Mouse`).
 - [[measured]] A null event's message is 0.
+- [[measured]] Booted from a floppy, no event waits when a program
+  starts [[probe:launchevents]]. Booted from the SCSI hard disk, a
+  disk-inserted event for it waits -- message 8, the drive, posted some 84
+  ticks before; `GetNextEvent` takes it and mounts the drive's volume,
+  already there, `volOnLinErr` (-55, $FFC9) in the message's high word
+  [[probe:launcheventshd]]. `FlushEvents(everyEvent, 0)` leaves it: the
+  ROM's ands the mask with the word at $25E, $FF7F, every kind but
+  `diskEvt` [[probe:flushdiskhd]] [[probe:lowmem]]. Art Importer flushes,
+  then waits on its splash screen for an event other than an update: on
+  the Mac this one, at once.
 - [[measured]] `BeginUpdate` makes the visible region its intersection with
   the update region, made local, and empties the update region;
   `EndUpdate` puts the visible region back.

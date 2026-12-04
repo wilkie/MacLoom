@@ -687,6 +687,21 @@
     "probe": "fixmath",
     "system": "System 6.0.8"
   },
+  "flushdiskhd": {
+    "functions": {
+      "after": {
+        "agree": 2,
+        "records": 2
+      },
+      "before": {
+        "agree": 1,
+        "records": 1
+      }
+    },
+    "machine": "plus",
+    "probe": "flushdiskhd",
+    "system": "System 6.0.8"
+  },
   "fontname": {
     "functions": {
       "draw": {
@@ -963,6 +978,52 @@
     },
     "machine": "plus",
     "probe": "itemstyle",
+    "system": "System 6.0.8"
+  },
+  "launchevents": {
+    "functions": {
+      "first": {
+        "agree": 1,
+        "records": 1
+      },
+      "gne": {
+        "agree": 1,
+        "records": 1
+      },
+      "os": {
+        "agree": 1,
+        "records": 1
+      },
+      "peek": {
+        "agree": 1,
+        "records": 1
+      }
+    },
+    "machine": "plus",
+    "probe": "launchevents",
+    "system": "System 6.0.8"
+  },
+  "launcheventshd": {
+    "functions": {
+      "first": {
+        "agree": 1,
+        "records": 1
+      },
+      "gne": {
+        "agree": 1,
+        "records": 1
+      },
+      "os": {
+        "agree": 1,
+        "records": 1
+      },
+      "peek": {
+        "agree": 1,
+        "records": 1
+      }
+    },
+    "machine": "plus",
+    "probe": "launcheventshd",
     "system": "System 6.0.8"
   },
   "mdpatch": {

@@ -169,7 +169,7 @@ pub struct Disk {
     /// The VCB in memory (`Mac::lay_out_file_system`).
     vcb: u32,
     /// The drive it is in, and its driver (`drive_of`).
-    drive: i16,
+    pub(crate) drive: i16,
     driver: i16,
     /// Its head, and what its driver keeps (`managers::disktime`).
     pub clock: crate::managers::disktime::DiskClock,

@@ -136,7 +136,17 @@ impl Mac {
 fn get(mac: &mut Mac, args: &mut Args, remove: bool) -> Result<Answer, Stop> {
     let mask = args.word(mac);
     let at = args.long(mac);
-    let (mut got, e) = mac.next_event(mask, remove);
+    let (mut got, mut e) = mac.next_event(mask, remove);
+    // A disk-inserted event taken: the drive's volume mounted (`MountVol`),
+    // its result in the message's high word -- the volume already there,
+    // `volOnLinErr` [measured: `launcheventshd` `first`]; a drive with no
+    // volume MacLoom knows, `nsDrvErr` [inferred].
+    if got && remove && e.what == DISK_EVT {
+        let drive = (e.message & 0xFFFF) as u16;
+        let mounted = mac.disk.as_ref().is_some_and(|d| d.drive == drive as i16);
+        let err: i16 = if mounted { -55 } else { -56 };
+        e.message = (u32::from(err as u16) << 16) | u32::from(drive);
+    }
     mac.write_event(at, &e);
     // Taken, an event a desk accessory takes is its, not the program's
     // (`SystemEvent`): `GetNextEvent` false.
@@ -206,11 +216,16 @@ pub fn post_event(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
 
 /// `FlushEvents` (`$A032`): D0's low word the kinds to take off the queue,
 /// its high word the kinds to stop at; the rest left [measured: `events`
-/// `flush`].
+/// `flush`]. The kinds taken are only those the word at $25E allows -- not
+/// `diskEvt`, which stays [measured: `flushdiskhd`; read: the Plus ROM's,
+/// $40281C]: Art Importer, flushing everything, finds the hard disk's.
 #[allow(clippy::unnecessary_wraps)]
 pub fn flush_events(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     let d0 = mac.cpu.registers.d[0];
-    let (mask, stop) = (d0 as u16, (d0 >> 16) as u16);
+    let (mask, stop) = (
+        d0 as u16 & mac.word(crate::launch::FLUSH_MASK),
+        (d0 >> 16) as u16,
+    );
     let mut kept = Queue::new();
     let mut stopped = false;
     for e in mac.events.drain(..) {
@@ -226,6 +241,9 @@ pub fn flush_events(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
 
 /// The region kept while a window is between `BeginUpdate` and `EndUpdate`.
 pub type Saved = std::collections::BTreeMap<u32, Region>;
+
+/// `diskEvt`.
+const DISK_EVT: u16 = 7;
 
 /// `osEvt` and its mouse-moved message.
 const OS_EVT: u16 = 15;

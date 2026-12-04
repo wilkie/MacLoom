@@ -116,10 +116,15 @@ impl Mac {
                 };
             }
             let data = self.resource_read(kind, id, file)?;
-            let block = self.allocate(data.len() as u32, false)?;
+            let attributes = self.resource_attributes(kind, id, file);
+            let block = if attributes & RES_SYS_HEAP != 0 {
+                self.system_allocate(data.len() as u32)?
+            } else {
+                self.allocate(data.len() as u32, false)?
+            };
             self.set_bytes(block, &data);
             self.set_long(h, block);
-            self.set_byte(h, RESOURCE);
+            self.set_byte(h, resource_flags(attributes));
             self.set_long(block - 4, h);
             return Some(h);
         }
@@ -146,10 +151,15 @@ impl Mac {
             return Some(h);
         }
         let data = self.resource_read(kind, id, file)?;
-        let h = self.new_handle_of(data.len() as u32, false)?;
+        let attributes = self.resource_attributes(kind, id, file);
+        let h = if attributes & RES_SYS_HEAP != 0 {
+            self.system_new_handle(data.len() as u32)?
+        } else {
+            self.new_handle_of(data.len() as u32, false)?
+        };
         let block = self.deref(h);
         self.set_bytes(block, &data);
-        let flags = self.byte(h) | RESOURCE;
+        let flags = self.byte(h) | resource_flags(attributes);
         self.set_byte(h, flags);
         self.resources.insert((kind, id, file), h);
         self.note_resource_handle(kind, id, file, h);
@@ -341,13 +351,19 @@ pub fn load_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
             .and_then(|f| f.get(macloom_rsrc::OsType(kind), id))
             .map(|r| r.data.clone())
             .unwrap_or_default();
-        let Some(block) = mac.allocate(data.len() as u32, false) else {
+        let attributes = mac.resource_attributes(kind, id, file);
+        let block = if attributes & RES_SYS_HEAP != 0 {
+            mac.system_allocate(data.len() as u32)
+        } else {
+            mac.allocate(data.len() as u32, false)
+        };
+        let Some(block) = block else {
             mac.res_err(-108);
             return Ok(Answer::Nothing);
         };
         mac.set_bytes(block, &data);
         mac.set_long(h, block);
-        mac.set_byte(h, RESOURCE);
+        mac.set_byte(h, resource_flags(attributes));
         mac.set_long(block - 4, h);
         mac.heap.blocks.insert(block, data.len() as u32);
     }
@@ -438,6 +454,79 @@ pub fn size_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     } else {
         mac.res_err(RES_NOT_FOUND);
         Ok(Answer::Long(0xFFFF_FFFF))
+    }
+}
+
+/// A resource's attribute: read into the System heap.
+const RES_SYS_HEAP: u8 = 0x40;
+
+/// A loaded resource's master pointer flags: the resource bit, and locked
+/// and purgeable as its attributes `resLocked` (16) and `resPurgeable`
+/// (32) have it [measured: `sysmap` `where` -- MBDF 0's $A0, KCHR 0's
+/// $60].
+fn resource_flags(attributes: u8) -> u8 {
+    let mut flags = RESOURCE;
+    if attributes & 0x10 != 0 {
+        flags |= crate::managers::memory::LOCKED;
+    }
+    if attributes & 0x20 != 0 {
+        flags |= crate::managers::memory::PURGEABLE;
+    }
+    flags
+}
+
+impl Mac {
+    /// A resource the Plus has in its ROM, as a Manager that sets
+    /// `ROMMapInsert` gets it: the program's own files' first, then the
+    /// ROM's, then the System file's [documented: Inside Macintosh IV-19;
+    /// measured: `sysmap` `where` -- a new window's `WDEF` is in the ROM,
+    /// its master pointer's flags $20].
+    ///
+    /// MacLoom has none of Apple's ROM: what stands for the ROM's is the
+    /// System file's own, read into MacLoom's ROM space past its stubs,
+    /// where a program can read and run it but not change it, and it takes
+    /// nothing from the heap; its master pointer in the System heap.
+    pub(crate) fn rom_resource(&mut self, kind: [u8; 4], id: i16) -> Option<u32> {
+        let own = self
+            .chain()
+            .into_iter()
+            .filter(|&r| r != SYSTEM_REFNUM)
+            .any(|r| {
+                self.fork_of(r)
+                    .is_some_and(|f| f.get(macloom_rsrc::OsType(kind), id).is_some())
+            });
+        if own {
+            return self.resource(kind, id);
+        }
+        if let Some(&h) = self.rom_resources.get(&(kind, id)) {
+            return Some(h);
+        }
+        let data = self
+            .system
+            .as_ref()?
+            .get(macloom_rsrc::OsType(kind), id)?
+            .data
+            .clone();
+        let rom = &mut self.bus.rom;
+        let header = (rom.len() as u32 + 3) & !3;
+        let block = header + 8;
+        rom.resize((block as usize) + ((data.len() + 3) & !3), 0);
+        rom[header as usize..block as usize]
+            .copy_from_slice(&[&(data.len() as u32).to_be_bytes()[..], &[0; 4]].concat());
+        rom[block as usize..block as usize + data.len()].copy_from_slice(&data);
+        let master = self.system_master()?;
+        self.set_long(master, crate::bus::ROM_BASE + block);
+        self.set_byte(master, RESOURCE);
+        self.rom_resources.insert((kind, id), master);
+        Some(master)
+    }
+
+    /// A resource's attributes in its file's map; nought where it is not
+    /// there.
+    fn resource_attributes(&self, kind: [u8; 4], id: i16, file: u16) -> u8 {
+        self.fork_of(file)
+            .and_then(|f| f.get(macloom_rsrc::OsType(kind), id))
+            .map_or(0, |r| r.attributes)
     }
 }
 

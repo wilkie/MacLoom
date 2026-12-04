@@ -440,13 +440,25 @@ impl Mac {
         }
         // A definition there is no `WDEF` for: the standard one, `WDEF` 0,
         // its variation kept [read out: the Plus ROM, $4116C4; observed:
-        // Action Files' order form, `WDEF` 128].
-        let wdef = mac
-            .resource(*b"WDEF", proc_id >> 4)
-            .or_else(|| mac.resource(*b"WDEF", 0))
-            .ok_or_else(|| Stop::Unsupported("NewWindow: no WDEF 0".into()))?;
-        let flags = mac.byte(wdef) | crate::managers::memory::LOCKED;
-        mac.set_byte(wdef, flags);
+        // Action Files' order form, `WDEF` 128]. `WDEF` 0 the ROM's, not
+        // locked, where the program has none of its own (`rom_resource`).
+        let id = proc_id >> 4;
+        let own = if id == 0 {
+            None
+        } else {
+            mac.resource(*b"WDEF", id)
+        };
+        let wdef = if let Some(h) = own {
+            h
+        } else {
+            mac.rom_resource(*b"WDEF", 0)
+                .ok_or_else(|| Stop::Unsupported("NewWindow: no WDEF 0".into()))?
+        };
+        // Locked, but for the ROM's.
+        if !mac.rom_resources.values().any(|&r| r == wdef) {
+            let flags = mac.byte(wdef) | crate::managers::memory::LOCKED;
+            mac.set_byte(wdef, flags);
+        }
         mac.set_long(
             w + DEF_PROC,
             ((proc_id as u32 & 15) << 24) | (wdef & 0x00FF_FFFF),

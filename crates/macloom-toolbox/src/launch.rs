@@ -29,8 +29,11 @@ pub const RAM: usize = 4 << 20;
 /// The top of the application's memory, below the screen (`BufPtr`,
 /// measured).
 const BUF_PTR: u32 = 0x003F_A700;
-/// Where the application heap begins (`ApplZone`, measured).
+/// Where the application heap begins (`ApplZone`, measured) -- booted
+/// from a floppy, and from the hard disk, whose boot leaves more in the
+/// System heap [measured: `sysmap`, `sysmaphd` `zones`].
 const APPL_ZONE: u32 = 0x0002_3A4C;
+const APPL_ZONE_HD: u32 = 0x0002_5196;
 /// The zone's header, before its first block: `bkLim` to `allocPtr`
 /// [documented: Inside Macintosh II-22].
 pub(crate) const ZONE_HEADER: u32 = 52;
@@ -122,7 +125,12 @@ fn launch_from_volume(
     });
     let system = system_bytes.as_ref().and_then(|b| Fork::parse(b).ok());
     let name = String::from_utf8_lossy(&entry.name).into_owned();
-    let mut mac = launch_at(app, &name, system, top)?;
+    let appl_zone = if crate::managers::disk::drive_of(&volume).0 == 1 {
+        APPL_ZONE
+    } else {
+        APPL_ZONE_HD
+    };
+    let mut mac = launch_at(app, &name, system, top, appl_zone)?;
     mac.disk = Some(crate::managers::disk::Disk::mount(
         volume,
         entry.id(),
@@ -131,8 +139,7 @@ fn launch_from_volume(
     // `CurApRefNum`: the application's resource file, as the File Manager
     // numbers it.
     mac.set_word(0x900, crate::managers::disk::APP_REFNUM);
-    mac.lay_out_file_system()
-        .map_err(|_| LaunchError::NoApplication)?;
+    mac.lay_out_file_system();
     mac.start_resources();
     // The maps in memory, the System's then the application's above it.
     if let Some(b) = &system_bytes {
@@ -222,6 +229,7 @@ fn draw_welcome(mac: &mut Mac) {
     let below_screen = mac.bytes(0, BUF_PTR as usize);
     let heap = mac.heap.clone();
     let resources = mac.resources.clone();
+    let rom = (mac.rom_resources.clone(), mac.bus.rom.clone());
     let fonts = mac.fonts.clone();
     let cpu = mac.cpu.clone();
     let (calls, stubbed) = (mac.calls.len(), mac.stubbed.clone());
@@ -233,6 +241,7 @@ fn draw_welcome(mac: &mut Mac) {
     mac.set_bytes(0, &below_screen);
     mac.heap = heap;
     mac.resources = resources;
+    (mac.rom_resources, mac.bus.rom) = rom;
     mac.fonts = fonts;
     mac.cpu = cpu;
     mac.calls.truncate(calls);
@@ -256,14 +265,20 @@ const ALT_SOUND: u32 = 0x003F_A100;
 
 /// Launches an application with the System file's resource fork beside it.
 pub fn launch_with(app: Fork, name: &str, system: Option<Fork>) -> Result<Mac, LaunchError> {
-    launch_at(app, name, system, BUF_PTR)
+    launch_at(app, name, system, BUF_PTR, APPL_ZONE)
 }
 
 /// Launches an application, its A5 world below `top`.
 // The machine laid out in one pass, field by field and global by global:
 // read top to bottom.
 #[allow(clippy::too_many_lines)]
-fn launch_at(app: Fork, name: &str, system: Option<Fork>, top: u32) -> Result<Mac, LaunchError> {
+fn launch_at(
+    app: Fork,
+    name: &str,
+    system: Option<Fork>,
+    top: u32,
+    appl_zone: u32,
+) -> Result<Mac, LaunchError> {
     let code0 = app
         .get(OsType::new(b"CODE"), 0)
         .ok_or(LaunchError::NoCode0)?
@@ -281,8 +296,9 @@ fn launch_at(app: Fork, name: &str, system: Option<Fork>, top: u32) -> Result<Ma
         fonts: BTreeMap::new(),
         app_name: name.to_string(),
         volume: Volume::default(),
-        heap: Heap::new(APPL_ZONE + ZONE_HEADER, stack_base - STACK),
+        heap: Heap::new(appl_zone + ZONE_HEADER, stack_base - STACK),
         resources: BTreeMap::new(),
+        rom_resources: BTreeMap::new(),
         calls: Vec::new(),
         stubbed: BTreeMap::new(),
         launch: Launch {
@@ -329,7 +345,7 @@ fn launch_at(app: Fork, name: &str, system: Option<Fork>, top: u32) -> Result<Ma
     // below its stack mostly not; SimpleText's stray `FixMul` and Tara's
     // unanswered `$AA32` the Mac's so].
     let limit = stack_base - STACK;
-    mac.set_bytes(APPL_ZONE, &vec![0xFF; (limit - APPL_ZONE) as usize]);
+    mac.set_bytes(appl_zone, &vec![0xFF; (limit - appl_zone) as usize]);
     // Low memory.
     machine_globals(&mut mac);
     // The 68000's first two vectors, the reset's, as the Plus leaves
@@ -390,8 +406,8 @@ fn launch_at(app: Fork, name: &str, system: Option<Fork>, top: u32) -> Result<Ma
     mac.set_cursor_level(-1);
     mac.set_long(lowmem::BUF_PTR, BUF_PTR);
     mac.set_long(lowmem::SYS_ZONE, 0x1400);
-    mac.set_long(lowmem::APPL_ZONE, APPL_ZONE);
-    mac.set_long(lowmem::THE_ZONE, APPL_ZONE);
+    mac.set_long(lowmem::APPL_ZONE, appl_zone);
+    mac.set_long(lowmem::THE_ZONE, appl_zone);
     // Parameter RAM as the System copies it into low memory ($1F8 to $20B):
     // `SPValid` $A8, AppleTalk's node hints and `SPConfig` nought, both
     // ports' settings $CC0A, the alarm nought, `SPFont` 2, `SPKbd` $63,

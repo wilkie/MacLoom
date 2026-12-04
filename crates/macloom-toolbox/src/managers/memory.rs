@@ -37,6 +37,11 @@ pub struct Heap {
     /// The next free master pointer, and how many are left in its block.
     masters: u32,
     masters_left: u32,
+    /// The System heap's next free byte, and its free master pointers'
+    /// (`system_allocate`).
+    system_next: u32,
+    system_masters: u32,
+    system_masters_left: u32,
     /// Zones a program made of its own blocks (`InitZone`).
     pub zones: Vec<Zone>,
 }
@@ -62,12 +67,21 @@ const ALLOC_PTR: u32 = 48;
 /// A zone header's size: its first block follows.
 const ZONE_HEADER: u32 = 52;
 
+/// The System heap's room MacLoom gives out (`system_allocate`): past the
+/// File Manager's structures (`managers::disk`), short of the System
+/// file's map (`managers::resmap`), whose places are the Mac's. Where in
+/// the System heap the Mac's own blocks are MacLoom does not keep
+/// [inferred]: only that they are not in the application's zone.
+const SYSTEM_HEAP_FREE: u32 = 0x8000;
+const SYSTEM_HEAP_END: u32 = 0x0001_FF00;
+
 impl Heap {
     pub fn new(start: u32, limit: u32) -> Self {
         Self {
             start,
             next: start,
             limit,
+            system_next: SYSTEM_HEAP_FREE,
             ..Self::default()
         }
     }
@@ -264,13 +278,71 @@ impl Mac {
         Some(master)
     }
 
+    /// A handle the boot made in the System heap, below the application's
+    /// zone, at the master pointer and block it has on the Mac: a block of
+    /// `size` bytes, its header naming the master pointer, as the heap's
+    /// own. It takes nothing from the application's zone.
+    pub(crate) fn system_handle(&mut self, master: u32, block: u32, size: u32) -> u32 {
+        self.set_long(block - 8, size);
+        self.set_long(block - 4, master);
+        self.set_bytes(block, &vec![0; ((size + 3) & !3) as usize]);
+        self.heap.blocks.insert(block, size);
+        self.set_long(master, block);
+        master
+    }
+
+    /// A block of `size` bytes in the System heap, cleared, its header as
+    /// the application heap's; `None` where the room is used up. Never
+    /// reused: what the System heap holds stays.
+    pub(crate) fn system_allocate(&mut self, size: u32) -> Option<u32> {
+        let rounded = size.checked_add(3)? & !3;
+        let block = self.heap.system_next + 8;
+        if block + rounded > SYSTEM_HEAP_END {
+            return None;
+        }
+        self.heap.system_next = block + rounded;
+        self.set_long(block - 8, size);
+        self.set_long(block - 4, 0);
+        self.set_bytes(block, &vec![0; rounded as usize]);
+        self.heap.blocks.insert(block, size);
+        Some(block)
+    }
+
+    /// A new handle in the System heap to a block of `size` bytes.
+    pub(crate) fn system_new_handle(&mut self, size: u32) -> Option<u32> {
+        let master = self.system_master()?;
+        let block = self.system_allocate(size)?;
+        self.set_long(master, block);
+        self.set_long(block - 4, master);
+        Some(master)
+    }
+
     /// A handle's block, its flags masked off as 24-bit addressing masks them.
     pub fn deref(&self, handle: u32) -> u32 {
         self.long(handle) & 0x00FF_FFFF
     }
 
     pub fn handle_size(&self, handle: u32) -> Option<u32> {
-        self.heap.blocks.get(&self.deref(handle)).copied()
+        let block = self.deref(handle);
+        self.heap.blocks.get(&block).copied().or_else(|| {
+            // A ROM resource's: its header's size (`rom_resource`).
+            (crate::bus::ROM_BASE..crate::bus::ROM_BASE + 0x2_0000)
+                .contains(&block)
+                .then(|| self.long(block - 8))
+        })
+    }
+
+    /// A new master pointer in the System heap, nil.
+    pub(crate) fn system_master(&mut self) -> Option<u32> {
+        if self.heap.system_masters_left == 0 {
+            self.heap.system_masters = self.system_allocate(4 * MASTERS)?;
+            self.heap.system_masters_left = MASTERS;
+        }
+        let master = self.heap.system_masters;
+        self.heap.system_masters += 4;
+        self.heap.system_masters_left -= 1;
+        self.set_long(master, 0);
+        Some(master)
     }
 }
 

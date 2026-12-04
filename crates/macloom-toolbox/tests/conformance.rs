@@ -170,10 +170,6 @@ const KNOWN_GAPS: &[(&str, &str)] = &[
         "three fields of the volume's description are a booted Mac's, not its disk's: attributes $0060 (the disk's $0100), 1570 allocation blocks (the disk's master directory block says 1594), and a write count of 6 (the disk's 4, two writes as it booted) -- not yet modelled: 1 of 5 records, the bad volume's",
     ),
     (
-        "fsdata:lowmem",
-        "the File Manager's queues and tables are where each machine's memory put them: the Mac's addresses ($1822, $5CCA, ...) are not MacLoom's, and are recorded to be read, not matched; SFSaveDisk, CurDirStore and BootDrive in it agree: 0 of 1 records",
-    ),
-    (
         "iospace:far",
         "the IWM's space reads the floppy's data as the disk turns, which MacLoom has as $FF throughout: 29 of 38 records",
     ),
@@ -192,10 +188,6 @@ const KNOWN_GAPS: &[(&str, &str)] = &[
     (
         "scriptvars:set",
         "as scriptvars:get, read again after SetScript: 21 of 23 records",
-    ),
-    (
-        "fsdatahd:lowmem",
-        "as fsdata:lowmem, booted from the hard disk: 0 of 1 records",
     ),
     (
         "fsdatahd:fcbs",

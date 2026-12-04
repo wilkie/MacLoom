@@ -19,6 +19,17 @@ How resources are kept in memory, for the programs that look: the maps,
   `SysMapHndl` ($A54) [Inside Macintosh I-128]. MacLoom keeps them so,
   from each file's own map bytes (the data offsets the file's own), the
   handles it makes written into them.
+- [[measured]] A resource with `resSysHeap` (64) is read into the System
+  heap; a loaded resource's master pointer flags are the resource bit
+  ($20), locked ($80) for `resLocked` and purgeable ($40) for
+  `resPurgeable` -- MBDF 0's $A0, KCHR 0's $60 [[probe:sysmap]].
+- [[measured]] A new window's standard definition procedure, `WDEF` 0, is
+  the ROM's (its master pointer's flags $20, not locked), not the System
+  file's [[probe:sysmap]] -- `ROMMapInsert` puts the ROM's map ahead of the
+  System's [Inside Macintosh IV-19]. MacLoom has none of Apple's ROM: it
+  reads the System file's `WDEF` 0 into its ROM space, past its stubs,
+  where it is read and run but takes nothing from the heap; a trap reads
+  the ROM as the Mac's do (the WDEF's patterns are in its code).
 - [[measured]] `ResLoad` ($A5E) is $FF at launch [[probe:lowmem]]. While a
   program sets it false, a resource not yet in memory is given as an empty
   handle -- its master pointer nil, flags and all: they are set when the

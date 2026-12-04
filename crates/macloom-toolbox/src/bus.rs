@@ -89,8 +89,8 @@ impl MacBus {
         }
     }
 
-    fn rom_byte(&self, address: u32) -> Option<u8> {
-        let offset = address.checked_sub(ROM_BASE)? as usize;
+    pub(crate) fn rom_byte(&self, address: u32) -> Option<u8> {
+        let offset = (address & 0x00FF_FFFF).checked_sub(ROM_BASE)? as usize;
         self.rom.get(offset).copied()
     }
 

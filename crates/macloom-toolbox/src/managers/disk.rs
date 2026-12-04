@@ -112,7 +112,7 @@ fn driver_read(mac: &mut Mac, pb: u32) -> Result<(), Stop> {
 /// driver of ID 6, -39 -- the two floppy drives then empty, and the
 /// hard disk's element not ejectable (byte 1 of its flags $08)
 /// [measured: `fsdata`, from the floppy and again from the hard disk].
-fn drive_of(volume: &Volume) -> (i16, i16) {
+pub(crate) fn drive_of(volume: &Volume) -> (i16, i16) {
     if volume.image_len() > 1440 * 1024 {
         (8, -39)
     } else {
@@ -1189,10 +1189,38 @@ const WDCB_TABLE: u16 = 2 + 40 * 16;
 const XT_REFNUM: u16 = 2 + FCB_SIZE;
 const CT_REFNUM: u16 = 2 + 2 * FCB_SIZE;
 
+/// Where the boot leaves the File Manager's structures: in the System
+/// heap, below the application's zone, whose free space they do not take
+/// [measured: `fsdata`, `fsdatahd` -- their low-memory pointers]. The
+/// drive queue's elements, in the Sony driver's variables and the SCSI
+/// disk's; the FCB buffer, the WDCB table and the VCB, from a floppy and
+/// from the hard disk. The volume's three buffers the probes do not see:
+/// put past the VCB, in the System heap still [inferred].
+const DRIVE_ELEMENTS: [u32; 3] = [0x1822, 0x1864, 0x316A];
+const SYSTEM_TABLES_FLOPPY: SystemTables = SystemTables {
+    fcbs: 0x1DC4,
+    wdcbs: 0x2C88,
+    vcb: 0x5CCA,
+    buffers: 0x6000,
+};
+const SYSTEM_TABLES_HD: SystemTables = SystemTables {
+    fcbs: 0x350E,
+    wdcbs: 0x43D2,
+    vcb: 0x7414,
+    buffers: 0x7800,
+};
+
+struct SystemTables {
+    fcbs: u32,
+    wdcbs: u32,
+    vcb: u32,
+    buffers: u32,
+}
+
 impl Mac {
     /// The drive queue, as the boot leaves it: the floppy drives, and the
     /// hard disk where the volume is on it (`drive_of`).
-    fn lay_out_drive_queue(&mut self) -> Result<(), Stop> {
+    fn lay_out_drive_queue(&mut self) {
         let (drive, driver) = (self.disk().drive, self.disk().driver);
         // The drive queue: each element after four flag bytes -- the
         // internal drive's byte 1 2 with a disk in it, 0 empty; the hard
@@ -1216,11 +1244,9 @@ impl Mac {
             elements.push(([0x00, 0x08, 0x01, 0x00], 1, drive as u16, driver, blocks));
         }
         let mut addresses = Vec::new();
-        for (flags, q_type, number, refnum, size) in elements {
-            let el = self
-                .allocate(20, true)
-                .ok_or_else(|| Stop::Unsupported("the File Manager: no room".into()))?
-                + 4;
+        for ((flags, q_type, number, refnum, size), el) in elements.into_iter().zip(DRIVE_ELEMENTS)
+        {
+            self.set_bytes(el - 4, &[0; 20]);
             self.set_bytes(el - 4, &flags);
             self.set_long(el, 0);
             self.set_word(el + 4, q_type);
@@ -1237,7 +1263,6 @@ impl Mac {
         self.set_word(DRV_Q_HDR, 0);
         self.set_long(DRV_Q_HDR + 2, addresses[0]);
         self.set_long(DRV_Q_HDR + 6, *addresses.last().unwrap());
-        Ok(())
     }
 
     /// The File Manager's structures laid out in memory, as a booted Plus
@@ -1246,20 +1271,23 @@ impl Mac {
     /// queue and the default; the drive queue, the internal drive with the
     /// disk in it and the external empty; the FCB buffer; the working
     /// directory table, its three as the boot leaves them.
-    pub(crate) fn lay_out_file_system(&mut self) -> Result<(), Stop> {
-        let room = |mac: &mut Mac, n: u32| {
-            mac.allocate(n, true)
-                .ok_or_else(|| Stop::Unsupported("the File Manager: no room".into()))
+    pub(crate) fn lay_out_file_system(&mut self) {
+        let at = if self.disk().drive == 1 {
+            SYSTEM_TABLES_FLOPPY
+        } else {
+            SYSTEM_TABLES_HD
         };
         // The VCB.
-        let vcb = room(self, 178)?;
+        let vcb = at.vcb;
+        self.set_bytes(vcb, &[0; 178]);
         let info = self.disk().volume.info.clone();
         let image = self.disk().volume.image_bytes(1024, 162);
         let mdb_word = |at: usize| u16::from_be_bytes([image[at], image[at + 1]]);
         let mdb_long = |at: usize| {
             u32::from_be_bytes([image[at], image[at + 1], image[at + 2], image[at + 3]])
         };
-        let buffers = room(self, 3 * 512)?;
+        let buffers = at.buffers;
+        self.set_bytes(buffers, &[0; 3 * 512]);
         self.set_word(vcb + 4, 0x0080);
         self.set_word(vcb + 6, 0);
         self.set_word(vcb + 8, 0x4244);
@@ -1309,13 +1337,15 @@ impl Mac {
         self.set_long(DEF_VCB_PTR, vcb);
         self.disk_mut().vcb = vcb;
 
-        self.lay_out_drive_queue()?;
+        self.lay_out_drive_queue();
 
         // The FCB buffer and the WDCB table.
-        let fcbs = room(self, u32::from(FCB_TABLE))?;
+        let fcbs = at.fcbs;
+        self.set_bytes(fcbs, &vec![0; usize::from(FCB_TABLE)]);
         self.set_word(fcbs, FCB_TABLE);
         self.set_long(FCBS_PTR, fcbs);
-        let wdcbs = room(self, u32::from(WDCB_TABLE))?;
+        let wdcbs = at.wdcbs;
+        self.set_bytes(wdcbs, &vec![0; usize::from(WDCB_TABLE)]);
         self.set_word(wdcbs, WDCB_TABLE);
         self.set_long(WDCBS_PTR, wdcbs);
         self.write_file_tables();
@@ -1327,7 +1357,6 @@ impl Mac {
         // Standard File's place: the volume's root.
         self.set_word(SF_SAVE_DISK, VREF as u16);
         self.set_long(CUR_DIR_STORE, 0);
-        Ok(())
     }
 
     /// The FCB buffer and WDCB table written from what is open.

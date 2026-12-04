@@ -70,6 +70,9 @@ pub struct Mac {
     pub heap: Heap,
     /// Resources loaded, by type and ID: their handles.
     pub resources: BTreeMap<([u8; 4], i16, u16), u32>,
+    /// The ROM's own resources a program has been given, by type and ID:
+    /// their handles (`managers::resource::rom_resource`).
+    pub rom_resources: BTreeMap<([u8; 4], i16), u32>,
     /// Resource files opened by `OpenResFile`, in the order opened: each its
     /// reference number and its fork (`managers::resource`).
     pub res_files: Vec<(u16, Fork)>,
@@ -485,16 +488,27 @@ impl Mac {
 
     // Guest memory, by address.
 
+    /// Memory as a trap reads it: RAM, or past it the ROM -- a pattern or
+    /// a string a definition procedure in the ROM passes from its own code
+    /// (`managers::resource::rom_resource`) -- and nought elsewhere.
     pub fn byte(&self, address: u32) -> u8 {
-        self.bus.ram.byte(address).unwrap_or(0)
+        self.bus
+            .ram
+            .byte(address)
+            .or_else(|| self.bus.rom_byte(address))
+            .unwrap_or(0)
     }
 
     pub fn word(&self, address: u32) -> u16 {
-        self.bus.ram.word(address).unwrap_or(0)
+        self.bus.ram.word(address).unwrap_or_else(|| {
+            u16::from_be_bytes([self.byte(address), self.byte(address.wrapping_add(1))])
+        })
     }
 
     pub fn long(&self, address: u32) -> u32 {
-        self.bus.ram.long(address).unwrap_or(0)
+        self.bus.ram.long(address).unwrap_or_else(|| {
+            u32::from(self.word(address)) << 16 | u32::from(self.word(address.wrapping_add(2)))
+        })
     }
 
     pub fn set_byte(&mut self, address: u32, value: u8) {

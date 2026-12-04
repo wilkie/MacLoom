@@ -76,8 +76,21 @@ impl Mac {
                 }
             }
         }
-        let Some(h) = self.new_handle_of(map.len() as u32, false) else {
-            return;
+        // The System file's map in the System heap, where the boot reads it
+        // in: its master pointer and block as the Mac has them, from a
+        // floppy and from the hard disk [measured: `sysmap`, `sysmaphd`].
+        let h = if refnum == SYSTEM_REFNUM {
+            let (master, block) = if self.disk.as_ref().is_some_and(|d| d.drive != 1) {
+                (0x1494, 0x0002_16C0)
+            } else {
+                (0x1498, 0x0001_FF76)
+            };
+            self.system_handle(master, block, map.len() as u32)
+        } else {
+            let Some(h) = self.new_handle_of(map.len() as u32, false) else {
+                return;
+            };
+            h
         };
         let p = self.deref(h);
         self.set_bytes(p, &map);

@@ -762,7 +762,7 @@
         "records": 1
       },
       "lowmem": {
-        "agree": 0,
+        "agree": 1,
         "records": 1
       },
       "vcb": {
@@ -789,7 +789,7 @@
         "records": 1
       },
       "lowmem": {
-        "agree": 0,
+        "agree": 1,
         "records": 1
       },
       "vcb": {
@@ -2076,6 +2076,52 @@
     },
     "machine": "plus",
     "probe": "swapfont",
+    "system": "System 6.0.8"
+  },
+  "sysmap": {
+    "functions": {
+      "app": {
+        "agree": 1,
+        "records": 1
+      },
+      "sys": {
+        "agree": 1,
+        "records": 1
+      },
+      "where": {
+        "agree": 6,
+        "records": 6
+      },
+      "zones": {
+        "agree": 1,
+        "records": 1
+      }
+    },
+    "machine": "plus",
+    "probe": "sysmap",
+    "system": "System 6.0.8"
+  },
+  "sysmaphd": {
+    "functions": {
+      "app": {
+        "agree": 1,
+        "records": 1
+      },
+      "sys": {
+        "agree": 1,
+        "records": 1
+      },
+      "where": {
+        "agree": 6,
+        "records": 6
+      },
+      "zones": {
+        "agree": 1,
+        "records": 1
+      }
+    },
+    "machine": "plus",
+    "probe": "sysmaphd",
     "system": "System 6.0.8"
   },
   "tebreaks": {

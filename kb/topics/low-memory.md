@@ -22,6 +22,18 @@ begins:
   `$7FFF`, `ScrnBase` `$003FA700`, `CurrentA5` `$003FA6C8`, `ApplZone` and
   `TheZone` `$00023A4C`, `CurApName` and `FinderName` "Probe". Each global's
   value is in `crates/macloom-machine/src/lowmem.rs`.
+- [[measured]] Booted from the hard disk, `ApplZone` is `$00025196`: the
+  boot leaves 5962 bytes more in the System heap [[probe:sysmaphd]].
+- [[measured]] What the boot leaves in the System heap, not the
+  application's zone: the File Manager's drive queue ($1822, $1864, the
+  hard disk's $316A), FCB buffer ($1DC4; $350E from the hard disk), WDCB
+  table ($2C88; $43D2) and VCB ($5CCA; $7414) [[probe:fsdata]]
+  [[probe:fsdatahd]]; the System file's map ($1FF76, its master pointer
+  $1498; $216C0 and $1494) and every resource with `resSysHeap`
+  [[probe:sysmap]]. MacLoom puts the first two at the Mac's addresses and
+  the rest past $8000 [[inferred]]. Disk Copy 4.2 shows `CompactMem`'s
+  answer as its "Total available space": once 17190 bytes short of the
+  Mac's, now 86 [[observed]] -- MacLoom neither purges nor compacts.
 - [[measured]] `WindowList` is `$FFFFFFFF` before `InitWindows`, not nil, and
   0 after; `MenuList` is 0 before `InitMenus`.
 - [[measured]] The exception vectors: the ROM's handlers ($401128 on for

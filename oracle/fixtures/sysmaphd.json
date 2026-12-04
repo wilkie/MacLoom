@@ -1,0 +1,62 @@
+{
+  "probe": "sysmaphd",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "624024d79e29368935c97b18ce9e1cfd7e9d2b94ba75fc6da39ace954a857ebc"
+  },
+  "records": [
+    {
+      "function": "sys",
+      "args": "",
+      "result": "00001494 000216C0 00001479 00"
+    },
+    {
+      "function": "zones",
+      "args": "",
+      "result": "00001400 00025196"
+    },
+    {
+      "function": "app",
+      "args": "",
+      "result": "Y 284 00"
+    },
+    {
+      "function": "where",
+      "args": "MBDF 0",
+      "result": "S A0"
+    },
+    {
+      "function": "where",
+      "args": "KCHR 0",
+      "result": "S 60"
+    },
+    {
+      "function": "where",
+      "args": "PAT 16",
+      "result": "S 20"
+    },
+    {
+      "function": "where",
+      "args": "PAT 17",
+      "result": "A 20"
+    },
+    {
+      "function": "where",
+      "args": "FOND 0",
+      "result": "S 20"
+    },
+    {
+      "function": "where",
+      "args": "WDEF",
+      "result": "R 20"
+    }
+  ]
+}

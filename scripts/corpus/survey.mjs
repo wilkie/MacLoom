@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Many of the corpus's programs at once: every application in the StuffIt
-// archives fetched into corpus/downloads/ given a manifest entry (once),
+// archives fetched into corpus/downloads/ -- BinHexed or in MacBinary too
+// (`.hqx`, `.bin`), or a program so wrapped alone -- given a manifest
+// entry (once),
 // recorded on the real Mac and run on MacLoom (screen.mjs), and the
 // outcomes put in one table -- the same, the same but for the caret, how
 // many pixels differ, or the trap MacLoom stopped at, most common first.
@@ -51,7 +53,7 @@ const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g
 const added = [];
 for (const item of readdirSync(downloads)) {
   for (const file of readdirSync(join(downloads, item))) {
-    if (!/\.sit$/i.test(file)) continue;
+    if (!/\.(sit|hqx|bin)$/i.test(file)) continue;
     const archive = join(downloads, item, file);
     const listing = sitTool([archive]);
     if (listing.status !== 0) continue;
@@ -59,7 +61,7 @@ for (const item of readdirSync(downloads)) {
       const m = line.match(/^APPL\/(.{4})\s+(\d+)\s+(\d+)\s+(.+)$/);
       if (!m) continue;
       const path = m[4];
-      const id = slug(`${file.replace(/\.sit$/i, '')}-${path.split(':').pop()}`);
+      const id = slug(`${file.replace(/(\.sit|\.sea)?_?\.(sit|hqx|bin)$/i, '')}-${path.split(':').pop()}`);
       if (manifest.some((e) => e.source?.archive?.file === file && e.source?.archive?.sit === path)) continue;
       if (manifest.some((e) => e.id === id)) continue;
       const bin = join(root, 'corpus', 'apps', `${id}.bin`);

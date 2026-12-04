@@ -56,6 +56,8 @@ macloom-stuffit`, over whatever `corpus/downloads/` holds).
 
 `node scripts/corpus/survey.mjs [--only SUBSTRING]` takes many programs at
 once: every application in the StuffIt archives under `corpus/downloads/`
+(BinHexed or in MacBinary too, `.hqx` and `.bin`, and a program so wrapped
+by itself)
 (type `APPL` with `CODE` resources -- a PowerPC program has none) is given
 a manifest entry once (`"exercises": ["third-party", "survey"]`, its first
 screen after 600 ticks), recorded on the real Mac and run on MacLoom

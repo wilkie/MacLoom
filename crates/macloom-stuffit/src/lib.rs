@@ -8,9 +8,14 @@
 //! `XADStuffItArsenicHandle.m`; LGPL 2.1), written here afresh but for
 //! the format's own tables (`tables`). Methods read: 0, 1, 13, 15 -- what
 //! the Macintosh Garden's archives have been found to use (`methods`).
-//! Not read: encrypted entries, the older methods 2 (LZW), 3, 5 and 8,
-//! BinHex and self-extracting wrappers.
+//! Not read: encrypted entries, the older methods 2 (LZW), 3, 5 and 8.
+//!
+//! An archive may come wrapped -- in MacBinary or BinHex (`binhex`), or as
+//! a self-extracting archive, the archive its data fork -- and is read
+//! from inside. A wrapped file that is not an archive (an application
+//! in BinHex by itself) is read as an archive of that one file.
 
+pub mod binhex;
 pub mod bits;
 pub mod methods;
 pub mod tables;
@@ -94,8 +99,62 @@ pub fn archive_bytes(bytes: &[u8]) -> Option<&[u8]> {
     None
 }
 
-/// Every file of an archive, unpacked.
+/// Every file of an archive, unpacked -- out of its wrapping first, if it
+/// has one (BinHex, MacBinary): the archive the wrapped file's data fork,
+/// or else the wrapped file alone.
 pub fn read(bytes: &[u8]) -> Result<Vec<File>, String> {
+    if archive_bytes(bytes).is_none() && !is_macbinary(bytes) && binhex::is_binhex(bytes) {
+        let f = binhex::decode(bytes)?;
+        if archive_bytes(&f.data).is_some() {
+            return read_archive(&f.data);
+        }
+        return Ok(vec![File {
+            path: vec![f.name],
+            file_type: f.file_type,
+            creator: f.creator,
+            finder_flags: f.finder_flags,
+            data: f.data,
+            resource: f.resource,
+            ..File::default()
+        }]);
+    }
+    if archive_bytes(bytes).is_none() && is_macbinary(bytes) {
+        let header = &bytes[..128];
+        let long = |at: usize| u32::from_be_bytes(header[at..at + 4].try_into().unwrap()) as usize;
+        let (data_len, rsrc_len) = (long(83), long(87));
+        let rsrc_at = 128 + data_len.div_ceil(128) * 128;
+        let data = slice(bytes, 128, data_len)?.to_vec();
+        if archive_bytes(&data).is_some() {
+            return read_archive(&data);
+        }
+        let name_len = usize::from(header[1]).min(63);
+        return Ok(vec![File {
+            path: vec![header[2..2 + name_len].to_vec()],
+            file_type: header[65..69].try_into().unwrap(),
+            creator: header[69..73].try_into().unwrap(),
+            finder_flags: u16::from_be_bytes([header[73], header[101]]),
+            created: be32(header, 91)?,
+            modified: be32(header, 95)?,
+            data,
+            resource: slice(bytes, rsrc_at, rsrc_len)?.to_vec(),
+        }]);
+    }
+    read_archive(bytes)
+}
+
+/// Whether the bytes are MacBinary: its header's zero bytes, a name of 1
+/// to 63 characters, and forks that fit.
+fn is_macbinary(bytes: &[u8]) -> bool {
+    if bytes.len() < 128 || bytes[0] != 0 || bytes[74] != 0 || bytes[82] != 0 {
+        return false;
+    }
+    let name = usize::from(bytes[1]);
+    let long = |at: usize| u32::from_be_bytes(bytes[at..at + 4].try_into().unwrap()) as usize;
+    (1..=63).contains(&name) && 128 + long(83).div_ceil(128) * 128 + long(87) <= bytes.len() + 128
+}
+
+/// Every file of an archive itself, unwrapped already but for MacBinary.
+fn read_archive(bytes: &[u8]) -> Result<Vec<File>, String> {
     let b = archive_bytes(bytes).ok_or("not a StuffIt archive")?;
     if b.starts_with(b"StuffIt (c)1997-") {
         read_five(b)

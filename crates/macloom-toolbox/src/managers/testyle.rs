@@ -225,6 +225,7 @@ const DO_TOGGLE: u16 = 32;
 ///   character before the insertion point -- the next typing takes.
 /// - A plain record is left as it is; the record's `lineHeight` and
 ///   `fontAscent` stay -1.
+#[allow(clippy::too_many_lines)]
 fn set_style(mac: &mut Mac, h: u32, mode: u16, style: u32, redraw: bool) -> Result<(), Stop> {
     if !mac.te_styled(h) {
         return Ok(());

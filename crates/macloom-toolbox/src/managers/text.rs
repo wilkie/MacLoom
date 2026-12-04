@@ -151,10 +151,11 @@ impl Mac {
 
     /// The width of text: its advances, and the port's `spExtra` for each
     /// space, summed in 16.16 and the fraction dropped, toward minus
-    /// infinity [measured: `spaceextra` `width`, TextWidth, StringWidth
-    /// and CharWidth alike].
+    /// infinity [measured: `spaceextra` `width`, `TextWidth`,
+    /// `StringWidth` and `CharWidth` alike].
     pub(crate) fn text_width(&mut self, bytes: &[u8]) -> Result<i16, Stop> {
         let (choice, font) = self.current_font()?;
+        #[allow(clippy::naive_bytecount)]
         let spaces = bytes.iter().filter(|&&c| c == b' ').count() as i32;
         let added = spaces.wrapping_mul(self.space_extra_of_port());
         if let Some(fract) = self.fract_advances(choice) {
@@ -166,7 +167,7 @@ impl Mac {
             .iter()
             .map(|&c| i32::from(Self::advance(choice, &font, c, extra)))
             .sum();
-        Ok(((whole << 16) + added >> 16) as i16)
+        Ok((((whole << 16) + added) >> 16) as i16)
     }
 
     /// Text drawn at the pen, the pen moved past it.

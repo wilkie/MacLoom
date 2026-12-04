@@ -305,6 +305,8 @@ pub static KEPT: &[Kept] = &[
     y(tb(0xA8AB, "_UnionRect", 12, 0)),
     y(tb(0xA8AD, "_PtInRect", 8, 2)),
     y(tb(0xA8AE, "_EmptyRect", 4, 2)),
+    y(tb(0xA94E, "_PinRect", 8, 4)),
+    y(tb(0xA94F, "_DeltaPoint", 8, 4)),
     // QuickDraw's drawing (`quickdraw::shapes`).
     y(tb(0xA875, "_SetPortBits", 4, 0)),
     y(tb(0xA876, "_PortSize", 4, 0)),
@@ -428,6 +430,9 @@ pub static KEPT: &[Kept] = &[
     y(tb(0xA91A, "_SetWTitle", 8, 0)),
     y(tb(0xA91B, "_MoveWindow", 10, 0)),
     y(tb(0xA91D, "_SizeWindow", 10, 0)),
+    y(tb(0xA90B, "_ClipAbove", 4, 0)),
+    y(tb(0xA90E, "_SaveOld", 4, 0)),
+    y(tb(0xA90F, "_DrawNew", 6, 0)),
     y(tb(0xA920, "_BringToFront", 4, 0)),
     y(tb(0xA9BD, "_GetNewWindow", 10, 4)),
     y(tb(0xA92C, "_FindWindow", 8, 2)),

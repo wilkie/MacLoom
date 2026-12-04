@@ -163,6 +163,12 @@ impl Mac {
     /// its definition procedure, its content erased there and added to its
     /// update region.
     fn paint_window(&mut self, w: u32, area: &Region) -> Result<(), Stop> {
+        self.paint_one(w, area, true)
+    }
+
+    /// `paint_window`, its content added to the update region where
+    /// `update` (`SaveUpdate`, `$9DA`), else only erased.
+    fn paint_one(&mut self, w: u32, area: &Region, update: bool) -> Result<(), Stop> {
         if !self.flag(w, VISIBLE) {
             return Ok(());
         }
@@ -184,10 +190,13 @@ impl Mac {
             self.set_the_port(wmgr);
             self.fill_pattern(&content, [0; 8]);
             self.set_the_port(saved);
-            // The update region is global, as the structure and content are.
-            let update = self.long(w + UPDATE_RGN);
-            let grown = self.region(update).union(&content);
-            self.write_region(update, &grown);
+            if update {
+                // The update region is global, as the structure and
+                // content are.
+                let h = self.long(w + UPDATE_RGN);
+                let grown = self.region(h).union(&content);
+                self.write_region(h, &grown);
+            }
         }
         Ok(())
     }
@@ -213,6 +222,17 @@ impl Mac {
     /// desktop.
     fn paint_behind(&mut self, area: &Region) -> Result<(), Stop> {
         for w in self.windows() {
+            self.paint_window(w, area)?;
+        }
+        self.paint_desktop(area);
+        Ok(())
+    }
+
+    /// `paint_behind` from a window on: it and those behind it.
+    fn paint_behind_from(&mut self, start: u32, area: &Region) -> Result<(), Stop> {
+        let list = self.windows();
+        let from = list.iter().position(|&x| x == start).unwrap_or(list.len());
+        for &w in &list[from..] {
             self.paint_window(w, area)?;
         }
         self.paint_desktop(area);
@@ -1270,4 +1290,66 @@ pub fn get_w_variant(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     Ok(Answer::Word(u16::from(
         (mac.long(w + DEF_PROC) >> 24) as u8,
     )))
+}
+
+/// Where `SaveOld` keeps a window's regions for `DrawNew`.
+const OLD_STRUCTURE: u32 = 0x9E6;
+const OLD_CONTENT: u32 = 0x9EA;
+
+/// `SaveOld(window)` (`$A90E`): copies of the window's structure and
+/// content regions, at `OldStructure` and `OldContent` [read out: the
+/// Plus ROM's, at $41140E].
+pub fn save_old(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let w = args.long(mac);
+    let structure = mac.new_region()?;
+    let content = mac.new_region()?;
+    let (s, c) = (mac.region(mac.long(w + STRUC_RGN)), mac.region(mac.long(w + CONT_RGN)));
+    mac.write_region(structure, &s);
+    mac.write_region(content, &c);
+    mac.set_long(OLD_STRUCTURE, structure);
+    mac.set_long(OLD_CONTENT, content);
+    Ok(Answer::Nothing)
+}
+
+/// `DrawNew(window, update)` (`$A90F`): where the window's regions differ
+/// from those `SaveOld` kept -- or, the window hidden, where they were --
+/// the window painted, its content added to its update region only if
+/// `update`; the windows behind and the desktop painted there; the visible
+/// regions worked out again; the copies disposed of, the globals left
+/// [read out: the Plus ROM's, at $41143C; measured: `saveold`].
+pub fn draw_new(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let w = args.long(mac);
+    let update = args.boolean(mac);
+    let (structure, content) = (mac.long(OLD_STRUCTURE), mac.long(OLD_CONTENT));
+    let mut old_s = mac.region(structure);
+    let mut old_c = mac.region(content);
+    if mac.flag(w, VISIBLE) {
+        old_s = old_s.xor(&mac.region(mac.long(w + STRUC_RGN)));
+        old_c = old_c.xor(&mac.region(mac.long(w + CONT_RGN)));
+    }
+    let area = old_c.union(&old_s);
+    mac.paint_one(w, &area, update)?;
+    let next = mac.long(w + NEXT_WINDOW);
+    mac.paint_behind_from(next, &area)?;
+    mac.calc_vis();
+    for h in [structure, content] {
+        let block = mac.deref(h);
+        mac.heap.blocks.remove(&block);
+        mac.set_long(h, 0);
+    }
+    Ok(Answer::Nothing)
+}
+
+/// `ClipAbove(window)` (`$A90B`): the Window Manager port's clip -- as it
+/// is, not reset -- held to the desktop, less the windows in front of
+/// this one that are shown (nil: every one) [read out: the Plus ROM's, at
+/// $4112D4; measured: `clipabove`].
+pub fn clip_above(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let w = args.long(mac);
+    let wmgr = mac.long(lowmem::WMGR_PORT);
+    let h = mac.long(wmgr + CLIP_RGN);
+    let gray = mac.region(mac.long(GRAY_RGN));
+    let clip = mac.region(h).sect(&gray).diff(&mac.in_front(w));
+    mac.write_region(h, &clip);
+    Ok(Answer::Nothing)
 }

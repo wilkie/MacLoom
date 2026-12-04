@@ -74,6 +74,17 @@
     "probe": "charpix",
     "system": "System 6.0.8"
   },
+  "clipabove": {
+    "functions": {
+      "clip": {
+        "agree": 5,
+        "records": 5
+      }
+    },
+    "machine": "plus",
+    "probe": "clipabove",
+    "system": "System 6.0.8"
+  },
   "closescroll": {
     "functions": {
       "close": {
@@ -237,6 +248,21 @@
     },
     "machine": "plus",
     "probe": "delmenu",
+    "system": "System 6.0.8"
+  },
+  "deltapoint": {
+    "functions": {
+      "delta": {
+        "agree": 9,
+        "records": 9
+      },
+      "pin": {
+        "agree": 13,
+        "records": 13
+      }
+    },
+    "machine": "plus",
+    "probe": "deltapoint",
     "system": "System 6.0.8"
   },
   "dialogclick": {
@@ -1399,6 +1425,17 @@
     },
     "machine": "plus",
     "probe": "sane",
+    "system": "System 6.0.8"
+  },
+  "saveold": {
+    "functions": {
+      "draw": {
+        "agree": 4,
+        "records": 4
+      }
+    },
+    "machine": "plus",
+    "probe": "saveold",
     "system": "System 6.0.8"
   },
   "scrapinit": {

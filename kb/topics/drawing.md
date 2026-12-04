@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: Drawing
-probes: [drawing, fontname, pixpict, pictcolor]
+probes: [drawing, fontname, pixpict, pictcolor, deltapoint]
 source: crates/macloom-toolbox/src/managers/quickdraw.rs
 ---
 
@@ -43,6 +43,11 @@ Plus under System 6.0.8, all 44 of its records agreeing (ovals:
   rectangle or a line draws nothing at all [[probe:penmodes]]. Black
   Night's documents dim a button by `PaintRect` in `srcBic` with a gray
   pen: on the Mac it goes white.
+
+- [[measured]] `DeltaPoint(a, b)` is a less b, v in the high word and h
+  in the low, each wrapping alone; `PinRect(r, pt)` holds v to top ..
+  bottom - 1 and h to left .. right - 1, the first end then the second,
+  so an empty rect gives (top - 1, left - 1) [[probe:deltapoint]].
 
 ## Pictures
 

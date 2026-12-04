@@ -448,6 +448,30 @@ pub fn pt_in_rect(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     Ok(Answer::Boolean(mac.rect(r).contains(point)))
 }
 
+/// `PinRect(r, pt): LONGINT` (`$A94E`): the point held within the rect --
+/// v to top .. bottom - 1, h to left .. right - 1, each held to the first
+/// end, then the second: an empty rect's answer is (top - 1, left - 1)
+/// [measured: `deltapoint` `pin`].
+pub fn pin_rect(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let r = mac.rect(args.long(mac));
+    let pt = args.long(mac);
+    let (v, h) = ((pt >> 16) as i16, pt as i16);
+    let v = v.max(r.top).min(r.bottom.wrapping_sub(1));
+    let h = h.max(r.left).min(r.right.wrapping_sub(1));
+    Ok(Answer::Long((u32::from(v as u16) << 16) | u32::from(h as u16)))
+}
+
+/// `DeltaPoint(ptA, ptB): LONGINT` (`$A94F`): ptA less ptB, v in the high
+/// word and h in the low, each wrapping alone [measured: `deltapoint`
+/// `delta`].
+pub fn delta_point(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let a = args.long(mac);
+    let b = args.long(mac);
+    let v = ((a >> 16) as u16).wrapping_sub((b >> 16) as u16);
+    let h = (a as u16).wrapping_sub(b as u16);
+    Ok(Answer::Long((u32::from(v) << 16) | u32::from(h)))
+}
+
 // Drawing.
 
 // More GrafPort fields.

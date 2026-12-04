@@ -1,0 +1,127 @@
+{
+  "probe": "deltapoint",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "8d914f8fb7f8d9c7b76c6172f798462ede895ccb64d02fea08b8650d5a990932"
+  },
+  "records": [
+    {
+      "function": "delta",
+      "args": "10 20 3 5",
+      "result": "0007000F"
+    },
+    {
+      "function": "delta",
+      "args": "3 5 10 20",
+      "result": "FFF9FFF1"
+    },
+    {
+      "function": "delta",
+      "args": "0 0 0 0",
+      "result": "00000000"
+    },
+    {
+      "function": "delta",
+      "args": "-1 -1 0 0",
+      "result": "FFFFFFFF"
+    },
+    {
+      "function": "delta",
+      "args": "0 1 0 2",
+      "result": "0000FFFF"
+    },
+    {
+      "function": "delta",
+      "args": "1 0 0 1",
+      "result": "0001FFFF"
+    },
+    {
+      "function": "delta",
+      "args": "32767 32767 -1 -1",
+      "result": "80008000"
+    },
+    {
+      "function": "delta",
+      "args": "-32768 -32768 1 1",
+      "result": "7FFF7FFF"
+    },
+    {
+      "function": "delta",
+      "args": "100 -100 -200 300",
+      "result": "012CFE70"
+    },
+    {
+      "function": "pin",
+      "args": "30 40",
+      "result": "001E0028"
+    },
+    {
+      "function": "pin",
+      "args": "0 0",
+      "result": "000A0014"
+    },
+    {
+      "function": "pin",
+      "args": "10 20",
+      "result": "000A0014"
+    },
+    {
+      "function": "pin",
+      "args": "50 80",
+      "result": "0031004F"
+    },
+    {
+      "function": "pin",
+      "args": "49 79",
+      "result": "0031004F"
+    },
+    {
+      "function": "pin",
+      "args": "60 90",
+      "result": "0031004F"
+    },
+    {
+      "function": "pin",
+      "args": "5 100",
+      "result": "000A004F"
+    },
+    {
+      "function": "pin",
+      "args": "100 5",
+      "result": "00310014"
+    },
+    {
+      "function": "pin",
+      "args": "-5 -5",
+      "result": "000A0014"
+    },
+    {
+      "function": "pin",
+      "args": "30 80",
+      "result": "001E004F"
+    },
+    {
+      "function": "pin",
+      "args": "50 40",
+      "result": "00310028"
+    },
+    {
+      "function": "pin",
+      "args": "empty 30 40",
+      "result": "00090013"
+    },
+    {
+      "function": "pin",
+      "args": "empty 0 0",
+      "result": "00090013"
+    }
+  ]
+}

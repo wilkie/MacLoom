@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: Windows
-probes: [windows, growactive]
+probes: [windows, growactive, saveold, clipabove]
 source: crates/macloom-toolbox/src/managers/window.rs
 ---
 
@@ -131,6 +131,20 @@ Grounded by the corpus (the Calculator, from TeachText) and
 - [[measured]] `CloseWindow` ($A92D) is `DisposeWindow` with the record
   left in the caller's memory: the window behind comes to the front, its
   port's fields as they were (`closescroll` `close`).
+
+## The low-level calls
+
+- [[measured]] `SaveOld` keeps copies of a window's structure and
+  content regions at `OldStructure` ($9E6) and `OldContent` ($9EA);
+  `DrawNew(window, update)` paints where they differ from the window's
+  now (where they were, the window hidden): the window, its content added
+  to its update region only if `update`, then the windows behind and the
+  desktop, then the visible regions; the copies disposed of, the globals
+  left [[probe:saveold]], every pixel; the ROM's read out, $41140E.
+- [[measured]] `ClipAbove(window)` holds the Window Manager port's clip,
+  as it is, to the desktop, less the shown windows in front of the window
+  (nil: all of them) [[probe:clipabove]]. HyperCard (Avid Cataloger's)
+  calls these three.
 
 ## Implementation
 

@@ -1091,6 +1091,21 @@
     "probe": "menuselect",
     "system": "System 6.0.8"
   },
+  "moremasters": {
+    "functions": {
+      "free": {
+        "agree": 1,
+        "records": 1
+      },
+      "next": {
+        "agree": 7,
+        "records": 9
+      }
+    },
+    "machine": "plus",
+    "probe": "moremasters",
+    "system": "System 6.0.8"
+  },
   "moveorigin": {
     "functions": {
       "win": {

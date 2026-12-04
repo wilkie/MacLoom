@@ -34,6 +34,14 @@ begins:
   the rest past $8000 [[inferred]]. Disk Copy 4.2 shows `CompactMem`'s
   answer as its "Total available space": once 17190 bytes short of the
   Mac's, now 86 [[observed]] -- MacLoom neither purges nor compacts.
+- [[measured]] Master pointers: 64 to a block, given out from the block's
+  top down; `MoreMasters` adds a block (264 bytes of the heap) whose top
+  one is given next, before any left in the older blocks; a disposed
+  handle's master pointer is the next given [[probe:moremasters]]. Where
+  the Mac puts the block -- low, moving relocatable blocks up -- MacLoom
+  does not follow: it goes at the heap's end. AutoLaunch Pro calls
+  `MoreMasters` four times and later jumps to an address a heap pointer
+  makes [[observed]].
 - [[measured]] `WindowList` is `$FFFFFFFF` before `InitWindows`, not nil, and
   0 after; `MenuList` is 0 before `InitMenus`.
 - [[measured]] The exception vectors: the ROM's handlers ($401128 on for

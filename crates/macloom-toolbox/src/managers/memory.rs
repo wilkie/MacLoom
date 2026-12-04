@@ -35,8 +35,10 @@ pub struct Heap {
     /// Every block given out and not disposed of: its size.
     pub blocks: BTreeMap<u32, u32>,
     /// The next free master pointer, and how many are left in its block.
-    masters: u32,
-    masters_left: u32,
+    /// The application heap's free master pointers, the next last: each
+    /// block's given out from its top down, the newest block's first, and
+    /// one let go given out again next (`more_masters_block`).
+    free_masters: Vec<u32>,
     /// The System heap's next free byte, and its free master pointers'
     /// (`system_allocate`).
     system_next: u32,
@@ -245,15 +247,34 @@ impl Mac {
             self.set_long(master, 0);
             return Some(master);
         }
-        if self.heap.masters_left == 0 {
-            self.heap.masters = self.allocate(4 * MASTERS, true)?;
-            self.heap.masters_left = MASTERS;
+        if self.heap.free_masters.is_empty() {
+            self.more_masters_block()?;
         }
-        let master = self.heap.masters;
-        self.heap.masters += 4;
-        self.heap.masters_left -= 1;
+        let master = self.heap.free_masters.pop()?;
         self.set_long(master, 0);
         Some(master)
+    }
+
+    /// A block of master pointers more in the application heap, given out
+    /// before any left: from its top down [measured: `moremasters` --
+    /// each new handle's 4 below the last; after `MoreMasters` the next
+    /// above them all; 64 to a block, 264 bytes of the heap's].
+    fn more_masters_block(&mut self) -> Option<()> {
+        let block = self.allocate(4 * MASTERS, true)?;
+        // Above the ones left, which come after.
+        self.heap
+            .free_masters
+            .extend((0..MASTERS).map(|i| block + 4 * i));
+        Some(())
+    }
+
+    /// A master pointer of the application heap let go: the next given
+    /// [measured: `moremasters` `reuse`].
+    pub(crate) fn free_master(&mut self, master: u32) {
+        if master >= self.heap.start && master < self.heap.limit && self.zone_of(master).is_none() {
+            self.set_long(master, 0);
+            self.heap.free_masters.push(master);
+        }
     }
 
     /// A new handle to a block of `size` bytes.
@@ -265,9 +286,8 @@ impl Mac {
             self.set_long(block - 4, master);
             return Some(master);
         }
-        if self.heap.masters_left == 0 {
-            self.heap.masters = self.allocate(4 * MASTERS, true)?;
-            self.heap.masters_left = MASTERS;
+        if self.heap.free_masters.is_empty() {
+            self.more_masters_block()?;
         }
         let block = self.allocate(size, clear)?;
         let master = self.new_master()?;
@@ -436,6 +456,7 @@ pub fn dispose_handle(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     let p = mac.deref(h);
     mac.release(p);
     mac.set_long(h, 0);
+    mac.free_master(h);
     // A master pointer of a program's zone goes back to its free ones.
     if let Some(z) = mac.zone_of(h)
         && let Some(i) = mac.heap.zones.iter().position(|x| x.start == z)
@@ -643,9 +664,17 @@ pub fn max_appl_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     Ok(())
 }
 
-/// `MoreMasters` (`$A036`): master pointers are made as they are needed.
+/// `MoreMasters` (`$A036`): a block of master pointers more, in the current
+/// zone [measured: `moremasters`].
 pub fn more_masters(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    mac.set_mem_err(0);
+    let made = if let Some(z) = mac.current_zone() {
+        let start = mac.heap.zones[z].start;
+        let count = u32::from(mac.word(start + MORE_MAST)).max(1);
+        mac.zone_more_masters(z, count)
+    } else {
+        mac.more_masters_block()
+    };
+    mac.set_mem_err(if made.is_some() { 0 } else { MEM_FULL });
     Ok(())
 }
 

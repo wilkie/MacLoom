@@ -1,0 +1,67 @@
+{
+  "probe": "moremasters",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "a1b896ac15f2f3dddbb8e8facff6137abba2e972e03effc86a8f2dd535d13930"
+  },
+  "records": [
+    {
+      "function": "next",
+      "args": "plain 1",
+      "result": "-000004"
+    },
+    {
+      "function": "next",
+      "args": "plain 2",
+      "result": "-000004"
+    },
+    {
+      "function": "free",
+      "args": "",
+      "result": "264 0"
+    },
+    {
+      "function": "next",
+      "args": "after 1",
+      "result": "0001CC"
+    },
+    {
+      "function": "next",
+      "args": "after 2",
+      "result": "-000004"
+    },
+    {
+      "function": "next",
+      "args": "after 3",
+      "result": "-000004"
+    },
+    {
+      "function": "next",
+      "args": "after two more 1",
+      "result": "0006A4"
+    },
+    {
+      "function": "next",
+      "args": "after two more 2",
+      "result": "-000004"
+    },
+    {
+      "function": "next",
+      "args": "reuse a",
+      "result": "000000"
+    },
+    {
+      "function": "next",
+      "args": "reuse b",
+      "result": "000000"
+    }
+  ]
+}

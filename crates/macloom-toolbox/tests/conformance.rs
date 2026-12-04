@@ -170,6 +170,10 @@ const KNOWN_GAPS: &[(&str, &str)] = &[
         "three fields of the volume's description are a booted Mac's, not its disk's: attributes $0060 (the disk's $0100), 1570 allocation blocks (the disk's master directory block says 1594), and a write count of 6 (the disk's 4, two writes as it booted) -- not yet modelled: 1 of 5 records, the bad volume's",
     ),
     (
+        "moremasters:next",
+        "the Mac puts MoreMasters's block, nonrelocatable, as low in the heap as it can, moving relocatable blocks up out of its way; MacLoom's heap moves nothing and puts it at its end: the first master pointer after each MoreMasters is elsewhere: 7 of 9 records",
+    ),
+    (
         "iospace:far",
         "the IWM's space reads the floppy's data as the disk turns, which MacLoom has as $FF throughout: 29 of 38 records",
     ),

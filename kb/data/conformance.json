@@ -793,8 +793,8 @@
   "gestalt": {
     "functions": {
       "gestalt": {
-        "agree": 56,
-        "records": 58
+        "agree": 58,
+        "records": 60
       }
     },
     "machine": "plus",
@@ -888,6 +888,21 @@
     },
     "machine": "plus",
     "probe": "hiermenus",
+    "system": "System 6.0.8"
+  },
+  "initzone": {
+    "functions": {
+      "alloc": {
+        "agree": 2,
+        "records": 2
+      },
+      "zone": {
+        "agree": 2,
+        "records": 2
+      }
+    },
+    "machine": "plus",
+    "probe": "initzone",
     "system": "System 6.0.8"
   },
   "input": {
@@ -998,6 +1013,17 @@
     },
     "machine": "plus",
     "probe": "menuselect",
+    "system": "System 6.0.8"
+  },
+  "moveorigin": {
+    "functions": {
+      "win": {
+        "agree": 4,
+        "records": 4
+      }
+    },
+    "machine": "plus",
+    "probe": "moveorigin",
     "system": "System 6.0.8"
   },
   "mpp": {
@@ -1917,6 +1943,21 @@
     "probe": "tebreaks",
     "system": "System 6.0.8"
   },
+  "tecontin": {
+    "functions": {
+      "cont": {
+        "agree": 11,
+        "records": 11
+      },
+      "get": {
+        "agree": 9,
+        "records": 9
+      }
+    },
+    "machine": "plus",
+    "probe": "tecontin",
+    "system": "System 6.0.8"
+  },
   "tedisplay": {
     "functions": {
       "screen": {
@@ -2242,6 +2283,21 @@
     },
     "machine": "plus",
     "probe": "writes",
+    "system": "System 6.0.8"
+  },
+  "xpram": {
+    "functions": {
+      "bytes": {
+        "agree": 4,
+        "records": 4
+      },
+      "xpram": {
+        "agree": 3,
+        "records": 3
+      }
+    },
+    "machine": "plus",
+    "probe": "xpram",
     "system": "System 6.0.8"
   },
   "zoomwin": {

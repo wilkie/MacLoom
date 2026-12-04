@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: The environment
-probes: [environs]
+probes: [environs, gestalt, xpram, initzone]
 source: crates/macloom-toolbox/src/managers/trap_manager.rs
 ---
 
@@ -117,6 +117,24 @@ for versions 1 and 2. 2 records, both agreeing.
   to decompress its own resources (`dcmp` 128) by calling the Plus ROM's
   internal Resource Manager routines at fixed addresses ($414250, $4141DA,
   $41487A, $4136B4): MacLoom runs no ROM code, so it stops there.
+- [[measured]] `Gestalt('a/ux')` is known but answers `gestaltUnknownErr`
+  (-5550), A0 nought [[probe:gestalt]]; any undefined selector's -5551
+  leaves A0 a System heap address, which Apple Personal Diagnostics took
+  for A/UX running, and refused to run.
+- [[measured]] The Plus has the clock chip's 256 bytes of parameter RAM:
+  `HWCfgFlags` ($B22) is $C000, and `ReadXPRam`/`WriteXPRam` ($A051,
+  $A052; D0 count and start, A0 the buffer) read and write them, the
+  ROM's answering -87 without that bit ($40FE18). They hold nought but
+  `SysParam`'s twenty bytes -- its last four at $08, its first sixteen at
+  $10 -- and "Bugs" at $0C [[probe:xpram]].
+- [[measured]] `InitZone` ($A019) makes a program's block a heap zone and
+  the current one: a 52-byte header, `bkLim` twelve bytes short of the
+  limit, a block of `cMoreMasters` master pointers next, the last of them
+  the first given out (`hFstFree`), `zcbFree` what is left; a handle then
+  made in it has its master pointer and block there, and `FreeMem` answers
+  the zone's free bytes [[probe:initzone]]. The System's patch puts a
+  routine of its own in the header's `sparePtr`, which MacLoom leaves
+  nought; the probe leaves it out.
 
 ## Launching, and returning from main
 

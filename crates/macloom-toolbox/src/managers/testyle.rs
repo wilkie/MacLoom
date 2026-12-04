@@ -216,16 +216,27 @@ pub fn te_dispatch(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
     let sp = mac.cpu.registers.sp();
     let selector = mac.word(sp);
     let (params, result) = match selector {
+        3 => (18, 0),
         4 => (4, 4),
         5 => (8, 0),
         7 => (16, 0),
         8 => (6, 4),
         9 => (12, 4),
+        10 => (12, 2),
         12 => (10, 0),
         s => return Err(Stop::Unsupported(format!("_TEDispatch selector {s}"))),
     };
     let mut args = Args::at(sp + 2, params);
     let value = match selector {
+        3 => {
+            let offset = args.word(mac) as i16;
+            let style = args.long(mac);
+            let height = args.long(mac);
+            let ascent = args.long(mac);
+            let h = args.long(mac);
+            get_style(mac, h, offset, style, height, ascent);
+            None
+        }
         4 => {
             let h = args.long(mac);
             Some(if mac.te_styled(h) {
@@ -256,6 +267,12 @@ pub fn te_dispatch(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
             let h = args.long(mac);
             Some(get_point(mac, h, offset)?)
         }
+        10 => {
+            let mode = args.long(mac);
+            let style = args.long(mac);
+            let h = args.long(mac);
+            Some(continuous_style(mac, h, mode, style))
+        }
         // TECustomHook(which, VAR addr, hTE): the hook put in, the one it
         // replaces given back [measured: `tehook` `hooks`].
         12 => {
@@ -277,13 +294,107 @@ pub fn te_dispatch(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
         }
     };
     let at = sp + 2 + params;
-    if let Some(v) = value
-        && result == 4
-    {
-        mac.set_long(at, v);
+    if let Some(v) = value {
+        match result {
+            4 => mac.set_long(at, v),
+            2 => mac.set_byte(at, v as u8),
+            _ => {}
+        }
     }
     mac.cpu.registers.set_sp(at);
     Ok(Answer::Nothing)
+}
+
+/// `TEGetStyle(offset, VAR theStyle, VAR lineHeight, VAR fontAscent,
+/// hTE)`: the style of the run the offset is in, held to the text --
+/// font, face and its filler byte, size, colour -- and that style's line
+/// height and ascent [measured: `tecontin` `get`, past both ends too]. A
+/// plain record's own [inferred: not measured].
+fn get_style(mac: &mut Mac, h: u32, offset: i16, style: u32, height: u32, ascent: u32) {
+    let te = mac.deref(h);
+    let length = mac.word(te + TE_LENGTH);
+    let e = if mac.te_styled(h) {
+        let styles = Styles::read(mac, mac.long(te + TX_FONT));
+        // Held to the last character: at the end, or past it, its style.
+        let at = (offset.max(0) as u16).min(length.saturating_sub(1));
+        let index = styles.runs.iter().rev().find(|r| r.0 <= at).map_or(0, |r| r.1);
+        styles.table.get(usize::from(index)).copied().unwrap_or([0; 18])
+    } else {
+        let mut e = [0u8; 18];
+        e[2..4].copy_from_slice(&mac.word(te + LINE_HEIGHT).to_be_bytes());
+        e[4..6].copy_from_slice(&mac.word(te + FONT_ASCENT).to_be_bytes());
+        e[6..8].copy_from_slice(&mac.word(te + TX_FONT).to_be_bytes());
+        e[8] = mac.byte(te + TX_FONT + 2);
+        e[10..12].copy_from_slice(&mac.word(te + TX_SIZE).to_be_bytes());
+        e
+    };
+    mac.set_bytes(style, &e[6..18]);
+    mac.set_bytes(height, &e[2..4]);
+    mac.set_bytes(ascent, &e[4..6]);
+}
+
+/// `TEContinuousStyle(VAR mode, VAR aStyle, hTE): BOOLEAN`: the
+/// selection's characters' font, face, size and colour -- each of `mode`'s
+/// bits (1 font, 2 face, 4 size, 8 colour) cleared where they are not all
+/// one, the face kept if they share a style bit; `aStyle` filled whole from
+/// the first character's style, its face the bits all share; at an
+/// insertion point, the character's before it (the first, at 0). True if
+/// no bit asked was cleared [measured: `tecontin`]. Not a record's null
+/// style, which MacLoom never sets.
+fn continuous_style(mac: &mut Mac, h: u32, mode_at: u32, style_at: u32) -> u32 {
+    let te = mac.deref(h);
+    let (from, to) = (mac.word(te + SEL_START), mac.word(te + SEL_START + 2));
+    let styled = mac.te_styled(h);
+    let elements: Vec<[u8; 18]> = if styled {
+        let styles = Styles::read(mac, mac.long(te + TX_FONT));
+        let at = |c: u16| {
+            let index = styles.runs.iter().rev().find(|r| r.0 <= c).map_or(0, |r| r.1);
+            styles.table.get(usize::from(index)).copied().unwrap_or([0; 18])
+        };
+        if from >= to {
+            vec![at(from.saturating_sub(1))]
+        } else {
+            let mut v: Vec<[u8; 18]> = styles
+                .runs
+                .iter()
+                .filter(|r| r.0 > from && r.0 < to)
+                .map(|r| styles.table.get(usize::from(r.1)).copied().unwrap_or([0; 18]))
+                .collect();
+            v.insert(0, at(from));
+            v
+        }
+    } else {
+        // A plain record's text is all one style: the record's own
+        // [inferred: not measured].
+        let mut e = [0u8; 18];
+        e[6..8].copy_from_slice(&mac.word(te + TX_FONT).to_be_bytes());
+        e[8] = mac.byte(te + TX_FONT + 2);
+        e[10..12].copy_from_slice(&mac.word(te + TX_SIZE).to_be_bytes());
+        vec![e]
+    };
+    let first = elements[0];
+    let face = elements.iter().fold(0xFF, |f, e| f & e[8]);
+    let same = |range: std::ops::Range<usize>| elements.iter().all(|e| e[range.clone()] == first[range.clone()]);
+    let mut mode = mac.word(mode_at);
+    let asked = mode;
+    if !same(6..8) {
+        mode &= !1;
+    }
+    if !same(8..9) && face == 0 {
+        mode &= !2;
+    }
+    if !same(10..12) {
+        mode &= !4;
+    }
+    if !same(12..18) {
+        mode &= !8;
+    }
+    mac.set_word(mode_at, mode);
+    mac.set_bytes(style_at, &first[6..8]);
+    mac.set_byte(style_at + 2, face);
+    mac.set_byte(style_at + 3, first[9]);
+    mac.set_bytes(style_at + 4, &first[10..18]);
+    u32::from(if mode & 0xF == asked & 0xF { 1u8 } else { 0 })
 }
 
 /// `TEGetHeight`: the lines from `start` to `end` (either way about,

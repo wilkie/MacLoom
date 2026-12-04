@@ -10,7 +10,7 @@
     "host": "mame 0.264 (unknown), macplus",
     "ram": "4M",
     "keyboard": "M0110A (U.S.)",
-    "probeSha256": "c789512fc6500e4cae463e0f2c24b366f767138255a5142ebca25551c0a0b6c8"
+    "probeSha256": "c269a7cfb0f5afddfd25854819cb02fd8f58353a7192ad16fd2622949117dd6f"
   },
   "records": [
     {
@@ -301,6 +301,16 @@
     {
       "function": "gestalt",
       "args": "evnt",
+      "result": "-5551 00006626"
+    },
+    {
+      "function": "gestalt",
+      "args": "a/ux",
+      "result": "-5550 00000000"
+    },
+    {
+      "function": "gestalt",
+      "args": "qtim",
       "result": "-5551 00006626"
     }
   ]

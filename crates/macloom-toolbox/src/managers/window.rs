@@ -91,6 +91,13 @@ impl Mac {
         (-bounds.left, -bounds.top)
     }
 
+    /// Where the window's port rectangle's top left is, global, `(v, h)`:
+    /// where `MoveWindow` puts it.
+    fn place(&self, w: u32) -> (i16, i16) {
+        let (bounds, r) = (self.rect(w + PORT_BITS + 6), self.rect(w + PORT_RECT));
+        (r.top - bounds.top, r.left - bounds.left)
+    }
+
     /// The structure regions of the visible windows in front of a window
     /// (all of them, for 0), together.
     fn in_front(&self, of: u32) -> Region {
@@ -869,9 +876,9 @@ impl Mac {
         let offset = self.drag_gray_region(&struc, start, bounds, bounds, 0, 0)?;
         if offset != 0x8000_8000 && offset != 0 {
             let (dv, dh) = ((offset >> 16) as i16, offset as i16);
-            let (oh, ov) = self.origin(w);
+            let (pv, ph) = self.place(w);
             let r = self.rect(w + PORT_RECT);
-            self.reshape(w, ov + dv, oh + dh, r.right - r.left, r.bottom - r.top)?;
+            self.reshape(w, pv + dv, ph + dh, r.right - r.left, r.bottom - r.top)?;
         }
         if !command {
             select(self, w)?;
@@ -971,16 +978,32 @@ impl Mac {
         width: i16,
         height: i16,
     ) -> Result<(), Stop> {
+        // The port rectangle's top left put at (v, h), global -- the
+        // origin as `SetOrigin` left it [measured: `moveorigin` `move`].
         let mut bounds = self.rect(w + PORT_BITS + 6);
-        let (dv, dh) = (-v - bounds.top, -h - bounds.left);
+        let mut r = self.rect(w + PORT_RECT);
+        let (dv, dh) = (r.top - v - bounds.top, r.left - h - bounds.left);
         bounds.offset(dh, dv);
         self.set_rect(w + PORT_BITS + 6, bounds);
-        let mut r = self.rect(w + PORT_RECT);
         r.right = r.left + width;
         r.bottom = r.top + height;
         self.set_rect(w + PORT_RECT, r);
         if self.flag(w, VISIBLE) {
             self.call_wdef(w, W_CALC_RGNS, 0)?;
+        } else {
+            // A hidden window's regions, empty, moved all the same: their
+            // boxes go with it [measured: `moveorigin` `hidden`].
+            for at in [STRUC_RGN, CONT_RGN] {
+                let p = self.deref(self.long(w + at));
+                let mut b = self.rect(p + 2);
+                b.offset(-dh, -dv);
+                if self.word(p) == 10 {
+                    self.set_rect(p + 2, b);
+                } else {
+                    let moved = self.region(self.long(w + at)).offset(-dh, -dv);
+                    self.write_region(self.long(w + at), &moved);
+                }
+            }
         }
         self.calc_vis();
         Ok(())
@@ -1000,9 +1023,9 @@ impl Mac {
         let old_struc = self.region(self.long(w + STRUC_RGN));
         let old_cont = self.region(self.long(w + CONT_RGN));
         let old_shown = old_cont.sect(&gray).diff(&self.in_front(w));
-        let (oh, ov) = self.origin(w);
+        let (pv, ph) = self.place(w);
         self.place_window(w, v, h, width, height)?;
-        let (dv, dh) = (v - ov, h - oh);
+        let (dv, dh) = (v - pv, h - ph);
         let update_h = self.long(w + UPDATE_RGN);
         let moved_update = self.region(update_h).offset(dh, dv);
         self.write_region(update_h, &moved_update);
@@ -1212,8 +1235,8 @@ pub fn size_window(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     if w & 1 != 0 {
         return Err(mac.system_error(2));
     }
-    let bounds = mac.rect(w + PORT_BITS + 6);
-    mac.reshape(w, -bounds.top, -bounds.left, width, height)?;
+    let (v, h) = mac.place(w);
+    mac.reshape(w, v, h, width, height)?;
     Ok(Answer::Nothing)
 }
 

@@ -1,0 +1,37 @@
+{
+  "probe": "moveorigin",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "5d7655d27b5f2278f2a903e09065e792eb323891ce7289f9942d865898eeb249"
+  },
+  "records": [
+    {
+      "function": "win",
+      "args": "origin",
+      "result": "50,100,150,300/-10,50,332,562/60,50,160,250/50,100,150,300"
+    },
+    {
+      "function": "win",
+      "args": "move",
+      "result": "50,100,150,300/-20,70,322,582/70,30,170,230/50,100,150,300"
+    },
+    {
+      "function": "win",
+      "args": "size",
+      "result": "50,100,130,250/-10,50,332,562/60,50,140,200/50,100,130,250"
+    },
+    {
+      "function": "win",
+      "args": "hidden",
+      "result": "50,100,150,300/-20,70,322,582/10,-20,10,-20/0,0,0,0"
+    }
+  ]
+}

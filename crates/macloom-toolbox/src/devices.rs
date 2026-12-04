@@ -536,6 +536,63 @@ pub fn write_param(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     Ok(())
 }
 
+/// The Plus's clock chip's parameter RAM as the oracle's holds it: nought
+/// but `SysParam`'s twenty bytes -- its last four at $08, its first
+/// sixteen at $10 -- and "Bugs" at $0C between [measured: `xpram`].
+pub const XPRAM: [u8; 256] = {
+    let mut x = [0u8; 256];
+    let sys: [u8; 20] = [
+        0xA8, 0, 0, 0, 0xCC, 0x0A, 0xCC, 0x0A, 0, 0, 0, 0, 0, 2, 0x63, 0, 3, 0x88, 0, 0x4C,
+    ];
+    let mut i = 0;
+    while i < 16 {
+        x[0x10 + i] = sys[i];
+        i += 1;
+    }
+    while i < 20 {
+        x[0x08 + i - 16] = sys[i];
+        i += 1;
+    }
+    x[0x0C] = b'B';
+    x[0x0D] = b'u';
+    x[0x0E] = b'g';
+    x[0x0F] = b's';
+    x
+};
+
+/// `ReadXPRam` (`$A051`) and `WriteXPRam` (`$A052`): D0's low word the
+/// first byte, its high word how many, A0 the buffer -- the Plus has the
+/// chip's 256 bytes, `HWCfgFlags` ($B22) saying so [read out: the ROM's,
+/// $40FE18, -87 without; measured: `xpram`]. The address wraps within
+/// them.
+#[allow(clippy::unnecessary_wraps)]
+pub fn read_xpram(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    xpram(mac, false)
+}
+
+/// `WriteXPRam` (`$A052`).
+#[allow(clippy::unnecessary_wraps)]
+pub fn write_xpram(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    xpram(mac, true)
+}
+
+#[allow(clippy::unnecessary_wraps)]
+fn xpram(mac: &mut Mac, write: bool) -> Result<(), Stop> {
+    let d0 = mac.cpu.registers.d[0];
+    let (start, count) = (d0 as u16, (d0 >> 16) as u16);
+    let buf = mac.cpu.registers.a[0];
+    for i in 0..u32::from(count) {
+        let at = usize::from((start as u32 + i) as u8);
+        if write {
+            mac.xpram[at] = mac.byte(buf + i);
+        } else {
+            mac.set_byte(buf + i, mac.xpram[at]);
+        }
+    }
+    mac.cpu.registers.d[0] = 0;
+    Ok(())
+}
+
 /// `Time`: the clock, seconds since 1904.
 pub const TIME: u32 = 0x20C;
 

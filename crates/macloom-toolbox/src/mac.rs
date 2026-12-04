@@ -122,6 +122,8 @@ pub struct Mac {
     /// The Script Manager's variables a program has set: by script (-1
     /// for `SetEnvirons`' own) and verb (`managers::script`).
     pub script_vars: BTreeMap<(i16, u16), u32>,
+    /// The clock chip's 256 bytes of parameter RAM (`devices::read_xpram`).
+    pub xpram: [u8; 256],
     /// The Time Manager's primed tasks, and each extended task's last
     /// run: its `tmWakeUp` and the cycle (`managers::time`).
     pub time_tasks: Vec<crate::managers::time::Primed>,

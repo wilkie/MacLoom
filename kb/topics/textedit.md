@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: TextEdit
-probes: [textbox, tebreaks, tehook]
+probes: [textbox, tebreaks, tehook, tecontin]
 source: crates/macloom-toolbox/src/managers/textedit.rs
 ---
 
@@ -118,6 +118,16 @@ agreeing]:
   view (the Labyrinth readme's last line, cut at its view on the Mac).
   `TEAutoView` is answered; MacLoom's records do not yet scroll by
   themselves.
+- [[measured]] `TEContinuousStyle(VAR mode, VAR aStyle, hTE)` fills the
+  whole style from the selection's first character, whatever the mode,
+  its face the bits every character shares; each of the mode's bits (1
+  font, 2 face, 4 size, 8 colour) is cleared where the characters differ,
+  the face's kept while they share a bit (bold and bold italic); at an
+  insertion point, the character before it, the first at 0; true if no
+  bit asked was cleared. `TEGetStyle(offset, ...)` gives the style of the
+  run the offset is in, held to the first and last characters, and that
+  style's line height and ascent [[probe:tecontin]]. Apple Personal
+  Diagnostics calls both.
 
 ## Hooks
 

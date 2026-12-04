@@ -1,0 +1,117 @@
+{
+  "probe": "tecontin",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "e5d9753b06256737c2cf96f85cf711de182182bbc3db31d7413470d7b11e95f4"
+  },
+  "records": [
+    {
+      "function": "cont",
+      "args": "1-3-15",
+      "result": "1 15 3,0,12"
+    },
+    {
+      "function": "cont",
+      "args": "2-6-15",
+      "result": "0 13 3,0,12"
+    },
+    {
+      "function": "cont",
+      "args": "5-10-15",
+      "result": "0 14 3,1,12"
+    },
+    {
+      "function": "cont",
+      "args": "0-12-15",
+      "result": "0 12 3,0,12"
+    },
+    {
+      "function": "cont",
+      "args": "2-6-2",
+      "result": "0 0 3,0,12"
+    },
+    {
+      "function": "cont",
+      "args": "2-6-5",
+      "result": "1 5 3,0,12"
+    },
+    {
+      "function": "cont",
+      "args": "4-4-15",
+      "result": "1 15 3,0,12"
+    },
+    {
+      "function": "cont",
+      "args": "6-6-15",
+      "result": "1 15 3,1,12"
+    },
+    {
+      "function": "cont",
+      "args": "0-0-15",
+      "result": "1 15 3,0,12"
+    },
+    {
+      "function": "cont",
+      "args": "12-12-15",
+      "result": "1 15 20,3,12"
+    },
+    {
+      "function": "cont",
+      "args": "5-10-3",
+      "result": "0 2 3,1,12"
+    },
+    {
+      "function": "get",
+      "args": "0",
+      "result": "3,0,0,12 16,12"
+    },
+    {
+      "function": "get",
+      "args": "3",
+      "result": "3,0,0,12 16,12"
+    },
+    {
+      "function": "get",
+      "args": "4",
+      "result": "3,1,0,12 16,12"
+    },
+    {
+      "function": "get",
+      "args": "5",
+      "result": "3,1,0,12 16,12"
+    },
+    {
+      "function": "get",
+      "args": "8",
+      "result": "20,3,0,12 16,12"
+    },
+    {
+      "function": "get",
+      "args": "11",
+      "result": "20,3,0,12 16,12"
+    },
+    {
+      "function": "get",
+      "args": "12",
+      "result": "20,3,0,12 16,12"
+    },
+    {
+      "function": "get",
+      "args": "13",
+      "result": "20,3,0,12 16,12"
+    },
+    {
+      "function": "get",
+      "args": "-1",
+      "result": "3,0,0,12 16,12"
+    }
+  ]
+}

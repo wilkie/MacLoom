@@ -11,6 +11,10 @@
 //! response as it comes reads that address's bits (Absynth's manual, for
 //! `'os  '`).
 //!
+//! `a/ux` is known but answers `gestaltUnknownErr` (-5550), A0 nought --
+//! A/UX not there [measured: `gestalt`]. Apple Personal Diagnostics takes
+//! a response not nought for A/UX running, and refuses to run.
+//!
 //! Not as the Mac: `tabl` and `xttt`, the addresses of tables in its RAM
 //! and ROM, which are not MacLoom's (a known gap, `gestalt:gestalt`).
 
@@ -18,6 +22,9 @@ use crate::mac::{Mac, Stop};
 
 /// `gestaltUndefSelectorErr`.
 const UNDEFINED: i16 = -5551;
+
+/// `gestaltUnknownErr`.
+const UNKNOWN: i16 = -5550;
 
 fn answer(mac: &Mac, selector: [u8; 4]) -> Option<u32> {
     Some(match &selector {
@@ -40,7 +47,10 @@ fn answer(mac: &Mac, selector: [u8; 4]) -> Option<u32> {
 #[allow(clippy::unnecessary_wraps)]
 pub fn gestalt(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     let selector = mac.cpu.registers.d[0].to_be_bytes();
-    if let Some(v) = answer(mac, selector) {
+    if &selector == b"a/ux" {
+        mac.cpu.registers.a[0] = 0;
+        mac.cpu.registers.d[0] = i32::from(UNKNOWN) as u32;
+    } else if let Some(v) = answer(mac, selector) {
         mac.cpu.registers.a[0] = v;
         mac.cpu.registers.d[0] = 0;
     } else {

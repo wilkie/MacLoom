@@ -37,7 +37,30 @@ pub struct Heap {
     /// The next free master pointer, and how many are left in its block.
     masters: u32,
     masters_left: u32,
+    /// Zones a program made of its own blocks (`InitZone`).
+    pub zones: Vec<Zone>,
 }
+
+/// A heap zone a program made in a block of its own (`InitZone`): blocks
+/// and master pointers given out within it while it is the current zone.
+#[derive(Clone, Debug, Default)]
+pub struct Zone {
+    /// Its header's address, the zone's own.
+    pub start: u32,
+    /// Its free master pointers, the next last.
+    free_masters: Vec<u32>,
+}
+
+/// A zone header's fields.
+const BK_LIM: u32 = 0;
+const PURGE_PTR: u32 = 4;
+const H_FST_FREE: u32 = 8;
+const ZCB_FREE: u32 = 12;
+const GZ_PROC: u32 = 16;
+const MORE_MAST: u32 = 20;
+const ALLOC_PTR: u32 = 48;
+/// A zone header's size: its first block follows.
+const ZONE_HEADER: u32 = 52;
 
 impl Heap {
     pub fn new(start: u32, limit: u32) -> Self {
@@ -73,6 +96,9 @@ impl Mac {
     /// all its life runs on).
     pub fn allocate(&mut self, size: u32, clear: bool) -> Option<u32> {
         let rounded = (size + 3) & !3;
+        if let Some(z) = self.current_zone() {
+            return self.zone_allocate(z, rounded, size);
+        }
         let mut header = self.heap.next;
         let mut block = header + 8;
         if block + rounded > self.heap.limit {
@@ -110,8 +136,94 @@ impl Mac {
         (self.heap.next >= from && self.heap.next - from >= need).then_some(from)
     }
 
+    /// The program's own zone that is current, if one is: its index.
+    fn current_zone(&self) -> Option<usize> {
+        let the = self.long(lowmem::THE_ZONE);
+        self.heap.zones.iter().position(|z| z.start == the)
+    }
+
+    /// The program's own zone a block lies in, if one: its header.
+    fn zone_of(&self, block: u32) -> Option<u32> {
+        self.heap
+            .zones
+            .iter()
+            .map(|z| z.start)
+            .find(|&z| block > z && block < self.long(z + BK_LIM))
+    }
+
+    /// A block given out within a program's zone: the first gap between
+    /// its blocks that holds it, after its header; its free bytes
+    /// (`zcbFree`) less the block and its eight-byte header [measured:
+    /// `initzone` `alloc`].
+    fn zone_allocate(&mut self, z: usize, rounded: u32, size: u32) -> Option<u32> {
+        let start = self.heap.zones[z].start;
+        let end = self.long(start + BK_LIM);
+        let need = rounded + 8;
+        let mut from = start + ZONE_HEADER;
+        let mut found = None;
+        for (&block, &bsize) in self.heap.blocks.range(start + ZONE_HEADER..end) {
+            let header = block - 8;
+            if header >= from && header - from >= need {
+                found = Some(from);
+                break;
+            }
+            from = from.max(block + ((bsize + 3) & !3));
+        }
+        let header = match found {
+            Some(h) => h,
+            None if end >= from && end - from >= need => from,
+            None => return None,
+        };
+        let block = header + 8;
+        self.set_long(header, size);
+        self.set_long(header + 4, 0);
+        self.set_bytes(block, &vec![0; rounded as usize]);
+        self.heap.blocks.insert(block, size);
+        let free = self.long(start + ZCB_FREE);
+        self.set_long(start + ZCB_FREE, free.saturating_sub(need));
+        Some(block)
+    }
+
+    /// A block let go: given back to its zone's free bytes, if a program's
+    /// zone holds it.
+    fn release(&mut self, block: u32) {
+        let Some(size) = self.heap.blocks.remove(&block) else {
+            return;
+        };
+        if let Some(z) = self.zone_of(block) {
+            let free = self.long(z + ZCB_FREE);
+            self.set_long(z + ZCB_FREE, free + ((size + 3) & !3) + 8);
+        }
+    }
+
+    /// A program's zone's master pointer block: `count` more, given out
+    /// last first, the zone's `hFstFree` the next.
+    fn zone_more_masters(&mut self, z: usize, count: u32) -> Option<()> {
+        let block = self.zone_allocate(z, 4 * count, 4 * count)?;
+        for i in 0..count {
+            self.heap.zones[z].free_masters.push(block + 4 * i);
+        }
+        let start = self.heap.zones[z].start;
+        let next = self.heap.zones[z].free_masters.last().copied().unwrap_or(0);
+        self.set_long(start + H_FST_FREE, next);
+        Some(())
+    }
+
     /// A new master pointer, nil.
     pub(crate) fn new_master(&mut self) -> Option<u32> {
+        if let Some(z) = self.current_zone() {
+            if self.heap.zones[z].free_masters.is_empty() {
+                let start = self.heap.zones[z].start;
+                let count = u32::from(self.word(start + MORE_MAST)).max(1);
+                self.zone_more_masters(z, count)?;
+            }
+            let master = self.heap.zones[z].free_masters.pop()?;
+            let start = self.heap.zones[z].start;
+            let next = self.heap.zones[z].free_masters.last().copied().unwrap_or(0);
+            self.set_long(start + H_FST_FREE, next);
+            self.set_long(master, 0);
+            return Some(master);
+        }
         if self.heap.masters_left == 0 {
             self.heap.masters = self.allocate(4 * MASTERS, true)?;
             self.heap.masters_left = MASTERS;
@@ -125,6 +237,13 @@ impl Mac {
 
     /// A new handle to a block of `size` bytes.
     pub fn new_handle_of(&mut self, size: u32, clear: bool) -> Option<u32> {
+        if self.current_zone().is_some() {
+            let master = self.new_master()?;
+            let block = self.allocate(size, clear)?;
+            self.set_long(master, block);
+            self.set_long(block - 4, master);
+            return Some(master);
+        }
         if self.heap.masters_left == 0 {
             self.heap.masters = self.allocate(4 * MASTERS, true)?;
             self.heap.masters_left = MASTERS;
@@ -223,7 +342,7 @@ pub fn empty_handle(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
 /// `DisposPtr` (`$A01F`).
 pub fn dispose_ptr(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     let p = mac.cpu.registers.a[0] & 0x00FF_FFFF;
-    mac.heap.blocks.remove(&p);
+    mac.release(p);
     mac.set_mem_err(0);
     Ok(())
 }
@@ -236,8 +355,15 @@ pub fn dispose_handle(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
         return Ok(());
     }
     let p = mac.deref(h);
-    mac.heap.blocks.remove(&p);
+    mac.release(p);
     mac.set_long(h, 0);
+    // A master pointer of a program's zone goes back to its free ones.
+    if let Some(z) = mac.zone_of(h)
+        && let Some(i) = mac.heap.zones.iter().position(|x| x.start == z)
+    {
+        mac.heap.zones[i].free_masters.push(h);
+        mac.set_long(z + H_FST_FREE, h);
+    }
     mac.set_mem_err(0);
     Ok(())
 }
@@ -449,6 +575,12 @@ pub fn more_masters(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
 /// free blocks too, as MacLoom's heap reuses them once it is full; not yet
 /// probed].
 pub fn free_mem(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    // A program's own zone, current: its header's `zcbFree` [measured:
+    // `initzone` `alloc`].
+    if let Some(z) = mac.current_zone() {
+        mac.cpu.registers.d[0] = mac.long(mac.heap.zones[z].start + ZCB_FREE);
+        return Ok(());
+    }
     let free = mac.heap.limit.saturating_sub(mac.heap.next);
     mac.cpu.registers.d[0] = free;
     Ok(())
@@ -478,18 +610,21 @@ pub fn set_grow_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     Ok(())
 }
 
-/// `HandleZone` (`$A126`): the zone A0's handle's block is in, in A0 --
-/// here always the application's, where MacLoom keeps every block.
+/// `HandleZone` (`$A126`): the zone A0's handle is in, in A0 -- a
+/// program's own (`InitZone`) or else the application's.
 pub fn handle_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    mac.cpu.registers.a[0] = mac.long(lowmem::APPL_ZONE);
+    let h = mac.cpu.registers.a[0];
+    mac.cpu.registers.a[0] = mac
+        .zone_of(h)
+        .unwrap_or_else(|| mac.long(lowmem::APPL_ZONE));
     mac.set_mem_err(0);
     mac.cpu.registers.d[0] = 0;
     Ok(())
 }
 
 /// `SetZone` (`$A01B`): A0 made the current zone (`TheZone`)
-/// [documented: Inside Macintosh II-31]. MacLoom keeps every block in the
-/// application's heap whichever zone is current.
+/// [documented: Inside Macintosh II-31]. MacLoom gives out blocks in the
+/// application's heap unless the zone is one a program made (`InitZone`).
 pub fn set_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     mac.set_long(lowmem::THE_ZONE, mac.cpu.registers.a[0]);
     mac.set_mem_err(0);
@@ -586,6 +721,41 @@ pub fn set_appl_limit(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     }
     mac.heap.limit = limit;
     mac.set_long(lowmem::APPL_LIMIT, limit);
+    mac.set_mem_err(0);
+    Ok(())
+}
+
+/// `InitZone` (`$A019`): A0 a block -- `startPtr`, `limitPtr`,
+/// `cMoreMasters`, `pGrowZone` -- made a heap zone and the current one:
+/// its 52-byte header, `bkLim` twelve bytes short of the limit (the
+/// zone's trailer), then a block of `cMoreMasters` master pointers, the
+/// last the first free (`hFstFree`); `zcbFree` what is left; `purgePtr`
+/// and `allocPtr` its first block [measured: `initzone`]. The System's
+/// patch puts a routine of its own in `sparePtr`; MacLoom has none, and
+/// leaves it nought.
+pub fn init_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let pb = mac.cpu.registers.a[0];
+    let (start, limit) = (mac.long(pb) & 0x00FF_FFFF, mac.long(pb + 4) & 0x00FF_FFFF);
+    let masters = u32::from(mac.word(pb + 8));
+    let grow = mac.long(pb + 10);
+    let end = limit.saturating_sub(12);
+    mac.set_bytes(start, &[0; ZONE_HEADER as usize]);
+    mac.set_long(start + BK_LIM, end);
+    mac.set_long(start + PURGE_PTR, start + ZONE_HEADER);
+    mac.set_long(start + ALLOC_PTR, start + ZONE_HEADER);
+    mac.set_long(start + GZ_PROC, grow);
+    mac.set_word(start + MORE_MAST, masters as u16);
+    mac.set_long(start + ZCB_FREE, end.saturating_sub(start + ZONE_HEADER));
+    // Blocks of the application's heap that lay in the block are let go:
+    // the zone is the program's now.
+    mac.heap.zones.retain(|z| z.start != start);
+    mac.heap.zones.push(Zone { start, free_masters: Vec::new() });
+    let z = mac.heap.zones.len() - 1;
+    mac.set_long(lowmem::THE_ZONE, start);
+    if masters > 0 && mac.zone_more_masters(z, masters).is_none() {
+        mac.set_mem_err(MEM_FULL);
+        return Ok(());
+    }
     mac.set_mem_err(0);
     Ok(())
 }

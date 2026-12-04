@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: Windows
-probes: [windows, growactive, saveold, clipabove, paintbehind, calcvis]
+probes: [windows, growactive, saveold, clipabove, paintbehind, calcvis, moveorigin]
 source: crates/macloom-toolbox/src/managers/window.rs
 ---
 
@@ -140,6 +140,13 @@ Grounded by the corpus (the Calculator, from TeachText) and
 
 ## The low-level calls
 
+- [[measured]] `MoveWindow(w, h, v)` puts the port rectangle's top left
+  at (h, v), global, wherever `SetOrigin` left the origin: `portBits.bounds`
+  is the rectangle's top left less the place. A hidden window's regions,
+  empty, are offset all the same -- their boxes move [[probe:moveorigin]].
+  `SizeWindow` keeps the place. MacLoom once put the origin there, and
+  Apple Personal Diagnostics' window, its origin scrolled, went off the
+  screen.
 - [[measured]] `SaveOld` keeps copies of a window's structure and
   content regions at `OldStructure` ($9E6) and `OldContent` ($9EA);
   `DrawNew(window, update)` paints where they differ from the window's

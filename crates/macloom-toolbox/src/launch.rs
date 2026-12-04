@@ -288,6 +288,7 @@ fn launch_at(app: Fork, name: &str, system: Option<Fork>, top: u32) -> Result<Ma
         appletalk: None,
         io_pending: Vec::new(),
         script_vars: BTreeMap::new(),
+        xpram: crate::devices::XPRAM,
         time_tasks: Vec::new(),
         time_wake: BTreeMap::new(),
         scsi: crate::managers::scsi::Scsi::default(),

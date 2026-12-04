@@ -15,7 +15,7 @@ static const char *selectors[] = {
     "pmgr", "ppc ", "rsrc", "scri", "serd", "snd ", "stdf", "tabl", "teat",
     "tsmv", "ugrp", "vm  ", "wma ", "xttt", "zzzz", "cbon", "qdrw", "fxfr",
     "te  ", "sysa", "tmgr", "pcmc", "ser ", "fold", "fndr", "expm", "cmnu", "mbar",
-    "dlog", "ctbx", "evnt",
+    "dlog", "ctbx", "evnt", "a/ux", "qtim",
 };
 
 int main(void)

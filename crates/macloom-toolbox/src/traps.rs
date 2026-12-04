@@ -598,6 +598,7 @@ pub static KEPT: &[Kept] = &[
     y(tb(0xA84F, "_SetItemCmd", 8, 0)),
     y(tb(0xA813, "_TEAutoView", 6, 0)),
     y(tb(0xA902, "_RealFont", 4, 2)),
+    y(tb(0xA901, "_FMSwapFont", 4, 4)),
     y(tb(0xA900, "_GetFNum", 8, 0)),
     y(tb(0xA8FF, "_GetFontName", 6, 0)),
     y(tb(0xA877, "_MovePortTo", 4, 0)),

@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: Fonts and text
-probes: [fonts, scriptvars, charpix, textcopy, styles14, nfnt, glyphstate, scriptsel]
+probes: [fonts, scriptvars, charpix, textcopy, styles14, nfnt, glyphstate, scriptsel, swapfont]
 source: crates/macloom-toolbox/src/quickdraw/font.rs
 ---
 
@@ -117,6 +117,21 @@ every `CharWidth` for nine families at nine sizes, and 27 drawings.
   [[probe:truncstr]]. Its selectors run from -28 to 14: one below -28 is
   answered so; one between, the System's own [read out: the dispatcher's
   bounds in the Script Manager's record, `$BA0` +86 and +88].
+- [[measured]] `FMSwapFont` answers at `FOutError` ($998): no error, the
+  strike's handle (the strike text is drawn in: Times 72 from 12, Geneva
+  13 from 14, family 999 Geneva), then for each style bit the low-memory
+  style table's ($9B6) additions -- bold 1 to `boldPixels` and 1 to
+  `extra`, italic 8 to `italicPixels`, outline 1 and shadow 2 to
+  `shadowPixels` and `extra`, condense -1 and extend 1 to `extra`;
+  underlining's 1, 1, 1 -- the strike's own ascent, descent, widMax and
+  leading, unscaled, the face, and numer over denom in 256ths, the size
+  asked over the strike's (238/256 for 13 from 14; 1536 for 72 from 12).
+  The size asked is the input's times its numer over denom: (2, 2) at 12
+  gives Geneva 24 at 256. `JSwapFont` ($8E0) is the trap's address
+  [[probe:swapfont]]. With `SetFScaleDisable(true)`, Geneva 13 came from
+  12 unscaled (ascent 13, widMax 16) and Times 72 at numer 4 (ascent 14,
+  descent 5, widMax 18) with Times 12's handle -- not yet understood, and
+  not done. What a family's `FOND` gives a style here is not measured.
 - [[measured]] `InitDateCache` ($8204FFF8) answers noErr and fills its
   512 bytes: the clock's date as a `LongDateRec` at 2 (hour 0 to 23, then
   day of the week, day of the year, week of the year, pm), 1 January 1904

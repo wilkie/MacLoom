@@ -1843,6 +1843,21 @@
     "probe": "styles14",
     "system": "System 6.0.8"
   },
+  "swapfont": {
+    "functions": {
+      "swap": {
+        "agree": 23,
+        "records": 23
+      },
+      "table": {
+        "agree": 1,
+        "records": 1
+      }
+    },
+    "machine": "plus",
+    "probe": "swapfont",
+    "system": "System 6.0.8"
+  },
   "tebreaks": {
     "functions": {
       "lines": {

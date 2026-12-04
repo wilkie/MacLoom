@@ -663,3 +663,85 @@ pub fn real_font(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
         .is_some_and(|s| crate::quickdraw::font::sizes(&[&mac.app, s], family).contains(&size));
     Ok(Answer::Boolean(real))
 }
+
+/// Where `FMSwapFont` leaves its answer: `FOutError` ($998), the FMOutput
+/// record.
+const FM_OUTPUT: u32 = 0x998;
+
+/// `FMSwapFont(inRec): FMOutPtr` (`$A901`): the font for a family, size
+/// and face, as QuickDraw asks for it [measured: `swapfont`]. The size is
+/// the FMInput's times its numer over denom (v); the strike chosen as text
+/// is drawn in (`choose`: family 1 or one not there, Geneva; size 0, 12).
+/// The answer, at `FOutError`: no error; the strike's handle; for each
+/// style bit of the face the low-memory style table's additions to
+/// `boldPixels` .. `shadowPixels` and to `extra`, and underlining's three
+/// where underlined; the strike's own ascent, descent, widMax and leading,
+/// unscaled; the face; and numer over denom, in 256ths, the size asked
+/// over the strike's, rounded (Geneva 13 from 14: 238/256). What a family's
+/// `FOND` gives a style, and scaling turned off (`SetFScaleDisable`), are
+/// not yet measured here.
+pub fn fm_swap_font(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let input = args.long(mac);
+    let family = mac.word(input) as i16;
+    let size = mac.word(input + 2) as i16;
+    let face = mac.byte(input + 4);
+    let (numer, denom) = (mac.word(input + 8) as i16, mac.word(input + 12) as i16);
+    let asked = if numer > 0 && denom > 0 && size > 0 {
+        (i32::from(size) * i32::from(numer) / i32::from(denom)) as i16
+    } else {
+        size
+    };
+    let system = mac.system.as_ref().ok_or_else(|| {
+        Stop::Unsupported("FMSwapFont needs the System file's fonts: none was given".into())
+    })?;
+    let forks = [&mac.app, system];
+    let choice = choose(&forks, family, asked)
+        .ok_or_else(|| Stop::Unsupported(format!("FMSwapFont: no font for {family} at {asked}")))?;
+    let data = crate::quickdraw::font::font_resource(&forks, choice.id)
+        .map(<[u8]>::to_vec)
+        .unwrap_or_default();
+    let font = Font::parse(&data)
+        .ok_or_else(|| Stop::Unsupported(format!("FONT {} unreadable", choice.id)))?;
+    let handle = mac
+        .resource(*b"NFNT", choice.id)
+        .or_else(|| mac.resource(*b"FONT", choice.id))
+        .unwrap_or(0);
+    // The style bits' additions, as the ROM adds them.
+    let mut fields = [0u8; 7];
+    let table = mac.bytes(0x9B6, 24);
+    for bit in 0..7 {
+        if face & (1 << bit) != 0 {
+            let (field, add, extra) = (table[3 * bit], table[3 * bit + 1], table[3 * bit + 2]);
+            if let Some(f) = fields.get_mut(usize::from(field)) {
+                *f = f.wrapping_add(add);
+            }
+            fields[6] = fields[6].wrapping_add(extra);
+        }
+    }
+    if face & 4 != 0 {
+        fields[2..5].copy_from_slice(&table[21..24]);
+    }
+    let made = i32::from(choice.made);
+    let ratio = if choice.made == choice.asked {
+        256
+    } else {
+        ((i32::from(choice.asked) << 9) + made) / (2 * made)
+    } as u16;
+    mac.set_word(FM_OUTPUT, 0);
+    mac.set_long(FM_OUTPUT + 2, handle);
+    mac.set_bytes(FM_OUTPUT + 6, &fields);
+    mac.set_bytes(
+        FM_OUTPUT + 13,
+        &[
+            font.ascent as u8,
+            font.descent as u8,
+            font.wid_max as u8,
+            font.leading as u8,
+            face,
+        ],
+    );
+    for (at, v) in [(18, ratio), (20, ratio), (22, 256), (24, 256)] {
+        mac.set_word(FM_OUTPUT + at, v);
+    }
+    Ok(Answer::Long(FM_OUTPUT))
+}

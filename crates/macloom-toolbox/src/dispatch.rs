@@ -414,6 +414,7 @@ fn toolbox(number: u16) -> Option<Toolbox> {
         0x04E => menu::get_item_cmd,
         0x04F => menu::set_item_cmd,
         0x013 => textedit::te_auto_view,
+        0x101 => text::fm_swap_font,
         0x102 => text::real_font,
         0x100 => text::get_f_num,
         0x0FF => text::get_font_name,

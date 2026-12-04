@@ -79,7 +79,14 @@ fails another way. Virtus VR comes down with an address error on both, but
 the Mac's comes earlier, in the Memory Manager with the program's frame
 pointer odd; MacLoom runs on to a screen-to-screen copy over the menu bar
 before its own (the picture it draws then, an 8-bit pixmap, draws on the
-Mac too: `pixbig`).
+Mac too: `pixbig`). AppDisk tests a bit of a local it never set, a
+leftover byte on the Mac's stack ($59) and nought on MacLoom's, and goes
+another way. AutoCat unpacks its globals from a `DATA` resource of 28
+bytes as three blocks, though it holds two: the third is read from the
+heap past the resource, and on both machines its runs overwrite memory --
+the Mac's ending in an address error, stray bytes on its desktop, and
+MacLoom's in a jump into its own trap stubs -- each from what lies after
+the resource in its own heap.
 
 Of the first 53 (three batches of the Macintosh Garden's games), 27 are
 the same as the Mac every pixel (one but for the caret) -- five of them

@@ -687,6 +687,46 @@ pub fn draw_dialog(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     Ok(Answer::Nothing)
 }
 
+/// `UpdtDialog(theDialog, updateRgn)` (`$A978`): the controls the region
+/// meets drawn (`UpdtControl`), then every other item whose rect, four
+/// pixels out, meets it -- text, icon, picture, a user item's procedure --
+/// in the dialog's port, not clipped to the region [read out: the Plus
+/// ROM's, $414C80 and its item walk at $4151BE; measured: `updtdialog`].
+pub fn update_dialog(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let d = args.long(mac);
+    let rgn = mac.region(args.long(mac));
+    let saved = mac.the_port();
+    mac.set_the_port(d);
+    for c in mac.controls(d).into_iter().rev() {
+        let r = mac.rect(mac.deref(c) + 8);
+        if rgn.touches(r) {
+            mac.draw_control(c)?;
+        }
+    }
+    let items = mac.dialog_items(d);
+    for (n, item) in items.iter().enumerate() {
+        if item.kind & BTN_CTRL != 0 {
+            continue;
+        }
+        let mut r = item.rect;
+        r.inset(-4, -4);
+        if rgn.touches(r) {
+            mac.draw_item(d, n, item)?;
+        }
+    }
+    // An alert's icon, an item of its own on the Mac's, so [observed:
+    // Adobe FrameReader's installer, its stop icon drawn again].
+    if let Some((icon, _)) = mac.alert_extras.get(&d).copied()
+        && icon >= 0
+        && rgn.touches(Rect::new(16, 6, 56, 46))
+    {
+        let h = mac.resource(*b"ICON", icon).unwrap_or(0);
+        mac.plot_icon(Rect::new(20, 10, 52, 42), h);
+    }
+    mac.set_the_port(saved);
+    Ok(Answer::Nothing)
+}
+
 /// `DisposDialog(theDialog)` (`$A983`).
 pub fn dispose_dialog(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let d = args.long(mac);

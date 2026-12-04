@@ -516,6 +516,7 @@ pub static KEPT: &[Kept] = &[
     y(tb(0xA952, "_DelMenuItem", 6, 0)),
     y(tb(0xA83A, "_ZoomWindow", 8, 0)),
     y(tb(0xA953, "_UpdtControl", 8, 0)),
+    y(tb(0xA978, "_UpdtDialog", 8, 0)),
     y(tb(0xA9E5, "_InitPack", 2, 0)),
     y(tb(0xA9E6, "_InitAllPacks", 0, 0)),
     y(tb(0xA9E0, "_Munger", 24, 4)),

@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: Dialogs
-probes: [dialogs]
+probes: [dialogs, updtdialog]
 source: crates/macloom-toolbox/src/managers/dialog.rs
 ---
 
@@ -85,6 +85,13 @@ item, event and answer agreeing.
   the item's top left (`GetNewControl` then `MoveControl`, $41518E): the
   item's own bottom and right are not used [[probe:dlgcntl]]. The Adobe
   Frame installer's scroll bar is 16 wide in an item 17 wide.
+
+- [[measured]] `UpdtDialog(dialog, rgn)` draws the controls the region
+  meets (`UpdtControl`), then each other item whose rect, four pixels
+  out, meets it -- a user item two pixels below the region is called --
+  unclipped: a button met in part is drawn whole [[probe:updtdialog]];
+  the ROM's read out at $414C80. An alert's icon is drawn so too
+  [observed: Adobe FrameReader's installer, its stop icon].
 
 ## Clicks and keys
 

@@ -359,6 +359,7 @@ fn toolbox(number: u16) -> Option<Toolbox> {
         0x17C => dialog::get_new_dialog,
         0x17E => dialog::sel_i_text,
         0x181 => dialog::draw_dialog,
+        0x178 => dialog::update_dialog,
         0x182 => dialog::close_dialog,
         0x184 => dialog::find_d_item,
         0x183 => dialog::dispose_dialog,

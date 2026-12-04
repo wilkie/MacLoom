@@ -2095,6 +2095,17 @@
     "probe": "truncstr",
     "system": "System 6.0.8"
   },
+  "updtdialog": {
+    "functions": {
+      "updt": {
+        "agree": 5,
+        "records": 5
+      }
+    },
+    "machine": "plus",
+    "probe": "updtdialog",
+    "system": "System 6.0.8"
+  },
   "variant": {
     "functions": {
       "control": {

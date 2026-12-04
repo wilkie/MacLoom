@@ -276,6 +276,17 @@
     "probe": "deltapoint",
     "system": "System 6.0.8"
   },
+  "descender": {
+    "functions": {
+      "rows": {
+        "agree": 24,
+        "records": 24
+      }
+    },
+    "machine": "plus",
+    "probe": "descender",
+    "system": "System 6.0.8"
+  },
   "dialogclick": {
     "functions": {
       "hits": {

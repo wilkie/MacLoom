@@ -64,6 +64,17 @@ screen after 600 ticks), recorded on the real Mac and run on MacLoom
 caret, how many pixels differ, and the trap MacLoom stopped at, the stops
 most common first. A program over 170K is recorded from the hard disk.
 
+Of what is left apart, some is not MacLoom's to match: ZTerm's on-line
+clock and cursor, YellowView's dialogs (the Mac's screen taken before they
+come up), Hexnake's and Humpback's animation, BackBay's loading time; and
+Azimuth's status line, X 0.000001" and Y 204.372256" on the Mac, 0.000"
+both on MacLoom -- numbers the program shows before it has set them,
+leftovers in the Mac's memory where MacLoom's is clear. Absynth's manual
+loses its heading's last descender row in its own offscreen copy (New
+York's glyphs themselves draw as the Mac's, probed: `descender`); Apple
+Personal Diagnostics' Director projector fails a colour check the Mac's
+fails another way.
+
 Of the first 53 (three batches of the Macintosh Garden's games), 27 are
 the same as the Mac every pixel (one but for the caret) -- five of them
 the Mac's own system error alert, which MacLoom draws from the System's

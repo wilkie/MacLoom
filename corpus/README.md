@@ -86,13 +86,13 @@ bytes as three blocks, though it holds two: the third is read from the
 heap past the resource, and on both machines its runs overwrite memory --
 the Mac's ending in an address error, stray bytes on its desktop, and
 MacLoom's in a jump into its own trap stubs -- each from what lies after
-the resource in its own heap. AutoLaunch Pro and Apple RAID's SimpleText
-call System 7's `DialogDispatch` ($AA68) from a dialog filter; on a Plus
-it wraps to `FixMul`, which multiplies a heap pointer by a stack address,
-and the program later jumps to the product -- on the Mac to a
-coprocessor's instruction, on MacLoom into the System file's map, an
-illegal one -- an address only the Mac's own heap layout gives (MacLoom's
-dialog is 2782 bytes above the Mac's, its master pointer blocks fewer).
+the resource in its own heap. Apple RAID's SimpleText calls System 7's
+`DialogDispatch` ($AA68) from a dialog filter; on a Plus it wraps to
+`FixMul`, which multiplies a heap pointer by a stack address, and the
+program later jumps to the product -- on the Mac to a coprocessor's
+instruction, on MacLoom to an illegal one -- an address only the Mac's
+own heap layout gives. (AutoLaunch Pro does the same, and comes to the
+Mac's end since `MoreMasters` makes its master pointers as the Mac's.)
 NetTrek seeds `Random` from `TickCount` as it starts, and its stars fall
 where that tick puts them.
 

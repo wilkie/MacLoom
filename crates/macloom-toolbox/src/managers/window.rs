@@ -341,6 +341,13 @@ pub fn init_windows(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
     };
     mac.fill_pattern(&rounded.sect(&Region::rect(line)), [0xFF; 8]);
     mac.paint_desktop(&Region::rect(screen));
+    // Its port left clipped to the desktop, the pen at the menu bar's
+    // line's end, as the ROM's drawing leaves them [measured: `wmgrpen`
+    // `windows`]. (Application Monitor's `NewPalette`, `LineTo` on a
+    // Plus, draws from there.)
+    mac.clip_wmgr(&gray);
+    mac.set_word(port + 48, (MENU_BAR - 1) as u16);
+    mac.set_word(port + 50, screen.right as u16);
     // Then `ShowCursor`: a cursor hidden as the last program quit is shown
     // again [read out: the Plus ROM's `InitWindows`, $411616, which the
     // System's patch goes on to; observed: Joliet Volume Access, which

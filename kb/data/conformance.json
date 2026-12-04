@@ -2359,6 +2359,17 @@
     "probe": "wmglobals",
     "system": "System 6.0.8"
   },
+  "wmgrpen": {
+    "functions": {
+      "pen": {
+        "agree": 6,
+        "records": 6
+      }
+    },
+    "machine": "plus",
+    "probe": "wmgrpen",
+    "system": "System 6.0.8"
+  },
   "writes": {
     "functions": {
       "info": {

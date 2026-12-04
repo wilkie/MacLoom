@@ -349,9 +349,17 @@ pub fn init_menus(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
     // places items from them, so a menu drawn before any `MenuSelect` is
     // drawn from there [measured: `menus` `draw`].
     mac.set_long(TOP_MENU_ITEM, 0xFFFF_FFFF);
+    // The Window Manager port's clip left as `InitWindows` left it, the
+    // desktop, where the bar's drawing opens it wide [measured: `wmgrpen`
+    // `menus`].
+    let wmgr = mac.long(macloom_machine::lowmem::WMGR_PORT);
+    let clip = (wmgr != 0).then(|| mac.region(mac.long(wmgr + 28)));
     mac.call_mbdf(MB_INIT, 0, 0)?;
     mac.call_mbdf(MB_CALC, 0, 0)?;
     mac.call_mbdf(MB_DRAW, 0, 0)?;
+    if let Some(clip) = clip {
+        mac.write_region(mac.long(wmgr + 28), &clip);
+    }
     Ok(Answer::Nothing)
 }
 

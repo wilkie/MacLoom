@@ -1,0 +1,47 @@
+{
+  "probe": "wmgrpen",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "826b09fe0c8b7f488a11ec67ffb1e8db17285eb7097ee75929875b0cc59c578f"
+  },
+  "records": [
+    {
+      "function": "pen",
+      "args": "windows",
+      "result": "19,512 1,1 8 0 w 76:20,0,342,512 10:0,0,342,512"
+    },
+    {
+      "function": "pen",
+      "args": "menus",
+      "result": "19,512 1,1 8 0 w 76:20,0,342,512 10:0,0,342,512"
+    },
+    {
+      "function": "pen",
+      "args": "dialogs",
+      "result": "19,512 1,1 8 0 w 76:20,0,342,512 10:0,0,342,512"
+    },
+    {
+      "function": "pen",
+      "args": "drawbar",
+      "result": "14,41 1,1 8 0 w 10:-32767,-32767,32767,32767 10:0,0,342,512"
+    },
+    {
+      "function": "pen",
+      "args": "window",
+      "result": "42,301 1,1 8 0 w 10:0,0,342,512 10:0,0,342,512"
+    },
+    {
+      "function": "pen",
+      "args": "hilite",
+      "result": "14,41 1,1 8 0 w 10:-32767,-32767,32767,32767 10:0,0,342,512"
+    }
+  ]
+}

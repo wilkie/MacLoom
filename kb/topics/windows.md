@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: Windows
-probes: [windows, growactive, saveold, clipabove, paintbehind, calcvis, moveorigin, selecthidden]
+probes: [windows, growactive, saveold, clipabove, paintbehind, calcvis, moveorigin, selecthidden, wmgrpen]
 source: crates/macloom-toolbox/src/managers/window.rs
 ---
 
@@ -140,6 +140,14 @@ Grounded by the corpus (the Calculator, from TeachText) and
 
 ## The low-level calls
 
+- [[measured]] `InitWindows` leaves the Window Manager port clipped to
+  the desktop (`GrayRgn`'s shape, rows 20 down) and its pen at the menu
+  bar's line's end, (19, 512); `InitMenus` keeps both. `DrawMenuBar` of a
+  bar with menus opens the clip wide, the pen at its last title's end;
+  a window drawn leaves the clip the screen [[probe:wmgrpen]].
+  Application Monitor calls Color QuickDraw's `NewPalette` ($AA91), which
+  on a Plus is `LineTo` (the number masked to nine bits): from that pen,
+  in that clip, it draws nothing.
 - [[measured]] `SelectWindow` takes as the active window the first
   visible one (`FrontWindow`), not the list's first: it brings the window
   to the front of the list, before any invisible one -- even an invisible

@@ -1,0 +1,262 @@
+{
+  "probe": "spaceextra",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "bf6fa524bb42773835dce0b7f027e1f71e1be2874509fe336b0a91c2ea5a6ffe"
+  },
+  "records": [
+    {
+      "function": "width",
+      "args": "00000000 one",
+      "result": "18,18,4,7"
+    },
+    {
+      "function": "width",
+      "args": "00000000 three",
+      "result": "40,40,4,7"
+    },
+    {
+      "function": "width",
+      "args": "00000000 lead",
+      "result": "22,22,4,7"
+    },
+    {
+      "function": "width",
+      "args": "00000000 none",
+      "result": "21,21,4,7"
+    },
+    {
+      "function": "draw",
+      "args": "00000000 three",
+      "result": "148 11,29,47,65,83,101,117,135,"
+    },
+    {
+      "function": "width",
+      "args": "00010000 one",
+      "result": "19,19,5,7"
+    },
+    {
+      "function": "width",
+      "args": "00010000 three",
+      "result": "43,43,5,7"
+    },
+    {
+      "function": "width",
+      "args": "00010000 lead",
+      "result": "24,24,5,7"
+    },
+    {
+      "function": "width",
+      "args": "00010000 none",
+      "result": "21,21,5,7"
+    },
+    {
+      "function": "draw",
+      "args": "00010000 three",
+      "result": "155 11,30,49,68,87,106,123,142,"
+    },
+    {
+      "function": "width",
+      "args": "00008000 one",
+      "result": "18,18,4,7"
+    },
+    {
+      "function": "width",
+      "args": "00008000 three",
+      "result": "41,41,4,7"
+    },
+    {
+      "function": "width",
+      "args": "00008000 lead",
+      "result": "23,23,4,7"
+    },
+    {
+      "function": "width",
+      "args": "00008000 none",
+      "result": "21,21,4,7"
+    },
+    {
+      "function": "draw",
+      "args": "00008000 three",
+      "result": "151 11,30,48,67,85,104,120,139,"
+    },
+    {
+      "function": "width",
+      "args": "00004000 one",
+      "result": "18,18,4,7"
+    },
+    {
+      "function": "width",
+      "args": "00004000 three",
+      "result": "40,40,4,7"
+    },
+    {
+      "function": "width",
+      "args": "00004000 lead",
+      "result": "22,22,4,7"
+    },
+    {
+      "function": "width",
+      "args": "00004000 none",
+      "result": "21,21,4,7"
+    },
+    {
+      "function": "draw",
+      "args": "00004000 three",
+      "result": "149 11,29,48,66,84,102,119,137,"
+    },
+    {
+      "function": "width",
+      "args": "0000C000 one",
+      "result": "18,18,4,7"
+    },
+    {
+      "function": "width",
+      "args": "0000C000 three",
+      "result": "42,42,4,7"
+    },
+    {
+      "function": "width",
+      "args": "0000C000 lead",
+      "result": "23,23,4,7"
+    },
+    {
+      "function": "width",
+      "args": "0000C000 none",
+      "result": "21,21,4,7"
+    },
+    {
+      "function": "draw",
+      "args": "0000C000 three",
+      "result": "153 11,30,49,67,86,105,122,140,"
+    },
+    {
+      "function": "width",
+      "args": "00029999 one",
+      "result": "20,20,6,7"
+    },
+    {
+      "function": "width",
+      "args": "00029999 three",
+      "result": "47,47,6,7"
+    },
+    {
+      "function": "width",
+      "args": "00029999 lead",
+      "result": "27,27,6,7"
+    },
+    {
+      "function": "width",
+      "args": "00029999 none",
+      "result": "21,21,6,7"
+    },
+    {
+      "function": "draw",
+      "args": "00029999 three",
+      "result": "166 11,32,52,73,93,114,133,153,"
+    },
+    {
+      "function": "width",
+      "args": "00074CCC one",
+      "result": "25,25,11,7"
+    },
+    {
+      "function": "width",
+      "args": "00074CCC three",
+      "result": "61,61,11,7"
+    },
+    {
+      "function": "width",
+      "args": "00074CCC lead",
+      "result": "36,36,11,7"
+    },
+    {
+      "function": "width",
+      "args": "00074CCC none",
+      "result": "21,21,11,7"
+    },
+    {
+      "function": "draw",
+      "args": "00074CCC three",
+      "result": "199 11,36,62,87,112,137,161,186,"
+    },
+    {
+      "function": "width",
+      "args": "FFFF0000 one",
+      "result": "17,17,3,7"
+    },
+    {
+      "function": "width",
+      "args": "FFFF0000 three",
+      "result": "37,37,3,7"
+    },
+    {
+      "function": "width",
+      "args": "FFFF0000 lead",
+      "result": "20,20,3,7"
+    },
+    {
+      "function": "width",
+      "args": "FFFF0000 none",
+      "result": "21,21,3,7"
+    },
+    {
+      "function": "draw",
+      "args": "FFFF0000 three",
+      "result": "141 11,28,45,62,79,96,111,128,"
+    },
+    {
+      "function": "width",
+      "args": "FFFF8000 one",
+      "result": "17,17,3,7"
+    },
+    {
+      "function": "width",
+      "args": "FFFF8000 three",
+      "result": "38,38,3,7"
+    },
+    {
+      "function": "width",
+      "args": "FFFF8000 lead",
+      "result": "21,21,3,7"
+    },
+    {
+      "function": "width",
+      "args": "FFFF8000 none",
+      "result": "21,21,3,7"
+    },
+    {
+      "function": "draw",
+      "args": "FFFF8000 three",
+      "result": "144 11,29,46,64,81,99,114,132,"
+    },
+    {
+      "function": "width",
+      "args": "00008000 face",
+      "result": "48,48,5,8"
+    },
+    {
+      "function": "draw",
+      "args": "00008000 face",
+      "result": "174 11,33,54,76,97,119,138,160,"
+    },
+    {
+      "function": "width",
+      "args": "00029999 chicago",
+      "result": "50,50,6,8"
+    },
+    {
+      "function": "draw",
+      "args": "00029999 chicago",
+      "result": "178 11,34,56,77,99,122,141,163,"
+    }
+  ]
+}

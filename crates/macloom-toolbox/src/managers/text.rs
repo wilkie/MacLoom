@@ -144,17 +144,29 @@ impl Mac {
         self.draw_text(bytes)
     }
 
+    /// The port's `spExtra`: what each space adds, 16.16.
+    fn space_extra_of_port(&self) -> i32 {
+        self.long(self.the_port() + SP_EXTRA) as i32
+    }
+
+    /// The width of text: its advances, and the port's `spExtra` for each
+    /// space, summed in 16.16 and the fraction dropped, toward minus
+    /// infinity [measured: `spaceextra` `width`, TextWidth, StringWidth
+    /// and CharWidth alike].
     pub(crate) fn text_width(&mut self, bytes: &[u8]) -> Result<i16, Stop> {
         let (choice, font) = self.current_font()?;
+        let spaces = bytes.iter().filter(|&&c| c == b' ').count() as i32;
+        let added = spaces.wrapping_mul(self.space_extra_of_port());
         if let Some(fract) = self.fract_advances(choice) {
             let total: i32 = bytes.iter().map(|&c| fract[usize::from(c)]).sum();
-            return Ok(choice.scale_width((total >> 16) as i16));
+            return Ok(choice.scale_width(((total + added) >> 16) as i16));
         }
         let extra = self.style_extra(choice);
-        Ok(bytes
+        let whole: i32 = bytes
             .iter()
-            .map(|&c| Self::advance(choice, &font, c, extra))
-            .sum())
+            .map(|&c| i32::from(Self::advance(choice, &font, c, extra)))
+            .sum();
+        Ok(((whole << 16) + added >> 16) as i16)
     }
 
     /// Text drawn at the pen, the pen moved past it.
@@ -172,11 +184,29 @@ impl Mac {
             self.word(port + PN_LOC + 2) as i16,
             self.word(port + PN_LOC) as i16,
         );
-        let fract = self.fract_advances(choice);
-        // The pen at a character, from the line's start, rounded; and the
-        // whole line's, its fraction dropped (`fract_advances`).
-        let at = |f: &[i32], i: usize| -> i16 {
-            let sum: i32 = bytes[..i].iter().map(|&c| f[usize::from(c)]).sum();
+        // Each character's advance in 16.16 -- the font's fractional
+        // widths where it has them (`fract_advances`), else its whole
+        // advance with the style's extra -- and the port's `spExtra` added
+        // to each space. A glyph is drawn at the sum before it rounded,
+        // half up; the pen left at the whole sum, its fraction dropped
+        // [measured: `spaceextra` `draw`, and Chicago and bold; `glyphstate`
+        // `underline12f`].
+        let extra = self.style_extra_at(choice.family, choice.made);
+        let space = self.space_extra_of_port();
+        let fixed: Vec<i32> = match self.fract_advances(choice) {
+            Some(f) => bytes.iter().map(|&c| f[usize::from(c)]).collect(),
+            None => bytes
+                .iter()
+                .map(|&c| i32::from(font.glyph(c).advance + extra) << 16)
+                .collect(),
+        };
+        let fixed: Vec<i32> = fixed
+            .into_iter()
+            .zip(bytes)
+            .map(|(a, &c)| if c == b' ' { a.wrapping_add(space) } else { a })
+            .collect();
+        let at = |i: usize| -> i16 {
+            let sum: i32 = fixed[..i].iter().sum();
             ((sum + 0x8000) >> 16) as i16
         };
         let bits = self.bitmap_of(port + PORT_BITS);
@@ -194,13 +224,9 @@ impl Mac {
         // style's extra that size's [measured: `glyphstate` `bold48`, Times
         // bold 12 stretched four times].
         let face = self.face();
-        let extra = self.style_extra_at(choice.family, choice.made);
         let mut drawn: HashSet<(i16, i16)> = HashSet::new();
-        let mut x = 0i16;
         for (i, &c) in bytes.iter().enumerate() {
-            if let Some(f) = &fract {
-                x = at(f, i);
-            }
+            let x = at(i);
             let g = font.glyph(c);
             let start = x + font.kern_max + g.offset;
             let mut glyph: HashSet<(i16, i16)> = HashSet::new();
@@ -212,16 +238,12 @@ impl Mac {
                 }
             }
             drawn.extend(slanted(&glyph, face, font.descent));
-            x += g.advance + extra;
         }
-        // In fractions the underline runs to the total rounded, the pen to
-        // it with its fraction dropped [measured: `glyphstate`
-        // `underline12f`, 72 and 71].
-        let mut line_end = x;
-        if let Some(f) = &fract {
-            line_end = at(f, bytes.len());
-            x = (bytes.iter().map(|&c| f[usize::from(c)]).sum::<i32>() >> 16) as i16;
-        }
+        // The underline runs to the total rounded, the pen to it with its
+        // fraction dropped [measured: `glyphstate` `underline12f`, 72 and
+        // 71].
+        let line_end = at(bytes.len());
+        let x = (fixed.iter().sum::<i32>() >> 16) as i16;
         // The underline joins the line before it is hollowed, and is
         // outlined and shadowed with it [measured: `styles`, 25, 127].
         if face & UNDERLINE != 0 {

@@ -1987,6 +1987,21 @@
     "probe": "sounddrv",
     "system": "System 6.0.8"
   },
+  "spaceextra": {
+    "functions": {
+      "draw": {
+        "agree": 11,
+        "records": 11
+      },
+      "width": {
+        "agree": 38,
+        "records": 38
+      }
+    },
+    "machine": "plus",
+    "probe": "spaceextra",
+    "system": "System 6.0.8"
+  },
   "stretch": {
     "functions": {
       "cols": {

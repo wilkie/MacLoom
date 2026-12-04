@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: Fonts and text
-probes: [fonts, scriptvars, charpix, textcopy, styles14, nfnt, glyphstate, scriptsel, swapfont]
+probes: [fonts, scriptvars, charpix, textcopy, styles14, nfnt, glyphstate, scriptsel, swapfont, spaceextra]
 source: crates/macloom-toolbox/src/quickdraw/font.rs
 ---
 
@@ -92,6 +92,14 @@ every `CharWidth` for nine families at nine sizes, and 27 drawings.
   and `FractEnable` as it was [[probe:glyphstate]]. ACTION Files sets
   `FractEnable` itself, by its low memory, and its manual's title is
   drawn in fractions [corpus: `actionfiles-action-files-manual`].
+
+- [[measured]] `SpaceExtra(extra)` adds its 16.16 amount to every
+  space: `TextWidth`, `StringWidth` and `CharWidth` sum the advances and
+  the extras in 16.16 and drop the fraction toward minus infinity (Geneva
+  12, "a b c d" with 0.5 is 41; -0.5, 38); `DrawText` puts each glyph at
+  the sum before it rounded half up, and leaves the pen at the whole sum,
+  its fraction dropped -- the same with bold and in Chicago
+  [[probe:spaceextra]]. The Visual MSB tutorial justifies its lines so.
 
 ## The Script Manager
 

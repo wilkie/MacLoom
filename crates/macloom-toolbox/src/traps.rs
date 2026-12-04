@@ -632,6 +632,7 @@ pub static KEPT: &[Kept] = &[
     // The cursor (`devices`).
     y(tb(0xA852, "_HideCursor", 0, 0)),
     y(tb(0xA853, "_ShowCursor", 0, 0)),
+    y(tb(0xA855, "_ShieldCursor", 8, 0)),
     y(tb(0xA856, "_ObscureCursor", 0, 0)),
     y(tb(0xA9B9, "_GetCursor", 2, 4)),
     y(tb(0xA9F0, "_LoadSeg", 2, 0)),

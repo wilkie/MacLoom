@@ -1689,6 +1689,17 @@
     "probe": "shapes",
     "system": "System 6.0.8"
   },
+  "shield": {
+    "functions": {
+      "shield": {
+        "agree": 5,
+        "records": 5
+      }
+    },
+    "machine": "plus",
+    "probe": "shield",
+    "system": "System 6.0.8"
+  },
   "sndbeep": {
     "functions": {
       "call": {

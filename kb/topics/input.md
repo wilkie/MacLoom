@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: Input
-probes: [input, events]
+probes: [input, events, shield]
 source: crates/macloom-toolbox/src/devices.rs
 ---
 
@@ -32,6 +32,13 @@ agreeing.
   timeline plays: a state of MAME's keyboard microcontroller, it seems,
   that the recorder's first input clears. MacLoom keeps them set until its
   first input.
+- [[measured]] `ShieldCursor(rect, offsetPt)` takes the cursor level
+  ($8D0) down one always, and the cursor off the screen (`CrsrVis`, $8CC,
+  0) only where its 16-by-16 rect meets the rect less the point -- or its
+  left is at 496 or past; else it stays drawn at -1, until a `HideCursor`
+  takes it off; `ShowCursor` puts the level back [[probe:shield]]; the
+  ROM's read out at $4082FE and $401DC8. The mouse moving while it is so
+  is not measured.
 
 ## Implementation
 

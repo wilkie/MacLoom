@@ -83,6 +83,10 @@ pub struct Input {
     /// (`Mac::cursor_level`).
     pub cursor: Vec<u8>,
     pub obscured: bool,
+    /// Whether the cursor is drawn though its level is below nought:
+    /// `ShieldCursor` takes the level down and leaves a cursor its rect
+    /// misses where it is, until `HideCursor` (`shield`).
+    pub shield_kept: bool,
     /// Ticks past a whole second, counting from the launch, at which `Time`
     /// goes on.
     pub time_phase: u32,
@@ -297,14 +301,19 @@ impl Mac {
 
     /// `CrsrVis` as the level and `ObscureCursor` leave the cursor.
     pub(crate) fn sync_cursor_vis(&mut self) {
-        let drawn = self.cursor_level() >= 0 && !self.input.obscured;
+        let drawn = self.cursor_drawn();
         self.set_byte(CRSR_VIS, u8::from(drawn));
+    }
+
+    /// Whether the cursor is on the screen.
+    fn cursor_drawn(&self) -> bool {
+        (self.cursor_level() >= 0 || self.input.shield_kept) && !self.input.obscured
     }
 
     pub fn screen(&self) -> Vec<u8> {
         let base = self.long(lowmem::SCRN_BASE) & 0x00FF_FFFF;
         let mut screen = self.bytes(base, 342 * 64);
-        if self.cursor_level() >= 0 && !self.input.obscured && self.input.cursor.len() == 68 {
+        if self.cursor_drawn() && self.input.cursor.len() == 68 {
             let c = &self.input.cursor;
             let word = |at: usize| u16::from_be_bytes([c[at], c[at + 1]]);
             let (hv, hh) = (word(64) as i16, word(66) as i16);
@@ -442,6 +451,7 @@ pub fn init_cursor(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
     let globals = mac.long(mac.cpu.registers.a[5]);
     mac.input.cursor = mac.bytes(globals.wrapping_sub(108), 68);
     mac.input.obscured = false;
+    mac.input.shield_kept = false;
     mac.set_cursor_level(0);
     Ok(Answer::Nothing)
 }
@@ -456,6 +466,7 @@ pub fn set_cursor(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 /// `HideCursor` (`$A852`).
 #[allow(clippy::unnecessary_wraps)]
 pub fn hide_cursor(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
+    mac.input.shield_kept = false;
     mac.set_cursor_level(mac.cursor_level() - 1);
     Ok(Answer::Nothing)
 }
@@ -465,6 +476,40 @@ pub fn hide_cursor(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
 #[allow(clippy::unnecessary_wraps)]
 pub fn show_cursor(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
     mac.set_cursor_level((mac.cursor_level() + 1).min(0));
+    Ok(Answer::Nothing)
+}
+
+/// `ShieldCursor(shieldRect, offsetPt)` (`$A855`): the rect less the
+/// point, global; the level taken down one, and the cursor taken off the
+/// screen only where its own 16-by-16 rect meets the rect -- or its left
+/// is at 496 or past -- else left drawn as it is [read out: the Plus ROM's,
+/// $4082FE and $401DC8; measured: `shield`]. `ShowCursor` balances it.
+pub fn shield_cursor(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let r = mac.rect(args.long(mac));
+    let offset = args.long(mac);
+    let (ov, oh) = ((offset >> 16) as i16, offset as i16);
+    let (top, left, bottom, right) = (
+        r.top.wrapping_sub(ov),
+        r.left.wrapping_sub(oh),
+        r.bottom.wrapping_sub(ov),
+        r.right.wrapping_sub(oh),
+    );
+    let c = &mac.input.cursor;
+    let hot = if c.len() == 68 {
+        (
+            i16::from_be_bytes([c[64], c[65]]),
+            i16::from_be_bytes([c[66], c[67]]),
+        )
+    } else {
+        (0, 0)
+    };
+    let (mv, mh) = mac.mouse();
+    let (ct, cl) = (mv - hot.0, mh - hot.1);
+    let (cb, cr) = (ct + 16, cl + 16);
+    let misses = cl < 496 && (bottom < ct || right <= cl || top >= cb || left >= cr);
+    let drawn = mac.cursor_drawn();
+    mac.input.shield_kept = misses && (drawn || mac.input.shield_kept);
+    mac.set_cursor_level(mac.cursor_level() - 1);
     Ok(Answer::Nothing)
 }
 

@@ -101,6 +101,7 @@ fn toolbox(number: u16) -> Option<Toolbox> {
         0x051 => crate::devices::set_cursor,
         0x052 => crate::devices::hide_cursor,
         0x053 => crate::devices::show_cursor,
+        0x055 => crate::devices::shield_cursor,
         0x056 => crate::devices::obscure_cursor,
         0x06A => crate::managers::utilities::hi_word,
         0x06B => crate::managers::utilities::lo_word,

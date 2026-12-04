@@ -93,6 +93,16 @@ impl MacBus {
         let offset = address.checked_sub(ROM_BASE)? as usize;
         self.rom.get(offset).copied()
     }
+
+    /// The rest of the ROM's 128K, past what MacLoom puts there: Apple's
+    /// code, which MacLoom neither has nor runs. Read as data it is nought
+    /// -- a program that looks at the code an exception vector points to
+    /// for a debugger's signature (Afterburner: `$487A` at vector $38's
+    /// `$40113C`) finds it is not there; fetched as an instruction it is
+    /// still the host's to answer, and stops the run.
+    fn rom_unbacked(address: u32) -> bool {
+        (ROM_BASE..ROM_BASE + 0x2_0000).contains(&(address & 0x00FF_FFFF))
+    }
 }
 
 impl Bus for MacBus {
@@ -102,7 +112,16 @@ impl Bus for MacBus {
             .or_else(|| self.rom_byte(address))
             .or_else(|| via_register(address).map(|r| self.via[r]))
             .or_else(|| chip_byte(address))
+            .or_else(|| Self::rom_unbacked(address).then_some(0))
             .ok_or(Host(address))
+    }
+
+    fn fetch_word(&mut self, address: u32) -> Result<u16, Host> {
+        let a = address & 0x00FF_FFFF;
+        if Self::rom_unbacked(a) && self.rom_byte(a).is_none() {
+            return Err(Host(address));
+        }
+        self.read_word(address)
     }
 
     fn write_byte(&mut self, address: u32, value: u8) -> Result<(), Host> {

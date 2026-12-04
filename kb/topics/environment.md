@@ -146,6 +146,12 @@ for versions 1 and 2. 2 records, both agreeing.
   the program wrote over everything. (A refused request grows and
   compacts the Mac's zone, `FreeMem` after it more or less than before,
   which MacLoom's heap does not do.)
+- [[observed]] Afterburner's start-up code reads exception vector $38
+  ($40113C, in the ROM) and compares the word there with `$487A`, a
+  debugger's signature. MacLoom has none of Apple's ROM code: the ROM's
+  128K past its own stubs reads as nought, so the check fails as it does
+  on the Mac, and the program comes down with the Mac's address error; an
+  instruction fetched there still stops the run.
 - [[measured]] A jump into low memory runs what is there. At nought the
   booted Plus has $00F8, illegal on a 68000, and the System's alert says
   "illegal instruction": Aaron's, BeView's and Virtual's Register, their

@@ -41,6 +41,11 @@ pub trait Bus {
         ]))
     }
 
+    /// A word of the instruction stream: by default as any read.
+    fn fetch_word(&mut self, address: u32) -> Result<u16, Host> {
+        self.read_word(address)
+    }
+
     fn write_word(&mut self, address: u32, value: u16) -> Result<(), Host> {
         let [high, low] = value.to_be_bytes();
         self.write_byte(address, high)?;
@@ -571,7 +576,7 @@ impl Cpu {
                 instruction: true,
             });
         }
-        let word = bus.read_word(pc & self.address_mask)?;
+        let word = bus.fetch_word(pc & self.address_mask)?;
         self.registers.pc = pc.wrapping_add(2);
         self.elapsed += 4;
         Ok(word)

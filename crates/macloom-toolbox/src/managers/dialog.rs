@@ -368,7 +368,7 @@ impl Mac {
                 self.call_guest(patch, &[Arg::Word(0x017F), Arg::Long(scratch)], 2)?;
                 self.read_event(scratch)
             } else {
-                let (_, e) = self.take_event(0x017F);
+                let (_, e) = self.take_event(0x017F)?;
                 self.store_event(scratch, &e);
                 e
             };

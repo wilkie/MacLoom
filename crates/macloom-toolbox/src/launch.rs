@@ -84,7 +84,11 @@ pub fn launch_from_disk(image: Vec<u8>, app_path: &[u8]) -> Result<Mac, LaunchEr
     // mouse where the ROM leaves it [measured: `launcheventshd`; from a
     // floppy none, `launchevents`]. Art Importer's splash screen goes at
     // the first event.
-    if mac.disk.as_ref().is_some_and(crate::managers::disk::Disk::is_hard_disk) {
+    if mac
+        .disk
+        .as_ref()
+        .is_some_and(crate::managers::disk::Disk::is_hard_disk)
+    {
         let mut e = mac.event_now(7, 8, 0x00F0);
         e.when = e.when.wrapping_sub(84);
         mac.events.push_back(e);

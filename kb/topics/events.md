@@ -40,7 +40,15 @@ disposed of. 47 records, every one agreeing.
   ROM's ands the mask with the word at $25E, $FF7F, every kind but
   `diskEvt` [[probe:flushdiskhd]] [[probe:lowmem]]. Art Importer flushes,
   then waits on its splash screen for an event other than an update: on
-  the Mac this one, at once.
+  the Mac this one, at once. `WaitNextEvent` calls `GetNextEvent`, and
+  mounts it the same (Virtual's, seen in the Mac's trap log).
+- [[read out]] With no event, `GetNextEvent` looks for an update as the
+  ROM's `CheckUpdate` ($4114E8) does: each window's `visible` byte, then
+  its update region or the next window read as longs. Before
+  `InitWindows`, `WindowList` is -1 [[probe:lowmem]]: a window at
+  $FFFFFF, an odd address, and the 68000's address error. Virtual waits
+  in `WaitNextEvent` for its notification before any `Init` call, and on
+  the Mac comes down so ([[observed]], its screen the alert).
 - [[measured]] `BeginUpdate` makes the visible region its intersection with
   the update region, made local, and empties the update region;
   `EndUpdate` puts the visible region back.

@@ -66,13 +66,13 @@ impl Mac {
     }
 
     /// The next event the mask takes, taken: `GetNextEvent`'s work.
-    pub(crate) fn take_event(&mut self, mask: u16) -> (bool, Event) {
+    pub(crate) fn take_event(&mut self, mask: u16) -> Result<(bool, Event), Stop> {
         self.next_event(mask, true)
     }
 
     /// The next event the mask takes, and whether it is one (not null);
     /// taken off the queue, or its window's activation spent, if `remove`.
-    fn next_event(&mut self, mask: u16, remove: bool) -> (bool, Event) {
+    fn next_event(&mut self, mask: u16, remove: bool) -> Result<(bool, Event), Stop> {
         let takes = |what: u16| mask & (1 << what) != 0;
         if takes(ACTIVATE) {
             for (at, flag) in [(CUR_DEACTIVE, 0), (CUR_ACTIVATE, ACTIVE_FLAG)] {
@@ -85,7 +85,7 @@ impl Mac {
                     if remove {
                         self.set_long(at, w | 0x8000_0000);
                     }
-                    return (true, self.event_now(ACTIVATE, w, self.modifiers() | flag));
+                    return Ok((true, self.event_now(ACTIVATE, w, self.modifiers() | flag)));
                 }
             }
         }
@@ -94,14 +94,14 @@ impl Mac {
             if remove {
                 self.events.remove(i);
             }
-            return (true, e);
+            return Ok((true, e));
         }
         if takes(UPDATE)
-            && let Some(w) = self.window_to_update()
+            && let Some(w) = self.window_to_update()?
         {
-            return (true, self.event_now(UPDATE, w, self.modifiers()));
+            return Ok((true, self.event_now(UPDATE, w, self.modifiers())));
         }
-        (false, self.event_now(NULL, 0, self.modifiers()))
+        Ok((false, self.event_now(NULL, 0, self.modifiers())))
     }
 
     /// An `EventRecord` read.
@@ -125,27 +125,53 @@ impl Mac {
         self.set_word(at + 14, e.modifiers);
     }
 
-    /// The frontmost visible window with something to update.
-    fn window_to_update(&self) -> Option<u32> {
-        self.windows()
-            .into_iter()
-            .find(|&w| self.byte(w + 110) != 0 && !self.region(self.long(w + 122)).is_empty())
+    /// The frontmost visible window with something to update, the list
+    /// walked as the ROM's `CheckUpdate` walks it ($4114E8): each window's
+    /// `visible` byte tested, then its update region or the next window
+    /// read as a long -- so a window address that is odd, as `WindowList`'s
+    /// -1 before `InitWindows`, is the 68000's address error [observed:
+    /// Virtual, whose `WaitNextEvent` comes before any `Init` call, the
+    /// Mac's alert "address error"; measured: `lowmem`, $9D6 -1 as `main`
+    /// begins].
+    fn window_to_update(&mut self) -> Result<Option<u32>, Stop> {
+        let mut w = self.long(lowmem::WINDOW_LIST) & 0x00FF_FFFF;
+        let mut seen = 0;
+        while w != 0 && seen < 1000 {
+            if w & 1 != 0 {
+                return Err(self.system_error(2));
+            }
+            if self.byte(w + 110) != 0 && !self.region(self.long(w + 122)).is_empty() {
+                return Ok(Some(w));
+            }
+            w = self.long(w + 144) & 0x00FF_FFFF;
+            seen += 1;
+        }
+        Ok(None)
     }
+}
+
+/// A disk-inserted event taken by `GetNextEvent` (or `WaitNextEvent`,
+/// which calls it): the drive's volume mounted (`MountVol`), its result in
+/// the message's high word -- the volume already there, `volOnLinErr`
+/// [measured: `launcheventshd` `first`; observed: Virtual's
+/// `WaitNextEvent` calls `MountVol` on the Mac]; a drive with no volume
+/// MacLoom knows, `nsDrvErr` [inferred].
+fn mount_inserted(mac: &Mac, e: &mut Event) {
+    if e.what != DISK_EVT {
+        return;
+    }
+    let drive = (e.message & 0xFFFF) as u16;
+    let mounted = mac.disk.as_ref().is_some_and(|d| d.drive == drive as i16);
+    let err: i16 = if mounted { -55 } else { -56 };
+    e.message = (u32::from(err as u16) << 16) | u32::from(drive);
 }
 
 fn get(mac: &mut Mac, args: &mut Args, remove: bool) -> Result<Answer, Stop> {
     let mask = args.word(mac);
     let at = args.long(mac);
-    let (mut got, mut e) = mac.next_event(mask, remove);
-    // A disk-inserted event taken: the drive's volume mounted (`MountVol`),
-    // its result in the message's high word -- the volume already there,
-    // `volOnLinErr` [measured: `launcheventshd` `first`]; a drive with no
-    // volume MacLoom knows, `nsDrvErr` [inferred].
-    if got && remove && e.what == DISK_EVT {
-        let drive = (e.message & 0xFFFF) as u16;
-        let mounted = mac.disk.as_ref().is_some_and(|d| d.drive == drive as i16);
-        let err: i16 = if mounted { -55 } else { -56 };
-        e.message = (u32::from(err as u16) << 16) | u32::from(drive);
+    let (mut got, mut e) = mac.next_event(mask, remove)?;
+    if got && remove {
+        mount_inserted(mac, &mut e);
     }
     mac.write_event(at, &e);
     // Taken, an event a desk accessory takes is its, not the program's
@@ -259,7 +285,10 @@ pub fn wait_next_event(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let at = args.long(mac);
     let _sleep = args.long(mac);
     let region = args.long(mac);
-    let (got, mut e) = mac.next_event(mask, true);
+    let (got, mut e) = mac.next_event(mask, true)?;
+    if got {
+        mount_inserted(mac, &mut e);
+    }
     if got && mac.system_event(&e)? {
         mac.write_event(at, &e);
         return Ok(Answer::Boolean(false));

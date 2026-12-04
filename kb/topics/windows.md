@@ -106,6 +106,12 @@ ports, every one agreeing.
   window's activate event comes when the one in front goes -- a negative
   `CurActivate` is one already reported [[probe:growactive]] `flagged`;
   Apple Personal Diagnostics' guide draws its grow icon on that event.
+- [[measured]] An activate or deactivate taken by `GetNextEvent` is spent
+  by its high bit: `CurActivate` and `CurDeactive` keep the window's
+  address, $80 above it [[probe:growactive]]; a window disposed of that
+  is in either is spent so too (the ROM's, $41175C). HyperCard reads the
+  window back from them, the bit cleared -- all ones there made it
+  $7FFFFFFF, an address error (Beyond Cyberpunk).
 
 ## Dragging and closing
 

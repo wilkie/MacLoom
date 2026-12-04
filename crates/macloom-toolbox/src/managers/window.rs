@@ -13,7 +13,7 @@ use macloom_machine::lowmem;
 
 use crate::dispatch::{Answer, Args};
 use crate::mac::{Arg, Mac, Stop};
-use crate::managers::event::{CUR_ACTIVATE, CUR_DEACTIVE, NONE};
+use crate::managers::event::{CUR_ACTIVATE, CUR_DEACTIVE};
 use crate::managers::quickdraw::open_port_at;
 use crate::quickdraw::rect::Rect;
 use crate::quickdraw::region::Region;
@@ -524,9 +524,13 @@ fn dispose_in(mac: &mut Mac, w: u32, free: bool) -> Result<(), Stop> {
         }
     }
     mac.calc_vis();
+    // A window gone that is to be activated or deactivated: spent, its
+    // high bit set, the address kept [read out: the ROM's, $41175C, the
+    // two compared in their low three bytes].
     for at in [CUR_ACTIVATE, CUR_DEACTIVE] {
-        if mac.long(at) == w {
-            mac.set_long(at, NONE);
+        let cur = mac.long(at);
+        if (cur ^ w) & 0x00FF_FFFF == 0 {
+            mac.set_long(at, cur | 0x8000_0000);
         }
     }
     if shown {

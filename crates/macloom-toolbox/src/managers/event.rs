@@ -42,7 +42,8 @@ const ACTIVE_FLAG: u16 = 1;
 
 /// `CurActivate` and `CurDeactive`: the windows to be activated and
 /// deactivated, a negative long for none [measured: `lowmem`, -1 after the
-/// `Init` calls].
+/// `Init` calls] -- or one spent, its window's address with the high bit
+/// set (`growactive`).
 pub const CUR_ACTIVATE: u32 = 0xA64;
 pub const CUR_DEACTIVE: u32 = 0xA68;
 pub const NONE: u32 = 0xFFFF_FFFF;
@@ -77,8 +78,12 @@ impl Mac {
             for (at, flag) in [(CUR_DEACTIVE, 0), (CUR_ACTIVATE, ACTIVE_FLAG)] {
                 let w = self.long(at);
                 if w != 0 && w & 0x8000_0000 == 0 {
+                    // Spent: the window's address kept, its high bit set
+                    // [measured: `growactive`, $80 and the window after;
+                    // read out: the ROM's `bset #7`]. HyperCard reads the
+                    // window back from it, the bit cleared.
                     if remove {
-                        self.set_long(at, NONE);
+                        self.set_long(at, w | 0x8000_0000);
                     }
                     return (true, self.event_now(ACTIVATE, w, self.modifiers() | flag));
                 }

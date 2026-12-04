@@ -13,7 +13,8 @@
  *   to 37, in hex, `/` between; then A's hilited byte, CurActivate's
  *   ($0A64) high byte and whether it is A's pointer (`a`, `m` the pointer
  *   masked, `-` other), and the activate event GetNextEvent gives (`none`,
- *   or `on`/`off` and `a`/`m`/`-` its window); then the box again after
+ *   or `on`/`off` and `a`/`m`/`-` its window); CurActivate after it, so,
+ *   and CurDeactive ($0A68), `b` B's address; then the box again after
  *   that event, A's grow icon drawn on it if one came (as a program
  *   does).
  *   - `plain`: A's storage the Memory Manager's own pointer;
@@ -94,6 +95,15 @@ static void run(const char *name, int storage)
         strcpy(p, "none");
         p += 4;
     }
+    /* After it: CurActivate and CurDeactive ($0A68), high byte and whose. */
+    *p++ = ' ';
+    cur = *(unsigned long *)0x0A64;
+    p = probeHex(p, cur >> 24, 2);
+    *p++ = which(cur, a);
+    *p++ = ',';
+    cur = *(unsigned long *)0x0A68;
+    p = probeHex(p, cur >> 24, 2);
+    *p++ = (cur & 0x00FFFFFFL) == ((long)b & 0x00FFFFFFL) ? 'b' : which(cur, a);
     *p++ = ' ';
     p = box(p);
     *p = '\0';

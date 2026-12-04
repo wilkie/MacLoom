@@ -1847,6 +1847,25 @@
     "probe": "teerase",
     "system": "System 6.0.8"
   },
+  "tehook": {
+    "functions": {
+      "draw": {
+        "agree": 4,
+        "records": 4
+      },
+      "hooks": {
+        "agree": 2,
+        "records": 2
+      },
+      "insert": {
+        "agree": 7,
+        "records": 7
+      }
+    },
+    "machine": "plus",
+    "probe": "tehook",
+    "system": "System 6.0.8"
+  },
   "teoffscreen": {
     "functions": {
       "bits": {

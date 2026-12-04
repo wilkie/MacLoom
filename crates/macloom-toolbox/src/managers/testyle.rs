@@ -12,9 +12,9 @@
 //! `testyle`).
 //!
 //! Selectors: 4 `GetStylHandle`, 5 `SetStylHandle`, 7 `TEStylInsert`,
-//! 8 `TEGetPoint`, 9 `TEGetHeight`. Not yet: 0 `TEStylPaste`,
-//! 1 `TESetStyle`, 2 `TEReplaceStyle`, 3 `TEGetStyle`, 6 `GetStylScrap`,
-//! 10 and on.
+//! 8 `TEGetPoint`, 9 `TEGetHeight`, 12 `TECustomHook`. Not yet: 0
+//! `TEStylPaste`, 1 `TESetStyle`, 2 `TEReplaceStyle`, 3 `TEGetStyle`, 6
+//! `GetStylScrap`, 10, 11, 13.
 
 use crate::dispatch::{Answer, Args};
 use crate::mac::{Mac, Stop};
@@ -221,6 +221,7 @@ pub fn te_dispatch(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
         7 => (16, 0),
         8 => (6, 4),
         9 => (12, 4),
+        12 => (10, 0),
         s => return Err(Stop::Unsupported(format!("_TEDispatch selector {s}"))),
     };
     let mut args = Args::at(sp + 2, params);
@@ -254,6 +255,19 @@ pub fn te_dispatch(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
             let offset = args.word(mac) as i16;
             let h = args.long(mac);
             Some(get_point(mac, h, offset)?)
+        }
+        // TECustomHook(which, VAR addr, hTE): the hook put in, the one it
+        // replaces given back [measured: `tehook` `hooks`].
+        12 => {
+            let which = args.word(mac);
+            let addr = args.long(mac);
+            let h = args.long(mac);
+            if which > 3 {
+                return Err(Stop::Unsupported(format!("TECustomHook: hook {which}")));
+            }
+            let old = mac.te_set_hook(h, u32::from(which), mac.long(addr));
+            mac.set_long(addr, old);
+            None
         }
         _ => {
             let end = args.long(mac) as i32;

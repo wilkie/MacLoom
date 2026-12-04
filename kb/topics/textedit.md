@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: TextEdit
-probes: [textbox, tebreaks]
+probes: [textbox, tebreaks, tehook]
 source: crates/macloom-toolbox/src/managers/textedit.rs
 ---
 
@@ -118,6 +118,29 @@ agreeing]:
   view (the Labyrinth readme's last line, cut at its view on the Mac).
   `TEAutoView` is answered; MacLoom's records do not yet scroll by
   themselves.
+
+## Hooks
+
+- [[measured]] Each record, plain or styled, has a 28-byte handle in the
+  application heap at recalBack (66): its EOL, draw, width and hit test
+  hooks, two longs of nought, and one more hook. `TECustomHook` (selector
+  12) puts a hook in and gives back the one it replaces
+  [[probe:tehook]] `hooks`.
+- [[measured]] The draw hook draws each line's text in TextEdit's place:
+  A0 the text's address there, D0 nought, D1 its length with the line's
+  return, A3 the record, A4 its handle, the pen on the baseline at its
+  start, the port in the record's font. A hook that does nothing leaves
+  the lines erased and blank -- HyperCard's (Avid Cataloger's, Beyond
+  Cyberpunk's), which draws its fields' text itself [[probe:tehook]]
+  `draw`.
+- [[measured]] `TEInsert` redraws from the character before the
+  insertion to that line's end, then the lines below whose breaks
+  changed, up to the first that starts where one did before (shifted by
+  the insertion); the rest are neither erased nor drawn
+  [[probe:tehook]] `insert`. The same for typing and deleting is
+  inferred.
+- A program's EOL, width or hit test hook stops MacLoom by name where
+  TextEdit would use it: MacLoom does that work itself.
 
 ## Implementation
 

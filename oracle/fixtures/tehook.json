@@ -1,0 +1,82 @@
+{
+  "probe": "tehook",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "494846d1b38dfbf048f4f5c526f6cc139de29c195c694db997c2788a3821b045"
+  },
+  "records": [
+    {
+      "function": "hooks",
+      "args": "plain",
+      "result": "own back own back own back own back app 28 own,own,own,own,0,0,own"
+    },
+    {
+      "function": "hooks",
+      "args": "styled",
+      "result": "own back own back own back own back app 28 own,own,own,own,0,0,own"
+    },
+    {
+      "function": "draw",
+      "args": "update",
+      "result": "0,12,0,t,11,22,3,12/0,19,12,t,11,38,3,12 ink 0,0,0,0,0"
+    },
+    {
+      "function": "draw",
+      "args": "updatedraw",
+      "result": "0,12,0,t,11,22,3,12/0,19,12,t,11,38,3,12 ink 153,239,0,0,0"
+    },
+    {
+      "function": "draw",
+      "args": "nohook",
+      "result": " ink 153,239,0,0,0"
+    },
+    {
+      "function": "draw",
+      "args": "styled",
+      "result": "0,12,0,t,11,22,3,12/0,19,12,t,11,38,3,12 ink 0,0,0,0,0"
+    },
+    {
+      "function": "insert",
+      "args": "blank",
+      "result": "0,10,4,t,36,22,3,12 ink 76,239,0,0,0"
+    },
+    {
+      "function": "insert",
+      "args": "drawn",
+      "result": "0,10,4,t,36,22,3,12 ink 184,239,0,0,0"
+    },
+    {
+      "function": "insert",
+      "args": "own",
+      "result": " ink 184,239,0,0,0"
+    },
+    {
+      "function": "insert",
+      "args": "start",
+      "result": "0,1,11,t,80,22,3,12/0,21,12,t,11,38,3,12 ink 153,0,0,0,0"
+    },
+    {
+      "function": "insert",
+      "args": "wrapblank",
+      "result": "0,24,4,t,36,22,3,12/0,29,28,t,11,38,3,12/0,7,57,t,11,54,3,12 ink 76,0,0,0,0"
+    },
+    {
+      "function": "insert",
+      "args": "wrapdrawn",
+      "result": "0,24,4,t,36,22,3,12/0,29,28,t,11,38,3,12/0,7,57,t,11,54,3,12 ink 390,380,98,0,0"
+    },
+    {
+      "function": "insert",
+      "args": "wrapown",
+      "result": " ink 390,380,98,0,0"
+    }
+  ]
+}

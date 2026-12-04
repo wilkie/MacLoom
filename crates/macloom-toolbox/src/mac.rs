@@ -318,6 +318,26 @@ impl Mac {
         outcome.map(|()| value)
     }
 
+    /// Calls a routine of the guest's that takes its arguments in
+    /// registers -- a TextEdit hook -- `set` giving them; its return
+    /// address MacLoom's `RETURN_ADDRESS`. The registers are as they were
+    /// after.
+    pub fn call_guest_with(
+        &mut self,
+        address: u32,
+        set: impl FnOnce(&mut macloom_m68k::Registers),
+    ) -> Result<(), Stop> {
+        let saved = self.cpu.registers.clone();
+        set(&mut self.cpu.registers);
+        let sp = self.cpu.registers.sp().wrapping_sub(4);
+        self.set_long(sp, RETURN_ADDRESS);
+        self.cpu.registers.set_sp(sp);
+        self.cpu.registers.pc = address;
+        let outcome = self.run_until(500_000_000, true);
+        self.cpu.registers = saved;
+        outcome
+    }
+
     /// Where a program has patched a trap, its patch: the entry, where it
     /// is not MacLoom's own stub.
     pub(crate) fn trap_patch(&self, word: u16) -> Option<u32> {

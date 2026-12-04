@@ -444,6 +444,7 @@ impl Mac {
     /// `TECalText`: the record's lines worked out again for its text and
     /// its destRect's width, the record sized to hold them.
     fn te_cal_text(&mut self, h: u32) -> Result<(), Stop> {
+        self.te_own_hooks(h, &[0, 2])?;
         // The text's length its handle's size: a program may fill `hText`
         // itself and call `TECalText`, as TeachText reads a document
         // [measured: `teachtext-notes`: TeachText never writes `teLength`,
@@ -507,6 +508,7 @@ impl Mac {
     /// it: the line it is in, and in that line the boundary nearest it --
     /// a character's own if the click is left of its middle.
     pub(crate) fn te_offset_at(&mut self, h: u32, v: i16, x: i16) -> Result<i32, Stop> {
+        self.te_own_hooks(h, &[3])?;
         let te = self.deref(h);
         let dest = self.rect(te + DEST_RECT);
         let n = usize::from(self.word(te + N_LINES));
@@ -650,7 +652,63 @@ fn te_new_in(mac: &mut Mac, dest: Rect, view: Rect) -> Result<u32, Stop> {
     mac.set_word(te + TX_MODE, mac.word(port + PORT_TX_MODE));
     mac.set_word(te + TX_SIZE, mac.word(port + PORT_TX_SIZE));
     mac.set_long(te + IN_PORT, port);
+    // Its hooks, in a handle of their own at recalBack: EOL, draw, width,
+    // hit test, two longs of nought, and one more hook -- TextEdit's own
+    // [measured: `tehook` `hooks`, 28 bytes in the application heap].
+    let dispatch = mac
+        .new_handle_of(DISPATCH_SIZE, true)
+        .ok_or_else(|| Stop::Unsupported("TENew: no room for its hooks".into()))?;
+    let own = crate::mac::TE_HOOK_ADDRESS;
+    let hooks = mac.deref(dispatch);
+    for (i, v) in [own, own, own, own, 0, 0, own].into_iter().enumerate() {
+        mac.set_long(hooks + 4 * i as u32, v);
+    }
+    let te = mac.deref(h);
+    mac.set_long(te + DISPATCH, dispatch);
     Ok(h)
+}
+
+/// The record's hooks' handle, at recalBack and recalLines, and its size.
+const DISPATCH: u32 = 66;
+const DISPATCH_SIZE: u32 = 28;
+/// The draw hook's place among them.
+pub(crate) const DRAW_HOOK: u32 = 1;
+
+impl Mac {
+    /// A record's hook (0 EOL, 1 draw, 2 width, 3 hit test): a program's,
+    /// or `TE_HOOK_ADDRESS`, TextEdit's own.
+    pub(crate) fn te_hook(&self, h: u32, which: u32) -> u32 {
+        let dispatch = self.long(self.deref(h) + DISPATCH);
+        if dispatch == 0 {
+            return crate::mac::TE_HOOK_ADDRESS;
+        }
+        self.long(self.deref(dispatch) + 4 * which)
+    }
+
+    /// The hook put in, the one it replaces answered.
+    pub(crate) fn te_set_hook(&mut self, h: u32, which: u32, address: u32) -> u32 {
+        let dispatch = self.long(self.deref(h) + DISPATCH);
+        if dispatch == 0 {
+            return crate::mac::TE_HOOK_ADDRESS;
+        }
+        let at = self.deref(dispatch) + 4 * which;
+        let old = self.long(at);
+        self.set_long(at, address);
+        old
+    }
+
+    /// TextEdit's work that goes through the EOL, width or hit test hook:
+    /// a program's stops MacLoom by name, as MacLoom does that work itself.
+    pub(crate) fn te_own_hooks(&self, h: u32, which: &[u32]) -> Result<(), Stop> {
+        for &w in which {
+            if self.te_hook(h, w) != crate::mac::TE_HOOK_ADDRESS {
+                return Err(Stop::Unsupported(format!(
+                    "TextEdit: a program's hook {w} (TECustomHook)"
+                )));
+            }
+        }
+        Ok(())
+    }
 }
 
 /// `TESetText(text, length, hTE)` (`$A9CF`): the text copied in, the
@@ -687,7 +745,11 @@ pub fn te_cal_text(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 pub fn te_dispose(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let h = args.long(mac);
     let text = mac.long(mac.deref(h) + H_TEXT);
-    for handle in [text, h] {
+    let dispatch = mac.long(mac.deref(h) + DISPATCH);
+    for handle in [text, dispatch, h] {
+        if handle == 0 {
+            continue;
+        }
         let block = mac.deref(handle);
         mac.heap.blocks.remove(&block);
     }
@@ -810,8 +872,28 @@ impl Mac {
     /// each line's band across the view erased first -- the view's width,
     /// past `within`, and nothing below the last line [measured: `teerase`
     /// `update`, `teoffscreen`, `hidepen` `TEUpdate`].
-    #[allow(clippy::many_single_char_names)]
-    fn te_draw(&mut self, h: u32, within: &Region, erase: bool) -> Result<(), Stop> {
+    ///
+    /// With `span`, an offset and a line: the lines from the offset's to
+    /// that one (not it), the first from the offset -- as an edit redraws
+    /// what it changed; for a program's draw hook, that is what it is
+    /// given.
+    ///
+    /// A program's draw hook draws each line's text, or each run's of it,
+    /// in place of TextEdit: called with A0 the text's address there, D0
+    /// nought, D1 its length (the line's return too), A3 the record and A4
+    /// its handle, the pen at its start on the baseline and the port's text
+    /// the record's [measured: `tehook` `draw`, `insert`; HyperCard's does
+    /// nothing, and draws the text itself].
+    #[allow(clippy::many_single_char_names, clippy::too_many_lines)]
+    fn te_draw(
+        &mut self,
+        h: u32,
+        within: &Region,
+        erase: bool,
+        span: Option<(usize, usize)>,
+    ) -> Result<(), Stop> {
+        let hook = self.te_hook(h, DRAW_HOOK);
+        let hooked = hook != crate::mac::TE_HOOK_ADDRESS;
         let area = within.bbox();
         let te = self.deref(h);
         let n = usize::from(self.word(te + N_LINES));
@@ -837,9 +919,26 @@ impl Mac {
         };
         self.write_region(clip_h, &saved_clip.sect(&shown));
         let mut result = Ok(());
-        for i in 0..n {
+        let (from, first, last) = match span {
+            Some((from, last)) => {
+                let first = (0..n).rev().find(|&i| starts[i] <= from).unwrap_or(0);
+                (from, first, last.min(n))
+            }
+            None => (0, 0, n),
+        };
+        for i in first..last {
             let (top, line_height, ascent) = boxes[i];
-            if top >= area.bottom || top + line_height <= area.top {
+            let meets = top < area.bottom && top + line_height > area.top;
+            if !meets && (span.is_none() || !hooked) {
+                continue;
+            }
+            if hooked {
+                let ls = starts[i].max(from);
+                let le = starts[i + 1].min(text.len());
+                if let Err(e) = self.te_call_draw_hook(h, hook, &text, &runs, i, ls, le, top + ascent) {
+                    result = Err(e);
+                    break;
+                }
                 continue;
             }
             if erase {
@@ -956,7 +1055,7 @@ pub fn te_update(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let area = mac.rect(args.long(mac));
     let h = args.long(mac);
     mac.te_port_text(h);
-    mac.te_draw(h, &Region::rect(area), true)?;
+    mac.te_draw(h, &Region::rect(area), true, None)?;
     if mac.te_shown(h) {
         mac.te_invert_selection(h)?;
     }
@@ -1010,6 +1109,10 @@ impl Mac {
         text.splice(start..end, bytes.iter().copied());
         let te = self.deref(h);
         let old_lines = usize::from(self.word(te + N_LINES));
+        let old_starts: Vec<usize> = (0..=old_lines)
+            .map(|i| usize::from(self.word(te + LINE_STARTS + 2 * i as u32)))
+            .collect();
+        let delta = bytes.len() as isize - (end - start) as isize;
         let first = (0..old_lines)
             .rev()
             .find(|&i| usize::from(self.word(te + LINE_STARTS + 2 * i as u32)) <= start)
@@ -1028,10 +1131,23 @@ impl Mac {
         let bottom = boxes.last().map_or(dest.top, |&(t, hh, _)| t + hh);
         let old_bottom = bottom.max(dest.top + self.te_line_height(h).max(0) * lines as i16);
         // What is redrawn: the changed line from the change on -- the
-        // whole line, a change at its start -- and every line below, all
-        // within the view [measured: `teerase`, the view's width cleared,
-        // wider than the destination, and in "HeXYllo" nothing left of the
-        // "X"].
+        // whole line, a change at its start -- and the lines below it that
+        // changed, to the first that starts where one did before, the
+        // change's length on; all within the view. Past the last line, to
+        // where the old ones ended [measured: `teerase`, the view's width
+        // cleared, wider than the destination, and in "HeXYllo" nothing
+        // left of the "X"; `tehook` `insert`, a line below whose breaks
+        // are the same neither erased nor drawn].
+        let n = usize::from(self.word(te + N_LINES));
+        let starts: Vec<usize> = (0..=n)
+            .map(|i| usize::from(self.word(te + LINE_STARTS + 2 * i as u32)))
+            .collect();
+        let same = (first + 1..=n)
+            .find(|&k| {
+                let was = starts[k] as isize - delta;
+                was >= end as isize && old_starts.contains(&(was as usize))
+            })
+            .unwrap_or(n);
         let (top, height) = boxes.get(first).map_or((dest.top, 0), |b| (b.0, b.1));
         let from = if at_line_start {
             -LINE_EDGE
@@ -1039,7 +1155,12 @@ impl Mac {
             self.te_caret_at(h, start)?.left
         };
         let first_line = Rect::new(from, top, LINE_EDGE, top + height);
-        let below = Rect::new(-LINE_EDGE, top + height, LINE_EDGE, old_bottom);
+        let below_end = if same >= n {
+            old_bottom
+        } else {
+            boxes.get(same).map_or(old_bottom, |b| b.0)
+        };
+        let below = Rect::new(-LINE_EDGE, top + height, LINE_EDGE, below_end);
         let changed = Region::rect(first_line)
             .union(&Region::rect(below))
             .sect(&Region::rect(view));
@@ -1057,7 +1178,9 @@ impl Mac {
         self.write_region(clip_h, &saved_clip);
         self.set_the_port(saved);
         erased?;
-        self.te_draw(h, &changed, false)?;
+        // Drawn from the character before the change [measured: `tehook`
+        // `insert`, the draw hook's text from there].
+        self.te_draw(h, &changed, false, Some((start.saturating_sub(1), same)))?;
         self.te_show(h)
     }
 
@@ -1151,7 +1274,7 @@ pub fn te_scroll(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let erased = mac.erase_rect_in_port(view);
     mac.set_the_port(saved);
     erased?;
-    mac.te_draw(h, &Region::rect(view), false)?;
+    mac.te_draw(h, &Region::rect(view), false, None)?;
     if mac.te_shown(h) {
         mac.te_invert_selection(h)?;
     }
@@ -1166,4 +1289,61 @@ pub fn te_auto_view(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let _auto = args.boolean(mac);
     let _h = args.long(mac);
     Ok(Answer::Nothing)
+}
+
+impl Mac {
+    /// A program's draw hook called for a line's text from `ls` to `le`
+    /// (line `line`, its baseline `v`): once, or a styled record's run by
+    /// run, each in its style (`te_draw`).
+    #[allow(clippy::too_many_arguments)]
+    fn te_call_draw_hook(
+        &mut self,
+        h: u32,
+        hook: u32,
+        text: &[u8],
+        runs: &[(usize, usize, u32)],
+        line: usize,
+        ls: usize,
+        le: usize,
+        v: i16,
+    ) -> Result<(), Stop> {
+        let te = self.deref(h);
+        let line_start = usize::from(self.word(te + LINE_STARTS + 2 * line as u32));
+        let pen = self.te_line_pen(h, text, line_start, le)?;
+        let mut x = pen + self.te_width(h, text, line_start, ls)?;
+        let pieces: Vec<(usize, usize, Option<u32>)> = if self.te_styled(h) {
+            runs.iter()
+                .map(|&(rs, re, st)| (rs.max(ls), re.min(le), Some(st)))
+                .filter(|&(a, b, _)| a < b)
+                .collect()
+        } else {
+            vec![(ls, le, None)]
+        };
+        for (a, b, st) in pieces {
+            let call = |mac: &mut Self| -> Result<i16, Stop> {
+                let te = mac.deref(h);
+                let at = mac.deref(mac.long(te + H_TEXT)) + a as u32;
+                let port = mac.the_port();
+                mac.set_long(port + 48, (u32::from(v as u16) << 16) | u32::from(x as u16));
+                mac.call_guest_with(hook, |r| {
+                    r.d[0] = 0;
+                    r.d[1] = (b - a) as u32;
+                    r.a[0] = at;
+                    r.a[3] = te;
+                    r.a[4] = h;
+                })?;
+                let mut seg = &text[a..b];
+                if seg.last() == Some(&RETURN) {
+                    seg = &seg[..seg.len() - 1];
+                }
+                mac.text_width(seg)
+            };
+            let w = match st {
+                Some(st) => self.in_style(h, st, call)?,
+                None => self.in_te_font(h, call)?,
+            };
+            x += w;
+        }
+        Ok(())
+    }
 }

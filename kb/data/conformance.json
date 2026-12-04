@@ -59,6 +59,17 @@
     "probe": "beeptime",
     "system": "System 6.0.8"
   },
+  "calcvis": {
+    "functions": {
+      "vis": {
+        "agree": 6,
+        "records": 6
+      }
+    },
+    "machine": "plus",
+    "probe": "calcvis",
+    "system": "System 6.0.8"
+  },
   "charpix": {
     "functions": {
       "c2p": {
@@ -1037,6 +1048,17 @@
     },
     "machine": "plus",
     "probe": "notify",
+    "system": "System 6.0.8"
+  },
+  "paintbehind": {
+    "functions": {
+      "paint": {
+        "agree": 6,
+        "records": 6
+      }
+    },
+    "machine": "plus",
+    "probe": "paintbehind",
     "system": "System 6.0.8"
   },
   "penmodes": {

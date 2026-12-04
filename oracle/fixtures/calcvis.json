@@ -1,0 +1,47 @@
+{
+  "probe": "calcvis",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "6b6f9ec3024ceb3fa7a0c0eba8661dcfdd0c241bc95069222b47d8b401f2e0eb"
+  },
+  "records": [
+    {
+      "function": "vis",
+      "args": "visa",
+      "result": "0,0,260,420/0,0,0,0/0,0,0,0"
+    },
+    {
+      "function": "vis",
+      "args": "visb",
+      "result": "0,0,0,0/0,0,80,160/0,0,0,0"
+    },
+    {
+      "function": "vis",
+      "args": "behinda",
+      "result": "0,0,260,420/0,0,0,0/0,0,0,0"
+    },
+    {
+      "function": "vis",
+      "args": "behindb",
+      "result": "0,0,260,420/0,0,80,160/0,0,0,0"
+    },
+    {
+      "function": "vis",
+      "args": "behindfar",
+      "result": "0,0,0,0/0,0,80,160/0,0,0,0"
+    },
+    {
+      "function": "vis",
+      "args": "behindc",
+      "result": "0,0,260,420/0,0,80,160/0,162,80,200"
+    }
+  ]
+}

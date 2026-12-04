@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: Windows
-probes: [windows, growactive, saveold, clipabove]
+probes: [windows, growactive, saveold, clipabove, paintbehind, calcvis]
 source: crates/macloom-toolbox/src/managers/window.rs
 ---
 
@@ -151,6 +151,17 @@ Grounded by the corpus (the Calculator, from TeachText) and
   as it is, to the desktop, less the shown windows in front of the window
   (nil: all of them) [[probe:clipabove]]. HyperCard (Avid Cataloger's)
   calls these three.
+- [[measured]] `PaintOne(window, clobbered)` draws the window's frame and
+  erases its content where the global region meets what of it shows, the
+  content added to its update region if `SaveUpdate` ($9DA) is set; nil,
+  the desktop. `PaintBehind(start, clobbered)` does so for that window
+  and each behind it, then the desktop [[probe:paintbehind]].
+  `InitWindows` sets `SaveUpdate` and `PaintWhite` ($9DC), one long of
+  ones copied from `MinusOne` (the ROM's, $41158E).
+- [[measured]] `CalcVis(window)` works out the one window's visible region;
+  `CalcVisBehind(start, clobbered)` that window's always, and each behind
+  it whose structure meets the region [[probe:calcvis]]. A Director
+  projector (Apple Personal Diagnostics' demo) calls these four.
 
 ## Implementation
 

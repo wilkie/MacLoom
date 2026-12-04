@@ -109,9 +109,22 @@ impl Mac {
     /// Every window's visible region, front to back: its content on the
     /// desktop and under no window in front, in its own coordinates.
     fn calc_vis(&mut self) {
+        self.calc_vis_where(|_, _| true);
+    }
+
+    /// `calc_vis` for the windows `which` takes, given each and its
+    /// structure; the others' left as they are.
+    fn calc_vis_where(&mut self, mut which: impl FnMut(u32, &Region) -> bool) {
         let gray = self.region(self.long(GRAY_RGN));
         let mut covered = Region::empty();
         for w in self.windows() {
+            let structure = self.region(self.long(w + STRUC_RGN));
+            if !which(w, &structure) {
+                if self.flag(w, VISIBLE) {
+                    covered = covered.union(&structure);
+                }
+                continue;
+            }
             let vis = if self.flag(w, VISIBLE) {
                 let (dh, dv) = self.origin(w);
                 self.region(self.long(w + CONT_RGN))
@@ -284,6 +297,9 @@ pub fn init_windows(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
     mac.set_long(lowmem::WMGR_PORT, port);
     mac.set_long(WINDOW_LIST, 0);
     mac.set_word(MBAR_HEIGHT, MENU_BAR as u16);
+    // `SaveUpdate` and `PaintWhite` true, one long of ones [read out: the
+    // ROM's, $41158E, `MinusOne` copied; measured: `paintbehind`].
+    mac.set_long(SAVE_UPDATE, 0xFFFF_FFFF);
     // `CurActivate` and `CurDeactive` left as they are: the ROM's sets
     // neither [read out: $41157C; measured: `fscale`, nought after it].
     // The desktop's pattern, `PAT ` 16 (`GetPattern`), read from the
@@ -1314,6 +1330,66 @@ pub fn save_old(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     mac.set_long(OLD_CONTENT, content);
     Ok(Answer::Nothing)
 }
+
+/// `PaintOne(window, clobbered)` (`$A90C`): the window's frame drawn and
+/// its content erased where the global region meets what of it shows, the
+/// content added to its update region if `SaveUpdate` (`$09DA`) is set; a
+/// nil window the desktop so painted [measured: `paintbehind`].
+pub fn paint_one(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let w = args.long(mac);
+    let area = mac.region(args.long(mac));
+    if w == 0 {
+        mac.paint_desktop(&area);
+    } else {
+        let update = mac.byte(SAVE_UPDATE) != 0;
+        mac.paint_one(w, &area, update)?;
+    }
+    Ok(Answer::Nothing)
+}
+
+/// `PaintBehind(startWindow, clobbered)` (`$A90D`): `PaintOne` for that
+/// window and each behind it, then the desktop [measured: `paintbehind`].
+pub fn paint_behind(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let start = args.long(mac);
+    let area = mac.region(args.long(mac));
+    let update = mac.byte(SAVE_UPDATE) != 0;
+    let list = mac.windows();
+    let from = list.iter().position(|&x| x == start).unwrap_or(list.len());
+    for &w in &list[from..] {
+        mac.paint_one(w, &area, update)?;
+    }
+    mac.paint_desktop(&area);
+    Ok(Answer::Nothing)
+}
+
+/// `CalcVis(window)` (`$A909`): the window's visible region worked out
+/// again [measured: `calcvis`].
+pub fn calc_vis(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let target = args.long(mac);
+    mac.calc_vis_where(|w, _| w == target);
+    Ok(Answer::Nothing)
+}
+
+/// `CalcVisBehind(startWindow, clobbered)` (`$A90A`): `CalcVis` for that
+/// window, always, and each behind it whose structure meets the global
+/// region [measured: `calcvis`].
+pub fn calc_vis_behind(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let start = args.long(mac);
+    let area = mac.region(args.long(mac));
+    let mut behind = false;
+    mac.calc_vis_where(|w, structure| {
+        if w == start {
+            behind = true;
+            return true;
+        }
+        behind && !structure.sect(&area).is_empty()
+    });
+    Ok(Answer::Nothing)
+}
+
+/// `SaveUpdate`: whether painting a window adds its content to its update
+/// region.
+const SAVE_UPDATE: u32 = 0x9DA;
 
 /// `DrawNew(window, update)` (`$A90F`): where the window's regions differ
 /// from those `SaveOld` kept -- or, the window hidden, where they were --

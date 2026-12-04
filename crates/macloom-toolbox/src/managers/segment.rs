@@ -90,8 +90,12 @@ impl Mac {
     /// passed over -- and on past it while each is an entry, unloaded
     /// (`offset; MOVE.W #segment,-(SP); _LoadSeg`) or loaded (`segment; JMP
     /// address`): a program unpacking itself may write a longer table.
+    /// Above the A5 of the moment, not the launch's: a program may make
+    /// itself another world [read out: the Plus ROM's `LoadSeg`, $40F47A;
+    /// observed: Apple Personal Diagnostics' demo, its A5 its own].
     fn jump_table_entries(&self) -> Vec<u32> {
-        let table = self.launch.a5 + u32::from(self.word(CUR_JT_OFFSET));
+        let a5 = self.cpu.registers.a[5] & 0x00FF_FFFF;
+        let table = a5 + u32::from(self.word(CUR_JT_OFFSET));
         let made = self.launch.jump_table.entries.len() as u32;
         let is_entry = |at: u32| {
             let unloaded = self.word(at + 2) == 0x3F3C && self.word(at + 6) == 0xA9F0;

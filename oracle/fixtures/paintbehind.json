@@ -1,0 +1,47 @@
+{
+  "probe": "paintbehind",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "df6ab146308d44e8813ae46429c3987c11394a0c19f2a0942b46c3441d0203cd"
+  },
+  "records": [
+    {
+      "function": "paint",
+      "args": "onea",
+      "result": "60,40,200,200 0,0,0,0 52C447BF"
+    },
+    {
+      "function": "paint",
+      "args": "oneb",
+      "result": "0,0,0,0 80,100,160,200 61C72252"
+    },
+    {
+      "function": "paint",
+      "args": "onenil",
+      "result": "0,0,0,0 0,0,0,0 CCC0E65C"
+    },
+    {
+      "function": "paint",
+      "args": "behinda",
+      "result": "60,40,200,200 0,0,0,0 BD855E1D"
+    },
+    {
+      "function": "paint",
+      "args": "behindb",
+      "result": "60,40,200,200 80,100,160,200 D14D3272"
+    },
+    {
+      "function": "paint",
+      "args": "nosave",
+      "result": "0,0,0,0 0,0,0,0 D14D3272"
+    }
+  ]
+}

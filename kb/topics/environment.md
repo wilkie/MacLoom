@@ -48,7 +48,11 @@ for versions 1 and 2. 2 records, both agreeing.
   regions all its life (the Labyrinth readme) runs on. `UnloadSeg` makes a
   segment's jump table entries unloaded again; `LoadSeg` returns six bytes
   before its return, which is a jump table entry's `JMP` -- or wherever a
-  program's own segment loader pushed it (Labyrinth's).
+  program's own segment loader pushed it (Labyrinth's). The table it
+  patches is above the A5 of the moment, not the launch's: the ROM's adds
+  `CurJTOffset` to the A5 register ($40F47A), and Apple Personal
+  Diagnostics' demo makes itself another world, A5 $8004C1B0, before its
+  first call through it -- MacLoom's, patching the launch's table, looped.
 - [[documented]] The Resource Manager's indexed calls: `CountResources`,
   `GetIndResource`, `CountTypes`, `GetIndType`, and their `1` forms for the
   current file alone [Inside Macintosh I-118, IV-15]: the files from the

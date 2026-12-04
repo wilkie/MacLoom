@@ -83,6 +83,9 @@ fn main() {
         r.a[5],
         r.sp()
     );
+    if let Some((from, to)) = mac.cpu.wild_jump {
+        println!("wild jump: from ${from:08X} to ${to:08X}");
+    }
     println!(
         "clock: Ticks {}, Time {}",
         mac.long(macloom_machine::lowmem::TICKS),

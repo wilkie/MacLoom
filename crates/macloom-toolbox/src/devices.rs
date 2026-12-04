@@ -582,7 +582,7 @@ fn xpram(mac: &mut Mac, write: bool) -> Result<(), Stop> {
     let (start, count) = (d0 as u16, (d0 >> 16) as u16);
     let buf = mac.cpu.registers.a[0];
     for i in 0..u32::from(count) {
-        let at = usize::from((start as u32 + i) as u8);
+        let at = usize::from((u32::from(start) + i) as u8);
         if write {
             mac.xpram[at] = mac.byte(buf + i);
         } else {

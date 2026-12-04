@@ -488,7 +488,7 @@ fn launch_at(app: Fork, name: &str, system: Option<Fork>, top: u32) -> Result<Ma
 /// What the machine is as a program finds it, beyond the Toolbox's own
 /// globals.
 fn machine_globals(mac: &mut Mac) {
-    // Below the vectors' end no code runs: a jump there is caught.
+    // Below the vectors' end no code runs: a jump there is noted.
     mac.cpu.wild_below = 0x400;
     // The exceptions, 2 (bus error) to 9 (trace), to the System Error
     // Handler's alert (`mac::EXCEPTION_ADDRESS`).

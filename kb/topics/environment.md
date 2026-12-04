@@ -136,6 +136,14 @@ for versions 1 and 2. 2 records, both agreeing.
   routine of its own in the header's `sparePtr`, which MacLoom leaves
   nought; the probe leaves it out.
 
+- [[measured]] A jump into low memory runs what is there. At nought the
+  booted Plus has $00F8, illegal on a 68000, and the System's alert says
+  "illegal instruction": Aaron's, BeView's and Virtual's Register, their
+  code jumping through a nil pointer, show it on the Mac. MacLoom, whose
+  first long is the Plus's, does the same; the first such jump is noted
+  (`cpu.wild_jump`, the run tool's `wild jump:` line) for finding what
+  sent it there.
+
 ## Launching, and returning from main
 
 - [[read out]] The Plus ROM's Segment Loader calls the program's first

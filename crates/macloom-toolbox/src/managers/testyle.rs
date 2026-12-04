@@ -344,8 +344,8 @@ fn get_style(mac: &mut Mac, h: u32, offset: i16, style: u32, height: u32, ascent
 fn continuous_style(mac: &mut Mac, h: u32, mode_at: u32, style_at: u32) -> u32 {
     let te = mac.deref(h);
     let (from, to) = (mac.word(te + SEL_START), mac.word(te + SEL_START + 2));
-    let styled = mac.te_styled(h);
-    let elements: Vec<[u8; 18]> = if styled {
+    let is_styled = mac.te_styled(h);
+    let elements: Vec<[u8; 18]> = if is_styled {
         let styles = Styles::read(mac, mac.long(te + TX_FONT));
         let at = |c: u16| {
             let index = styles.runs.iter().rev().find(|r| r.0 <= c).map_or(0, |r| r.1);
@@ -394,7 +394,7 @@ fn continuous_style(mac: &mut Mac, h: u32, mode_at: u32, style_at: u32) -> u32 {
     mac.set_byte(style_at + 2, face);
     mac.set_byte(style_at + 3, first[9]);
     mac.set_bytes(style_at + 4, &first[10..18]);
-    u32::from(if mode & 0xF == asked & 0xF { 1u8 } else { 0 })
+    u32::from(mode & 0xF == asked & 0xF)
 }
 
 /// `TEGetHeight`: the lines from `start` to `end` (either way about,

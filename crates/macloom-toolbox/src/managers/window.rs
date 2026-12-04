@@ -994,11 +994,11 @@ impl Mac {
             // A hidden window's regions, empty, moved all the same: their
             // boxes go with it [measured: `moveorigin` `hidden`].
             for at in [STRUC_RGN, CONT_RGN] {
-                let p = self.deref(self.long(w + at));
-                let mut b = self.rect(p + 2);
-                b.offset(-dh, -dv);
-                if self.word(p) == 10 {
-                    self.set_rect(p + 2, b);
+                let block = self.deref(self.long(w + at));
+                let mut bbox = self.rect(block + 2);
+                bbox.offset(-dh, -dv);
+                if self.word(block) == 10 {
+                    self.set_rect(block + 2, bbox);
                 } else {
                     let moved = self.region(self.long(w + at)).offset(-dh, -dv);
                     self.write_region(self.long(w + at), &moved);

@@ -10,7 +10,7 @@
     "host": "mame 0.264 (unknown), macplus",
     "ram": "4M",
     "keyboard": "M0110A (U.S.)",
-    "probeSha256": "4243ffc0809aa873f99fcf888ccbbafdddbcea3638fe0ddabfc287a9eb2a09e9"
+    "probeSha256": "27cd5f4d2316045c13285636412267c81d92b107fb485a4c588a5640c9e07940"
   },
   "records": [
     {
@@ -37,6 +37,26 @@
       "function": "spbgetindexeddevice",
       "args": "2",
       "result": "-221,0,0"
+    },
+    {
+      "function": "spbopendevice",
+      "args": "nil-r",
+      "result": "-228,12345678,0"
+    },
+    {
+      "function": "spbopendevice",
+      "args": "empty-r",
+      "result": "-228,12345678,0"
+    },
+    {
+      "function": "spbopendevice",
+      "args": "builtin-r",
+      "result": "-228,12345678,0"
+    },
+    {
+      "function": "spbopendevice",
+      "args": "nil-w",
+      "result": "-228,12345678,0"
     }
   ]
 }

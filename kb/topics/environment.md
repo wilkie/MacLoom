@@ -89,7 +89,9 @@ for versions 1 and 2. 2 records, both agreeing.
 - [[measured]] `SoundDispatch` ($A800) is there on the Plus: System 6.0.8
   installs it [[probe:trapsurv]], and answers the Sound Manager 2.0, MACE
   1.0, sound input 1.0 final, and no input device (`siBadSoundInDevice`,
-  -221) [[probe:snddispatch]].
+  -221); `SPBOpenDevice` of any name, nil too, `siBadDeviceName` (-228),
+  the reference number left as it was [[probe:snddispatch]]. Acta 7 asks
+  it at start.
 - [[read out]] Its dispatcher (in RAM, from the System) takes D0's low
   word for a manager -- a table of nine through `ExpandMem`, 0 to 32: its
   own (0), the MIDI Manager's (4, unset), the Sound Manager's (8), MACE's

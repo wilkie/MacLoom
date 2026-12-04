@@ -157,6 +157,13 @@ pub fn sound_dispatch(mac: &mut Mac) -> Result<(), Stop> {
             mac.set_word(sp + 10, SI_BAD_SOUND_IN_DEVICE as u16);
             10
         }
+        // SPBOpenDevice(deviceName, permission, VAR inRefNum): OSErr --
+        // with no device, `siBadDeviceName` for any name, nil too, the
+        // reference number left [measured: `snddispatch` `spbopendevice`].
+        20 if routine == 0x0518 => {
+            mac.set_word(sp + 10, SI_BAD_DEVICE_NAME as u16);
+            10
+        }
         _ => return unsupported(),
     };
     mac.cpu.registers.d[0] = selector.rotate_left(16);
@@ -167,6 +174,8 @@ pub fn sound_dispatch(mac: &mut Mac) -> Result<(), Stop> {
 const PARAM_ERR: i16 = -50;
 
 const SI_BAD_SOUND_IN_DEVICE: i16 = -221;
+
+const SI_BAD_DEVICE_NAME: i16 = -228;
 
 /// `SndDisposeChannel(chan, quietNow): OSErr` (`$A801`).
 pub fn snd_dispose_channel(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {

@@ -12,6 +12,11 @@
  * * `spbgetindexeddevice` args the index: its OSErr, then the name's length
  *   and the icon handle's being nil or not -- `SPBGetIndexedDevice`,
  *   $05140014, as Super Munchers calls it.
+ * * `spbopendevice` args the name (`nil`, `empty`, `builtin` for
+ *   "Built-in") and the permission (`r` 0, `w` 1): its OSErr, then the
+ *   reference number given back, in hex (set to $12345678 before), then
+ *   how far the stack moved, past its result, besides (0 balanced) --
+ *   `SPBOpenDevice`, $05180014, as Acta 7 calls it.
  */
 
 #include "probe.h"
@@ -47,6 +52,43 @@ static short getIndexedDevice(short index, unsigned char *name, void **icon)
     return result;
 }
 
+static short openDevice(const unsigned char *name, short permission, long *refnum, long *moved)
+{
+    short result;
+    long before, after;
+
+    __asm__ volatile("move.l %%sp,%1\n\t"
+                     "clr.w -(%%sp)\n\t"
+                     "move.l %3,-(%%sp)\n\t"
+                     "move.w %4,-(%%sp)\n\t"
+                     "move.l %5,-(%%sp)\n\t"
+                     "move.l #0x05180014,%%d0\n\t"
+                     ".short 0xA800\n\t"
+                     "move.w (%%sp)+,%0\n\t"
+                     "move.l %%sp,%2\n\t"
+                     "move.l %1,%%sp"
+                     : "=d"(result), "=&d"(before), "=&d"(after)
+                     : "a"(name), "d"(permission), "a"(refnum)
+                     : "d0", "d1", "d2", "a0", "a1", "cc", "memory");
+    *moved = after - before;
+    return result;
+}
+
+static void open1(const char *label, const unsigned char *name, short permission)
+{
+    long refnum = 0x12345678L, moved;
+    short err = openDevice(name, permission, &refnum, &moved);
+    char *p;
+
+    p = probeResult;
+    p = probeNumber(p, err);
+    *p++ = ',';
+    p = probeHex(p, refnum, 8);
+    *p++ = ',';
+    probeNumber(p, moved);
+    probe("spbopendevice", label, probeResult);
+}
+
 static void recordVersion(const char *name, unsigned long selector)
 {
     probeHex(probeResult, version(selector), 8);
@@ -78,6 +120,10 @@ int main(void)
         *p = '\0';
         probe("spbgetindexeddevice", probeArgs, probeResult);
     }
+    open1("nil-r", 0, 0);
+    open1("empty-r", (const unsigned char *)"\p", 0);
+    open1("builtin-r", (const unsigned char *)"\pBuilt-in", 0);
+    open1("nil-w", 0, 1);
     probeEnd();
     return 0;
 }

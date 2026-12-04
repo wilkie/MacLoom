@@ -1850,6 +1850,10 @@
         "agree": 2,
         "records": 2
       },
+      "spbopendevice": {
+        "agree": 4,
+        "records": 4
+      },
       "version": {
         "agree": 3,
         "records": 3

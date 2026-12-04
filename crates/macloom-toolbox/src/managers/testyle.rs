@@ -11,10 +11,10 @@
 //! kept, run by run, but measured and drawn in one (a known gap,
 //! `testyle`).
 //!
-//! Selectors: 4 `GetStylHandle`, 5 `SetStylHandle`, 7 `TEStylInsert`,
-//! 8 `TEGetPoint`, 9 `TEGetHeight`, 12 `TECustomHook`. Not yet: 0
-//! `TEStylPaste`, 1 `TESetStyle`, 2 `TEReplaceStyle`, 3 `TEGetStyle`, 6
-//! `GetStylScrap`, 10, 11, 13.
+//! Selectors: 1 `TESetStyle`, 3 `TEGetStyle`, 4 `GetStylHandle`, 5
+//! `SetStylHandle`, 7 `TEStylInsert`, 8 `TEGetPoint`, 9 `TEGetHeight`, 10
+//! `TEContinuousStyle`, 12 `TECustomHook`. Not yet: 0 `TEStylPaste`, 2
+//! `TEReplaceStyle`, 6 `GetStylScrap`, 11, 13.
 
 use crate::dispatch::{Answer, Args};
 use crate::mac::{Mac, Stop};
@@ -53,7 +53,11 @@ pub fn te_styl_new(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     element.extend_from_slice(&[0; 6]);
     let table = handle_of(mac, &element)?;
     let lines = handle_of(mac, &height.to_be_bytes())?;
-    let null = handle_of(mac, &[0; 8])?;
+    // The null style's scrap, of no styles [measured: `tesetstyle`].
+    let scrap = handle_of(mac, &[0; 2])?;
+    let mut null_rec = [0u8; 8];
+    null_rec[4..].copy_from_slice(&scrap.to_be_bytes());
+    let null = handle_of(mac, &null_rec)?;
     let mut rec = Vec::new();
     rec.extend_from_slice(&1u16.to_be_bytes());
     rec.extend_from_slice(&1u16.to_be_bytes());
@@ -197,6 +201,176 @@ impl Styles {
     }
 }
 
+/// The style modes of `TESetStyle`.
+const DO_FONT: u16 = 1;
+const DO_FACE: u16 = 2;
+const DO_SIZE: u16 = 4;
+const DO_COLOR: u16 = 8;
+const ADD_SIZE: u16 = 16;
+const DO_TOGGLE: u16 = 32;
+
+/// `TESetStyle(mode, newStyle, redraw, hTE)`: the selection's characters
+/// given the style's font, face, size and colour as `mode` asks
+/// [measured: `tesetstyle`]:
+///
+/// - `doFace` adds the face to each character's, plain making them plain;
+///   with `doToggle`, takes it away where every character in the
+///   selection has it all; `addSize` adds the size.
+/// - The runs are split at the selection's ends; each run in it given its
+///   new style -- an equal one in the table, else the first slot no run
+///   uses, else a new one -- its old style's count taken down first; a
+///   style left unused stays in the table; runs alike are joined.
+/// - Each new style's height and ascent are its font's.
+/// - No selection: the null style's scrap made the one style -- from the
+///   character before the insertion point -- the next typing takes.
+/// - A plain record is left as it is; the record's `lineHeight` and
+///   `fontAscent` stay -1.
+fn set_style(mac: &mut Mac, h: u32, mode: u16, style: u32, redraw: bool) -> Result<(), Stop> {
+    if !mac.te_styled(h) {
+        return Ok(());
+    }
+    let new = mac.bytes(style, 12);
+    let te = mac.deref(h);
+    let (from, to) = (mac.word(te + SEL_START), mac.word(te + SEL_START + 2));
+    let length = mac.word(te + TE_LENGTH);
+    let sh = mac.long(te + TX_FONT);
+    let mut styles = Styles::read(mac, sh);
+    let face_bits = new[2];
+    let changed = |mac: &mut Mac, old: [u8; 18], toggle_off: bool| -> Result<[u8; 18], Stop> {
+        let mut e = old;
+        if mode & DO_FONT != 0 {
+            e[6..8].copy_from_slice(&new[0..2]);
+        }
+        if mode & DO_FACE != 0 {
+            e[8] = if face_bits == 0 {
+                0
+            } else if toggle_off {
+                e[8] & !face_bits
+            } else {
+                e[8] | face_bits
+            };
+        }
+        if mode & ADD_SIZE != 0 {
+            let size = i16::from_be_bytes([e[10], e[11]]) + i16::from_be_bytes([new[4], new[5]]);
+            e[10..12].copy_from_slice(&size.to_be_bytes());
+        } else if mode & DO_SIZE != 0 {
+            e[10..12].copy_from_slice(&new[4..6]);
+        }
+        if mode & DO_COLOR != 0 {
+            e[12..18].copy_from_slice(&new[6..12]);
+        }
+        if e[6..12] != old[6..12] {
+            let (height, ascent) = style_metrics(mac, &e)?;
+            e[2..4].copy_from_slice(&height.to_be_bytes());
+            e[4..6].copy_from_slice(&ascent.to_be_bytes());
+        }
+        Ok(e)
+    };
+    let index_at =
+        |runs: &[(u16, u16)], at: u16| runs.iter().rev().find(|r| r.0 <= at).map_or(0, |r| r.1);
+    if from >= to {
+        let old = styles
+            .table
+            .get(usize::from(index_at(&styles.runs, from.saturating_sub(1))))
+            .copied()
+            .unwrap_or([0; 18]);
+        let e = changed(mac, old, false)?;
+        let null = mac.long(mac.deref(sh) + 16);
+        if null == 0 {
+            return Ok(());
+        }
+        let mut scrap = mac.long(mac.deref(null) + 4);
+        if scrap == 0 {
+            scrap = handle_of(mac, &[0; 2])?;
+            mac.set_long(mac.deref(null) + 4, scrap);
+        }
+        mac.resize_handle(scrap, 2 + SCRP_ST);
+        let p = mac.deref(scrap);
+        mac.set_word(p, 1);
+        mac.set_long(p + 2, 0);
+        mac.set_bytes(p + 6, &e[2..18]);
+        return Ok(());
+    }
+    // The runs split at the selection's ends.
+    for at in [from, to] {
+        if at < length && !styles.runs.iter().any(|r| r.0 == at) {
+            let index = index_at(&styles.runs, at);
+            styles.runs.push((at, index));
+            styles.runs.sort_by_key(|r| r.0);
+        }
+    }
+    styles.recount();
+    let within: Vec<usize> = (0..styles.runs.len())
+        .filter(|&i| styles.runs[i].0 >= from && styles.runs[i].0 < to)
+        .collect();
+    let toggle_off = mode & DO_TOGGLE != 0
+        && within.iter().all(|&i| {
+            let e = styles.table.get(usize::from(styles.runs[i].1));
+            e.is_some_and(|e| e[8] & face_bits == face_bits)
+        });
+    for i in within {
+        let old_index = usize::from(styles.runs[i].1);
+        let Some(&old) = styles.table.get(old_index) else {
+            continue;
+        };
+        let e = changed(mac, old, toggle_off)?;
+        if e[2..] == old[2..] {
+            continue;
+        }
+        let count = |t: &[u8; 18]| u16::from_be_bytes([t[0], t[1]]);
+        let set_count = |t: &mut [u8; 18], c: u16| t[..2].copy_from_slice(&c.to_be_bytes());
+        let c = count(&styles.table[old_index]).saturating_sub(1);
+        set_count(&mut styles.table[old_index], c);
+        let index = if let Some(k) = styles.table.iter().position(|t| t[2..] == e[2..]) {
+            k
+        } else if let Some(k) = styles.table.iter().position(|t| count(t) == 0) {
+            styles.table[k] = e;
+            set_count(&mut styles.table[k], 0);
+            k
+        } else {
+            let mut fresh = e;
+            set_count(&mut fresh, 0);
+            styles.table.push(fresh);
+            styles.table.len() - 1
+        };
+        let c = count(&styles.table[index]) + 1;
+        set_count(&mut styles.table[index], c);
+        styles.runs[i].1 = index as u16;
+    }
+    styles.runs.dedup_by(|later, earlier| later.1 == earlier.1);
+    styles.recount();
+    styles.write(mac, sh, length);
+    if redraw {
+        mac.te_cal_text(h)?;
+        let view = mac.rect(mac.deref(h) + 8);
+        mac.te_draw(h, &crate::quickdraw::region::Region::rect(view), true, None)?;
+        if mac.te_shown(h) {
+            mac.te_invert_selection(h)?;
+        }
+    }
+    Ok(())
+}
+
+/// A style's line height and ascent: its font's ascent, descent and
+/// leading in its size and face, as the port would have them.
+fn style_metrics(mac: &mut Mac, e: &[u8; 18]) -> Result<(u16, u16), Stop> {
+    let port = mac.the_port();
+    let saved = (
+        mac.word(port + 68),
+        mac.word(port + 70),
+        mac.word(port + 74),
+    );
+    mac.set_word(port + 68, u16::from_be_bytes([e[6], e[7]]));
+    mac.set_word(port + 70, u16::from_be_bytes([e[8], e[9]]));
+    mac.set_word(port + 74, u16::from_be_bytes([e[10], e[11]]));
+    let info = mac.font_info();
+    mac.set_word(port + 68, saved.0);
+    mac.set_word(port + 70, saved.1);
+    mac.set_word(port + 74, saved.2);
+    let [ascent, descent, _, leading] = info?;
+    Ok(((ascent + descent + leading) as u16, ascent as u16))
+}
+
 /// A styled record's text made one run, in the style its first run had,
 /// to its length plus one -- as `TESetText` leaves it [measured: `testyle`
 /// `styled:text`].
@@ -216,6 +390,7 @@ pub fn te_dispatch(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
     let sp = mac.cpu.registers.sp();
     let selector = mac.word(sp);
     let (params, result) = match selector {
+        1 => (12, 0),
         3 => (18, 0),
         4 => (4, 4),
         5 => (8, 0),
@@ -228,6 +403,14 @@ pub fn te_dispatch(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
     };
     let mut args = Args::at(sp + 2, params);
     let value = match selector {
+        1 => {
+            let mode = args.word(mac);
+            let style = args.long(mac);
+            let redraw = args.boolean(mac);
+            let h = args.long(mac);
+            set_style(mac, h, mode, style, redraw)?;
+            None
+        }
         3 => {
             let offset = args.word(mac) as i16;
             let style = args.long(mac);

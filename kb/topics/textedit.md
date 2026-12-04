@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: TextEdit
-probes: [textbox, tebreaks, tehook, tecontin]
+probes: [textbox, tebreaks, tehook, tecontin, tesetstyle]
 source: crates/macloom-toolbox/src/managers/textedit.rs
 ---
 
@@ -128,6 +128,19 @@ agreeing]:
   run the offset is in, held to the first and last characters, and that
   style's line height and ascent [[probe:tecontin]]. Apple Personal
   Diagnostics calls both.
+- [[measured]] `TESetStyle(mode, newStyle, redraw, hTE)`: `doFace` adds
+  the face to each character's (bold on bold italic leaves bold italic),
+  plain makes them plain; with `doToggle` it takes the face away only
+  where every character in the selection has it, else adds it; `addSize`
+  adds the size. The runs are split at the selection's ends; each run in
+  it takes its new style -- an equal one in the table, else the first
+  slot no run uses, else a new one at the end -- its old style's count
+  taken down first, so a style left unused stays in the table, count 0,
+  until reused. Each new style's height and ascent are its font's (Geneva
+  21, scaled, 25 and 21). With no selection the null style's scrap -- of
+  no styles from `TEStylNew` -- is made the one style, from the character
+  before. A plain record is left as it is [[probe:tesetstyle]]. Zip-It's
+  documents call it.
 
 ## Hooks
 

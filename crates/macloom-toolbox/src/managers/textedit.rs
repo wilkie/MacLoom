@@ -443,7 +443,7 @@ impl Mac {
 
     /// `TECalText`: the record's lines worked out again for its text and
     /// its destRect's width, the record sized to hold them.
-    fn te_cal_text(&mut self, h: u32) -> Result<(), Stop> {
+    pub(crate) fn te_cal_text(&mut self, h: u32) -> Result<(), Stop> {
         self.te_own_hooks(h, &[0, 2])?;
         // The text's length its handle's size: a program may fill `hText`
         // itself and call `TECalText`, as TeachText reads a document
@@ -812,7 +812,7 @@ impl Mac {
 
     /// The selection shown, or hidden -- the same inversion: its highlight,
     /// or the caret where it is empty and blinked on.
-    fn te_invert_selection(&mut self, h: u32) -> Result<(), Stop> {
+    pub(crate) fn te_invert_selection(&mut self, h: u32) -> Result<(), Stop> {
         let te = self.deref(h);
         let (start, end) = (self.word(te + SEL_START), self.word(te + SEL_END));
         let port = self.long(te + IN_PORT);
@@ -831,7 +831,7 @@ impl Mac {
 
     /// Whether the selection is on the screen now: highlighted, or the
     /// caret blinked on.
-    fn te_shown(&self, h: u32) -> bool {
+    pub(crate) fn te_shown(&self, h: u32) -> bool {
         let te = self.deref(h);
         if self.word(te + ACTIVE) == 0 {
             return false;
@@ -885,7 +885,7 @@ impl Mac {
     /// the record's [measured: `tehook` `draw`, `insert`; HyperCard's does
     /// nothing, and draws the text itself].
     #[allow(clippy::many_single_char_names, clippy::too_many_lines)]
-    fn te_draw(
+    pub(crate) fn te_draw(
         &mut self,
         h: u32,
         within: &Region,

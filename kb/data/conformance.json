@@ -2095,6 +2095,21 @@
     "probe": "teport",
     "system": "System 6.0.8"
   },
+  "tesetstyle": {
+    "functions": {
+      "plain": {
+        "agree": 4,
+        "records": 4
+      },
+      "set": {
+        "agree": 16,
+        "records": 16
+      }
+    },
+    "machine": "plus",
+    "probe": "tesetstyle",
+    "system": "System 6.0.8"
+  },
   "testyle": {
     "functions": {
       "height": {

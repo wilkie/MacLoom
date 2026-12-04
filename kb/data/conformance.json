@@ -1076,6 +1076,17 @@
     "probe": "nfnt",
     "system": "System 6.0.8"
   },
+  "nilcopy": {
+    "functions": {
+      "copy": {
+        "agree": 3,
+        "records": 3
+      }
+    },
+    "machine": "plus",
+    "probe": "nilcopy",
+    "system": "System 6.0.8"
+  },
   "notify": {
     "functions": {
       "call": {
@@ -1138,6 +1149,17 @@
     },
     "machine": "plus",
     "probe": "pictcolor",
+    "system": "System 6.0.8"
+  },
+  "pixbig": {
+    "functions": {
+      "draw": {
+        "agree": 6,
+        "records": 6
+      }
+    },
+    "machine": "plus",
+    "probe": "pixbig",
     "system": "System 6.0.8"
   },
   "pixpict": {
@@ -1326,6 +1348,17 @@
     },
     "machine": "plus",
     "probe": "resmissing",
+    "system": "System 6.0.8"
+  },
+  "rgnbox": {
+    "functions": {
+      "paint": {
+        "agree": 6,
+        "records": 6
+      }
+    },
+    "machine": "plus",
+    "probe": "rgnbox",
     "system": "System 6.0.8"
   },
   "rgnlines": {

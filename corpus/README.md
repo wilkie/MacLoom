@@ -73,7 +73,11 @@ leftovers in the Mac's memory where MacLoom's is clear. Absynth's manual
 loses its heading's last descender row in its own offscreen copy (New
 York's glyphs themselves draw as the Mac's, probed: `descender`); Apple
 Personal Diagnostics' Director projector fails a colour check the Mac's
-fails another way.
+fails another way. Virtus VR comes down with an address error on both, but
+the Mac's comes earlier, in the Memory Manager with the program's frame
+pointer odd; MacLoom runs on to a screen-to-screen copy over the menu bar
+before its own (the picture it draws then, an 8-bit pixmap, draws on the
+Mac too: `pixbig`).
 
 Of the first 53 (three batches of the Macintosh Garden's games), 27 are
 the same as the Mac every pixel (one but for the caret) -- five of them

@@ -143,6 +143,19 @@ impl Region {
                 right: word(8),
             });
         }
+        // The box as QuickDraw draws by it [measured: `rgnbox`]: one empty
+        // or inverted, nothing; otherwise the scanlines held to it, and the
+        // first scanline's span taken from the box's top, however far
+        // below that it begins.
+        let bbox = Rect {
+            top: word(2),
+            left: word(4),
+            bottom: word(6),
+            right: word(8),
+        };
+        if bbox.bottom <= bbox.top || bbox.right <= bbox.left {
+            return Self::empty();
+        }
         let mut bands = Vec::new();
         let mut coverage: Vec<i16> = Vec::new();
         let mut at = 10;
@@ -161,9 +174,12 @@ impl Region {
             coverage = symmetric(&coverage, &points);
             bands.push((y, coverage.clone()));
         }
+        if let Some(first) = bands.first_mut() {
+            first.0 = first.0.min(bbox.top);
+        }
         let mut r = Self { bands };
         r.canonical();
-        r
+        r.sect(&Self::rect(bbox))
     }
 
     /// QuickDraw's bytes for the region.

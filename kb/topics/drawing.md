@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: Drawing
-probes: [drawing, fontname, pixpict, pictcolor, deltapoint]
+probes: [drawing, fontname, pixpict, pictcolor, deltapoint, pixbig, rgnbox, nilcopy]
 source: crates/macloom-toolbox/src/managers/quickdraw.rs
 ---
 
@@ -69,6 +69,17 @@ Plus under System 6.0.8, all 44 of its records agreeing (ovals:
   pixmap's pixels are black where their colour is dark: white and a mid
   grey ($8000) white, black black, by the table whichever index. ZipIt's
   picture, a pixmap in `transparent`, is then the same as the Mac's.
+- [[measured]] A version 2 picture's 8-bit pixmap by `PackBitsRgn` ($99)
+  draws as by `PackBitsRect` ($98), its region the clip; a 256-entry table
+  and rows over 250 bytes (their counts words) too [[probe:pixbig]] --
+  Virtus VR's, 360 by 188.
+- [[measured]] QuickDraw clips by a region's bounding box as well as its
+  scanlines: a box empty or inverted draws nothing whatever the scanlines;
+  one smaller than they are holds them to it; one larger reaches up to its
+  top, the first scanline's span drawn from there [[probe:rgnbox]].
+- [[measured]] `CopyBits` with `thePort` nil clips to nothing but the
+  destination: screen to screen, it copies over the menu bar
+  [[probe:nilcopy]].
 - [[measured]] A version 2 picture's `RGBFgCol` ($1A) and `RGBBkCol` ($1B)
   are the old colours: red as the foreground draws black, white as it
   draws nothing, red or black as the background fills the erased part

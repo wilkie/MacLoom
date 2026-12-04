@@ -240,6 +240,46 @@ if launch_log then
   end)
 end
 
+-- WRITE_LOG and WRITE_RANGE (for looking into a run by hand): each write
+-- to the addresses WRITE_RANGE names (`start-end`, hex), a line `ticks pc
+-- address data return` in WRITE_LOG -- the return address the one A6's
+-- frame holds; at most 20000 lines.
+local write_log = os.getenv("WRITE_LOG")
+if write_log then
+  local mem = manager.machine.devices[":maincpu"].spaces["program"]
+  local cpu = manager.machine.devices[":maincpu"]
+  local first, last = string.match(os.getenv("WRITE_RANGE") or "", "(%x+)-(%x+)")
+  local log = assert(io.open(write_log, "w"))
+  local lines = 0
+  -- Installed once the System is up: the boot's remapping of memory (the
+  -- ROM's overlay) takes away a tap put in before.
+  local function install()
+    if write_tap or manager.machine.time.seconds < 10 then
+      return
+    end
+    write_tap = mem:install_write_tap(tonumber(first, 16), tonumber(last, 16), "write_log", function(offset, data, mask)
+      if lines >= 20000 then
+        return
+      end
+      lines = lines + 1
+      local ok, err = pcall(function()
+        local a6 = cpu.state["A6"].value & 0x00FFFFFF
+        log:write(string.format("%d %x %x %x %x\n", mem:read_u32(0x016A), cpu.state["CURPC"].value, offset, data,
+          mem:read_u32(a6 + 4)))
+      end)
+      if not ok then
+        log:write(tostring(err) .. "\n")
+      end
+      log:flush()
+    end)
+  end
+  if emu.add_machine_periodic_notifier then
+    write_notifier = emu.add_machine_periodic_notifier(install)
+  else
+    emu.register_periodic(install)
+  end
+end
+
 -- The clock's phase: the tick (`Ticks`, $016A) at which `Time` ($020C)
 -- last went on, for a corpus program's screen (SCREEN_OUT).
 if os.getenv("SCREEN_OUT") then

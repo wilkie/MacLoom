@@ -336,7 +336,14 @@ pub fn load_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
         .find(|&(_, &v)| v == h)
         .map(|(&k, _)| k);
     let Some((kind, id, file)) = key else {
-        mac.res_err(RES_NOT_FOUND);
+        // A ROM resource (`rom_resource`) is in memory, always: a program
+        // loads its window's `WDEF` so [observed: Avid Cataloger].
+        let err = if mac.rom_resources.values().any(|&r| r == h) {
+            0
+        } else {
+            RES_NOT_FOUND
+        };
+        mac.res_err(err);
         return Ok(Answer::Nothing);
     };
     if mac.deref(h) == 0 {
@@ -457,6 +464,9 @@ pub fn size_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     }
 }
 
+/// A ROM resource's attributes (`get_res_attrs`).
+const ROM_ATTRIBUTES: u8 = 0x58;
+
 /// A resource's attribute: read into the System heap.
 const RES_SYS_HEAP: u8 = 0x40;
 
@@ -547,6 +557,15 @@ pub fn get_res_attrs(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
         mac.fork_of(file)?
             .get(macloom_rsrc::OsType(kind), id)
             .map(|r| r.attributes)
+    });
+    // A ROM resource's: `resSysHeap`, `resLocked` and `resProtected`, as
+    // the ROM's map has them [measured: the Mac's RAM, Disk Copy 4.2's
+    // run, `WDEF` 0's $58].
+    let attrs = attrs.or_else(|| {
+        mac.rom_resources
+            .values()
+            .any(|&r| r == h)
+            .then_some(ROM_ATTRIBUTES)
     });
     if let Some(a) = attrs {
         mac.res_err(0);

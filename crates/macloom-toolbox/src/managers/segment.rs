@@ -19,6 +19,9 @@ pub(crate) const SEG_HI_ENABLE: u32 = 0xBB2;
 
 /// `_LoadSeg(segment)` (`$A9F0`).
 pub fn load_seg(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    // The stack as the ROM's `LoadSeg` calls `MoveHHi`: below its return
+    // and its 20 bytes of saved registers [read out: $40F456].
+    let below = args.sp().wrapping_sub(24);
     let segment = args.word(mac);
     // It returns six bytes before its return: from a jump table entry, whose
     // last word is the trap, to the entry's `JMP`, now patched. A program's
@@ -41,7 +44,7 @@ pub fn load_seg(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     // $40F456].
     if mac.byte(h) & LOCKED == 0 {
         if mac.byte(SEG_HI_ENABLE) != 0 {
-            mac.move_handle_high(h);
+            mac.move_handle_high(h, below);
         }
         let flags = mac.byte(h) | LOCKED;
         mac.set_byte(h, flags);

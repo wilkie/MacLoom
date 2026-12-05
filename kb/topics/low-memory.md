@@ -124,6 +124,20 @@ the Segment Loader's `LoadSeg` and `UnloadSeg` ($40F456, $40F4E0).
 MacLoom's zone (`crates/macloom-toolbox/src/managers/memory.rs`) is a
 fresh implementation of what these do, cited by address.
 
+- [[read out]] [[measured]] `MoveHHi` works in the stack. System 6.0.8's
+  patch ($8E4E in the System heap) calls the ROM's code at $410290, so it
+  runs 80 bytes below its caller's SP: the exception's frame and the OS
+  dispatcher's saves (32), the patch's (8), and its own registers (40).
+  Below that it makes a buffer: the room down to `HiHeapMark` ($BAE),
+  capped at the block's size plus 1024, less 896. Under the buffer go 18
+  bytes of its own. If the block can't go straight into the free block at
+  the top, it goes through the buffer a piece at a time, last piece
+  first, so the block's own bytes stay in the stack. `LoadSeg` calls it
+  from 24 bytes below the segment number it was given. On the Mac,
+  AppDisk's CODE 1 is left 3 KiB under its stack base, where an
+  uninitialized local of AppDisk's has bit 3 set. That skips AppDisk's
+  "requires System 7.0" alert.
+
 ## Implementation
 
 `crates/macloom-machine/src/lowmem.rs`.

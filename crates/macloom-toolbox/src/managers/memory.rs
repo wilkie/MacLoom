@@ -872,8 +872,9 @@ impl Mac {
     /// last free block below that holds it, there; else the zone
     /// compacted first, the block out of it, and then there [inferred:
     /// the ROM's way through the stack, a piece at a time, patched by the
-    /// System].
-    fn move_high(&mut self, z: u32, m: u32) -> i16 {
+    /// System]. `sp` is the stack of `MoveHHi`'s caller, where the ROM
+    /// leaves its traces (`move_high_stack`).
+    fn move_high(&mut self, z: u32, m: u32, sp: u32) -> i16 {
         let data = self.long(m) & MASK;
         if data == 0 {
             return NIL_HANDLE;
@@ -911,7 +912,9 @@ impl Mac {
         let header = self.long(b);
         let flags = self.byte(m);
         let bytes = self.bytes(data, (phys - 8) as usize);
-        if fits(self, last) {
+        let direct = fits(self, last);
+        self.move_high_stack(sp, header, data, flags, &bytes, direct);
+        if direct {
             self.free_block_keep_master(z, b);
         } else {
             // Out of the zone, the zone compacted, back at its top.
@@ -947,6 +950,58 @@ impl Mac {
             self.set_long(z + ALLOC_PTR, 0);
         }
         0
+    }
+
+    /// What `MoveHHi` leaves in the stack below its caller's `sp`
+    /// [read out: the Plus ROM, $4102CE-$410434; System 6.0.8's patch,
+    /// which calls it at $410290; measured: the writes there on the Mac,
+    /// `AppDisk`'s `LoadSeg`]. Its working stack is 80 bytes down: the
+    /// exception's frame and the OS dispatcher's saves (32), the patch's
+    /// (8), the Memory Manager's registers (40). Below that a buffer of
+    /// the room to `HiHeapMark` ($BAE), at most the block's size and 1024,
+    /// less 896 -- under 1024 none, and the ROM moves nothing (MacLoom
+    /// still does) -- and under the buffer 18
+    /// bytes of its own: the block's header, the piece's size, the
+    /// buffer's, the block's address and its master's flags. Where the
+    /// block cannot go straight to the top it goes by the buffer, a piece
+    /// at a time from its end: its first piece last, over the start of
+    /// the one before. A program's uninitialized local may lie there
+    /// (`AppDisk`'s test of the system version is skipped on a bit of its
+    /// own code).
+    fn move_high_stack(
+        &mut self,
+        sp: u32,
+        header: u32,
+        data: u32,
+        flags: u8,
+        bytes: &[u8],
+        direct: bool,
+    ) {
+        const DEPTH: u32 = 80;
+        let below = sp.wrapping_sub(DEPTH) & MASK;
+        let mark = self.long(0xBAE) & MASK;
+        let size = bytes.len() as u32;
+        let room = below.saturating_sub(mark).min(size + 1024);
+        if room < 1024 {
+            return;
+        }
+        let buffer_size = room - 896;
+        let buffer = below - buffer_size;
+        let work = buffer - 18;
+        self.set_long(work, header);
+        self.set_long(work + 8, buffer_size);
+        self.set_long(work + 12, data);
+        self.set_byte(work + 16, flags);
+        if direct {
+            return;
+        }
+        let mut left = size;
+        while left > 0 {
+            let piece = buffer_size.min(left);
+            left -= piece;
+            self.set_bytes(buffer, &bytes[left as usize..(left + piece) as usize]);
+            self.set_long(work + 4, piece);
+        }
     }
 
     /// A relocatable block let go, its master pointer kept.
@@ -1108,10 +1163,10 @@ impl Mac {
     }
 
     /// A handle's block moved as high in its zone as it goes, as `MoveHHi`
-    /// moves it.
-    pub(crate) fn move_handle_high(&mut self, h: u32) {
+    /// moves it, called with the stack at `sp`.
+    pub(crate) fn move_handle_high(&mut self, h: u32, sp: u32) {
         if let Some(z) = handle_zone_of(self, h) {
-            self.move_high(z, h);
+            self.move_high(z, h, sp);
         }
     }
 
@@ -1644,7 +1699,10 @@ pub fn h_set_state(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
 pub fn move_h_hi(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     let h = mac.cpu.registers.a[0] & MASK;
     let err = match handle_zone_of(mac, h) {
-        Some(z) => mac.move_high(z, h),
+        Some(z) => {
+            let sp = mac.cpu.registers.sp();
+            mac.move_high(z, h, sp)
+        }
         None if mac.deref(h) == 0 => NIL_HANDLE,
         None => 0,
     };

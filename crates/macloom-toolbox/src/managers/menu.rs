@@ -332,17 +332,39 @@ fn parse_items(data: &[u8]) -> Vec<Item> {
 /// `InitMenus` (`$A930`): an empty menu list, the `MBDF` loaded and told to
 /// begin, and the bar drawn.
 pub fn init_menus(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
+    mac.init_menus()?;
+    Ok(Answer::Nothing)
+}
+
+impl Mac {
+    /// `InitMenus`'s work, as System 6.0.8's does it: the `MBDF` found
+    /// again, and where there is a menu list already -- `InitWindows`
+    /// makes one, calling it -- only its bar's resource ID nought; else a
+    /// list made, 12 bytes cleared, `lastRight` 10 [read out: the System's
+    /// `InitMenus`, $11AFE in the Mac's RAM].
+    pub(crate) fn init_menus(&mut self) -> Result<(), Stop> {
+        let mbdf = self.resource(*b"MBDF", 0).unwrap_or(0);
+        self.set_long(MBDF_HNDL, mbdf);
+        let list = self.long(MENU_LIST);
+        if (list as i32) > 0 {
+            let p = self.deref(list);
+            self.set_word(p + 4, 0);
+            return Ok(());
+        }
+        init_menu_list(self)
+    }
+}
+
+fn init_menu_list(mac: &mut Mac) -> Result<(), Stop> {
     let list = mac
         .new_handle_of(12, true)
         .ok_or_else(|| Stop::Unsupported("InitMenus: no room".into()))?;
     let p = mac.deref(list);
     mac.set_word(p, 0);
-    mac.set_word(p + 2, 0);
+    mac.set_word(p + 2, 10);
     mac.set_word(p + 4, 0);
     mac.set_long(MENU_LIST, list);
     mac.set_word(THE_MENU, 0);
-    let mbdf = mac.resource(*b"MBDF", 0).unwrap_or(0);
-    mac.set_long(MBDF_HNDL, mbdf);
     mac.set_long(MB_SAVE_LOC, 0xFFFF_FFFF);
     // `TopMenuItem` and `AtMenuBottom`, where `MenuSelect` scrolls a menu
     // to: -1 each after the `Init` calls [measured: `lowmem`]. The `MDEF`
@@ -360,7 +382,7 @@ pub fn init_menus(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
     if let Some(clip) = clip {
         mac.write_region(mac.long(wmgr + 28), &clip);
     }
-    Ok(Answer::Nothing)
+    Ok(())
 }
 
 /// `NewMenu(menuID, menuTitle): MenuHandle` (`$A931`): no items, every one

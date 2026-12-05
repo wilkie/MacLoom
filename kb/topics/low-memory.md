@@ -41,8 +41,7 @@ begins:
   one is given next, before any left in the older blocks; a disposed
   handle's master pointer is the next given [[probe:moremasters]]. The
   block goes low, relocatable blocks moved out of its way, as any
-  nonrelocatable block does; MacLoom's hole is still $18 lower than the
-  Mac's. AutoLaunch Pro calls
+  nonrelocatable block does. AutoLaunch Pro calls
   `MoreMasters` four times and later jumps to an address a heap pointer
   makes [[observed]].
 - [[measured]] As `main` begins, the application zone ends $4BF4 above
@@ -54,7 +53,7 @@ begins:
   both machines. `UnloadSeg` only unlocks ($40F4E0).
 - [[measured]] Compaction, purging and growth: a nonrelocatable block is
   made low, the movable ones in its way moved up; a locked block stays
-  [[probe:compact]] (three gaps remain, see the conformance list).
+  [[probe:compact]].
   [[read out]] `MaxMem` compacts and purges without growing and answers
   in A0 the room the zone can still grow by ($41003C); `StackSpace` is the
   stack pointer less the zone's end ($41009E); `NewPtr` and `NewHandle`
@@ -68,6 +67,22 @@ begins:
   (Virtus VR). A handle's zone is its master pointer less the relative
   handle in its block's header ($410470), never assumed to be the
   application's.
+- [[measured]] Every block the Toolbox makes counts: where a program's
+  handles land follows from it [[probe:compact]] [[probe:moremasters]].
+  Before the program's map is read, the launch makes seven empty
+  handles: the System's `proc` -16497 and -16498, then `InitAllPacks`'s
+  packages 0, 2, 3, 6 and 12, kept in `AppPacks` ($AB8, 0 to 7) and at
+  $BC8 (8 to 15) [[read out]] ($40FF2E, $416FB2). 4, 5 and 7 are the
+  ROM's on a Plus; MacLoom leaves their places nought and answers them
+  itself. `InitGraf` makes `wideOpen` inside the QuickDraw globals, not
+  the heap ($4087C4). `OpenRgn` takes a 256-byte buffer until
+  `CloseRgn` ($40BD7A); a region operation worked out in full takes a
+  handle twice the two regions' sizes ($40C08E). System 6.0.8's
+  `InitWindows` calls `InitMenus`, which makes the menu list; the
+  program's own `InitMenus` keeps it ($ABC0, $11AFE in the Mac's RAM).
+- [[measured]] A probe's RAM dump is taken after it ends: `ShutDown`
+  ($6374 in the System heap) has moved and changed the heap by then
+  (the Window Manager port's clip opened wide among them).
 - [[measured]] `WindowList` is `$FFFFFFFF` before `InitWindows`, not nil, and
   0 after; `MenuList` is 0 before `InitMenus`.
 - [[measured]] The exception vectors: the ROM's handlers ($401128 on for

@@ -94,6 +94,16 @@ impl Mac {
         Some((id, self.resource_in(kind, id, chain)?))
     }
 
+    /// A System resource's handle, its data not read: `GetResource` with
+    /// `ResLoad` false, from the System file alone.
+    pub(crate) fn system_resource_unread(&mut self, kind: [u8; 4], id: i16) -> Option<u32> {
+        let load = self.byte(RES_LOAD);
+        self.set_byte(RES_LOAD, 0);
+        let h = self.resource_in(kind, id, &[SYSTEM_REFNUM]);
+        self.set_byte(RES_LOAD, load);
+        h
+    }
+
     fn resource_in(&mut self, kind: [u8; 4], id: i16, chain: &[u16]) -> Option<u32> {
         let file = chain.iter().copied().find(|&r| {
             self.fork_of(r)

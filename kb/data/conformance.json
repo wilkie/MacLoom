@@ -118,15 +118,15 @@
         "records": 3
       },
       "gap": {
-        "agree": 1,
+        "agree": 3,
         "records": 3
       },
       "locked": {
-        "agree": 0,
+        "agree": 1,
         "records": 1
       },
       "ptr": {
-        "agree": 0,
+        "agree": 1,
         "records": 1
       },
       "purge": {
@@ -1125,7 +1125,7 @@
         "records": 1
       },
       "next": {
-        "agree": 8,
+        "agree": 9,
         "records": 9
       }
     },

@@ -14,8 +14,40 @@
 use crate::mac::{Mac, Stop};
 use crate::managers::memory::LOCKED;
 
-/// `AppPacks`: the handles of packages 0 to 7.
+/// `AppPacks`: the handles of packages 0 to 7; and of 8 to 15
+/// [read out: $416FD6].
 const APP_PACKS: u32 = 0xAB8;
+const APP_PACKS_HIGH: u32 = 0xBC8;
+
+impl Mac {
+    /// What making the application's zone does before the program's map
+    /// is read: the System's two `proc` resources asked for, then
+    /// `InitAllPacks` -- each package's handle, 0 to 15, its data not read
+    /// -- each an empty handle in the zone [read out: $40FF2E, $416FB2;
+    /// measured: `compact`'s RAM, seven nil master pointers at the top of
+    /// the first block, the `proc`s' first]. Packages 4, 5 and 7 are the
+    /// ROM's on a Plus, which MacLoom answers itself (`enter`): their
+    /// places left nought.
+    pub(crate) fn init_all_packs(&mut self) {
+        for id in [-16497, -16498] {
+            self.system_resource_unread(*b"proc", id);
+        }
+        for pack in 0..16u32 {
+            let h = if matches!(pack, 4 | 5 | 7) {
+                0
+            } else {
+                self.system_resource_unread(*b"PACK", pack as i16)
+                    .unwrap_or(0)
+            };
+            let slot = if pack < 8 {
+                APP_PACKS + 4 * pack
+            } else {
+                APP_PACKS_HIGH + 4 * (pack - 8)
+            };
+            self.set_long(slot, h);
+        }
+    }
+}
 
 /// The package a Toolbox trap number is, if it is one.
 pub fn number(trap: u16) -> Option<i16> {

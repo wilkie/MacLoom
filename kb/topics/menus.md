@@ -26,6 +26,11 @@ list; `MenuKey` of six characters; each menu drawn by its `MDEF` as
   null byte kept.
 - [[measured]] `MenuKey` takes either case, skips disabled items and
   menus, highlights the menu it finds; a style (`<B`) is not a key.
+- [[read out]] System 6.0.8's `InitWindows` calls `InitMenus` ($ABC0 in
+  the Mac's RAM): the menu list, 12 bytes cleared but `lastRight` 10, is
+  made then. A later `InitMenus` -- the program's -- finds it there and
+  only finds the `MBDF` again and puts the bar's resource ID back to
+  nought ($11AFE) [[probe:compact]].
 - [[read out]] The bar is drawn by the System's `MBDF` 0, run as guest
   code: its messages are 0 draw, 1 hit, 2 calc, 3 init, 4 dispose, 5
   hilite (state in the high word, the menu's offset in the list in the

@@ -143,6 +143,7 @@ fn launch_from_volume(
     // The maps in memory, the System's then the application's above it.
     if let Some(b) = &system_bytes {
         mac.install_map(crate::managers::disk::SYSTEM_REFNUM, b);
+        mac.init_all_packs();
     }
     mac.install_map(crate::managers::disk::APP_REFNUM, &app_bytes);
     mac.launch.path = app_path.to_vec();

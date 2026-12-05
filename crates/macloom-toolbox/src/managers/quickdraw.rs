@@ -47,6 +47,12 @@ const ARROW_AT: u32 = 40 + 68;
 const SCREEN_BITS: u32 = ARROW_AT + 14;
 const RAND_SEED: u32 = SCREEN_BITS + 4;
 const WIDE_OPEN: u32 = RAND_SEED + 4;
+/// Region recording's globals, below `wideOpen`'s region: `rgnBuf`,
+/// `rgnIndex` and `rgnMax` [read out: $40BD88]; and a port's `rgnSave`.
+const RGN_BUF: u32 = 148;
+const RGN_INDEX: u32 = 150;
+const RGN_MAX: u32 = 152;
+const RGN_SAVE: u32 = 96;
 /// The private pattern alignment (`Mac::draw`).
 const PAT_ALIGN: u32 = 168;
 
@@ -95,10 +101,14 @@ pub fn init_graf(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     mac.set_rect(bits + 6, Rect::new(0, 0, 512, 342));
     mac.set_long(globals - RAND_SEED, 1);
     // QuickDraw's private `wideOpen` region, below `randSeed`: the
-    // System's `MBDF` puts the clip back with it [read out: `MBDF` 0].
-    let wide = mac.new_region()?;
-    mac.write_region(wide, &Region::rect(Rect::new(-32767, -32767, 32767, 32767)));
-    mac.set_long(globals - WIDE_OPEN, wide);
+    // System's `MBDF` puts the clip back with it [read out: `MBDF` 0]. Not
+    // in the heap: the region, its master pointer and the handle all in
+    // the globals, 144, 134 and 130 bytes below them [read out: $4087C4].
+    let region = globals - 144;
+    mac.set_word(region, 10);
+    mac.set_rect(region + 2, Rect::new(-32767, -32767, 32767, 32767));
+    mac.set_long(region + 10, region);
+    mac.set_long(globals - WIDE_OPEN, region + 10);
     Ok(Answer::Nothing)
 }
 
@@ -224,9 +234,26 @@ pub fn dispose_rgn(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 
 /// `OpenRgn` (`$A8DA`): what is framed from here is recorded, until
 /// `CloseRgn`.
+///
+/// As the ROM's: the port's `rgnSave` 1, and a buffer of 256 bytes made
+/// for the points -- `rgnBuf`, `rgnMax` and `rgnIndex` among the
+/// QuickDraw globals -- which `CloseRgn` lets go [read out: $40BD7A,
+/// $40BDA8]. MacLoom records the region itself; the buffer is the heap's
+/// as the Mac's is.
 pub fn open_rgn(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
     mac.open_region = Some(Region::empty());
     mac.open_lines.clear();
+    let globals = mac.long(mac.cpu.registers.a[5]);
+    let port = mac.long(globals);
+    if port != 0 {
+        mac.set_long(port + RGN_SAVE, 1);
+    }
+    mac.set_word(globals - RGN_INDEX, 0);
+    mac.set_word(globals - RGN_MAX, 256);
+    let buffer = mac
+        .new_handle_of(256, false)
+        .ok_or_else(|| mac.system_error(25))?;
+    mac.set_long(globals - RGN_BUF, buffer);
     Ok(Answer::Nothing)
 }
 
@@ -238,7 +265,16 @@ pub fn close_rgn(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     // [measured: `rgnlines` `mixed`].
     let lines = std::mem::take(&mut mac.open_lines);
     let r = r.xor(&shapes::lines_region(&lines));
+    let globals = mac.long(mac.cpu.registers.a[5]);
+    let port = mac.long(globals);
+    if port != 0 {
+        mac.set_long(port + RGN_SAVE, 0);
+    }
     mac.write_region(h, &r);
+    let buffer = mac.long(globals - RGN_BUF);
+    if buffer != 0 {
+        mac.dispose_handle_of(buffer);
+    }
     Ok(Answer::Nothing)
 }
 
@@ -315,31 +351,96 @@ fn binary(
     mac: &mut Mac,
     args: &mut Args,
     op: fn(&Region, &Region) -> Region,
+    which: Op,
 ) -> Result<Answer, Stop> {
     let (a, b, dst) = (args.long(mac), args.long(mac), args.long(mac));
     let r = op(&mac.region(a), &mac.region(b));
+    // Where the ROM works it out in full, it does so in a handle of twice
+    // the two regions' sizes, let go once the result is in place
+    // [read out: $40C08E].
+    let scratch = if mac.region_op_in_full(a, b, which) {
+        let size = 2 * (mac.region_size(a) + mac.region_size(b));
+        Some(
+            mac.new_handle_of(size, false)
+                .ok_or_else(|| mac.system_error(25))?,
+        )
+    } else {
+        None
+    };
     mac.write_region(dst, &r);
+    if let Some(h) = scratch {
+        mac.dispose_handle_of(h);
+    }
     Ok(Answer::Nothing)
+}
+
+/// Which of the four a region operation is.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Op {
+    Sect,
+    Diff,
+    Union,
+    Xor,
+}
+
+impl Mac {
+    /// A region's size word.
+    fn region_size(&self, h: u32) -> u32 {
+        u32::from(self.word(self.deref(h)))
+    }
+
+    /// Whether the ROM works a region operation out in full, not by one
+    /// of its short cuts: two equal regions; one empty, for a union, an
+    /// exclusive or, or a difference's second; bounds that do not meet,
+    /// for an intersection or a difference; two rectangles intersected
+    /// [read out: $40BFEE].
+    fn region_op_in_full(&self, a: u32, b: u32, which: Op) -> bool {
+        let equal = a == b || {
+            let n = self.region_size(a);
+            n == self.region_size(b)
+                && self.bytes(self.deref(a), n as usize) == self.bytes(self.deref(b), n as usize)
+        };
+        if equal {
+            return false;
+        }
+        let empty = |h: u32| {
+            let p = self.deref(h);
+            self.word(p + 4) as i16 >= self.word(p + 8) as i16
+        };
+        match which {
+            Op::Union | Op::Xor if empty(b) || empty(a) => return false,
+            Op::Diff if empty(b) => return false,
+            _ => {}
+        }
+        let (ra, rb) = (self.rect(self.deref(a) + 2), self.rect(self.deref(b) + 2));
+        let meet = ra.top.max(rb.top) < ra.bottom.min(rb.bottom)
+            && ra.left.max(rb.left) < ra.right.min(rb.right);
+        match which {
+            Op::Sect | Op::Diff if !meet => false,
+            Op::Sect => !(self.region_size(a) == 10 && self.region_size(b) == 10),
+            _ => true,
+        }
+    }
 }
 
 /// `SectRgn(srcRgnA, srcRgnB, dstRgn)` (`$A8E4`).
 pub fn sect_rgn(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
-    binary(mac, args, Region::sect)
+    binary(mac, args, Region::sect, Op::Sect)
 }
 
 /// `UnionRgn` (`$A8E5`).
 pub fn union_rgn(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
-    binary(mac, args, Region::union)
+    binary(mac, args, Region::union, Op::Union)
 }
 
 /// `DiffRgn` (`$A8E6`).
 pub fn diff_rgn(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
-    binary(mac, args, Region::diff)
+    binary(mac, args, Region::diff, Op::Diff)
 }
 
 /// `XorRgn` (`$A8E7`).
 pub fn xor_rgn(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
-    binary(mac, args, Region::xor)
+    binary(mac, args, Region::xor, Op::Xor)
 }
 
 /// `PtInRgn(pt, rgn): Boolean` (`$A8E8`).

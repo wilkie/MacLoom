@@ -323,6 +323,11 @@ pub fn init_windows(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
     // outline is gray of its own [measured: `wmglobals`].
     mac.set_bytes(DRAG_PATTERN, &[0xFF; 8]);
 
+    // System 6.0.8's patch calls `InitMenus` here, after framing the
+    // screen: the menu list made now [read out: the System's
+    // `InitWindows`, $ABC0 in the Mac's RAM, `_InitMenus` at $AC22].
+    mac.init_menus()?;
+
     let screen = mac.screen_rect();
     let rounded = shapes::round_rect(screen, 16, 16);
     let bar = Region::rect(Rect {
@@ -330,9 +335,22 @@ pub fn init_windows(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
         ..screen
     });
     let gray = rounded.diff(&bar);
+    // The desktop's region as the ROM makes it, with the heap's blocks it
+    // takes meanwhile: recorded (`OpenRgn`'s buffer), then less the bar
+    // (`DiffRgn`'s) [read out: $4115E6 to $41160C].
     let h = mac.new_region()?;
-    mac.write_region(h, &gray);
     mac.set_long(GRAY_RGN, h);
+    let buffer = mac.new_handle_of(256, false);
+    mac.write_region(h, &rounded);
+    if let Some(b) = buffer {
+        mac.dispose_handle_of(b);
+    }
+    let size = rounded.to_bytes().len() as u32 + 10;
+    let scratch = mac.new_handle_of(2 * size, false);
+    mac.write_region(h, &gray);
+    if let Some(b) = scratch {
+        mac.dispose_handle_of(b);
+    }
 
     mac.fill_pattern(&Region::rect(screen).diff(&rounded), [0xFF; 8]);
     mac.fill_pattern(&rounded.sect(&bar), [0; 8]);

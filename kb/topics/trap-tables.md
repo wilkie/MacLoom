@@ -68,6 +68,17 @@ On a Mac Plus (ROM v3, 4 MiB) under System 6.0.8:
   above, and returned from by `RTS` after `TST.W D0`, the exception's SR
   discarded. The Trap Manager's table choice is at `$401FBA` and
   `$401FE4`.
+- [[read out]] [[measured]] `Enqueue` (`$A96F`) and `Dequeue` (`$A96E`)
+  are in the Toolbox's table, at $4019CA and $4019F0, though they take
+  registers: A0 is the element and A1 the queue's header.
+  - `Enqueue` clears the element's link and puts it at the tail.
+  - `Dequeue` unlinks the element, moving the head or tail past it. It
+    leaves the element's own link alone, and answers 0 or −1 (`qErr`) in
+    D0.
+  - Both run with interrupts off and restore the caller's SR, so the
+    condition codes don't show D0 [[probe:queues]].
+
+  Vision 3J calls `Enqueue` itself.
 
 ## Implementation
 

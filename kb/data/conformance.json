@@ -1329,6 +1329,21 @@
     "probe": "qdglobals",
     "system": "System 6.0.8"
   },
+  "queues": {
+    "functions": {
+      "dequeue": {
+        "agree": 5,
+        "records": 5
+      },
+      "enqueue": {
+        "agree": 4,
+        "records": 4
+      }
+    },
+    "machine": "plus",
+    "probe": "queues",
+    "system": "System 6.0.8"
+  },
   "random": {
     "functions": {
       "random": {

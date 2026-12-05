@@ -563,6 +563,9 @@ pub static KEPT: &[Kept] = &[
     y(tb(0xA96B, "_SetCtlAction", 8, 0)),
     y(tb(0xA96C, "_FindControl", 12, 2)),
     y(tb(0xA96D, "_Draw1Control", 4, 0)),
+    // The OS's queues, by registers.
+    y(sel(0xA96E, "_Dequeue")),
+    y(sel(0xA96F, "_Enqueue")),
     // The Event Manager.
     y(tb(0xA970, "_GetNextEvent", 6, 2)),
     y(tb(0xA8B5, "_ScriptUtil", 4, 0)),

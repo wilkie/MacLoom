@@ -1,0 +1,62 @@
+{
+  "probe": "queues",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "4eaa34a275e5f68df9689232b2c388cb000402ea0dc09cf522aa1e251bff559c"
+  },
+  "records": [
+    {
+      "function": "enqueue",
+      "args": "a",
+      "result": "0 aa -???"
+    },
+    {
+      "function": "enqueue",
+      "args": "b",
+      "result": "0 ab b-??"
+    },
+    {
+      "function": "enqueue",
+      "args": "c",
+      "result": "0 ac bc-?"
+    },
+    {
+      "function": "dequeue",
+      "args": "b",
+      "result": "0 ac cc-?"
+    },
+    {
+      "function": "dequeue",
+      "args": "x",
+      "result": "-1 ac cc-?"
+    },
+    {
+      "function": "dequeue",
+      "args": "c",
+      "result": "0 aa -c-?"
+    },
+    {
+      "function": "dequeue",
+      "args": "a",
+      "result": "0 -- -c-?"
+    },
+    {
+      "function": "dequeue",
+      "args": "a again",
+      "result": "-1 -- -c-?"
+    },
+    {
+      "function": "enqueue",
+      "args": "b after",
+      "result": "0 bb ---?"
+    }
+  ]
+}

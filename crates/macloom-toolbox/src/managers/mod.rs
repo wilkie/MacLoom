@@ -18,6 +18,7 @@ pub mod numbers;
 pub mod package;
 pub mod picture;
 pub mod print;
+pub mod queue;
 pub mod quickdraw;
 pub mod resmap;
 pub mod resource;

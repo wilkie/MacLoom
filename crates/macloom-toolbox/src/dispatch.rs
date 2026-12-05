@@ -592,6 +592,8 @@ fn toolbox_selector(number: u16) -> Option<SelectorFn> {
         0x000 => crate::managers::sound::sound_dispatch,
         0x015 => crate::managers::scsi::scsi_dispatch,
         0x032 => toolbox_flush_events,
+        0x16E => crate::managers::queue::dequeue,
+        0x16F => crate::managers::queue::enqueue,
         _ => return None,
     })
 }

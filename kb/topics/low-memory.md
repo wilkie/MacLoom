@@ -146,9 +146,16 @@ fresh implementation of what these do, cited by address.
 - [[read out]] The allocator's walk for a free block ($4106A2) joins each
   free block to the free ones after it by their headers' sizes: a free
   block whose header is nought is joined to itself for ever, and the Mac
-  hangs. Virtus VR writes nought over a block's header in its own heap as
-  it draws its first picture; MacLoom stops there (`Stop::Hang`) rather
-  than spin [observed].
+  hangs. MacLoom stops there (`Stop::Hang`) rather than spin. Virtus VR
+  reaches it in MacLoom: a block's header is nought after its first
+  picture is drawn. The Mac never gets that far [observed: its trap log].
+  Its `DrawPicture` (tick 701) plays a version 2 `PackBitsRgn` ($99): an
+  8-bit pixmap, 360 by 188, with a 256-entry table. The picture goes into
+  an offscreen port (`SetPortBits`: 48 bytes a row, 188 by 360). The
+  System unpacks it row by row (`UnpackBits`) into an 8,648-byte buffer
+  (46 bytes a row), then calls `StdBits`, and an address error follows
+  (tick 745). The same picture drawn to a window does not fail
+  [[probe:pixbig]]. What faults inside `StdBits` is not yet found.
 
 ## Implementation
 

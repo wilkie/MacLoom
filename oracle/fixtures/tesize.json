@@ -1,0 +1,107 @@
+{
+  "probe": "tesize",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "4173c6d9b69cb241744d39faf7937702816b90686d445fe2eff6b167a0479af2"
+  },
+  "records": [
+    {
+      "function": "size",
+      "args": "new",
+      "result": "104 0"
+    },
+    {
+      "function": "size",
+      "args": "set 0",
+      "result": "104 0"
+    },
+    {
+      "function": "size",
+      "args": "set 1",
+      "result": "106 1"
+    },
+    {
+      "function": "size",
+      "args": "set 2",
+      "result": "108 2"
+    },
+    {
+      "function": "size",
+      "args": "set 3",
+      "result": "110 3"
+    },
+    {
+      "function": "size",
+      "args": "set 4",
+      "result": "112 4"
+    },
+    {
+      "function": "size",
+      "args": "set 5",
+      "result": "114 5"
+    },
+    {
+      "function": "size",
+      "args": "set 8",
+      "result": "120 8"
+    },
+    {
+      "function": "size",
+      "args": "set 12",
+      "result": "128 12"
+    },
+    {
+      "function": "size",
+      "args": "set 20",
+      "result": "144 20"
+    },
+    {
+      "function": "size",
+      "args": "set 60",
+      "result": "224 60"
+    },
+    {
+      "function": "size",
+      "args": "set 20",
+      "result": "144 20"
+    },
+    {
+      "function": "size",
+      "args": "set 12",
+      "result": "128 12"
+    },
+    {
+      "function": "size",
+      "args": "set 5",
+      "result": "114 5"
+    },
+    {
+      "function": "size",
+      "args": "set 1",
+      "result": "106 1"
+    },
+    {
+      "function": "size",
+      "args": "set 0",
+      "result": "106 0"
+    },
+    {
+      "function": "size",
+      "args": "set 3",
+      "result": "112 3"
+    },
+    {
+      "function": "size",
+      "args": "key",
+      "result": "112 3"
+    }
+  ]
+}

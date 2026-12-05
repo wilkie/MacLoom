@@ -18,6 +18,7 @@
 use crate::dispatch::{Answer, Args};
 use crate::mac::{Arg, Mac, Stop};
 use crate::managers::event::Event;
+use crate::managers::memory::{LOCKED, PURGEABLE};
 use crate::quickdraw::rect::{Point, Rect};
 use crate::quickdraw::region::Region;
 
@@ -222,6 +223,12 @@ impl Mac {
         let port_rect = self.rect(d + 16);
         let te = self.te_new(port_rect, port_rect)?;
         self.set_long(d + TEXT_H, te);
+        // Its own text given up at once, the handle left in the record
+        // until an edit item's takes its place (the ROM, $414B2E-$414B32)
+        // [observed: the Mac's heap under Disk Copy, no empty handle by
+        // each dialog's record].
+        let own_text = self.long(self.deref(te) + 62);
+        self.dispose_handle_of(own_text);
         self.set_word(d + EDIT_FIELD, 0xFFFF);
         self.set_word(d + EDIT_OPEN, 0);
         self.set_word(d + A_DEF_ITEM, 1);
@@ -607,9 +614,10 @@ impl Mac {
                 self.dispose_handle_of(item.handle);
             }
         }
+        // The record alone, not its text: an item's, or the one given up
+        // when the dialog was made (`CloseDialog`, $414CB4-$414CBE).
         let te = self.long(d + TEXT_H);
-        let text = self.long(self.deref(te) + 62);
-        for h in [text, te, self.long(d + ITEMS)] {
+        for h in [te, self.long(d + ITEMS)] {
             self.dispose_handle_of(h);
         }
         self.alert_extras.remove(&d);
@@ -1200,24 +1208,106 @@ pub fn show_d_item(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     d_item_shown(mac, args, true)
 }
 
-/// `CouldDialog(dialogID)` (`$A979`) and `FreeDialog` (`$A97A`): a dialog's
-/// resources made unpurgeable, and purgeable again, for a disk about to be
-/// ejected [documented: Inside Macintosh I-415]. MacLoom never purges a
-/// resource: nothing to do.
+/// `CouldDialog(dialogID)` (`$A979`): the dialog's `DLOG`, its `DITL` and
+/// the resources its items name made unpurgeable, for a disk about to be
+/// ejected [documented: Inside Macintosh I-415; read out: the ROM's
+/// $414D5A].
 pub fn could_dialog(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
-    let _id = args.signed(mac);
+    let id = args.signed(mac);
+    mac.could(*b"DLOG", id, 18, false);
     Ok(Answer::Nothing)
 }
 
-/// `CouldAlert(alertID)` (`$A989`) and `FreeAlert` (`$A98A`): the same for
-/// an alert's.
+/// `CouldAlert(alertID)` (`$A989`): the same for an alert's `ALRT`
+/// ($414D68).
 pub fn could_alert(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
-    let _id = args.signed(mac);
+    let id = args.signed(mac);
+    mac.could(*b"ALRT", id, 8, false);
     Ok(Answer::Nothing)
 }
 
-/// `FreeDialog(dialogID)` (`$A97A`).
+/// `FreeDialog(dialogID)` (`$A97A`): each purgeable again as its
+/// attributes have it ($414DB4).
 pub fn free_dialog(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
-    let _id = args.signed(mac);
+    let id = args.signed(mac);
+    mac.could(*b"DLOG", id, 18, true);
     Ok(Answer::Nothing)
+}
+
+/// `FreeAlert(alertID)` (`$A98A`) ($414DC2).
+pub fn free_alert(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
+    let id = args.signed(mac);
+    mac.could(*b"ALRT", id, 8, true);
+    Ok(Answer::Nothing)
+}
+
+impl Mac {
+    /// `CouldDialog`'s and `FreeDialog`'s work, as the ROM does it: the
+    /// template (its `DITL`'s ID the word at `items_at`) left unlocked and
+    /// made unpurgeable; the `DITL` unpurgeable; then each item's resource
+    /// -- a control's `CDEF` (its `CNTL` and that's `procID`, for a
+    /// resource control; else the ID its type's low bits make), an icon's
+    /// `ICON`, a picture's `PICT` ($415098). `free` puts back each one's
+    /// purgeable bit from its attributes ($415126) instead. Last the ROM
+    /// asks for `WDEF` 0.
+    fn could(&mut self, kind: [u8; 4], id: i16, items_at: u32, free: bool) {
+        let keep = |mac: &mut Mac, h: u32| {
+            if h == 0 {
+                return;
+            }
+            let flags = mac.byte(h);
+            if free {
+                let purgeable = crate::managers::resource::resource_attributes(mac, h)
+                    .is_some_and(|a| a & 0x20 != 0);
+                if purgeable {
+                    mac.set_byte(h, flags | PURGEABLE);
+                }
+            } else {
+                mac.set_byte(h, flags & !PURGEABLE);
+            }
+        };
+        let Some(t) = self.resource(kind, id).filter(|&t| t != 0) else {
+            return;
+        };
+        let flags = self.byte(t);
+        self.set_byte(t, flags & !LOCKED);
+        keep(self, t);
+        let ditl_id = self.word(self.deref(t) + items_at) as i16;
+        if let Some(d) = self.resource(*b"DITL", ditl_id).filter(|&d| d != 0) {
+            keep(self, d);
+            let count = i32::from(self.word(self.deref(d)) as i16) + 1;
+            let mut at = 2;
+            for _ in 0..count.max(0) {
+                let p = self.deref(d) + at;
+                let (kind, len) = (self.byte(p + 12), u32::from(self.byte(p + 13)));
+                let data = self.word(p + 14) as i16;
+                let wanted = if kind & 4 != 0 {
+                    if kind & 3 == 3 {
+                        let cntl = self.resource(*b"CNTL", data).unwrap_or(0);
+                        keep(self, cntl);
+                        (cntl != 0).then(|| (*b"CDEF", self.word(self.deref(cntl) + 16) as i16))
+                    } else {
+                        Some((*b"CDEF", i16::from(kind & 3)))
+                    }
+                } else if kind & 0x20 != 0 {
+                    Some((*b"ICON", data))
+                } else if kind & 0x40 != 0 {
+                    Some((*b"PICT", data))
+                } else {
+                    None
+                };
+                if let Some((k, i)) = wanted {
+                    let h = self.resource(k, i).unwrap_or(0);
+                    keep(self, h);
+                }
+                at += 14 + len + (len & 1);
+            }
+        }
+        // The System's `GetResource` ($90A6) sets `ROMMapInsert` for this
+        // one call (its return $414D56, `CouldDialog`'s or `FreeDialog`'s
+        // beyond it): the ROM's `WDEF` 0, locked, never purgeable [observed:
+        // the Mac's System map under Disk Copy, its own `WDEF` 0 never read].
+        let wdef = self.rom_resource(*b"WDEF", 0).unwrap_or(0);
+        keep(self, wdef);
+    }
 }

@@ -402,7 +402,7 @@
   "dlgte": {
     "functions": {
       "te": {
-        "agree": 16,
+        "agree": 20,
         "records": 20
       }
     },
@@ -2325,6 +2325,17 @@
     },
     "machine": "plus",
     "probe": "tesetstyle",
+    "system": "System 6.0.8"
+  },
+  "tesize": {
+    "functions": {
+      "size": {
+        "agree": 18,
+        "records": 18
+      }
+    },
+    "machine": "plus",
+    "probe": "tesize",
     "system": "System 6.0.8"
   },
   "testyle": {

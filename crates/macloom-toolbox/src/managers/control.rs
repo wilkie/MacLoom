@@ -68,11 +68,20 @@ impl Mac {
         list
     }
 
-    /// Calls a control's definition procedure, in its owner's port.
+    /// Calls a control's definition procedure, in its owner's port: read in
+    /// again if it was purged, and locked only while it runs, as the ROM
+    /// calls it ($412E42-$412E68) [observed: the Mac's heap under Disk
+    /// Copy, its `CDEF` 0 unlocked].
     fn call_cdef(&mut self, c: u32, message: u16, param: u32) -> Result<u32, Stop> {
         let proc = self.long(self.ctl(c) + DEF_PROC);
         let variant = (proc >> 24) as u16;
-        let code = self.deref(proc & 0x00FF_FFFF);
+        let h = proc & 0x00FF_FFFF;
+        if self.long(h) & 0x00FF_FFFF == 0 {
+            self.load_resource_handle(h)?;
+        }
+        let flags = self.byte(h);
+        self.set_byte(h, flags | crate::managers::memory::LOCKED);
+        let code = self.deref(h);
         let owner = self.long(self.ctl(c) + OWNER);
         let saved = self.the_port();
         self.set_the_port(owner);
@@ -86,6 +95,8 @@ impl Mac {
             ],
             4,
         );
+        let flags = self.byte(h);
+        self.set_byte(h, flags & !crate::managers::memory::LOCKED);
         self.set_the_port(saved);
         result
     }
@@ -202,8 +213,6 @@ fn make_control_in(
     let cdef = mac
         .resource(*b"CDEF", proc_id >> 4)
         .ok_or_else(|| Stop::Unsupported(format!("NewControl: no CDEF {}", proc_id >> 4)))?;
-    let flags = mac.byte(cdef) | crate::managers::memory::LOCKED;
-    mac.set_byte(cdef, flags);
     let p = mac.deref(c);
     mac.set_long(p + NEXT, mac.long(w + CONTROL_LIST));
     mac.set_long(w + CONTROL_LIST, c);

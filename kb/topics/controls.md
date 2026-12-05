@@ -58,6 +58,11 @@ the screen too.
   given the point pressed; the offset, pinned to the limits along the axis,
   goes to its `posCntl`, which sets the value itself (`SetCtlValue`).
 
+- [[read out]] The Control Manager locks a control's `CDEF` only while
+  it runs, reading it in again first if it was purged ($412E42-$412E68,
+  `LoadResource` with `ROMMapInsert`) [observed: the Mac's heap under Disk
+  Copy, `CDEF` 0 unlocked].
+
 ## Implementation
 
 `crates/macloom-toolbox/src/managers/control.rs`. The definition procedure

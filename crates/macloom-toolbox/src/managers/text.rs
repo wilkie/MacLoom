@@ -97,10 +97,17 @@ impl Mac {
         if font_type & 1 != 0 {
             return;
         }
-        let count = u32::from(self.word(p + 4).wrapping_sub(self.word(p + 2)).wrapping_add(3)) * 2;
+        let count = u32::from(
+            self.word(p + 4)
+                .wrapping_sub(self.word(p + 2))
+                .wrapping_add(3),
+        ) * 2;
         let high = self.word(p + 10) as i16;
-        let ow_t_loc = if high > 0 { u32::from(high as u16) << 16 } else { 0 }
-            | u32::from(self.word(p + 16));
+        let ow_t_loc = if high > 0 {
+            u32::from(high as u16) << 16
+        } else {
+            0
+        } | u32::from(self.word(p + 16));
         let ow_table = ow_t_loc.wrapping_add(8).wrapping_mul(2);
         let locations = ow_table.wrapping_sub(count);
         let (mut table, mut size) = (ow_table + count, ow_table + 2 * count);
@@ -116,7 +123,11 @@ impl Mac {
         let rows = u32::from(self.word(p + 14));
         let row_bytes = u32::from(self.word(p + 24)) * 2;
         let left = |bits: i32| -> u32 {
-            if bits <= 0 { 0 } else { (0xFFFF_u32 << (16 - bits.min(16))) & 0xFFFF }
+            if bits <= 0 {
+                0
+            } else {
+                (0xFFFF_u32 << (16 - bits.min(16))) & 0xFFFF
+            }
         };
         for i in 0..count / 2 - 1 {
             let at = p + locations + 2 * i;

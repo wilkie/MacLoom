@@ -238,6 +238,9 @@ const TX_SIZE: u32 = 80;
 const IN_PORT: u32 = 82;
 const N_LINES: u32 = 94;
 const LINE_STARTS: u32 = 96;
+/// A new record's size, room for four line starts: the System's `TENew`
+/// ($D906) [measured: `tesize`].
+const TE_REC_SIZE: u32 = 104;
 
 // The same in a GrafPort.
 const PORT_TX_FONT: u32 = 68;
@@ -467,7 +470,22 @@ impl Mac {
             dest.right - dest.left,
             &mut |mac: &mut Self, a, b| mac.te_width(h, &text, a, b),
         )?;
-        self.resize_handle(h, LINE_STARTS + 2 * (lines.len() as u32 + 1));
+        // The record grows and shrinks by a word a line, the line starts
+        // spliced in by `Munger`; an empty text splices nothing. Then, with
+        // eight or more starts to spare, it shrinks to fit ($FD82)
+        // [measured: `tesize`].
+        let old_lines = u32::from(self.word(self.deref(h) + N_LINES));
+        let had = self.handle_size(h).unwrap_or(TE_REC_SIZE);
+        let n = lines.len() as u32;
+        let mut want = if len == 0 {
+            had
+        } else {
+            (had + 2 * n).saturating_sub(2 * old_lines)
+        };
+        if want.saturating_sub(TE_REC_SIZE) / 2 >= n + 8 {
+            want = TE_REC_SIZE + 2 * n;
+        }
+        self.resize_handle(h, want.max(LINE_STARTS + 2 * (n + 1)));
         let te = self.deref(h);
         self.set_word(te + N_LINES, lines.len() as u16);
         for (n, l) in lines.iter().enumerate() {
@@ -639,7 +657,7 @@ impl Mac {
 
 fn te_new_in(mac: &mut Mac, dest: Rect, view: Rect) -> Result<u32, Stop> {
     let h = mac
-        .new_handle_of(LINE_STARTS + 2, true)
+        .new_handle_of(TE_REC_SIZE, true)
         .ok_or_else(|| Stop::Unsupported("TENew: no room".into()))?;
     let text = mac
         .new_handle_of(0, true)

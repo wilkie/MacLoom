@@ -570,6 +570,19 @@ fn key_of(mac: &Mac, h: u32) -> Option<([u8; 4], i16, u16)> {
 /// `resProtected` 8, `resPreload` 4, `resChanged` 2.
 pub fn get_res_attrs(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let h = args.long(mac);
+    let attrs = resource_attributes(mac, h);
+    if let Some(a) = attrs {
+        mac.res_err(0);
+        Ok(Answer::Word(u16::from(a)))
+    } else {
+        mac.res_err(RES_NOT_FOUND);
+        Ok(Answer::Word(0))
+    }
+}
+
+/// A loaded resource's attributes, from its file's map or, for one in
+/// MacLoom's ROM space, the ROM's.
+pub(crate) fn resource_attributes(mac: &Mac, h: u32) -> Option<u8> {
     let attrs = key_of(mac, h).and_then(|(kind, id, file)| {
         mac.fork_of(file)?
             .get(macloom_rsrc::OsType(kind), id)
@@ -578,19 +591,12 @@ pub fn get_res_attrs(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     // A ROM resource's: `resSysHeap`, `resLocked` and `resProtected`, as
     // the ROM's map has them [measured: the Mac's RAM, Disk Copy 4.2's
     // run, `WDEF` 0's $58].
-    let attrs = attrs.or_else(|| {
+    attrs.or_else(|| {
         mac.rom_resources
             .values()
             .any(|&r| r == h)
             .then_some(ROM_ATTRIBUTES)
-    });
-    if let Some(a) = attrs {
-        mac.res_err(0);
-        Ok(Answer::Word(u16::from(a)))
-    } else {
-        mac.res_err(RES_NOT_FOUND);
-        Ok(Answer::Word(0))
-    }
+    })
 }
 
 /// `SetResAttrs(theResource, attrs)` (`$A9A7`): its attributes in the map

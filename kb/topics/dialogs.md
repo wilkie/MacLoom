@@ -62,10 +62,29 @@ item, event and answer agreeing.
   2 bytes off, so the filter writes its answer 6 bytes too high, and its
   "requires System 7" alert goes at once on the Mac (`ModalDialog` at
   $414BF2-$414C18).
-- [[documented]] `CouldAlert` and `FreeAlert` ($A989, $A98A), like
-  `CouldDialog`, keep an alert's resources in memory, and `InitPack` and
-  `InitAllPacks` ($A9E5, $A9E6) a package's. MacLoom never purges them
-  and finds a package at its call: nothing to do.
+- [[read out]] `CouldDialog` and `CouldAlert` ($414D5A, $414D68) get the
+  `DLOG` or `ALRT`, unlocked and unpurgeable; then the `DITL` it names
+  (word 18, word 8), unpurgeable. Then each item's resource is made
+  unpurgeable ($415098):
+  - a control's `CDEF` (a resource control's `CNTL` first, then the
+    `CDEF` of the `CNTL`'s `procID`; otherwise the ID the item type's low
+    two bits give);
+  - an icon's `ICON`;
+  - a picture's `PICT`.
+
+  Last comes `GetResource('WDEF', 0)`, for which the System's
+  `GetResource` ($90A6) sets `ROMMapInsert`, so the ROM's is used.
+  `FreeDialog` and `FreeAlert` ($414DB4, $414DC2) set each one purgeable
+  again where its attributes say so ($415126) [observed: Disk Copy's five
+  `ALRT`s, two `DLOG`s and their `DITL`s kept through its `PurgeMem` on
+  the Mac, the System's `WDEF` 0 never read]. `InitPack` and `InitAllPacks`
+  ($A9E5, $A9E6) keep a package's resources in memory; MacLoom finds a
+  package at its call, so there is nothing to do.
+- [[read out]] `NewDialog` disposes the text handle `TENew` gave its
+  record at once ($414B2E-$414B32). The record keeps the stale handle
+  until an edit item's text takes its place. `CloseDialog` disposes the
+  record alone, not its `hText` ($414CB4-$414CBE) [observed: the Mac's
+  heap under Disk Copy, no empty handle beside any dialog's record].
 
 - [[read out]] `ParamText` (the ROM's $414E0E) works from `^3` to `^0`:
   a nil text leaves that handle in `DAStrings` as it was, and any other

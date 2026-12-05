@@ -1,7 +1,7 @@
 ---
 kind: topic
 name: TextEdit
-probes: [textbox, tebreaks, tehook, tecontin, tesetstyle]
+probes: [textbox, tebreaks, tehook, tecontin, tesetstyle, tesize]
 source: crates/macloom-toolbox/src/managers/textedit.rs
 ---
 
@@ -79,6 +79,14 @@ agreeing]:
 - [[measured]] `TECalText` takes the text's length from its handle: a
   program may fill `hText` itself and call it -- TeachText reads a document
   so, and never writes `teLength` [corpus: `teachtext-notes`].
+- [[measured]] `TENew` makes the record 104 bytes, room for four line
+  starts. Each recalculation splices the new line starts in with `Munger`,
+  so the record grows or shrinks by a word a line (`nLines` 0 to 60 and
+  back: 104 + 2 x nLines). An empty text splices nothing, and the record
+  keeps its size: 106 after one line goes to none, then 112 for three
+  lines. With eight or more starts to spare, the record shrinks to fit,
+  104 + 2 x nLines (the System's TextEdit, $FD82-$FDC0)
+  [[probe:tesize]].
 
 - [[measured]] TextEdit's hooks `TEDoText` ($A70) and `TERecal` ($A74)
   are -1 from the boot until `TEInit` sets them -- the ROM's code in the

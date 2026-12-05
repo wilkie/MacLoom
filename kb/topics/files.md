@@ -34,6 +34,14 @@ On a Mac Plus under System 6.0.8, booted from the oracle's own disk
   the block's 80 bytes [[probe:finfoindex]]. Jam Session keeps an 80-byte
   block below its frame: a folder's 104-byte record wrote over its return
   address.
+- [[measured]] `GetFileInfo` with an index of 0 or below looks up the name.
+  Only files are found: a folder's name, or an empty one, gives `fnfErr`
+  (−43), and nothing in the block is written. `GetCatInfo`'s "−1 means the
+  folder" rule does not apply. A name with a colon inside but not in front
+  ("FN Neg:f") is a full path: its volume isn't found, so `nsvErr` (−35)
+  [[probe:finfoneg]]. A Director projector, Apple Personal Diagnostics'
+  demo, asks `GetFileInfo` about "System Folder" at index −1. On the Mac it
+  isn't found, and the projector goes on to its movie.
 - [[documented]] A full path names its own volume, whatever the reference
   says, and `GetVolInfo` with no index takes a path's volume before the
   reference [Inside Macintosh IV-99, IV-104; observed: Mechanical Anarchy

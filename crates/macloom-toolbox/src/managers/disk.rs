@@ -695,7 +695,10 @@ fn set_cat_info(mac: &mut Mac) -> Result<(), Stop> {
 /// `ioDirID` is read.
 fn cat_info(mac: &mut Mac, files_only: bool, hfs: bool) -> Result<(), Stop> {
     let pb = mac.cpu.registers.a[0];
-    let index = mac.word(pb + 28) as i16;
+    // `GetFileInfo` looks up by name at any index not above 0, and finds
+    // files alone: a folder's name, or none, is not found [measured:
+    // `finfoneg`; observed: Apple Personal Diagnostics' Director demo].
+    let index = (mac.word(pb + 28) as i16).max(if files_only { 0 } else { -1 });
     let vref = mac.word(pb + IO_VREF_NUM) as i16;
     let dir = if hfs { mac.long(pb + IO_DIR_ID) } else { 0 };
     let name = name_at(mac, pb);
@@ -729,7 +732,9 @@ fn cat_info(mac: &mut Mac, files_only: bool, hfs: bool) -> Result<(), Stop> {
             folder.and_then(|f| disk.volume.by_id(f).cloned())
         }
         std::cmp::Ordering::Equal => match disk.resolve(vref, dir, &name) {
-            Ok((parent, last)) if last.is_empty() => disk.volume.by_id(parent).cloned(),
+            Ok((parent, last)) if last.is_empty() => {
+                disk.volume.by_id(parent).filter(is_file).cloned()
+            }
             Ok((parent, last)) => disk.volume.lookup(parent, &last).filter(is_file).cloned(),
             Err(e) => return done(mac, e),
         },

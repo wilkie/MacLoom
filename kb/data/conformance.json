@@ -661,6 +661,21 @@
     "probe": "finfoindex",
     "system": "System 6.0.8"
   },
+  "finfoneg": {
+    "functions": {
+      "h": {
+        "agree": 8,
+        "records": 8
+      },
+      "p": {
+        "agree": 4,
+        "records": 4
+      }
+    },
+    "machine": "plus",
+    "probe": "finfoneg",
+    "system": "System 6.0.8"
+  },
   "fixatan2": {
     "functions": {
       "FixATan2": {

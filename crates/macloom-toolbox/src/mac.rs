@@ -289,11 +289,24 @@ impl Mac {
     /// address, MacLoom's `RETURN_ADDRESS`. The registers are as they were
     /// after, but for the result read off the stack.
     pub fn call_guest(&mut self, address: u32, args: &[Arg], result: u32) -> Result<u32, Stop> {
+        self.call_guest_from(address, args, result, 0)
+    }
+
+    /// `call_guest`, the room for the result holding `initial` (its low
+    /// `result` bytes) rather than zero, as a caller in the ROM leaves it.
+    pub fn call_guest_from(
+        &mut self,
+        address: u32,
+        args: &[Arg],
+        result: u32,
+        initial: u32,
+    ) -> Result<u32, Stop> {
         let saved = self.cpu.registers.clone();
         let mut sp = self.cpu.registers.sp().wrapping_sub(result);
         let result_at = sp;
         for i in 0..result {
-            self.set_byte(result_at + i, 0);
+            let byte = initial >> (8 * (result - 1 - i));
+            self.set_byte(result_at + i, byte as u8);
         }
         for arg in args {
             match *arg {

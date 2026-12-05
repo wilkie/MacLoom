@@ -386,10 +386,20 @@ impl Mac {
             };
             if filter != 0 {
                 self.set_word(scratch + 16, 0);
-                let result = self.call_guest(
+                // The room for the filter's answer is not cleared: it holds
+                // the low word of the front window, which the ROM fetched
+                // into the same place just before. A filter that leaves it
+                // alone answers by that word's high byte [read out: the
+                // Plus ROM, $414BE0-$414C18; observed: YellowView's filter,
+                // whose System 7 `DialogDispatch` calls (`FixMul` here) put
+                // its own answer elsewhere, its alert gone at once on the
+                // Mac].
+                let front = self.front_window();
+                let result = self.call_guest_from(
                     filter,
                     &[Arg::Long(d), Arg::Long(scratch), Arg::Long(scratch + 16)],
                     2,
+                    front & 0xFFFF,
                 )?;
                 if result >> 8 != 0 {
                     break self.word(scratch + 16) as i16;

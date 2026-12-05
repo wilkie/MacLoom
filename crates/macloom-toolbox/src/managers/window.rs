@@ -694,12 +694,17 @@ pub fn hilite_window(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 
 /// `FrontWindow: WindowPtr` (`$A924`): the first visible window.
 pub fn front_window(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
-    let front = mac
-        .windows()
-        .into_iter()
-        .find(|&w| mac.flag(w, VISIBLE))
-        .unwrap_or(0);
-    Ok(Answer::Long(front))
+    Ok(Answer::Long(mac.front_window()))
+}
+
+impl Mac {
+    /// The first visible window, or 0 (`FrontWindow`).
+    pub(crate) fn front_window(&self) -> u32 {
+        self.windows()
+            .into_iter()
+            .find(|&w| self.flag(w, VISIBLE))
+            .unwrap_or(0)
+    }
 }
 
 /// `GetWMgrPort(VAR wPort)` (`$A910`).

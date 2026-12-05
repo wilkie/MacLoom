@@ -52,6 +52,16 @@ item, event and answer agreeing.
   own where none is given). Black Night posts an `app3Evt` that its filter
   would act on, opening its terminal window; on the Mac it waits in the
   queue while the registration dialog is up.
+- [[read out]] The room for the filter's Boolean is never cleared. The
+  ROM reserves six bytes, `GetNextEvent`'s answer in the lowest two, then
+  calls `FrontWindow` into the lowest four: the filter's room is the low
+  word of the front window's pointer. A filter that leaves its answer
+  alone says true when that word's high byte is not 0. YellowView's
+  filter calls System 7's `DialogDispatch` ($AA68), which on the Plus is
+  `FixMul` (the Toolbox number taken mod 512). Each call leaves the stack
+  2 bytes off, so the filter writes its answer 6 bytes too high, and its
+  "requires System 7" alert goes at once on the Mac (`ModalDialog` at
+  $414BF2-$414C18).
 - [[documented]] `CouldAlert` and `FreeAlert` ($A989, $A98A), like
   `CouldDialog`, keep an alert's resources in memory, and `InitPack` and
   `InitAllPacks` ($A9E5, $A9E6) a package's. MacLoom never purges them

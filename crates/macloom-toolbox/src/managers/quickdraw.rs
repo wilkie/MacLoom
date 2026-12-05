@@ -163,8 +163,7 @@ pub fn close_port(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let port = args.long(mac);
     for at in [VIS_RGN, CLIP_RGN] {
         let h = mac.long(port + at);
-        let block = mac.deref(h);
-        mac.heap.blocks.remove(&block);
+        mac.dispose_handle_of(h);
     }
     Ok(Answer::Nothing)
 }
@@ -219,9 +218,7 @@ pub fn new_rgn(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
 /// `DisposeRgn(rgn)` (`$A8D9`).
 pub fn dispose_rgn(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let h = args.long(mac);
-    let block = mac.deref(h);
-    mac.heap.blocks.remove(&block);
-    mac.set_long(h, 0);
+    mac.dispose_handle_of(h);
     Ok(Answer::Nothing)
 }
 
@@ -1797,9 +1794,7 @@ pub fn close_poly(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
 /// `KillPoly(poly)` (`$A8CD`).
 pub fn kill_poly(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let h = args.long(mac);
-    let block = mac.deref(h);
-    mac.heap.blocks.remove(&block);
-    mac.set_long(h, 0);
+    mac.dispose_handle_of(h);
     Ok(Answer::Nothing)
 }
 

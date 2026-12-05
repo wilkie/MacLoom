@@ -139,7 +139,7 @@ impl Mac {
             return Ok(());
         }
         let scratch = self
-            .allocate(10, true)
+            .scratch_allocate(10)
             .ok_or_else(|| Stop::Unsupported("CalcMenuSize: no room".into()))?;
         let code = self.deref(proc);
         let wmgr = self.long(macloom_machine::lowmem::WMGR_PORT);
@@ -157,7 +157,7 @@ impl Mac {
             0,
         );
         self.set_the_port(saved);
-        self.heap.blocks.remove(&scratch);
+        self.dispose_block(scratch);
         result.map(|_| ())
     }
 
@@ -704,9 +704,7 @@ pub fn check_item(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 pub fn dispose_menu(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let m = args.long(mac);
     if m != 0 {
-        let p = mac.deref(m);
-        mac.heap.blocks.remove(&p);
-        mac.set_long(m, 0);
+        mac.dispose_handle_of(m);
     }
     Ok(Answer::Nothing)
 }
@@ -889,7 +887,7 @@ impl Mac {
 pub fn menu_select(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let _start = args.long(mac);
     let scratch = mac
-        .allocate(10, true)
+        .scratch_allocate(10)
         .ok_or_else(|| Stop::Unsupported("MenuSelect: no room".into()))?;
     let (rect, item) = (scratch, scratch + 8);
     let mut open: u32 = 0;
@@ -932,7 +930,7 @@ pub fn menu_select(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
         }
         0
     };
-    mac.heap.blocks.remove(&scratch);
+    mac.dispose_block(scratch);
     Ok(Answer::Long(answer))
 }
 

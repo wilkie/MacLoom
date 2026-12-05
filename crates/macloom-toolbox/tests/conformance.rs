@@ -171,15 +171,23 @@ const KNOWN_GAPS: &[(&str, &str)] = &[
     ),
     (
         "moremasters:next",
-        "the Mac puts MoreMasters's block, nonrelocatable, as low in the heap as it can, moving relocatable blocks up out of its way; MacLoom's heap moves nothing and puts it at its end: the first master pointer after each MoreMasters is elsewhere: 7 of 9 records",
+        "MoreMasters's block goes as low in the heap as it can, as the Mac's does, but the heap's low blocks -- the Toolbox's own, as the probe's start leaves them -- are not yet all the Mac's, and the hole it takes is $18 lower: 8 of 9 records",
     ),
     (
         "iospace:far",
         "the IWM's space reads the floppy's data as the disk turns, which MacLoom has as $FF throughout: 29 of 38 records",
     ),
     (
-        "altscreen:global",
-        "HeapEnd is how far the heap has grown by the probe's records, the Toolbox's own allocations, which MacLoom's do not yet match ($2108 apart): 12 of 13 records",
+        "compact:gap",
+        "where handles land among the heap's low blocks -- the Toolbox's own, as the probe's start leaves them (the Window Manager port's clip region the Mac's wide open by then, MacLoom's the desktop's) -- which MacLoom's do not yet all match: 1 of 3 records",
+    ),
+    (
+        "compact:locked",
+        "as compact:gap: the handles land in a different hole: 0 of 1 records",
+    ),
+    (
+        "compact:ptr",
+        "as compact:gap: the handle lands in a different hole, so the pointer, made as low as it goes (the same place as on the Mac), is $56 nearer it: 0 of 1 records",
     ),
     (
         "scriptvars:env",

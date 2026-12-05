@@ -33,15 +33,41 @@ begins:
   [[probe:sysmap]]. MacLoom puts the first two at the Mac's addresses and
   the rest past $8000 [[inferred]]. Disk Copy 4.2 shows `CompactMem`'s
   answer as its "Total available space": once 17190 bytes short of the
-  Mac's, now 86 [[observed]] -- MacLoom neither purges nor compacts.
+  Mac's, now 86 [[observed]]. MacLoom's stretch of the System heap is a
+  zone of its own, compacted and reused as the Mac's is; `,SYS`
+  allocations and MacLoom's own scratch room come from it.
 - [[measured]] Master pointers: 64 to a block, given out from the block's
   top down; `MoreMasters` adds a block (264 bytes of the heap) whose top
   one is given next, before any left in the older blocks; a disposed
-  handle's master pointer is the next given [[probe:moremasters]]. Where
-  the Mac puts the block -- low, moving relocatable blocks up -- MacLoom
-  does not follow: it goes at the heap's end. AutoLaunch Pro calls
+  handle's master pointer is the next given [[probe:moremasters]]. The
+  block goes low, relocatable blocks moved out of its way, as any
+  nonrelocatable block does; MacLoom's hole is still $18 lower than the
+  Mac's. AutoLaunch Pro calls
   `MoreMasters` four times and later jumps to an address a heap pointer
   makes [[observed]].
+- [[measured]] As `main` begins, the application zone ends $4BF4 above
+  `ApplZone`, from floppy and hard disk alike ($28640 from a floppy), and
+  `zcbFree` is $FC2 [[probe:sysmap]] [[probe:sysmaphd]]: the zone the
+  Segment Loader makes, grown once for the code it loads. `SegHiEnable`
+  ($BB2) is $FF, so `LoadSeg` moves each unlocked segment high
+  (`MoveHHi`) before it locks it ($40F456); CODE 1 then lies at $2544C on
+  both machines. `UnloadSeg` only unlocks ($40F4E0).
+- [[measured]] Compaction, purging and growth: a nonrelocatable block is
+  made low, the movable ones in its way moved up; a locked block stays
+  [[probe:compact]] (three gaps remain, see the conformance list).
+  [[read out]] `MaxMem` compacts and purges without growing and answers
+  in A0 the room the zone can still grow by ($41003C); `StackSpace` is the
+  stack pointer less the zone's end ($41009E); `NewPtr` and `NewHandle`
+  make no size check -- a huge request is refused only once the zone is
+  grown, purged and compacted ($4106FE). [[observed]] Jam Session asks
+  for $7FFFFFFF bytes and goes on when told there is no room.
+- [[observed]] What MacLoom moves under a program it must find again:
+  programs unlock running code (Labyrinth), keep the item list a
+  `CheckLoad` patch moves (the Anubis installer), make TextEdit records in
+  zones of their own (Apple Personal Diagnostics) and regions on the stack
+  (Virtus VR). A handle's zone is its master pointer less the relative
+  handle in its block's header ($410470), never assumed to be the
+  application's.
 - [[measured]] `WindowList` is `$FFFFFFFF` before `InitWindows`, not nil, and
   0 after; `MenuList` is 0 before `InitMenus`.
 - [[measured]] The exception vectors: the ROM's handlers ($401128 on for
@@ -75,7 +101,13 @@ begins:
 
 ## Inside the ROM
 
-Not yet read.
+The Memory Manager lies at $40FE00-$410E00. Read so far: `Compact`
+($4107B2), `MakeSpace` ($410662; no growth and no grow-zone call when D2
+is nought), `BkAlloc` ($4106FE), `MaxMem` ($41003C), `StackSpace`
+($41009E), `MoveHHi` ($41028C; it compacts the whole zone, $41045A) and
+the Segment Loader's `LoadSeg` and `UnloadSeg` ($40F456, $40F4E0).
+MacLoom's zone (`crates/macloom-toolbox/src/managers/memory.rs`) is a
+fresh implementation of what these do, cited by address.
 
 ## Implementation
 

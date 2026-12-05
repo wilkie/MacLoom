@@ -13,6 +13,8 @@
  *   none -- and its master pointer's flags byte. MBDF 0 (InitMenus's),
  *   KCHR 0, PAT 16 and FOND 0 have `resSysHeap`; PAT 17 has not. `WDEF`
  *   is a new window's definition procedure, not GetResource's.
+ * * `heap`: HeapEnd and the application zone's zcbFree as main begins,
+ *   before the Toolbox is set up.
  */
 
 #include "probe.h"
@@ -42,6 +44,7 @@ int main(void)
     static const Rect bounds = {60, 60, 160, 260};
     WindowPtr w;
     unsigned long h, top, applzone;
+    unsigned long heapEnd = LONG(0x114), zcbFree = LONG(LONG(0x2AA) + 12);
     char *p;
 
     probeInitToolbox();
@@ -82,6 +85,11 @@ int main(void)
     /* windowDefProc, its variation in the high byte. */
     where("WDEF", *(unsigned long *)((char *)w + 126));
     DisposeWindow(w);
+    p = probeResult;
+    p = probeHex(p, heapEnd, 8); *p++ = ' ';
+    p = probeHex(p, zcbFree, 8);
+    *p = '\0';
+    probe("heap", "", probeResult);
     probeEnd();
     return 0;
 }

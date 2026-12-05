@@ -524,6 +524,7 @@ fn os(number: u8) -> Option<Os> {
         0x2B => memory::empty_handle,
         0x1C => memory::free_mem,
         0x1D => memory::max_mem,
+        0x61 => memory::max_block,
         0x1A => memory::get_zone,
         0x40 => memory::reserve_mem,
         0x2D => memory::set_appl_limit,

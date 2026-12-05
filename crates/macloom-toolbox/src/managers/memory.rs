@@ -1,62 +1,64 @@
-//! The Memory Manager, as little of it as a probe needs to start: pointers
-//! and handles given out of the application heap, in guest memory, with
-//! master pointers a program can dereference and lock.
+//! The Memory Manager: heap zones in guest memory, as the Plus ROM keeps
+//! them, block for block.
 //!
-//! Not yet the real heap's layout -- its zone header, block headers and free
-//! list, compaction and purging -- which programs walk and which a probe of
-//! its own will measure. Blocks are given out in turn and never reused; a
-//! handle grown is moved. Each block has an eight-byte header before it, as
-//! the 24-bit Memory Manager's blocks have, holding its size.
-
-use std::collections::BTreeMap;
+//! A zone is its 52-byte header -- `bkLim`, `purgePtr`, `hFstFree`,
+//! `zcbFree`, `gzProc`, `moreMast`, its flags, `purgeProc`, `allocPtr` --
+//! then its blocks, one after another to `bkLim`, where a 12-byte trailer
+//! ends it. Each block has an eight-byte header: its tag (bits 31 and 30:
+//! free, nonrelocatable, relocatable), the bytes its logical size falls
+//! short of its physical one (bits 27 to 24), its physical size (the low 24
+//! bits, the header's eight among them, even, 12 at the least); then a
+//! relocatable block's master pointer less the zone, or a nonrelocatable
+//! one's zone. Free master pointers are chained from `hFstFree`, each
+//! holding the next.
+//!
+//! The routines are the ROM's, read out of it and written again here
+//! [read out: the Plus ROM, $40FE92 to $410C6C]: a block is found from the
+//! zone's rover (`allocPtr`) on, the first that fits, free blocks met
+//! along the way joined; where none fits, room is made -- the zone
+//! compacted (or only measured, unless its flags say to move blocks), the
+//! application's zone grown toward `ApplLimit` a kilobyte at a time,
+//! purgeable blocks purged, the grow-zone procedure asked. A nonrelocatable
+//! block is made room for as low as the heap allows, relocatable blocks
+//! moved out of its way.
+//!
+//! The System heap MacLoom does not keep as a zone: what the boot leaves
+//! there it puts at the Mac's addresses, and what a program puts there it
+//! gives out from a stretch of its own, never reused (`system_allocate`).
 
 use macloom_machine::lowmem;
 
-use crate::mac::{Mac, Stop};
+use crate::mac::{Arg, Mac, Stop};
 
+/// `memROZErr`: the zone is read-only.
+const MEM_ROZ: i16 = -99;
 /// `memFullErr`.
 const MEM_FULL: i16 = -108;
 /// `nilHandleErr`.
 const NIL_HANDLE: i16 = -109;
-/// How many master pointers a master pointer block holds.
+/// `memWZErr`: a block that is free.
+const MEM_WZ: i16 = -111;
+/// `memPurErr`: a locked block purged.
+const MEM_PUR: i16 = -112;
+/// `memBCErr`: a block's master pointer not its own.
+const MEM_BC: i16 = -115;
+/// `memLockedErr`.
+const MEM_LOCKED: i16 = -117;
+
+/// How many master pointers a block of the System heap's holds.
 const MASTERS: u32 = 64;
 /// A master pointer's flags, its high byte in 24-bit mode.
 pub const LOCKED: u8 = 0x80;
 pub const PURGEABLE: u8 = 0x40;
 pub const RESOURCE: u8 = 0x20;
 
-#[derive(Clone, Debug, Default)]
-pub struct Heap {
-    /// Where the heap begins.
-    pub start: u32,
-    /// The next byte to give out, and the first not to.
-    pub next: u32,
-    pub limit: u32,
-    /// Every block given out and not disposed of: its size.
-    pub blocks: BTreeMap<u32, u32>,
-    /// The next free master pointer, and how many are left in its block.
-    /// The application heap's free master pointers, the next last: each
-    /// block's given out from its top down, the newest block's first, and
-    /// one let go given out again next (`more_masters_block`).
-    free_masters: Vec<u32>,
-    /// The System heap's next free byte, and its free master pointers'
-    /// (`system_allocate`).
-    system_next: u32,
-    system_masters: u32,
-    system_masters_left: u32,
-    /// Zones a program made of its own blocks (`InitZone`).
-    pub zones: Vec<Zone>,
-}
-
-/// A heap zone a program made in a block of its own (`InitZone`): blocks
-/// and master pointers given out within it while it is the current zone.
-#[derive(Clone, Debug, Default)]
-pub struct Zone {
-    /// Its header's address, the zone's own.
-    pub start: u32,
-    /// Its free master pointers, the next last.
-    free_masters: Vec<u32>,
-}
+/// The 24 bits of an address.
+const MASK: u32 = 0x00FF_FFFF;
+/// A block's least physical size.
+const MIN_BLOCK: u32 = 12;
+/// "As many bytes as there could be": a request that makes the heap
+/// compact and purge all of itself.
+const ALL: u32 = 0x0080_0000;
 
 /// A zone header's fields.
 const BK_LIM: u32 = 0;
@@ -65,311 +67,1253 @@ const H_FST_FREE: u32 = 8;
 const ZCB_FREE: u32 = 12;
 const GZ_PROC: u32 = 16;
 const MORE_MAST: u32 = 20;
+/// The flags' byte: bit 0 read-only, 4 compaction moves blocks, 5 every
+/// search from the zone's start, 6 every purge the whole zone, 7 relocatable
+/// blocks made at the top of a free one.
+const FLAGS: u32 = 22;
+const PURGE_PROC: u32 = 40;
 const ALLOC_PTR: u32 = 48;
 /// A zone header's size: its first block follows.
 const ZONE_HEADER: u32 = 52;
 
-/// The System heap's room MacLoom gives out (`system_allocate`): past the
-/// File Manager's structures (`managers::disk`), short of the System
-/// file's map (`managers::resmap`), whose places are the Mac's. Where in
-/// the System heap the Mac's own blocks are MacLoom does not keep
-/// [inferred]: only that they are not in the application's zone.
-const SYSTEM_HEAP_FREE: u32 = 0x8000;
-const SYSTEM_HEAP_END: u32 = 0x0001_FF00;
+/// Low memory the Memory Manager keeps or reads.
+const HI_HEAP_MARK: u32 = 0xBAE;
+const MIN_STACK: u32 = 0x31E;
+const DEF_FLAGS: u32 = 0x326;
+const GZ_ROOT_HND: u32 = 0x328;
+const GZ_ROOT_PTR: u32 = 0x32C;
+const GZ_MOVE_HND: u32 = 0x330;
+
+/// The System heap's room MacLoom gives out, kept as a zone of its own
+/// (`init_system_heap`): past the File Manager's structures
+/// (`managers::disk`), short of the System file's map
+/// (`managers::resmap`), whose places are the Mac's. Where in the System
+/// heap the Mac's own blocks are MacLoom does not keep [inferred]: only
+/// that they are not in the application's zone. What goes in the System
+/// heap -- a trap's `,SYS`, `SysZone` current, a resource's `resSysHeap`
+/// goes here.
+const SYS_HEAP: u32 = 0x8000;
+const SYS_HEAP_END: u32 = 0x0001_FF00;
+/// `SysZone`.
+const SYS_ZONE: u32 = 0x1400;
+
+/// What MacLoom keeps of the heap outside guest memory: nothing now --
+/// every zone is in guest memory, as the Mac's.
+#[derive(Clone, Debug, Default)]
+pub struct Heap {}
 
 impl Heap {
-    pub fn new(start: u32, limit: u32) -> Self {
-        Self {
-            start,
-            next: start,
-            limit,
-            system_next: SYSTEM_HEAP_FREE,
-            ..Self::default()
-        }
+    pub fn new() -> Self {
+        Self {}
     }
 }
 
+/// A block's physical size for a logical one: its header's eight bytes
+/// more, even, 12 at the least ($4108CC).
+fn physical(logical: u32) -> u32 {
+    let p = logical.wrapping_add(9) & !1;
+    if p < MIN_BLOCK { MIN_BLOCK } else { p }
+}
+
+/// A size no heap could hold: `memFullErr` before any address is worked
+/// out from it [measured: `hugealloc`, Animation Toolkit's -11424].
+fn too_big(logical: u32) -> bool {
+    (logical.wrapping_add(3) & !3) >= ALL
+}
+
+// Blocks, by their header's address.
+impl Mac {
+    fn size_of(&self, b: u32) -> u32 {
+        self.long(b) & MASK
+    }
+
+    fn is_free(&self, b: u32) -> bool {
+        self.byte(b) == 0
+    }
+
+    fn is_relocatable(&self, b: u32) -> bool {
+        self.byte(b) & 0x80 != 0
+    }
+
+    /// A relocatable block's master pointer.
+    fn master_of(&self, z: u32, b: u32) -> u32 {
+        self.long(b + 4).wrapping_add(z) & MASK
+    }
+
+    /// A relocatable block that may move: its master pointer unlocked.
+    fn movable(&self, z: u32, b: u32) -> bool {
+        self.is_relocatable(b) && self.byte(self.master_of(z, b)) & LOCKED == 0
+    }
+
+    /// Free, or relocatable and unlocked: a block compaction may pass.
+    fn free_or_movable(&self, z: u32, b: u32) -> bool {
+        self.is_free(b) || self.movable(z, b)
+    }
+
+    /// A free block of `size` bytes at `b` ($41051C).
+    fn set_free(&mut self, b: u32, size: u32) {
+        self.set_long(b, size & MASK);
+    }
+
+    /// A block's logical size: its physical less its header and the
+    /// correction ($4108E0).
+    fn logical_of(&self, b: u32) -> u32 {
+        self.size_of(b)
+            .wrapping_sub(8)
+            .wrapping_sub(u32::from(self.byte(b) & 15))
+    }
+
+    /// A block's correction set for a logical size ($410748).
+    fn set_correction(&mut self, b: u32, logical: u32) {
+        let correction = (self.size_of(b).wrapping_sub(8).wrapping_sub(logical) & 15) as u8;
+        let tag = self.byte(b) & 0xC0;
+        self.set_byte(b, tag | correction);
+    }
+
+    fn zcb_add(&mut self, z: u32, n: i64) {
+        let free = i64::from(self.long(z + ZCB_FREE)) + n;
+        self.set_long(z + ZCB_FREE, free as u32);
+    }
+
+    fn bk_lim(&self, z: u32) -> u32 {
+        self.long(z + BK_LIM) & MASK
+    }
+
+    fn zone_flags(&self, z: u32) -> u8 {
+        self.byte(z + FLAGS)
+    }
+
+    /// A master pointer let go: first on the zone's free list ($410AD4).
+    fn push_master(&mut self, z: u32, m: u32) {
+        let next = self.long(z + H_FST_FREE);
+        self.set_long(m, next);
+        self.set_long(z + H_FST_FREE, m);
+    }
+
+    /// The current zone (`TheZone`): the System's, MacLoom's own stretch
+    /// of it.
+    fn the_zone(&self) -> u32 {
+        match self.long(lowmem::THE_ZONE) & MASK {
+            SYS_ZONE => SYS_HEAP,
+            z => z,
+        }
+    }
+
+    /// The application's zone (`ApplZone`).
+    fn appl_zone(&self) -> u32 {
+        self.long(lowmem::APPL_ZONE) & MASK
+    }
+
+    /// Whether a zone is one MacLoom keeps as the Mac does -- the
+    /// application's, or a program's own (`InitZone`): its first block's
+    /// zone pointer its own ($410496).
+    fn real_zone(&self, z: u32) -> bool {
+        z != 0 && z != SYS_ZONE && self.long(z + ZONE_HEADER + 4) & MASK == z
+    }
+}
+
+// The ROM's routines.
+impl Mac {
+    /// The first free block from the rover on that holds `phys` bytes,
+    /// free blocks met joined as it goes; the rover left there ($4106A2).
+    fn find_free(&mut self, z: u32, phys: u32) -> Option<u32> {
+        if self.zone_flags(z) & 0x20 != 0 {
+            self.set_long(z + ALLOC_PTR, 0);
+        }
+        loop {
+            let rover = self.long(z + ALLOC_PTR) & MASK;
+            let lim = self.bk_lim(z);
+            let mut a = if rover == 0 { z + ZONE_HEADER } else { rover };
+            while a < lim {
+                if !self.is_free(a) {
+                    a += self.size_of(a).max(1);
+                    continue;
+                }
+                let mut size = self.size_of(a);
+                loop {
+                    let next = a + size;
+                    if next >= lim || !self.is_free(next) {
+                        break;
+                    }
+                    size += self.size_of(next);
+                    self.set_free(a, size);
+                }
+                if size >= phys {
+                    self.set_long(z + ALLOC_PTR, a);
+                    return Some(a);
+                }
+                a += size.max(1);
+            }
+            if rover == 0 {
+                self.set_long(z + ALLOC_PTR, 0);
+                return None;
+            }
+            self.set_long(z + ALLOC_PTR, 0);
+        }
+    }
+
+    /// The zone compacted toward a free block of `need` bytes -- its
+    /// relocatable, unlocked blocks moved down over the free ones, where
+    /// the zone's flags say to move them, or where a stretch would hold
+    /// `need` once they were -- else only measured: the free block found,
+    /// and the largest there is or would be ($4107B2).
+    fn compact(&mut self, z: u32, need: u32) -> (Option<u32>, u32) {
+        let lim = self.bk_lim(z);
+        let mut largest = 0;
+        // The first free block.
+        let mut a0 = z + ZONE_HEADER;
+        while a0 < lim && !self.is_free(a0) {
+            a0 += self.size_of(a0).max(1);
+        }
+        let mut scan_only = self.zone_flags(z) & 0x10 == 0;
+        let mut start = a0;
+        let mut to = a0;
+        let mut free = 0u32;
+        let finish = |mac: &mut Mac, to: u32, free: u32, scan_only: bool, largest: &mut u32| {
+            if free != 0 {
+                if !scan_only {
+                    mac.set_free(to, free);
+                }
+                *largest = (*largest).max(free);
+            }
+        };
+        loop {
+            if a0 >= lim {
+                finish(self, to, free, scan_only, &mut largest);
+                self.set_long(z + ALLOC_PTR, 0);
+                return (None, largest);
+            }
+            let size = self.size_of(a0).max(1);
+            if self.is_free(a0) {
+                free += size;
+                if free >= need {
+                    if scan_only {
+                        // Room there would be: made, the stretch compacted.
+                        scan_only = false;
+                        a0 = start;
+                        to = start;
+                        free = 0;
+                        continue;
+                    }
+                    finish(self, to, free, scan_only, &mut largest);
+                    self.set_long(z + ALLOC_PTR, to);
+                    return (Some(to), largest);
+                }
+                a0 += size;
+            } else if self.movable(z, a0) {
+                if !scan_only && to != a0 {
+                    let m = self.master_of(z, a0);
+                    let flags = self.byte(m);
+                    let bytes = self.bytes(a0, size as usize);
+                    self.set_bytes(to, &bytes);
+                    self.set_long(m, to + 8);
+                    self.set_byte(m, flags);
+                }
+                if !scan_only {
+                    to += size;
+                }
+                a0 += size;
+            } else {
+                finish(self, to, free, scan_only, &mut largest);
+                // Past the block in the way, to the next free one.
+                a0 += size;
+                while a0 < lim && !self.is_free(a0) {
+                    a0 += self.size_of(a0).max(1);
+                }
+                scan_only = self.zone_flags(z) & 0x10 == 0;
+                start = a0;
+                to = a0;
+                free = 0;
+            }
+        }
+    }
+
+    /// The highest the application's zone may reach: `ApplLimit`, or below
+    /// the stack, `MinStack` short of it ($410850).
+    fn zone_ceiling(&self) -> u32 {
+        let below_stack = (self.cpu.registers.sp() & MASK).wrapping_sub(self.long(MIN_STACK));
+        below_stack.min(self.long(lowmem::APPL_LIMIT))
+    }
+
+    /// The zone's end moved to `end`, the room between a free block, a
+    /// trailer there ($410862).
+    fn set_bk_lim(&mut self, z: u32, end: u32) {
+        let old = self.bk_lim(z);
+        self.set_long(end, MIN_BLOCK);
+        self.set_free(old, end - old);
+        self.zcb_add(z, i64::from(end - old));
+        self.set_long(z + BK_LIM, end);
+    }
+
+    /// The application's zone grown toward its ceiling by `need` bytes, a
+    /// kilobyte at a time ($410884).
+    fn grow_zone(&mut self, need: u32) {
+        let z = self.appl_zone();
+        let grow = need.wrapping_add(1024) & !1023;
+        let ceiling = self.zone_ceiling();
+        let end = self.long(lowmem::HEAP_END) & MASK;
+        if ceiling <= end {
+            return;
+        }
+        let Some(wanted) = end.checked_add(grow) else {
+            return;
+        };
+        let new = if wanted <= ceiling {
+            wanted
+        } else if ceiling - end >= MIN_BLOCK {
+            ceiling
+        } else {
+            return;
+        };
+        self.set_long(lowmem::HEAP_END, new);
+        self.set_bk_lim(z, new);
+    }
+
+    /// A relocatable block purged: the zone's purge procedure told, the
+    /// master pointer made nil, the block free ($41055A).
+    fn purge_block(&mut self, z: u32, b: u32) {
+        let size = self.size_of(b);
+        let m = self.master_of(z, b);
+        let proc_ = self.long(z + PURGE_PROC);
+        if proc_ != 0
+            && let Err(stop) = self.call_guest(proc_, &[Arg::Long(m)], 0)
+        {
+            self.pending.get_or_insert(stop);
+        }
+        self.set_long(m, 0);
+        self.set_free(b, size);
+        self.zcb_add(z, i64::from(size));
+    }
+
+    /// Purgeable blocks purged toward a free stretch of `need` bytes --
+    /// from `purgePtr` on, then from the zone's start, then all of them --
+    /// and the zone compacted ($410570).
+    fn purge_heap(&mut self, z: u32, need: u32) -> (Option<u32>, u32) {
+        let lim = self.bk_lim(z);
+        let first = z + ZONE_HEADER;
+        let (mut from, to) = 'search: {
+            if self.zone_flags(z) & 0x40 != 0 {
+                break 'search (first, lim);
+            }
+            loop {
+                let purge_ptr = self.long(z + PURGE_PTR) & MASK;
+                let mut run = first;
+                let mut a = first;
+                let mut free = 0u32;
+                while a < lim {
+                    let b = a;
+                    let size = self.size_of(b).max(1);
+                    a += size;
+                    if self.is_free(b) {
+                        free += size;
+                        if free >= need {
+                            break 'search (run, a);
+                        }
+                    } else if !self.movable(z, b) {
+                        free = 0;
+                        run = a;
+                    } else if self.byte(self.master_of(z, b)) & PURGEABLE != 0 {
+                        if b < purge_ptr {
+                            run = a;
+                        } else {
+                            free += size;
+                            if free >= need {
+                                break 'search (run, a);
+                            }
+                        }
+                    }
+                }
+                if purge_ptr == first {
+                    break 'search (first, lim);
+                }
+                self.set_long(z + PURGE_PTR, first);
+            }
+        };
+        while from < to {
+            let size = self.size_of(from).max(1);
+            if self.movable(z, from) && self.byte(self.master_of(z, from)) & PURGEABLE != 0 {
+                self.purge_block(z, from);
+                if size >= need {
+                    break;
+                }
+            }
+            from += size;
+            self.set_long(z + PURGE_PTR, from);
+        }
+        self.compact(z, need)
+    }
+
+    /// The zone's grow-zone procedure asked for `need` bytes: what it says
+    /// it freed ($410642, $410C6C).
+    fn ask_grow_zone(&mut self, z: u32, need: u32) -> u32 {
+        let proc_ = self.long(z + GZ_PROC);
+        if proc_ == 0 {
+            return 0;
+        }
+        let (root, moving) = (self.long(GZ_ROOT_HND), self.long(GZ_MOVE_HND));
+        if moving != 0 && moving != root {
+            return 0;
+        }
+        let saved = self.long(lowmem::THE_ZONE);
+        self.set_long(lowmem::THE_ZONE, z);
+        let freed = match self.call_guest(proc_, &[Arg::Long(need)], 4) {
+            Ok(n) => n,
+            Err(stop) => {
+                self.pending.get_or_insert(stop);
+                0
+            }
+        };
+        self.set_long(lowmem::THE_ZONE, saved);
+        freed
+    }
+
+    /// Room made for a block of `phys` bytes: compacted, the application's
+    /// zone grown, purged, the grow-zone procedure asked while it frees
+    /// anything -- the last two only where `grow` says ($410662). The free
+    /// block, and the largest there is.
+    fn make_space(&mut self, z: u32, phys: u32, grow: bool) -> (Option<u32>, u32) {
+        let (found, largest) = self.compact(z, phys);
+        if largest >= phys {
+            return (found, largest);
+        }
+        if z == self.appl_zone() && grow {
+            self.grow_zone(phys);
+            let (found, largest) = self.compact(z, phys);
+            if largest >= phys {
+                return (found, largest);
+            }
+        }
+        let (mut found, mut largest) = self.purge_heap(z, phys);
+        if largest >= phys || !grow {
+            return (found.filter(|_| largest >= phys), largest);
+        }
+        loop {
+            let freed = self.ask_grow_zone(z, phys);
+            (found, largest) = self.compact(z, phys);
+            if largest >= phys {
+                return (found, largest);
+            }
+            if freed == 0 {
+                return (None, largest);
+            }
+        }
+    }
+
+    /// A block of `logical` bytes given out: relocatable for `master`,
+    /// else nonrelocatable; its data's address ($4106FE).
+    fn bk_alloc(&mut self, z: u32, logical: u32, master: Option<u32>) -> Option<u32> {
+        let phys = physical(logical);
+        let b = match self.find_free(z, phys) {
+            Some(b) => b,
+            None => self.make_space(z, phys, true).0?,
+        };
+        let have = self.size_of(b);
+        let mut block = b;
+        let mut taken = phys;
+        let rest = have - phys;
+        if rest >= MIN_BLOCK {
+            if master.is_some() && self.zone_flags(z) & 0x80 != 0 {
+                block = b + rest;
+                self.set_free(b, rest);
+            } else {
+                self.set_free(b + phys, rest);
+            }
+        } else {
+            taken = have;
+        }
+        self.zcb_add(z, -i64::from(taken));
+        let (tag, second) = match master {
+            Some(m) => (2u32, m.wrapping_sub(z)),
+            None => (1, z),
+        };
+        self.set_long(block, (tag << 30) | taken);
+        self.set_long(block + 4, second);
+        self.set_correction(block, logical);
+        let data = block + 8;
+        if let Some(m) = master {
+            self.set_long(m, data);
+        }
+        Some(data)
+    }
+
+    /// Room made low in the zone for a nonrelocatable block of `logical`
+    /// bytes: the first stretch of free and movable blocks that would hold
+    /// it, its blocks moved elsewhere or purged; the application's zone
+    /// grown once where none would. The stretch, now one free block
+    /// ($410ADE).
+    fn low_space(&mut self, z: u32, logical: u32) -> Option<u32> {
+        let phys = physical(logical);
+        let mut grown = z != self.appl_zone();
+        loop {
+            let lim = self.bk_lim(z);
+            let mut a = z + ZONE_HEADER;
+            let mut run = a;
+            let mut free = 0u32;
+            while a < lim {
+                let size = self.size_of(a).max(1);
+                if self.free_or_movable(z, a) {
+                    free += size;
+                    a += size;
+                    if free >= phys {
+                        if self.clear_stretch(z, run, phys) {
+                            return Some(run);
+                        }
+                        // Past the block it could not clear.
+                        let mut b = z + ZONE_HEADER;
+                        loop {
+                            b += self.size_of(b).max(1);
+                            if b > a || b >= lim {
+                                break;
+                            }
+                        }
+                        a = b;
+                        run = a;
+                        free = 0;
+                    }
+                } else {
+                    a += size;
+                    run = a;
+                    free = 0;
+                }
+            }
+            if grown {
+                return None;
+            }
+            grown = true;
+            self.grow_zone(phys);
+        }
+    }
+
+    /// The blocks from `run` on moved out of the way, or purged, until
+    /// `need` bytes are free there in one block ($410B56).
+    fn clear_stretch(&mut self, z: u32, run: u32, need: u32) -> bool {
+        let lim = self.bk_lim(z);
+        let mut a = run;
+        let mut cleared = 0u32;
+        while cleared < need && a < lim {
+            if !self.is_free(a) {
+                if !self.is_relocatable(a) {
+                    break;
+                }
+                let m = self.master_of(z, a);
+                let flags = self.byte(m);
+                if flags & LOCKED != 0 {
+                    break;
+                }
+                if self.move_away(z, run, cleared, m) != 0 {
+                    if flags & PURGEABLE == 0 {
+                        break;
+                    }
+                    let b = (self.long(m) & MASK) - 8;
+                    self.purge_block(z, b);
+                }
+            }
+            let size = self.size_of(a).max(1);
+            if self.long(z + ALLOC_PTR) & MASK == a {
+                self.set_long(z + ALLOC_PTR, 0);
+            }
+            cleared += size;
+            a += size;
+        }
+        if cleared != 0 {
+            self.set_free(run, cleared);
+        }
+        self.set_long(z + ALLOC_PTR, 0);
+        cleared >= need
+    }
+
+    /// A block in a stretch being cleared moved elsewhere, the stretch so
+    /// far held as a nonrelocatable block while it is ($410BB6).
+    fn move_away(&mut self, z: u32, run: u32, so_far: u32, m: u32) -> i16 {
+        if so_far != 0 {
+            self.set_long(run, 0x4000_0000 | so_far);
+            self.set_long(run + 4, z);
+            self.zcb_add(z, -i64::from(so_far));
+        }
+        let logical = self.logical_of((self.long(m) & MASK) - 8);
+        let err = self.relocate(z, m, logical);
+        if so_far != 0 {
+            self.set_free(run, so_far);
+            self.zcb_add(z, i64::from(so_far));
+        }
+        err
+    }
+
+    /// A relocatable block moved to a new one of `logical` bytes, its data
+    /// copied, its master pointer and flags kept ($410BE8).
+    fn relocate(&mut self, z: u32, m: u32, logical: u32) -> i16 {
+        self.set_long(GZ_MOVE_HND, m);
+        let flags = self.byte(m);
+        let Some(new) = self.bk_alloc(z, logical, None) else {
+            self.set_byte(m, flags);
+            self.set_long(GZ_MOVE_HND, 0);
+            return MEM_FULL;
+        };
+        let old = self.long(m) & MASK;
+        let freed = if old == 0 {
+            new
+        } else {
+            let count = self.logical_of(old - 8);
+            let bytes = self.bytes(old, count as usize);
+            self.set_bytes(new, &bytes);
+            // The tags change places, each keeping its correction.
+            let (ob, nb) = (old - 8, new - 8);
+            let (ot, nt) = (self.byte(ob), self.byte(nb));
+            self.set_byte(nb, (ot & 0xF0) | (nt & 0x0F));
+            self.set_byte(ob, (nt & 0xF0) | (ot & 0x0F));
+            self.set_long(nb + 4, self.long(ob + 4));
+            self.set_long(m, new);
+            self.set_byte(m, flags);
+            self.set_long(ob + 4, z);
+            old
+        };
+        self.free_block(z, freed);
+        self.set_long(GZ_MOVE_HND, 0);
+        0
+    }
+
+    /// A block let go: free, its master pointer (a relocatable block's)
+    /// first on the free list ($410C40). Free blocks are joined only as a
+    /// search meets them.
+    fn free_block(&mut self, z: u32, data: u32) {
+        let b = data - 8;
+        if self.long(b) & !MASK == 0 {
+            return;
+        }
+        if self.is_relocatable(b) {
+            let m = self.master_of(z, b);
+            self.push_master(z, m);
+        }
+        let size = self.size_of(b);
+        self.set_free(b, size);
+        self.zcb_add(z, i64::from(size));
+    }
+
+    /// A block of master pointers more, `moreMast` of them (32 where that
+    /// says none), made low and pushed on the free list in turn, the last
+    /// first given ($410AA4).
+    fn more_masters_in(&mut self, z: u32) -> Option<u32> {
+        let mut count = i32::from(self.word(z + MORE_MAST) as i16);
+        if count <= 0 {
+            count = 32;
+        }
+        let bytes = count as u32 * 4;
+        self.low_space(z, bytes);
+        let block = self.bk_alloc(z, bytes, None)?;
+        for i in 0..count as u32 {
+            self.push_master(z, block + 4 * i);
+        }
+        Some(block + 4 * (count as u32 - 1))
+    }
+
+    /// A free master pointer, taken off the list; more made where there
+    /// are none ($410A88).
+    fn new_master_in(&mut self, z: u32) -> Option<u32> {
+        let mut m = self.long(z + H_FST_FREE) & MASK;
+        if m == 0 {
+            self.more_masters_in(z)?;
+            m = self.long(z + H_FST_FREE) & MASK;
+        }
+        self.set_long(z + H_FST_FREE, self.long(m));
+        Some(m)
+    }
+
+    /// A block's size changed where it is if it can be: shrunk, the rest
+    /// let go; grown, into the free blocks after it, the blocks there
+    /// moved away, the free stretch before it taken when that is large;
+    /// else, a relocatable one, moved whole ($410902).
+    #[allow(clippy::too_many_lines)]
+    fn resize(&mut self, z: u32, data: u32, master: Option<u32>, logical: u32) -> i16 {
+        let saved_flags = master.map(|m| self.byte(m));
+        let restore = |mac: &mut Mac| {
+            if let (Some(m), Some(f)) = (master, saved_flags) {
+                mac.set_byte(m, f);
+            }
+        };
+        let want = physical(logical);
+        let mut b = data - 8;
+        if self.logical_of(b) == logical {
+            restore(self);
+            return 0;
+        }
+        let have = self.size_of(b);
+        let mut size = have;
+        if want > have {
+            let mut extra = want - have;
+            self.set_long(GZ_ROOT_HND, master.unwrap_or(0));
+            self.set_long(GZ_ROOT_PTR, data);
+            let lim = self.bk_lim(z);
+            let mut after = b + have;
+            let mut free_after = 0u32;
+            while after < lim && self.is_free(after) {
+                free_after += self.size_of(after);
+                after += self.size_of(after).max(1);
+            }
+            let short = extra.wrapping_sub(free_after);
+            let locked = saved_flags.is_some_and(|f| f & LOCKED != 0);
+            let mut relocate_now = false;
+            if extra > free_after && master.is_some() && !locked {
+                // The free stretch just before the block.
+                let mut a = z + ZONE_HEADER;
+                let mut before = 0u32;
+                let mut before_at = a;
+                while a < b {
+                    if !self.is_free(a) {
+                        a += self.size_of(a).max(1);
+                        before = 0;
+                        continue;
+                    }
+                    before_at = a;
+                    before = 0;
+                    loop {
+                        if self.long(z + ALLOC_PTR) & MASK == a {
+                            self.set_long(z + ALLOC_PTR, before_at);
+                        }
+                        before += self.size_of(a);
+                        a += self.size_of(a).max(1);
+                        if !self.is_free(a) || a >= lim {
+                            break;
+                        }
+                    }
+                    self.set_free(before_at, before);
+                }
+                if before > short >> 2 {
+                    // Slid down into it.
+                    let mut take = short.max(MIN_BLOCK);
+                    let mut at = before_at;
+                    if before >= take + 24 {
+                        self.set_free(at, before - take);
+                        at += before - take;
+                    } else {
+                        take = before;
+                    }
+                    let m = master.unwrap_or(0);
+                    self.set_long(m, at + 8);
+                    if let Some(f) = saved_flags {
+                        self.set_byte(m, f);
+                    }
+                    if self.long(z + ALLOC_PTR) & MASK == b {
+                        self.set_long(z + ALLOC_PTR, at);
+                    }
+                    let bytes = self.bytes(b, have as usize);
+                    self.set_bytes(at, &bytes);
+                    b = at;
+                    self.set_free(b + have, take);
+                    self.set_long(GZ_ROOT_PTR, b + 8);
+                } else {
+                    let next = b + have;
+                    if want < self.size_of(next) && !self.is_free(next) {
+                        relocate_now = true;
+                    }
+                }
+            }
+            let cleared = !relocate_now && {
+                extra = want - have;
+                if let Some(m) = master {
+                    let f = self.byte(m);
+                    self.set_byte(m, f | LOCKED);
+                }
+                let ok = self.clear_stretch(z, b + have, extra);
+                if let Some(m) = master {
+                    let f = self.byte(m);
+                    self.set_byte(m, f & !LOCKED);
+                }
+                ok
+            };
+            self.set_long(GZ_ROOT_HND, 0);
+            self.set_long(GZ_ROOT_PTR, 0);
+            if !cleared {
+                let movable = master.is_some() && !locked;
+                let err = if movable {
+                    let m = master.unwrap_or(0);
+                    let f = self.byte(m);
+                    self.set_byte(m, f & !PURGEABLE);
+                    let err = self.relocate(z, m, logical);
+                    restore(self);
+                    err
+                } else {
+                    restore(self);
+                    MEM_FULL
+                };
+                if err == 0 {
+                    let nb = (self.long(master.unwrap_or(0)) & MASK) - 8;
+                    self.set_correction(nb, logical);
+                }
+                return err;
+            }
+            let gained = self.size_of(b + have);
+            size = have + gained;
+            let tag = self.byte(b);
+            self.set_long(b, size);
+            self.set_byte(b, tag);
+            self.zcb_add(z, -i64::from(gained));
+        }
+        // Shrunk (or grown past what it needs): the rest let go, if a
+        // block's worth.
+        let rest = size - want;
+        if rest >= MIN_BLOCK {
+            if self.zone_flags(z) & 1 != 0 {
+                restore(self);
+                return MEM_ROZ;
+            }
+            let tag = self.byte(b);
+            self.set_long(b, want);
+            self.set_byte(b, tag);
+            self.set_free(b + want, rest);
+            self.zcb_add(z, i64::from(rest));
+        }
+        self.set_correction(b, logical);
+        restore(self);
+        0
+    }
+
+    /// A relocatable block moved as high in the zone as it can go, short
+    /// of the first block above it that cannot move ($41028C). Where the
+    /// last free block below that holds it, there; else the zone
+    /// compacted first, the block out of it, and then there [inferred:
+    /// the ROM's way through the stack, a piece at a time, patched by the
+    /// System].
+    fn move_high(&mut self, z: u32, m: u32) -> i16 {
+        let data = self.long(m) & MASK;
+        if data == 0 {
+            return NIL_HANDLE;
+        }
+        if self.byte(m) & LOCKED != 0 {
+            return MEM_LOCKED;
+        }
+        let lim = self.bk_lim(z);
+        let b = data - 8;
+        let phys = self.size_of(b);
+        let next = b + phys;
+        if next >= lim || !self.free_or_movable(z, next) {
+            return 0;
+        }
+        let top = |mac: &Mac, from: u32| {
+            let mut a = from;
+            let mut last = from;
+            while a < lim {
+                if !mac.free_or_movable(z, a) && a > data {
+                    break;
+                }
+                last = a;
+                a += mac.size_of(a).max(1);
+            }
+            last
+        };
+        let fits = |mac: &Mac, at: u32| {
+            mac.is_free(at) && {
+                let room = mac.size_of(at) - 8;
+                let have = phys - 8;
+                room >= have && (room - have == 0 || room - have >= MIN_BLOCK)
+            }
+        };
+        let mut last = top(self, b);
+        let header = self.long(b);
+        let flags = self.byte(m);
+        let bytes = self.bytes(data, (phys - 8) as usize);
+        if fits(self, last) {
+            self.free_block_keep_master(z, b);
+        } else {
+            // Out of the zone, the zone compacted, back at its top.
+            self.free_block_keep_master(z, b);
+            let saved = self.zone_flags(z);
+            self.set_byte(z + FLAGS, saved | 0x10);
+            self.compact(z, ALL);
+            self.set_byte(z + FLAGS, saved);
+            last = top(self, z + ZONE_HEADER);
+            if !fits(self, last) {
+                // Back where it can go.
+                let at = self.bk_alloc(z, phys - 8, Some(m)).unwrap_or(0);
+                if at != 0 {
+                    self.set_bytes(at, &bytes);
+                    self.set_long(at - 8, header);
+                    self.set_byte(m, flags);
+                }
+                return 0;
+            }
+        }
+        let room = self.size_of(last);
+        let to = last + room - phys;
+        self.zcb_add(z, -i64::from(phys));
+        if to > last {
+            self.set_free(last, to - last);
+        }
+        self.set_long(to, header);
+        self.set_long(to + 4, m.wrapping_sub(z));
+        self.set_bytes(to + 8, &bytes);
+        self.set_long(m, to + 8);
+        self.set_byte(m, flags);
+        if self.long(z + ALLOC_PTR) & MASK == last && to == last {
+            self.set_long(z + ALLOC_PTR, 0);
+        }
+        0
+    }
+
+    /// A relocatable block let go, its master pointer kept.
+    fn free_block_keep_master(&mut self, z: u32, b: u32) {
+        let size = self.size_of(b);
+        self.set_free(b, size);
+        self.zcb_add(z, i64::from(size));
+    }
+}
+
+// What the other managers ask of the heap.
 impl Mac {
     fn set_mem_err(&mut self, err: i16) {
         self.set_word(lowmem::MEM_ERR, err as u16);
         self.cpu.registers.d[0] = i32::from(err) as u32;
     }
 
-    /// The application zone's end moved to `end`: `HeapEnd` and the zone's
-    /// `bkLim`, which a program may read to size its heap.
-    pub(crate) fn set_zone_end(&mut self, end: u32) {
-        let zone = self.long(lowmem::APPL_ZONE);
-        self.set_long(lowmem::HEAP_END, end);
-        self.set_long(zone, end);
-        self.set_long(zone + 12, end.saturating_sub(self.heap.next));
+    /// The application's zone made, as `InitApplZone` makes it: from
+    /// `start` to the 6K after it (or the ceiling), 64 master pointers to a
+    /// block; `HeapEnd` its end, `ApplLimit` and `HiHeapMark` `limit`
+    /// ($40FE92).
+    pub(crate) fn init_appl_zone(&mut self, start: u32, limit: u32) {
+        self.set_long(lowmem::APPL_LIMIT, limit);
+        self.set_long(HI_HEAP_MARK, limit);
+        self.set_long(lowmem::APPL_ZONE, start);
+        let end = (start + 6144).min(self.zone_ceiling());
+        self.init_zone_at(start, end, 64, 0);
+        let lim = self.bk_lim(start);
+        self.set_long(lowmem::HEAP_END, lim);
     }
 
-    /// A block of `size` bytes, or `None` where the heap is full.
-    ///
-    /// Given out from the heap's end while there is room there; then from
-    /// the first gap disposed blocks left that holds it, as a Mac's heap
-    /// reuses its free blocks (a program that makes and disposes regions
-    /// all its life runs on).
+    /// The application's zone grown to end at `end`, if it ends short of
+    /// it.
+    pub(crate) fn grow_appl_zone_to(&mut self, end: u32) {
+        let z = self.appl_zone();
+        let old = self.long(lowmem::HEAP_END) & MASK;
+        if end > old && end - old >= MIN_BLOCK {
+            self.set_long(lowmem::HEAP_END, end);
+            self.set_bk_lim(z, end);
+        }
+    }
+
+    /// A zone made from `start` to `limit` and made current ($40FF38).
+    fn init_zone_at(&mut self, start: u32, limit: u32, masters: u16, grow: u32) -> bool {
+        self.set_long(lowmem::THE_ZONE, start);
+        if limit >= self.long(HI_HEAP_MARK) && limit <= (self.cpu.registers.sp() & MASK) {
+            self.set_long(HI_HEAP_MARK, limit);
+        }
+        let end = limit - MIN_BLOCK;
+        self.set_long(end, MIN_BLOCK);
+        self.set_bytes(start, &[0; ZONE_HEADER as usize]);
+        let first = start + ZONE_HEADER;
+        self.set_long(start + BK_LIM, end);
+        self.set_long(start + PURGE_PTR, first);
+        self.set_long(start + ZCB_FREE, end - first);
+        self.set_long(start + GZ_PROC, grow);
+        self.set_word(start + MORE_MAST, masters);
+        self.set_word(start + FLAGS, self.word(DEF_FLAGS));
+        self.set_free(first, end - first);
+        self.more_masters_in(start).is_some()
+    }
+
+    /// The zone a block is in -- named in its header, a nonrelocatable
+    /// one's; a relocatable one's, the zone its master pointer is in and
+    /// names it from.
+    fn zone_of_block(&self, data: u32) -> Option<u32> {
+        let b = data.checked_sub(8)?;
+        if data < 8 || self.is_free(b) {
+            return None;
+        }
+        if !self.is_relocatable(b) {
+            return Some(self.long(b + 4) & MASK);
+        }
+        [self.the_zone(), self.appl_zone(), SYS_HEAP, SYS_ZONE]
+            .into_iter()
+            .find(|&z| self.long(self.master_of(z, b)) & MASK == data)
+    }
+
+    /// The zone a handle's block is in: the master pointer less the
+    /// relative handle its block's header holds -- any zone, a program's
+    /// own among them ($410470) [observed: Apple Personal Diagnostics'
+    /// TextEdit records, in a zone of its own].
+    fn zone_of_handle(&self, h: u32) -> Option<u32> {
+        let data = self.deref(h);
+        let b = data.checked_sub(8)?;
+        if self.is_free(b) {
+            return None;
+        }
+        if !self.is_relocatable(b) {
+            return Some(self.long(b + 4) & MASK);
+        }
+        Some(h.wrapping_sub(self.long(b + 4)) & MASK)
+    }
+
+    /// A nonrelocatable block of `size` bytes in the current zone, as
+    /// `NewPtr` gives one; `None` where the heap is full.
     pub fn allocate(&mut self, size: u32, clear: bool) -> Option<u32> {
-        // Rounded as the Mac's arithmetic does it, wrapping: $FFFFFFFF is
-        // a block of nothing, and given; a size no heap could hold is
-        // `memFullErr` before any address is worked out from it
-        // [measured: `hugealloc`, Animation Toolkit's -11424].
-        let rounded = size.wrapping_add(3) & !3;
-        if rounded >= 0x0080_0000 {
+        if too_big(size) {
             return None;
         }
-        if let Some(z) = self.current_zone() {
-            return self.zone_allocate(z, rounded, size);
+        let z = self.the_zone();
+        if !self.real_zone(z) {
+            return self.system_allocate(size);
         }
-        let mut header = self.heap.next;
-        let mut block = header + 8;
-        if block + rounded > self.heap.limit {
-            header = self.gap(rounded + 8)?;
-            block = header + 8;
-        } else {
-            self.heap.next = block + rounded;
-            // The zone grows as blocks reach its end.
-            if self.heap.next > self.long(lowmem::HEAP_END) {
-                self.set_zone_end(self.heap.next);
-            }
+        self.low_space(z, size);
+        let p = self.bk_alloc(z, size, None)?;
+        if clear {
+            self.set_bytes(p, &vec![0; size as usize]);
         }
-        self.set_long(header, size);
-        self.set_long(header + 4, 0);
-        // Every block is cleared: it is fresh, never reused, so `,CLEAR` and
-        // its absence give the same. (Programs that read a new block before
-        // writing it see nought here, and the heap's leftovers on a Mac.)
-        let _ = clear;
-        self.set_bytes(block, &vec![0; rounded as usize]);
-        self.heap.blocks.insert(block, size);
-        Some(block)
+        Some(p)
     }
 
-    /// The first gap between blocks given out, below the heap's end, that
-    /// holds `need` bytes: its start.
-    fn gap(&self, need: u32) -> Option<u32> {
-        let mut from = self.heap.start;
-        for (&block, &size) in &self.heap.blocks {
-            let header = block - 8;
-            if header >= from && header - from >= need {
-                return Some(from);
-            }
-            from = from.max(block + ((size + 3) & !3));
-        }
-        (self.heap.next >= from && self.heap.next - from >= need).then_some(from)
-    }
-
-    /// The program's own zone that is current, if one is: its index.
-    fn current_zone(&self) -> Option<usize> {
-        let the = self.long(lowmem::THE_ZONE);
-        self.heap.zones.iter().position(|z| z.start == the)
-    }
-
-    /// The program's own zone a block lies in, if one: its header.
-    fn zone_of(&self, block: u32) -> Option<u32> {
-        self.heap
-            .zones
-            .iter()
-            .map(|z| z.start)
-            .find(|&z| block > z && block < self.long(z + BK_LIM))
-    }
-
-    /// A block given out within a program's zone: the first gap between
-    /// its blocks that holds it, after its header; its free bytes
-    /// (`zcbFree`) less the block and its eight-byte header [measured:
-    /// `initzone` `alloc`].
-    fn zone_allocate(&mut self, z: usize, rounded: u32, size: u32) -> Option<u32> {
-        let start = self.heap.zones[z].start;
-        let end = self.long(start + BK_LIM);
-        let need = rounded + 8;
-        let mut from = start + ZONE_HEADER;
-        let mut found = None;
-        for (&block, &bsize) in self.heap.blocks.range(start + ZONE_HEADER..end) {
-            let header = block - 8;
-            if header >= from && header - from >= need {
-                found = Some(from);
-                break;
-            }
-            from = from.max(block + ((bsize + 3) & !3));
-        }
-        let header = match found {
-            Some(h) => h,
-            None if end >= from && end - from >= need => from,
-            None => return None,
-        };
-        let block = header + 8;
-        self.set_long(header, size);
-        self.set_long(header + 4, 0);
-        self.set_bytes(block, &vec![0; rounded as usize]);
-        self.heap.blocks.insert(block, size);
-        let free = self.long(start + ZCB_FREE);
-        self.set_long(start + ZCB_FREE, free.saturating_sub(need));
-        Some(block)
-    }
-
-    /// A block let go: given back to its zone's free bytes, if a program's
-    /// zone holds it.
-    fn release(&mut self, block: u32) {
-        let Some(size) = self.heap.blocks.remove(&block) else {
-            return;
-        };
-        if let Some(z) = self.zone_of(block) {
-            let free = self.long(z + ZCB_FREE);
-            self.set_long(z + ZCB_FREE, free + ((size + 3) & !3) + 8);
-        }
-    }
-
-    /// A program's zone's master pointer block: `count` more, given out
-    /// last first, the zone's `hFstFree` the next.
-    fn zone_more_masters(&mut self, z: usize, count: u32) -> Option<()> {
-        let block = self.zone_allocate(z, 4 * count, 4 * count)?;
-        for i in 0..count {
-            self.heap.zones[z].free_masters.push(block + 4 * i);
-        }
-        let start = self.heap.zones[z].start;
-        let next = self.heap.zones[z].free_masters.last().copied().unwrap_or(0);
-        self.set_long(start + H_FST_FREE, next);
-        Some(())
-    }
-
-    /// A new master pointer, nil.
+    /// A new master pointer in the current zone, nil, as `NewEmptyHandle`
+    /// gives one.
     pub(crate) fn new_master(&mut self) -> Option<u32> {
-        if let Some(z) = self.current_zone() {
-            if self.heap.zones[z].free_masters.is_empty() {
-                let start = self.heap.zones[z].start;
-                let count = u32::from(self.word(start + MORE_MAST)).max(1);
-                self.zone_more_masters(z, count)?;
-            }
-            let master = self.heap.zones[z].free_masters.pop()?;
-            let start = self.heap.zones[z].start;
-            let next = self.heap.zones[z].free_masters.last().copied().unwrap_or(0);
-            self.set_long(start + H_FST_FREE, next);
-            self.set_long(master, 0);
-            return Some(master);
+        let z = self.the_zone();
+        if !self.real_zone(z) {
+            return self.system_master();
         }
-        if self.heap.free_masters.is_empty() {
-            self.more_masters_block()?;
-        }
-        let master = self.heap.free_masters.pop()?;
-        self.set_long(master, 0);
-        Some(master)
+        let m = self.new_master_in(z)?;
+        self.set_long(m, 0);
+        Some(m)
     }
 
-    /// A block of master pointers more in the application heap, given out
-    /// before any left: from its top down [measured: `moremasters` --
-    /// each new handle's 4 below the last; after `MoreMasters` the next
-    /// above them all; 64 to a block, 264 bytes of the heap's].
-    fn more_masters_block(&mut self) -> Option<()> {
-        let block = self.allocate(4 * MASTERS, true)?;
-        // Above the ones left, which come after.
-        self.heap
-            .free_masters
-            .extend((0..MASTERS).map(|i| block + 4 * i));
-        Some(())
-    }
-
-    /// A master pointer of the application heap let go: the next given
-    /// [measured: `moremasters` `reuse`].
-    pub(crate) fn free_master(&mut self, master: u32) {
-        if master >= self.heap.start && master < self.heap.limit && self.zone_of(master).is_none() {
-            self.set_long(master, 0);
-            self.heap.free_masters.push(master);
-        }
-    }
-
-    /// A new handle to a block of `size` bytes.
+    /// A new handle to a block of `size` bytes in the current zone.
     pub fn new_handle_of(&mut self, size: u32, clear: bool) -> Option<u32> {
-        if self.current_zone().is_some() {
-            let master = self.new_master()?;
-            let block = self.allocate(size, clear)?;
-            self.set_long(master, block);
-            self.set_long(block - 4, master);
-            return Some(master);
-        }
-        if self.heap.free_masters.is_empty() {
-            self.more_masters_block()?;
-        }
-        let block = self.allocate(size, clear)?;
-        let master = self.new_master()?;
-        self.set_long(master, block);
-        // The header's second long names the block's master pointer, as a
-        // Mac's relative handle does (MacLoom's absolute): `RecoverHandle`.
-        self.set_long(block - 4, master);
-        Some(master)
-    }
-
-    /// A handle the boot made in the System heap, below the application's
-    /// zone, at the master pointer and block it has on the Mac: a block of
-    /// `size` bytes, its header naming the master pointer, as the heap's
-    /// own. It takes nothing from the application's zone.
-    pub(crate) fn system_handle(&mut self, master: u32, block: u32, size: u32) -> u32 {
-        self.set_long(block - 8, size);
-        self.set_long(block - 4, master);
-        self.set_bytes(block, &vec![0; ((size + 3) & !3) as usize]);
-        self.heap.blocks.insert(block, size);
-        self.set_long(master, block);
-        master
-    }
-
-    /// A block of `size` bytes in the System heap, cleared, its header as
-    /// the application heap's; `None` where the room is used up. Never
-    /// reused: what the System heap holds stays.
-    pub(crate) fn system_allocate(&mut self, size: u32) -> Option<u32> {
-        let rounded = size.checked_add(3)? & !3;
-        let block = self.heap.system_next + 8;
-        if block + rounded > SYSTEM_HEAP_END {
+        if too_big(size) {
             return None;
         }
-        self.heap.system_next = block + rounded;
-        self.set_long(block - 8, size);
-        self.set_long(block - 4, 0);
-        self.set_bytes(block, &vec![0; rounded as usize]);
-        self.heap.blocks.insert(block, size);
-        Some(block)
+        let z = self.the_zone();
+        if !self.real_zone(z) {
+            return self.system_new_handle(size);
+        }
+        let m = self.new_master_in(z)?;
+        let Some(p) = self.bk_alloc(z, size, Some(m)) else {
+            self.push_master(z, m);
+            return None;
+        };
+        if clear {
+            self.set_bytes(p, &vec![0; size as usize]);
+        }
+        Some(m)
     }
 
-    /// A new handle in the System heap to a block of `size` bytes.
-    pub(crate) fn system_new_handle(&mut self, size: u32) -> Option<u32> {
-        let master = self.system_master()?;
-        let block = self.system_allocate(size)?;
-        self.set_long(master, block);
-        self.set_long(block - 4, master);
-        Some(master)
+    /// An empty handle given a block of `size` bytes, as the Resource
+    /// Manager fills one it loads: in the System heap for `system`, else in
+    /// the current zone. Its data's address.
+    pub(crate) fn fill_handle(&mut self, h: u32, size: u32, system: bool) -> Option<u32> {
+        if too_big(size) {
+            return None;
+        }
+        let z = self.the_zone();
+        let z = if system || !self.real_zone(z) {
+            SYS_HEAP
+        } else {
+            z
+        };
+        self.bk_alloc(z, size, Some(h))
+    }
+
+    /// A handle's block moved as high in its zone as it goes, as `MoveHHi`
+    /// moves it.
+    pub(crate) fn move_handle_high(&mut self, h: u32) {
+        if let Some(z) = handle_zone_of(self, h) {
+            self.move_high(z, h);
+        }
+    }
+
+    /// A handle let go, its block and master pointer, as `DisposHandle`
+    /// lets one go.
+    pub(crate) fn dispose_handle_of(&mut self, h: u32) {
+        let h = h & MASK;
+        if h == 0 {
+            return;
+        }
+        let data = self.deref(h);
+        match handle_zone_of(self, h) {
+            Some(z) if data == 0 => self.push_master(z, h),
+            Some(z) => self.free_block(z, data),
+            None => self.set_long(h, 0),
+        }
+    }
+
+    /// A block let go, as `DisposPtr` lets one go -- a relocatable one's
+    /// master pointer with it.
+    pub(crate) fn dispose_block(&mut self, data: u32) {
+        let data = data & MASK;
+        if let Some(z) = self.zone_of_block(data)
+            && self.real_zone(z)
+        {
+            self.free_block(z, data);
+        }
+    }
+
+    /// A block's bytes cleared, all its physical size holds.
+    fn clear_block(&mut self, data: u32) {
+        let n = self.size_of(data - 8).saturating_sub(8);
+        self.set_bytes(data, &vec![0; n as usize]);
     }
 
     /// A handle's block, its flags masked off as 24-bit addressing masks them.
     pub fn deref(&self, handle: u32) -> u32 {
-        self.long(handle) & 0x00FF_FFFF
+        self.long(handle) & MASK
     }
 
+    /// A handle's block's logical size; `None` for an empty handle.
     pub fn handle_size(&self, handle: u32) -> Option<u32> {
         let block = self.deref(handle);
-        self.heap.blocks.get(&block).copied().or_else(|| {
-            // A ROM resource's: its header's size (`rom_resource`).
-            (crate::bus::ROM_BASE..crate::bus::ROM_BASE + 0x2_0000)
-                .contains(&block)
-                .then(|| self.long(block - 8))
-        })
+        if block < 8 {
+            return None;
+        }
+        // A ROM resource's: its header's size (`rom_resource`).
+        if (crate::bus::ROM_BASE..crate::bus::ROM_BASE + 0x2_0000).contains(&block) {
+            return Some(self.long(block - 8));
+        }
+        (!self.is_free(block - 8)).then(|| self.logical_of(block - 8))
+    }
+
+    /// A handle's block made `size` bytes, as `SetHandleSize` makes it: the
+    /// error, or nought.
+    pub fn resize_handle(&mut self, h: u32, size: u32) -> i16 {
+        let data = self.deref(h);
+        if data == 0 {
+            return NIL_HANDLE;
+        }
+        match self.zone_of_handle(h) {
+            Some(z) if self.real_zone(z) => self.resize(z, data, Some(h), size),
+            _ => self.system_resize(h, size),
+        }
+    }
+
+    /// A handle the boot made in the System heap, below the application's
+    /// zone, at the master pointer and block it has on the Mac: a block of
+    /// `size` bytes, its header as the heap's own. It takes nothing from
+    /// the application's zone.
+    pub(crate) fn system_handle(&mut self, master: u32, block: u32, size: u32) -> u32 {
+        let phys = physical(size);
+        self.set_long(block - 8, 0x8000_0000 | phys);
+        self.set_correction(block - 8, size);
+        self.set_long(block - 4, master.wrapping_sub(SYS_ZONE));
+        self.set_bytes(block, &vec![0; (phys - 8) as usize]);
+        self.set_long(master, block);
+        master
+    }
+
+    /// MacLoom's stretch of the System heap made a zone.
+    pub(crate) fn init_system_heap(&mut self) {
+        let saved = self.long(lowmem::THE_ZONE);
+        self.init_zone_at(SYS_HEAP, SYS_HEAP_END, MASTERS as u16, 0);
+        self.set_long(lowmem::THE_ZONE, saved);
+    }
+
+    /// A nonrelocatable block of `size` bytes in the System heap, cleared;
+    /// `None` where it is full.
+    pub(crate) fn system_allocate(&mut self, size: u32) -> Option<u32> {
+        if too_big(size) {
+            return None;
+        }
+        self.low_space(SYS_HEAP, size);
+        let p = self.bk_alloc(SYS_HEAP, size, None)?;
+        self.set_bytes(p, &vec![0; size as usize]);
+        Some(p)
+    }
+
+    /// A block for MacLoom's own use during a call, cleared: in its stretch
+    /// of the System heap, made without moving any block -- the ROM's
+    /// routines work on the stack, and a program's blocks stay where they
+    /// are. Let go with `dispose_block`.
+    pub(crate) fn scratch_allocate(&mut self, size: u32) -> Option<u32> {
+        if too_big(size) {
+            return None;
+        }
+        let phys = physical(size);
+        let b = self.find_free(SYS_HEAP, phys)?;
+        let p = self.bk_alloc(SYS_HEAP, size, None)?;
+        debug_assert_eq!(p, b + 8);
+        self.set_bytes(p, &vec![0; size as usize]);
+        Some(p)
+    }
+
+    /// A new handle in the System heap to a block of `size` bytes, cleared.
+    pub(crate) fn system_new_handle(&mut self, size: u32) -> Option<u32> {
+        if too_big(size) {
+            return None;
+        }
+        let m = self.new_master_in(SYS_HEAP)?;
+        let Some(p) = self.bk_alloc(SYS_HEAP, size, Some(m)) else {
+            self.push_master(SYS_HEAP, m);
+            return None;
+        };
+        self.set_bytes(p, &vec![0; size as usize]);
+        Some(m)
     }
 
     /// A new master pointer in the System heap, nil.
     pub(crate) fn system_master(&mut self) -> Option<u32> {
-        if self.heap.system_masters_left == 0 {
-            self.heap.system_masters = self.system_allocate(4 * MASTERS)?;
-            self.heap.system_masters_left = MASTERS;
+        let m = self.new_master_in(SYS_HEAP)?;
+        self.set_long(m, 0);
+        Some(m)
+    }
+
+    /// A handle the boot made made `size` bytes: in place where it
+    /// shrinks, else a new block in the System heap, the old left.
+    fn system_resize(&mut self, h: u32, size: u32) -> i16 {
+        let from = self.deref(h);
+        // A handle to no heap's block -- a program's own, made on the
+        // stack, a region's say -- left as it is: there is no header to
+        // change [observed: Virtus VR's regions, on its stack].
+        if !(SYS_ZONE + ZONE_HEADER + 8..self.appl_zone()).contains(&from) {
+            return NIL_HANDLE;
         }
-        let master = self.heap.system_masters;
-        self.heap.system_masters += 4;
-        self.heap.system_masters_left -= 1;
-        self.set_long(master, 0);
-        Some(master)
+        let old = self.logical_of(from - 8);
+        let (b, want, have) = (from - 8, physical(size), self.size_of(from - 8));
+        if want <= have {
+            // The rest let go where it is a block's worth: the correction
+            // holds no more than 15.
+            if have - want >= MIN_BLOCK {
+                let tag = self.byte(b);
+                self.set_long(b, want);
+                self.set_byte(b, tag);
+                self.set_free(b + want, have - want);
+            }
+            self.set_correction(b, size);
+            return 0;
+        }
+        let bytes = self.bytes(from, old as usize);
+        let flags = self.byte(h);
+        let Some(to) = self.bk_alloc(SYS_HEAP, size, Some(h)) else {
+            self.set_long(h, from);
+            self.set_byte(h, flags);
+            return MEM_FULL;
+        };
+        self.set_bytes(to, &bytes);
+        self.set_byte(h, flags);
+        0
+    }
+
+    /// The zone a trap works in: the current one, or the System's for a
+    /// trap word's `,SYS` (flag bit 1).
+    fn trap_zone(&self, flags: u8) -> Option<u32> {
+        let z = if flags & 2 != 0 {
+            SYS_HEAP
+        } else {
+            self.the_zone()
+        };
+        self.real_zone(z).then_some(z)
     }
 }
 
-/// `NewPtr` (`$A11E`): D0 the size; A0 answered. `,CLEAR` is the word's bit 9, flag bit 0 (`,SYS` bit 10, flag bit 1).
+/// `NewPtr` (`$A11E`): D0 the size; A0 answered. `,CLEAR` is the word's
+/// bit 9, flag bit 0; `,SYS` bit 10, flag bit 1.
 pub fn new_ptr(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
     let size = mac.cpu.registers.d[0];
-    if let Some(p) = mac.allocate(size, flags & 1 != 0) {
+    // Any size is tried, as the ROM tries it: one no zone could hold
+    // still grows the application's zone and purges it first [read out:
+    // `BkAlloc`, $4106FE; observed: Jam Session's `NewHandle($7FFFFFFF)`
+    // before its `FreeMem`].
+    let p = if let Some(z) = mac.trap_zone(flags) {
+        mac.low_space(z, size);
+        mac.bk_alloc(z, size, None)
+    } else {
+        mac.system_allocate(size)
+    };
+    if let Some(p) = p {
+        if flags & 1 != 0 {
+            mac.clear_block(p);
+        }
         mac.cpu.registers.a[0] = p;
         mac.set_mem_err(0);
     } else {
@@ -379,10 +1323,27 @@ pub fn new_ptr(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
     Ok(())
 }
 
-/// `NewHandle` (`$A122`).
+/// `NewHandle` (`$A122`): the master pointer first, then the block; where
+/// the block cannot be had, the master pointer given back ($41014E).
 pub fn new_handle(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
     let size = mac.cpu.registers.d[0];
-    if let Some(h) = mac.new_handle_of(size, flags & 1 != 0) {
+    let h = if let Some(z) = mac.trap_zone(flags) {
+        mac.new_master_in(z).and_then(|m| {
+            if mac.bk_alloc(z, size, Some(m)).is_some() {
+                Some(m)
+            } else {
+                mac.push_master(z, m);
+                None
+            }
+        })
+    } else {
+        mac.system_new_handle(size)
+    };
+    if let Some(h) = h {
+        if flags & 1 != 0 {
+            let p = mac.deref(h);
+            mac.clear_block(p);
+        }
         mac.cpu.registers.a[0] = h;
         mac.set_mem_err(0);
     } else {
@@ -393,9 +1354,14 @@ pub fn new_handle(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
 }
 
 /// `NewEmptyHandle` (`$A166`): a handle with no block, its master pointer
-/// nil, in A0 [documented: Inside Macintosh IV-78].
-pub fn new_empty_handle(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    if let Some(h) = mac.new_master() {
+/// nil, in A0 ($41013A).
+pub fn new_empty_handle(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
+    let m = match mac.trap_zone(flags) {
+        Some(z) => mac.new_master_in(z),
+        None => mac.system_master(),
+    };
+    if let Some(h) = m {
+        mac.set_long(h, 0);
         mac.cpu.registers.a[0] = h;
         mac.set_mem_err(0);
     } else {
@@ -405,64 +1371,116 @@ pub fn new_empty_handle(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     Ok(())
 }
 
-/// `ReallocHandle` (`$A027`): A0's handle given a new block of D0 bytes,
-/// its old one (if any) let go; the error in D0 [documented: Inside
-/// Macintosh II-35].
-pub fn realloc_handle(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    let (h, size) = (mac.cpu.registers.a[0], mac.cpu.registers.d[0]);
-    let old = mac.deref(h);
-    if old != 0 {
-        mac.heap.blocks.remove(&old);
-    }
-    if let Some(block) = mac.allocate(size, false) {
-        mac.set_long(h, block);
-        mac.set_long(block - 4, h);
-        mac.set_mem_err(0);
+/// The zone a handle's block is in, for the traps that take a handle: the
+/// handle's own, or `None` for MacLoom's System heap.
+fn handle_zone_of(mac: &Mac, h: u32) -> Option<u32> {
+    let data = mac.deref(h);
+    let z = if data == 0 {
+        // An empty handle: the zone its master pointer lies in.
+        let (a, t) = (mac.appl_zone(), mac.the_zone());
+        if h >= t && h < mac.bk_lim(t) {
+            t
+        } else if h >= a && h < mac.bk_lim(a) {
+            a
+        } else {
+            SYS_HEAP
+        }
     } else {
-        mac.set_long(h, 0);
-        mac.set_mem_err(MEM_FULL);
+        mac.zone_of_handle(h)?
+    };
+    mac.real_zone(z).then_some(z)
+}
+
+/// A handle's block emptied, as `EmptyHandle` empties it: locked,
+/// `memPurErr`; else purged ($410522).
+fn empty(mac: &mut Mac, z: Option<u32>, h: u32) -> i16 {
+    if mac.byte(h) & LOCKED != 0 {
+        return MEM_PUR;
     }
+    match z {
+        Some(z) if mac.zone_flags(z) & 1 == 0 => {
+            let b = mac.deref(h) - 8;
+            mac.purge_block(z, b);
+        }
+        _ => mac.set_long(h, 0),
+    }
+    0
+}
+
+/// `ReallocHandle` (`$A027`): A0's handle given a new block of D0 bytes, its
+/// old one (if any) purged ($4101EC; the System's patch works in the zone
+/// the handle is in).
+pub fn realloc_handle(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let (h, size) = (mac.cpu.registers.a[0] & MASK, mac.cpu.registers.d[0]);
+    let z = handle_zone_of(mac, h);
+    if mac.deref(h) != 0 {
+        let err = empty(mac, z, h);
+        if err != 0 {
+            mac.set_mem_err(err);
+            return Ok(());
+        }
+    }
+    let got = if let Some(z) = z {
+        mac.set_long(GZ_ROOT_HND, h);
+        mac.set_long(GZ_ROOT_PTR, 0);
+        let got = mac.bk_alloc(z, size, Some(h)).is_some();
+        mac.set_long(GZ_ROOT_HND, 0);
+        got
+    } else {
+        mac.bk_alloc(SYS_HEAP, size, Some(h)).is_some()
+    };
+    mac.set_mem_err(if got { 0 } else { MEM_FULL });
     Ok(())
 }
 
-/// `EmptyHandle` (`$A02B`): A0's handle's block let go, its master pointer
-/// left nil [documented: Inside Macintosh II-40].
+/// `EmptyHandle` (`$A02B`): A0's handle's block purged, its master pointer
+/// left nil ($4101DC).
 pub fn empty_handle(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    let h = mac.cpu.registers.a[0];
-    let old = mac.deref(h);
-    if old != 0 {
-        mac.heap.blocks.remove(&old);
-    }
-    mac.set_long(h, 0);
-    mac.set_mem_err(0);
+    let h = mac.cpu.registers.a[0] & MASK;
+    let err = if mac.deref(h) == 0 {
+        0
+    } else {
+        let z = handle_zone_of(mac, h);
+        empty(mac, z, h)
+    };
+    mac.set_mem_err(err);
     Ok(())
 }
 
 /// `DisposPtr` (`$A01F`).
 pub fn dispose_ptr(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    let p = mac.cpu.registers.a[0] & 0x00FF_FFFF;
-    mac.release(p);
-    mac.set_mem_err(0);
+    let p = mac.cpu.registers.a[0] & MASK;
+    let err = match mac.zone_of_block(p) {
+        Some(z) if mac.real_zone(z) && mac.zone_flags(z) & 1 != 0 => MEM_ROZ,
+        Some(z) if mac.real_zone(z) => {
+            mac.free_block(z, p);
+            0
+        }
+        Some(_) => 0,
+        None => MEM_WZ,
+    };
+    mac.set_mem_err(err);
     Ok(())
 }
 
-/// `DisposHandle` (`$A023`).
+/// `DisposHandle` (`$A023`): the block and its master pointer let go; an
+/// empty handle's master pointer alone ($410170).
 pub fn dispose_handle(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    let h = mac.cpu.registers.a[0];
+    let h = mac.cpu.registers.a[0] & MASK;
     if h == 0 {
         mac.set_mem_err(NIL_HANDLE);
         return Ok(());
     }
-    let p = mac.deref(h);
-    mac.release(p);
-    mac.set_long(h, 0);
-    mac.free_master(h);
-    // A master pointer of a program's zone goes back to its free ones.
-    if let Some(z) = mac.zone_of(h)
-        && let Some(i) = mac.heap.zones.iter().position(|x| x.start == z)
-    {
-        mac.heap.zones[i].free_masters.push(h);
-        mac.set_long(z + H_FST_FREE, h);
+    let z = handle_zone_of(mac, h);
+    let data = mac.deref(h);
+    match z {
+        Some(z) if mac.zone_flags(z) & 1 != 0 => {
+            mac.set_mem_err(MEM_ROZ);
+            return Ok(());
+        }
+        Some(z) if data == 0 => mac.push_master(z, h),
+        Some(z) => mac.free_block(z, data),
+        None => mac.set_long(h, 0),
     }
     mac.set_mem_err(0);
     Ok(())
@@ -481,110 +1499,83 @@ pub fn get_handle_size(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     Ok(())
 }
 
-/// `GetPtrSize` (`$A021`): A0 the pointer; D0 its block's logical size,
-/// as `GetHandleSize` gives a handle's [documented: Inside Macintosh
-/// II-38]; a pointer to no block, `MemErr` -111 (`memWZErr`) and D0 as it
-/// was [inferred].
+/// `GetPtrSize` (`$A021`): A0 the pointer; D0 its block's logical size; a
+/// free block's, `memWZErr` ($410108).
 pub fn get_ptr_size(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    let p = mac.cpu.registers.a[0] & 0x00FF_FFFF;
-    match mac.heap.blocks.get(&p).copied() {
-        Some(size) => {
-            mac.set_mem_err(0);
-            mac.cpu.registers.d[0] = size;
-        }
-        None => mac.set_mem_err(-111),
+    let p = mac.cpu.registers.a[0] & MASK;
+    if p < 8 || mac.is_free(p - 8) {
+        mac.set_mem_err(MEM_WZ);
+    } else {
+        let size = mac.logical_of(p - 8);
+        mac.set_mem_err(0);
+        mac.cpu.registers.d[0] = size;
     }
     Ok(())
 }
 
-/// `SetPtrSize` (`$A020`): A0 a nonrelocatable block, D0 its new size. A
-/// block that cannot move: smaller, it shrinks where it is; larger, it
-/// grows into the room up to the next block (or the heap's end), and where
-/// there is not that room, `memFullErr` [documented: Inside Macintosh
-/// II-37]; a pointer to no block, `memWZErr`.
+/// `SetPtrSize` (`$A020`): A0 a nonrelocatable block, D0 its new size --
+/// grown where it is, or `memFullErr` ($410112).
 pub fn set_ptr_size(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    let p = mac.cpu.registers.a[0] & 0x00FF_FFFF;
+    let p = mac.cpu.registers.a[0] & MASK;
     let size = mac.cpu.registers.d[0];
-    let Some(old) = mac.heap.blocks.get(&p).copied() else {
-        mac.set_mem_err(-111);
-        return Ok(());
-    };
-    let end = p + ((size + 3) & !3);
-    if size > old {
-        let room = mac
-            .heap
-            .blocks
-            .range(p + 1..)
-            .next()
-            .map_or(mac.heap.limit, |(&b, _)| b - 8);
-        if end > room {
-            mac.set_mem_err(MEM_FULL);
-            return Ok(());
-        }
-        if end > mac.heap.next {
-            mac.heap.next = end;
-            if end > mac.long(lowmem::HEAP_END) {
-                mac.set_zone_end(end);
+    let err = match mac.zone_of_block(p) {
+        None => MEM_WZ,
+        Some(z) if mac.real_zone(z) => mac.resize(z, p, None, size),
+        Some(_) => {
+            if physical(size) <= mac.size_of(p - 8) {
+                mac.set_correction(p - 8, size);
+                0
+            } else {
+                MEM_FULL
             }
         }
-    }
-    mac.heap.blocks.insert(p, size);
-    mac.set_long(p - 8, size);
-    mac.set_mem_err(0);
+    };
+    mac.set_mem_err(err);
     Ok(())
 }
 
-impl Mac {
-    /// A handle's block made `size` bytes: kept where it is if it shrinks,
-    /// moved to a new block if it grows, the master pointer's flags kept.
-    /// The error `SetHandleSize` answers, or nought.
-    pub fn resize_handle(&mut self, h: u32, size: u32) -> i16 {
-        let Some(old) = self.handle_size(h) else {
-            return NIL_HANDLE;
-        };
-        let from = self.deref(h);
-        if size <= old {
-            self.heap.blocks.insert(from, size);
-            return 0;
-        }
-        let Some(to) = self.allocate(size, false) else {
-            return MEM_FULL;
-        };
-        let bytes = self.bytes(from, old as usize);
-        self.set_bytes(to, &bytes);
-        self.heap.blocks.remove(&from);
-        let flags = self.long(h) & 0xFF00_0000;
-        self.set_long(h, flags | to);
-        self.set_long(to - 4, h);
-        0
-    }
-}
-
-/// `RecoverHandle` (`$A128`): A0 a block's address; its handle answered in
-/// A0, D0 left as it was.
+/// `RecoverHandle` (`$A128`): A0 a block's address; the master pointer its
+/// header names in the current zone answered in A0, D0 left as it was;
+/// `memBCErr` where that does not point back ($4101B6).
 #[allow(clippy::unnecessary_wraps)]
-pub fn recover_handle(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    let block = mac.cpu.registers.a[0] & 0x00FF_FFFF;
-    let master = mac.long(block.wrapping_sub(4));
-    mac.cpu.registers.a[0] = if mac.heap.blocks.contains_key(&block) {
-        master
+pub fn recover_handle(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
+    let block = mac.cpu.registers.a[0] & MASK;
+    let relative = mac.long(block.wrapping_sub(4));
+    let zones = if flags & 2 != 0 {
+        [SYS_HEAP, SYS_ZONE]
     } else {
-        0
+        [mac.the_zone(), SYS_ZONE]
     };
-    mac.set_word(lowmem::MEM_ERR, 0);
+    let master_in = |z: u32| relative.wrapping_add(z) & MASK;
+    let master = zones
+        .into_iter()
+        .map(master_in)
+        .find(|&m| mac.deref(m) == block)
+        .unwrap_or_else(|| master_in(zones[0]));
+    let err = if mac.deref(master) == block {
+        0
+    } else {
+        MEM_BC
+    };
+    mac.cpu.registers.a[0] = master;
+    mac.set_word(lowmem::MEM_ERR, err as u16);
     Ok(())
 }
 
 /// `SetHandleSize` (`$A024`).
 pub fn set_handle_size(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    let (h, size) = (mac.cpu.registers.a[0], mac.cpu.registers.d[0]);
+    let (h, size) = (mac.cpu.registers.a[0] & MASK, mac.cpu.registers.d[0]);
     let err = mac.resize_handle(h, size);
     mac.set_mem_err(err);
     Ok(())
 }
 
 fn set_master_flags(mac: &mut Mac, set: u8, clear: u8) {
-    let h = mac.cpu.registers.a[0];
+    let h = mac.cpu.registers.a[0] & MASK;
+    if h == 0 {
+        mac.set_mem_err(NIL_HANDLE);
+        return;
+    }
     let flags = (mac.byte(h) | set) & !clear;
     mac.set_byte(h, flags);
     mac.set_mem_err(0);
@@ -615,11 +1606,11 @@ pub fn block_move(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
 /// `StripAddress` (`$A055`): D0 an address, answered with its flag byte
 /// cleared, as in 24-bit mode the Memory Manager clears it [documented].
 pub fn strip_address(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    mac.cpu.registers.d[0] &= 0x00FF_FFFF;
+    mac.cpu.registers.d[0] &= MASK;
     Ok(())
 }
 
-/// `HPurge` (`$A049`): purgeable. (Nothing is purged yet.)
+/// `HPurge` (`$A049`).
 pub fn h_purge(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     set_master_flags(mac, PURGEABLE, 0);
     Ok(())
@@ -649,90 +1640,122 @@ pub fn h_set_state(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     Ok(())
 }
 
-/// `MoveHHi` (`$A064`): nothing moves here, and blocks are never in the way.
+/// `MoveHHi` (`$A064`): A0's block moved as high as it can go (`move_high`).
 pub fn move_h_hi(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    mac.set_mem_err(0);
+    let h = mac.cpu.registers.a[0] & MASK;
+    let err = match handle_zone_of(mac, h) {
+        Some(z) => mac.move_high(z, h),
+        None if mac.deref(h) == 0 => NIL_HANDLE,
+        None => 0,
+    };
+    mac.set_mem_err(err);
     Ok(())
 }
 
-/// `MaxApplZone` (`$A063`): the zone grown to `ApplLimit`, its end
-/// (`HeapEnd`, `bkLim`) there [documented: Inside Macintosh II-30].
+/// `MaxApplZone` (`$A063`): the application's zone grown to `ApplLimit`,
+/// the room one free block ($4100AE).
 pub fn max_appl_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    let limit = mac.heap.limit;
-    mac.set_zone_end(limit);
+    let limit = mac.long(lowmem::APPL_LIMIT) & MASK;
+    let end = mac.long(lowmem::HEAP_END) & MASK;
+    if limit >= end && limit - end >= MIN_BLOCK {
+        let z = mac.appl_zone();
+        mac.set_long(lowmem::HEAP_END, limit);
+        mac.set_bk_lim(z, limit);
+    }
     mac.set_mem_err(0);
     Ok(())
 }
 
 /// `MoreMasters` (`$A036`): a block of master pointers more, in the current
-/// zone [measured: `moremasters`].
+/// zone [measured: `moremasters`] ($410274).
 pub fn more_masters(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    let made = if let Some(z) = mac.current_zone() {
-        let start = mac.heap.zones[z].start;
-        let count = u32::from(mac.word(start + MORE_MAST)).max(1);
-        mac.zone_more_masters(z, count)
+    let z = mac.the_zone();
+    let made = if mac.real_zone(z) {
+        mac.more_masters_in(z).is_some()
     } else {
-        mac.more_masters_block()
+        true
     };
-    mac.set_mem_err(if made.is_some() { 0 } else { MEM_FULL });
+    mac.set_mem_err(if made { 0 } else { MEM_FULL });
     Ok(())
 }
 
-/// `FreeMem` (`$A01C`): the bytes free in the heap, in D0 -- here what lies
-/// between the next block and the heap's limit [inferred: a Mac counts its
-/// free blocks too, as MacLoom's heap reuses them once it is full; not yet
-/// probed].
-pub fn free_mem(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    // A program's own zone, current: its header's `zcbFree` [measured:
-    // `initzone` `alloc`].
-    if let Some(z) = mac.current_zone() {
-        mac.cpu.registers.d[0] = mac.long(mac.heap.zones[z].start + ZCB_FREE);
-        return Ok(());
-    }
-    let free = mac.heap.limit.saturating_sub(mac.heap.next);
+/// `FreeMem` (`$A01C`): the zone's free bytes, `zcbFree` ($410014).
+pub fn free_mem(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
+    let free = match mac.trap_zone(flags) {
+        Some(z) => mac.long(z + ZCB_FREE),
+        None => 0,
+    };
     mac.cpu.registers.d[0] = free;
+    mac.set_word(lowmem::MEM_ERR, 0);
     Ok(())
 }
 
-/// `MaxMem` (`$A01D`): the largest block the heap could give, in D0, and
-/// how far the zone could still grow, in A0 -- from its end (`HeapEnd`) to
-/// `ApplLimit` [documented: Inside Macintosh II-38]. MacLoom purges
-/// nothing, so the largest block is the largest free now.
-pub fn max_mem(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    let largest = largest_free(mac);
-    let grow = mac.heap.limit.saturating_sub(mac.long(lowmem::HEAP_END));
-    // MemErr first: it is written to D0 too.
+/// `MaxMem` (`$A01D`): the zone purged and compacted (as `MakeSpace` does,
+/// without growing it), its largest free block in D0; in A0 how far the
+/// application's zone could still grow ($41003C).
+pub fn max_mem(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
+    let (largest, grow) = match mac.trap_zone(flags) {
+        Some(z) => {
+            let (_, largest) = mac.make_space(z, ALL, false);
+            let grow = if z == mac.appl_zone() {
+                mac.zone_ceiling()
+                    .wrapping_sub(mac.long(lowmem::HEAP_END) & MASK)
+            } else {
+                0
+            };
+            (largest.saturating_sub(8), grow)
+        }
+        None => (0, 0),
+    };
     mac.set_mem_err(0);
     mac.cpu.registers.d[0] = largest;
     mac.cpu.registers.a[0] = grow;
     Ok(())
 }
 
-/// `SetGrowZone` (`$A04B`): A0 the procedure the heap calls when it is out
-/// of room, kept in the zone's `gzProc` [documented: Inside Macintosh
-/// II-42]. MacLoom's heap does not yet call it.
-pub fn set_grow_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    let zone = mac.long(lowmem::THE_ZONE);
-    mac.set_long(zone + 16, mac.cpu.registers.a[0]);
-    mac.cpu.registers.d[0] = 0;
-    Ok(())
-}
-
-/// `HandleZone` (`$A126`): the zone A0's handle is in, in A0 -- a
-/// program's own (`InitZone`) or else the application's.
-pub fn handle_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    let h = mac.cpu.registers.a[0];
-    mac.cpu.registers.a[0] = mac
-        .zone_of(h)
-        .unwrap_or_else(|| mac.long(lowmem::APPL_ZONE));
+/// `MaxBlock` (`$A061`): the largest block the zone could give were it
+/// compacted, in D0 -- measured, not moved, unless a stretch would hold
+/// everything ($40FFB0).
+pub fn max_block(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
+    let largest = match mac.trap_zone(flags) {
+        Some(z) => {
+            let saved = mac.zone_flags(z);
+            mac.set_byte(z + FLAGS, saved & !0x10);
+            let (_, largest) = mac.compact(z, ALL);
+            mac.set_byte(z + FLAGS, saved);
+            largest.saturating_sub(8)
+        }
+        None => 0,
+    };
     mac.set_mem_err(0);
-    mac.cpu.registers.d[0] = 0;
+    mac.cpu.registers.d[0] = largest;
     Ok(())
 }
 
-/// `SetZone` (`$A01B`): A0 made the current zone (`TheZone`)
-/// [documented: Inside Macintosh II-31]. MacLoom gives out blocks in the
-/// application's heap unless the zone is one a program made (`InitZone`).
+/// `SetGrowZone` (`$A04B`): A0 the zone's grow-zone procedure ($410070).
+pub fn set_grow_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let zone = mac.the_zone();
+    mac.set_long(zone + GZ_PROC, mac.cpu.registers.a[0]);
+    mac.set_mem_err(0);
+    Ok(())
+}
+
+/// `HandleZone` (`$A126`): the zone A0's handle is in, in A0.
+pub fn handle_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
+    let h = mac.cpu.registers.a[0] & MASK;
+    let data = mac.deref(h);
+    let z = if data == 0 {
+        handle_zone_of(mac, h).unwrap_or(SYS_ZONE)
+    } else {
+        mac.zone_of_handle(h).unwrap_or_else(|| mac.appl_zone())
+    };
+    // MacLoom's stretch of the System heap is the System's zone.
+    mac.cpu.registers.a[0] = if z == SYS_HEAP { SYS_ZONE } else { z };
+    mac.set_mem_err(0);
+    Ok(())
+}
+
+/// `SetZone` (`$A01B`): A0 made the current zone (`TheZone`).
 pub fn set_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     mac.set_long(lowmem::THE_ZONE, mac.cpu.registers.a[0]);
     mac.set_mem_err(0);
@@ -740,96 +1763,132 @@ pub fn set_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
 }
 
 /// `StackSpace` (`$A065`): the room left the stack, in D0 -- from the stack
-/// pointer down to the heap as it stands (`HiHeapMark`, its top), not to
-/// the limit it may grow to [documented: Inside Macintosh II-17].
+/// pointer down to the application zone's end ($41009E).
 pub fn stack_space(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    let sp = mac.cpu.registers.sp();
-    mac.cpu.registers.d[0] = sp.saturating_sub(mac.heap.next);
+    let sp = mac.cpu.registers.sp() & MASK;
+    let end = mac.bk_lim(mac.appl_zone());
+    mac.cpu.registers.d[0] = sp.wrapping_sub(end);
+    mac.set_word(lowmem::MEM_ERR, 0);
     Ok(())
 }
 
-/// The largest block the heap can give: the room past its end, or the
-/// largest gap disposed blocks left.
-fn largest_free(mac: &Mac) -> u32 {
-    let mut best = mac.heap.limit.saturating_sub(mac.heap.next);
-    let mut from = mac.heap.start;
-    for (&block, &size) in &mac.heap.blocks {
-        let header = block - 8;
-        if header >= from {
-            best = best.max(header - from);
+/// `PurgeMem` (`$A04D`): purgeable blocks purged toward a free block of D0
+/// bytes; `memFullErr` where none comes of it ($40FFEE).
+pub fn purge_mem(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
+    let need = physical(mac.cpu.registers.d[0]);
+    let err = match mac.trap_zone(flags) {
+        Some(z) => {
+            if mac.purge_heap(z, need).0.is_some() {
+                0
+            } else {
+                MEM_FULL
+            }
         }
-        from = from.max(block + ((size + 3) & !3));
-    }
-    best.saturating_sub(8)
-}
-
-/// `PurgeMem` (`$A04D`): purgeable blocks purged until D0's bytes are free
-/// in one block; `memFullErr` where they cannot be [documented: Inside
-/// Macintosh II-40]. MacLoom purges nothing: the room is there or it is
-/// not.
-pub fn purge_mem(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    let need = mac.cpu.registers.d[0];
-    let err = if need <= largest_free(mac) {
-        0
-    } else {
-        MEM_FULL
+        None => 0,
     };
     mac.set_mem_err(err);
     Ok(())
 }
 
-/// `PurgeSpace` (`$A062`): the free bytes there would be were every
-/// purgeable block purged, in D0, and the largest block, in A0
-/// [documented: Inside Macintosh IV-77]. MacLoom purges nothing, so both
-/// are what is free now; D0 holds the largest block too, as the heap is
-/// not compacted.
-pub fn purge_space(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    let largest = largest_free(mac);
-    // MemErr first: it is written to D0 too.
+/// What `PurgeSpace` answers for a zone: the bytes free were every
+/// purgeable block purged, and the largest stretch they would make.
+fn purge_space_of(mac: &Mac, z: u32) -> (u32, u32) {
+    let lim = mac.bk_lim(z);
+    let (mut total, mut largest, mut run) = (0u32, 0u32, 0u32);
+    let mut a = z + ZONE_HEADER;
+    while a < lim {
+        let size = mac.size_of(a).max(1);
+        if mac.is_free(a) {
+            run += size;
+        } else if mac.movable(z, a) {
+            if mac.byte(mac.master_of(z, a)) & PURGEABLE != 0 {
+                run += size;
+            }
+        } else {
+            total += run;
+            largest = largest.max(run);
+            run = 0;
+        }
+        a += size;
+    }
+    total += run;
+    largest = largest.max(run);
+    (total, largest)
+}
+
+/// `PurgeSpace` (`$A062`): in D0 the bytes free were every purgeable block
+/// purged, in A0 the largest stretch they would make, physical sizes both
+/// ($410602).
+pub fn purge_space(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
+    let (total, largest) = if let Some(z) = mac.trap_zone(flags) {
+        purge_space_of(mac, z)
+    } else {
+        let free = 0;
+        (free, free)
+    };
     mac.set_mem_err(0);
+    mac.cpu.registers.d[0] = total;
     mac.cpu.registers.a[0] = largest;
-    mac.cpu.registers.d[0] = largest;
     Ok(())
 }
 
-/// `CompactMem` (`$A04C`): the heap compacted toward D0's bytes; the
-/// largest free block, in D0 [documented: Inside Macintosh II-39].
-pub fn compact_mem(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    let largest = largest_free(mac);
+/// `CompactMem` (`$A04C`): the zone compacted toward a free block of D0
+/// bytes, its blocks moved; the largest free block, in D0 ($40FFBE).
+pub fn compact_mem(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
+    let need = physical(mac.cpu.registers.d[0]);
+    let (found, largest) = match mac.trap_zone(flags) {
+        Some(z) => {
+            let saved = mac.zone_flags(z);
+            mac.set_byte(z + FLAGS, saved | 0x10);
+            let r = mac.compact(z, need);
+            mac.set_byte(z + FLAGS, saved);
+            r
+        }
+        None => (None, 8),
+    };
     mac.set_mem_err(0);
-    mac.cpu.registers.d[0] = largest;
+    mac.cpu.registers.d[0] = largest.saturating_sub(8);
+    mac.cpu.registers.a[0] = found.map_or(0, |b| b + 8);
     Ok(())
 }
 
-/// `GetZone` (`$A01A`): the current heap zone (`TheZone`), in A0
-/// [documented: Inside Macintosh II-31].
+/// `GetZone` (`$A01A`): the current heap zone (`TheZone`), in A0.
 pub fn get_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     mac.cpu.registers.a[0] = mac.long(lowmem::THE_ZONE);
     mac.set_mem_err(0);
     Ok(())
 }
 
-/// `ReserveMem` (`$A040`): room for D0's bytes made low in the heap -- here
-/// the heap is never fragmented, so there is room or there is not.
-pub fn reserve_mem(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    let size = mac.cpu.registers.d[0];
-    let free = mac.heap.limit.saturating_sub(mac.heap.next);
-    mac.set_mem_err(if size <= free { 0 } else { MEM_FULL });
+/// `ReserveMem` (`$A040`): room for D0's bytes made low in the zone, and
+/// for a block of master pointers too where none are free ($41001E).
+pub fn reserve_mem(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
+    let mut size = mac.cpu.registers.d[0];
+    let err = match mac.trap_zone(flags) {
+        Some(z) => {
+            if mac.long(z + H_FST_FREE) == 0 {
+                let masters = i32::from(mac.word(z + MORE_MAST) as i16);
+                size = size.wrapping_add((masters * 4 + 8) as u32);
+            }
+            if mac.low_space(z, size).is_some() {
+                0
+            } else {
+                MEM_FULL
+            }
+        }
+        None => 0,
+    };
+    mac.set_mem_err(err);
     Ok(())
 }
 
-/// `SetApplLimit` (`$A02D`): the heap's limit (`ApplLimit`) moved to A0 --
-/// lowered, room for the stack made; `memFullErr` where blocks already lie
-/// past it [documented: Inside Macintosh II-30].
+/// `SetApplLimit` (`$A02D`): `ApplLimit` and `HiHeapMark` moved to A0;
+/// `memFullErr` where the zone already reaches past it ($41007A).
 pub fn set_appl_limit(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
-    let limit = mac.cpu.registers.a[0] & 0x00FF_FFFF;
-    if limit < mac.heap.next {
-        mac.set_mem_err(MEM_FULL);
-        return Ok(());
-    }
-    mac.heap.limit = limit;
+    let limit = mac.cpu.registers.a[0] & MASK;
     mac.set_long(lowmem::APPL_LIMIT, limit);
-    mac.set_mem_err(0);
+    mac.set_long(HI_HEAP_MARK, limit);
+    let end = mac.bk_lim(mac.appl_zone());
+    mac.set_mem_err(if end > limit { MEM_FULL } else { 0 });
     Ok(())
 }
 
@@ -838,35 +1897,15 @@ pub fn set_appl_limit(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
 /// its 52-byte header, `bkLim` twelve bytes short of the limit (the
 /// zone's trailer), then a block of `cMoreMasters` master pointers, the
 /// last the first free (`hFstFree`); `zcbFree` what is left; `purgePtr`
-/// and `allocPtr` its first block [measured: `initzone`]. The System's
-/// patch puts a routine of its own in `sparePtr`; MacLoom has none, and
-/// leaves it nought.
+/// its first block [measured: `initzone`] ($40FF38). The System's patch
+/// puts a routine of its own in `sparePtr`; MacLoom has none, and leaves
+/// it nought.
 pub fn init_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     let pb = mac.cpu.registers.a[0];
-    let (start, limit) = (mac.long(pb) & 0x00FF_FFFF, mac.long(pb + 4) & 0x00FF_FFFF);
-    let masters = u32::from(mac.word(pb + 8));
+    let (start, limit) = (mac.long(pb) & MASK, mac.long(pb + 4) & MASK);
+    let masters = mac.word(pb + 8);
     let grow = mac.long(pb + 10);
-    let end = limit.saturating_sub(12);
-    mac.set_bytes(start, &[0; ZONE_HEADER as usize]);
-    mac.set_long(start + BK_LIM, end);
-    mac.set_long(start + PURGE_PTR, start + ZONE_HEADER);
-    mac.set_long(start + ALLOC_PTR, start + ZONE_HEADER);
-    mac.set_long(start + GZ_PROC, grow);
-    mac.set_word(start + MORE_MAST, masters as u16);
-    mac.set_long(start + ZCB_FREE, end.saturating_sub(start + ZONE_HEADER));
-    // Blocks of the application's heap that lay in the block are let go:
-    // the zone is the program's now.
-    mac.heap.zones.retain(|z| z.start != start);
-    mac.heap.zones.push(Zone {
-        start,
-        free_masters: Vec::new(),
-    });
-    let z = mac.heap.zones.len() - 1;
-    mac.set_long(lowmem::THE_ZONE, start);
-    if masters > 0 && mac.zone_more_masters(z, masters).is_none() {
-        mac.set_mem_err(MEM_FULL);
-        return Ok(());
-    }
-    mac.set_mem_err(0);
+    let made = mac.init_zone_at(start, limit, masters, grow);
+    mac.set_mem_err(if made { 0 } else { MEM_FULL });
     Ok(())
 }

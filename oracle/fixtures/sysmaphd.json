@@ -10,7 +10,7 @@
     "host": "mame 0.264 (unknown), macplus",
     "ram": "4M",
     "keyboard": "M0110A (U.S.)",
-    "probeSha256": "624024d79e29368935c97b18ce9e1cfd7e9d2b94ba75fc6da39ace954a857ebc"
+    "probeSha256": "e77071343892a2a9737c80de82c0a3fa509b6bdab0cb86c4d50653608040ca70"
   },
   "records": [
     {
@@ -57,6 +57,11 @@
       "function": "where",
       "args": "WDEF",
       "result": "R 20"
+    },
+    {
+      "function": "heap",
+      "args": "",
+      "result": "00029D8A 00000FC2"
     }
   ]
 }

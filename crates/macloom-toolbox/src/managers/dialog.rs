@@ -117,6 +117,8 @@ impl Mac {
             BTN_CTRL | CHK_CTRL | RAD_CTRL => self.draw_control(item.handle)?,
             RES_CTRL if item.handle != 0 => self.draw_control(item.handle)?,
             PIC_ITEM if item.handle != 0 => {
+                // Loaded again where it was purged.
+                self.load_resource_handle(item.handle)?;
                 let size = self.handle_size(item.handle).unwrap_or(0) as usize;
                 let pic = self.bytes(self.deref(item.handle), size);
                 self.draw_picture(&pic, item.rect)?;
@@ -140,7 +142,12 @@ impl Mac {
                     self.te_highlight(te)?;
                 }
             }
-            ICON_ITEM => self.plot_icon(item.rect, item.handle),
+            ICON_ITEM => {
+                if item.handle != 0 {
+                    self.load_resource_handle(item.handle)?;
+                }
+                self.plot_icon(item.rect, item.handle);
+            }
             // A user item: its procedure, if it has one, called as Pascal's
             // `(theWindow, itemNo)` -- Standard File's list and volume name.
             USER_ITEM if item.handle != 0 => {
@@ -179,7 +186,7 @@ impl Mac {
         if h == 0 {
             return;
         }
-        let Some(bits) = self.allocate(14, true) else {
+        let Some(bits) = self.scratch_allocate(14) else {
             return;
         };
         self.set_long(bits, self.deref(h));
@@ -187,7 +194,7 @@ impl Mac {
         self.set_rect(bits + 6, Rect::new(0, 0, 32, 32));
         let port = self.the_port();
         self.copy_bits_at(bits, port + 2, Rect::new(0, 0, 32, 32), r, 0, 0);
-        self.heap.blocks.remove(&bits);
+        self.dispose_block(bits);
     }
 
     /// A dialog made from a `DITL`, in a window already made.
@@ -218,6 +225,10 @@ impl Mac {
         self.set_word(d + EDIT_FIELD, 0xFFFF);
         self.set_word(d + EDIT_OPEN, 0);
         self.set_word(d + A_DEF_ITEM, 1);
+        // Each item's handle put in the list where the list is now: making
+        // one may move it (a program's `CheckLoad` loading a resource
+        // through the heap) [observed: the Anubis installer's picture].
+        let base = self.deref(list);
         for item in self.dialog_items(d) {
             let handle = match item.kind & !DISABLED {
                 BTN_CTRL | CHK_CTRL | RAD_CTRL => {
@@ -282,7 +293,8 @@ impl Mac {
                 }
                 _ => 0,
             };
-            self.set_long(item.at, handle);
+            let at = self.deref(list) + (item.at - base);
+            self.set_long(at, handle);
         }
         // The record holds the first edit item's text, from the start
         // [measured: `dlgte` `new`].
@@ -347,7 +359,7 @@ impl Mac {
             return Err(Stop::Unsupported("ModalDialog: no dialog".into()));
         }
         let scratch = self
-            .allocate(18, true)
+            .scratch_allocate(18)
             .ok_or_else(|| Stop::Unsupported("ModalDialog: no room".into()))?;
         let mut idle = 0;
         let hit = loop {
@@ -419,7 +431,7 @@ impl Mac {
                 }
             }
         };
-        self.heap.blocks.remove(&scratch);
+        self.dispose_block(scratch);
         Ok(hit)
     }
 
@@ -582,15 +594,13 @@ impl Mac {
         self.dialogs.remove(&d);
         for item in self.dialog_items(d) {
             if matches!(item.kind & !DISABLED, STAT_TEXT | EDIT_TEXT) {
-                let block = self.deref(item.handle);
-                self.heap.blocks.remove(&block);
+                self.dispose_handle_of(item.handle);
             }
         }
         let te = self.long(d + TEXT_H);
         let text = self.long(self.deref(te) + 62);
         for h in [text, te, self.long(d + ITEMS)] {
-            let block = self.deref(h);
-            self.heap.blocks.remove(&block);
+            self.dispose_handle_of(h);
         }
         self.alert_extras.remove(&d);
         self.dispose_window_at(d, free)
@@ -765,9 +775,7 @@ pub fn param_text(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
             if old & 1 != 0 {
                 return Err(mac.system_error(2));
             }
-            let p = mac.deref(old);
-            mac.heap.blocks.remove(&p);
-            mac.set_long(old, 0);
+            mac.dispose_handle_of(old);
         }
         let h = mac.new_handle_of(text.len() as u32 + 1, false).unwrap_or(0);
         mac.set_long(slot, h);

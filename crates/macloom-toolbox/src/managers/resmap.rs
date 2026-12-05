@@ -140,8 +140,7 @@ impl Mac {
         }
         self.res_maps.entries.retain(|k, _| k.0 != refnum);
         self.res_maps.keys.retain(|k, _| k.0 != refnum);
-        let block = self.deref(h);
-        self.heap.blocks.remove(&block);
+        self.dispose_handle_of(h);
     }
 
     fn map_handle(&self, refnum: u16) -> Option<u32> {
@@ -245,12 +244,10 @@ pub fn check_load(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
         }
     } else if load
         && mac.deref(h) == 0
-        && let Some(block) = mac.allocate(data.len() as u32, false)
+        && let Some(block) = mac.fill_handle(h, data.len() as u32, false)
     {
         mac.set_bytes(block, &data);
-        mac.set_long(h, block);
         mac.set_byte(h, RESOURCE);
-        mac.set_long(block - 4, h);
     }
     mac.set_long(a2 + 8, h);
     if h != 0 {

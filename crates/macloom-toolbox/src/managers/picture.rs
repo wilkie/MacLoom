@@ -16,9 +16,9 @@
 //! by their colour table, the dark ones black [inferred: a 1-bit pixmap
 //! white and black, Big Race USA's footer].
 //!
-//! Bits are unpacked on the stack, below its pointer, as QuickDraw's are:
-//! a program that has taken the whole heap still has its pictures drawn
-//! [observed: Blockade's splash].
+//! Bits are unpacked in MacLoom's own room in the System heap, not the
+//! program's: a program that has taken the whole heap still has its
+//! pictures drawn [observed: Blockade's splash] (`copy_picture_bits`).
 //!
 //! `BitsRgn` and `PackBitsRgn` (`$91`, `$99`) copy through their mask
 //! region, mapped as the destination is (Mystery Box); `DirectBitsRgn`
@@ -204,7 +204,7 @@ impl Mac {
     /// Bytes put in a block of the heap for a call; let go by `free`.
     pub(crate) fn scratch(&mut self, bytes: &[u8]) -> Result<u32, Stop> {
         let at = self
-            .allocate(bytes.len().max(1) as u32, false)
+            .scratch_allocate(bytes.len().max(1) as u32)
             .ok_or_else(|| Stop::Unsupported("DrawPicture: no room".into()))?;
         self.set_bytes(at, bytes);
         Ok(at)
@@ -213,7 +213,7 @@ impl Mac {
     /// Bytes put in a handle for a call.
     fn scratch_handle(&mut self, bytes: &[u8]) -> Result<u32, Stop> {
         let h = self
-            .new_handle_of(bytes.len() as u32, false)
+            .system_new_handle(bytes.len() as u32)
             .ok_or_else(|| Stop::Unsupported("DrawPicture: no room".into()))?;
         let p = self.deref(h);
         self.set_bytes(p, bytes);
@@ -221,7 +221,7 @@ impl Mac {
     }
 
     pub(crate) fn free(&mut self, block: u32) {
-        self.heap.blocks.remove(&block);
+        self.dispose_block(block);
     }
 
     fn rect_bytes(r: Rect) -> Vec<u8> {
@@ -766,10 +766,16 @@ impl Mac {
         mode: u16,
         mask: u32,
     ) {
-        // On the stack, below its pointer, as QuickDraw unpacks them: a
-        // program that has taken the whole heap still has its pictures
-        // drawn. Nothing runs on the stack while they are copied.
-        let block = (self.cpu.registers.sp() - 256 - (bits.len() as u32 + 14)) & !1;
+        // In MacLoom's own room, not the program's heap: a program that
+        // has taken the whole heap still has its pictures drawn. Not on
+        // the stack whole either: QuickDraw unpacks a row at a time, and a
+        // large picture's bits would reach below the stack into the heap's
+        // top, where `MoveHHi` puts blocks [observed: Anubis Utility's
+        // code, moved high, overwritten]. Where that room is short, the
+        // stack after all.
+        let size = bits.len() as u32 + 14;
+        let scratch = self.scratch_allocate(size);
+        let block = scratch.unwrap_or_else(|| (self.cpu.registers.sp() - 256 - size) & !1);
         let base = block + 14;
         self.set_bytes(base, bits);
         self.set_long(block, base);
@@ -777,6 +783,9 @@ impl Mac {
         self.set_rect(block + 6, bounds);
         let port = self.the_port();
         self.copy_bits_at(block, port + PORT_BITS, src_rect, dst, mode, mask);
+        if let Some(p) = scratch {
+            self.dispose_block(p);
+        }
     }
 }
 

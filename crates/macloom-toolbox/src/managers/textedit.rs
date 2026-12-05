@@ -127,6 +127,11 @@ pub fn te_init(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
         macloom_machine::lowmem::TE_RECAL,
         crate::mac::TE_HOOK_ADDRESS,
     );
+    // The TextEdit scrap: empty, `TEScrpLength` nought, `TEScrpHandle` a
+    // handle of nothing [read out: the Plus ROM's `TEInit`, $41609A].
+    mac.set_word(0xAB0, 0);
+    let scrap = mac.new_handle_of(0, false).unwrap_or(0);
+    mac.set_long(0xAB4, scrap);
     Ok(Answer::Nothing)
 }
 
@@ -750,8 +755,7 @@ pub fn te_dispose(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
         if handle == 0 {
             continue;
         }
-        let block = mac.deref(handle);
-        mac.heap.blocks.remove(&block);
+        mac.dispose_handle_of(handle);
     }
     Ok(Answer::Nothing)
 }

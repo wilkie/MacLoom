@@ -117,15 +117,9 @@ impl Mac {
             }
             let data = self.resource_read(kind, id, file)?;
             let attributes = self.resource_attributes(kind, id, file);
-            let block = if attributes & RES_SYS_HEAP != 0 {
-                self.system_allocate(data.len() as u32)?
-            } else {
-                self.allocate(data.len() as u32, false)?
-            };
+            let block = self.fill_handle(h, data.len() as u32, attributes & RES_SYS_HEAP != 0)?;
             self.set_bytes(block, &data);
-            self.set_long(h, block);
             self.set_byte(h, resource_flags(attributes));
-            self.set_long(block - 4, h);
             return Some(h);
         }
         // Through a program's own `CheckLoad` (`managers::resmap`).
@@ -258,9 +252,7 @@ pub fn release_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> 
         Some(key) => {
             mac.resources.remove(&key);
             mac.note_resource_handle(key.0, key.1, key.2, 0);
-            let block = mac.deref(h);
-            mac.heap.blocks.remove(&block);
-            mac.set_long(h, 0);
+            mac.dispose_handle_of(h);
             mac.res_err(0);
         }
         None => mac.res_err(RES_NOT_FOUND),
@@ -330,52 +322,52 @@ pub fn set_res_load(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 /// `LoadResource(theResource)` (`$A9A2`): its data read where it is not.
 pub fn load_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let h = args.long(mac);
-    let key = mac
-        .resources
-        .iter()
-        .find(|&(_, &v)| v == h)
-        .map(|(&k, _)| k);
-    let Some((kind, id, file)) = key else {
-        // A ROM resource (`rom_resource`) is in memory, always: a program
-        // loads its window's `WDEF` so [observed: Avid Cataloger].
-        let err = if mac.rom_resources.values().any(|&r| r == h) {
-            0
-        } else {
-            RES_NOT_FOUND
-        };
-        mac.res_err(err);
-        return Ok(Answer::Nothing);
-    };
-    if mac.deref(h) == 0 {
-        // Through a program's own `CheckLoad`, which loads it in place.
-        if let Some(result) = mac.load_through_patch(kind, id, file) {
-            result?;
-            mac.res_err(0);
-            return Ok(Answer::Nothing);
-        }
-        let data = mac
-            .fork_of(file)
-            .and_then(|f| f.get(macloom_rsrc::OsType(kind), id))
-            .map(|r| r.data.clone())
-            .unwrap_or_default();
-        let attributes = mac.resource_attributes(kind, id, file);
-        let block = if attributes & RES_SYS_HEAP != 0 {
-            mac.system_allocate(data.len() as u32)
-        } else {
-            mac.allocate(data.len() as u32, false)
-        };
-        let Some(block) = block else {
-            mac.res_err(-108);
-            return Ok(Answer::Nothing);
-        };
-        mac.set_bytes(block, &data);
-        mac.set_long(h, block);
-        mac.set_byte(h, resource_flags(attributes));
-        mac.set_long(block - 4, h);
-        mac.heap.blocks.insert(block, data.len() as u32);
-    }
-    mac.res_err(0);
+    let err = mac.load_resource_handle(h)?;
+    mac.res_err(err);
     Ok(Answer::Nothing)
+}
+
+impl Mac {
+    /// A resource's handle given its data again where it was purged, as
+    /// `LoadResource` gives it: the Resource Manager's error.
+    pub(crate) fn load_resource_handle(&mut self, h: u32) -> Result<i16, Stop> {
+        let key = self
+            .resources
+            .iter()
+            .find(|&(_, &v)| v == h)
+            .map(|(&k, _)| k);
+        let Some((kind, id, file)) = key else {
+            // A ROM resource (`rom_resource`) is in memory, always: a
+            // program loads its window's `WDEF` so [observed: Avid
+            // Cataloger].
+            return Ok(if self.rom_resources.values().any(|&r| r == h) {
+                0
+            } else {
+                RES_NOT_FOUND
+            });
+        };
+        if self.deref(h) == 0 {
+            // Through a program's own `CheckLoad`, which loads it in place.
+            if let Some(result) = self.load_through_patch(kind, id, file) {
+                result?;
+                return Ok(0);
+            }
+            let data = self
+                .fork_of(file)
+                .and_then(|f| f.get(macloom_rsrc::OsType(kind), id))
+                .map(|r| r.data.clone())
+                .unwrap_or_default();
+            let attributes = self.resource_attributes(kind, id, file);
+            let Some(block) =
+                self.fill_handle(h, data.len() as u32, attributes & RES_SYS_HEAP != 0)
+            else {
+                return Ok(-108);
+            };
+            self.set_bytes(block, &data);
+            self.set_byte(h, resource_flags(attributes));
+        }
+        Ok(0)
+    }
 }
 
 /// `GetResInfo(theResource, VAR theID, VAR theType, VAR name)` (`$A9A8`):

@@ -34,12 +34,11 @@ const BUF_PTR: u32 = 0x003F_A700;
 /// System heap [measured: `sysmap`, `sysmaphd` `zones`].
 const APPL_ZONE: u32 = 0x0002_3A4C;
 const APPL_ZONE_HD: u32 = 0x0002_5196;
-/// The zone's header, before its first block: `bkLim` to `allocPtr`
-/// [documented: Inside Macintosh II-22].
-pub(crate) const ZONE_HEADER: u32 = 52;
-/// The zone's end (`HeapEnd`, its `bkLim`) as a program begins, before
-/// `MaxApplZone` [measured: the `lowmem` probe, $28640].
-pub(crate) const FIRST_HEAP_END: u32 = 0x0002_8640;
+/// How far the zone reaches (`HeapEnd`, its `bkLim`, less `ApplZone`) as
+/// a program begins, before `MaxApplZone`: from the floppy, $28640; from
+/// the hard disk, $29D8A, its zone higher [measured: `lowmem`, `sysmap`
+/// and `sysmaphd` `heap`].
+const FIRST_ZONE_SIZE: u32 = 0x4BF4;
 /// `AppParmHandle`: the files the application was opened with.
 pub(crate) const APP_PARM_HANDLE: u32 = 0xAEC;
 /// The application's stack: 8 KiB below its globals, as `ApplLimit` is
@@ -296,7 +295,7 @@ fn launch_at(
         fonts: BTreeMap::new(),
         app_name: name.to_string(),
         volume: Volume::default(),
-        heap: Heap::new(appl_zone + ZONE_HEADER, stack_base - STACK),
+        heap: Heap::new(),
         resources: BTreeMap::new(),
         rom_resources: BTreeMap::new(),
         calls: Vec::new(),
@@ -348,6 +347,10 @@ fn launch_at(
     mac.set_bytes(appl_zone, &vec![0xFF; (limit - appl_zone) as usize]);
     // Low memory.
     machine_globals(&mut mac);
+    // MacLoom's stretch of the System heap, a zone before anything is put
+    // in it, its flags nought as the Mac's zones' are.
+    mac.set_word(0x326, 0);
+    mac.init_system_heap();
     // The 68000's first two vectors, the reset's, as the Plus leaves
     // them: a NIL handle's master pointer, read at 0, is `$00F80000`,
     // where all reads nought [measured: `lowmem`, `iospace`].
@@ -430,8 +433,17 @@ fn launch_at(
     // `ABusVars`: no AppleTalk driver's variables yet [measured: `lowmem`,
     // $FFFFFFFF] (`managers::appletalk`).
     mac.set_long(0x2D8, 0xFFFF_FFFF);
-    mac.set_long(lowmem::APPL_LIMIT, stack_base - STACK);
-    mac.set_zone_end(FIRST_HEAP_END);
+    // The Memory Manager's own: `MinStack` $400, `DefltStack` $2000, the
+    // zones' flags nought [measured: the Mac's RAM]. Then the
+    // application's zone, as `InitApplZone` makes it, grown to where the
+    // Segment Loader leaves it as a program begins (`FIRST_ZONE_SIZE`).
+    mac.set_long(0x31E, 0x400);
+    mac.set_long(0x322, 0x2000);
+    mac.set_word(0x326, 0);
+    // `SegHiEnable` [measured: the Mac's RAM, $FF].
+    mac.set_byte(crate::managers::segment::SEG_HI_ENABLE, 0xFF);
+    mac.init_appl_zone(appl_zone, stack_base - STACK);
+    mac.grow_appl_zone_to(appl_zone + FIRST_ZONE_SIZE);
     mac.set_long(lowmem::CURRENT_A5, a5);
     mac.set_long(lowmem::CUR_STACK_BASE, stack_base);
     mac.set_long(lowmem::WINDOW_LIST, 0xFFFF_FFFF);
@@ -440,7 +452,9 @@ fn launch_at(
     mac.set_bytes(lowmem::CUR_AP_NAME, &pname);
     // `AppParmHandle`: the Finder's message (0, open) and its files (none)
     // [documented: Inside Macintosh II-57].
-    if let Some(h) = mac.new_handle_of(4, true) {
+    // In the System heap, where the Finder leaves it [measured: the Mac's
+    // RAM, $184E8].
+    if let Some(h) = mac.system_new_handle(4) {
         mac.set_long(APP_PARM_HANDLE, h);
     }
 

@@ -250,8 +250,7 @@ fn dispose(mac: &mut Mac, c: u32) -> Result<(), Stop> {
             mac.set_long(before + NEXT, next);
         }
     }
-    let block = mac.deref(c);
-    mac.heap.blocks.remove(&block);
+    mac.dispose_handle_of(c);
     Ok(())
 }
 
@@ -261,8 +260,7 @@ impl Mac {
     pub(crate) fn forget_controls(&mut self, w: u32) -> Result<(), Stop> {
         for c in self.controls(w) {
             self.call_cdef(c, DISPOSE, 0)?;
-            let block = self.deref(c);
-            self.heap.blocks.remove(&block);
+            self.dispose_handle_of(c);
         }
         self.set_long(w + CONTROL_LIST, 0);
         Ok(())
@@ -571,13 +569,13 @@ impl Mac {
             // The thumb: its limits from the definition procedure, given
             // the point pressed; dragged until the button comes up.
             let info = self
-                .allocate(18, true)
+                .scratch_allocate(18)
                 .ok_or_else(|| Stop::Unsupported("TrackControl: no room".into()))?;
             self.set_word(info, v as u16);
             self.set_word(info + 2, h as u16);
             self.call_cdef(c, THUMB, info)?;
             let (limit, slop, axis) = (self.rect(info), self.rect(info + 8), self.word(info + 16));
-            self.heap.blocks.remove(&info);
+            self.dispose_block(info);
             while self.button_down() {
                 self.idle(1)?;
             }

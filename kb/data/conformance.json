@@ -21,7 +21,7 @@
   "altscreen": {
     "functions": {
       "global": {
-        "agree": 12,
+        "agree": 13,
         "records": 13
       },
       "hook": {
@@ -109,6 +109,33 @@
     },
     "machine": "plus",
     "probe": "closescroll",
+    "system": "System 6.0.8"
+  },
+  "compact": {
+    "functions": {
+      "flags": {
+        "agree": 3,
+        "records": 3
+      },
+      "gap": {
+        "agree": 1,
+        "records": 3
+      },
+      "locked": {
+        "agree": 0,
+        "records": 1
+      },
+      "ptr": {
+        "agree": 0,
+        "records": 1
+      },
+      "purge": {
+        "agree": 3,
+        "records": 3
+      }
+    },
+    "machine": "plus",
+    "probe": "compact",
     "system": "System 6.0.8"
   },
   "controls": {
@@ -1098,7 +1125,7 @@
         "records": 1
       },
       "next": {
-        "agree": 7,
+        "agree": 8,
         "records": 9
       }
     },
@@ -2099,6 +2126,10 @@
         "agree": 1,
         "records": 1
       },
+      "heap": {
+        "agree": 1,
+        "records": 1
+      },
       "sys": {
         "agree": 1,
         "records": 1
@@ -2119,6 +2150,10 @@
   "sysmaphd": {
     "functions": {
       "app": {
+        "agree": 1,
+        "records": 1
+      },
+      "heap": {
         "agree": 1,
         "records": 1
       },

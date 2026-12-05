@@ -184,6 +184,7 @@ pub static KEPT: &[Kept] = &[
     y(os(0xA005, "_Status")),
     y(os(0xA01C, "_FreeMem")),
     y(os(0xA01D, "_MaxMem")),
+    y(os(0xA061, "_MaxBlock")),
     y(os(0xA01A, "_GetZone")),
     y(os(0xA040, "_ReserveMem")),
     y(os(0xA02D, "_SetApplLimit")),

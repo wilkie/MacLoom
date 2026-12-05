@@ -14,6 +14,9 @@ use crate::dispatch::{Answer, Args};
 use crate::mac::{Mac, Stop};
 use crate::managers::memory::LOCKED;
 
+/// `SegHiEnable`: `LoadSeg` moves a segment high before it locks it.
+pub(crate) const SEG_HI_ENABLE: u32 = 0xBB2;
+
 /// `_LoadSeg(segment)` (`$A9F0`).
 pub fn load_seg(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let segment = args.word(mac);
@@ -33,8 +36,16 @@ pub fn load_seg(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let Some(h) = found else {
         return Err(Stop::Unsupported(format!("_LoadSeg: no CODE {segment}")));
     };
-    let flags = mac.byte(h) | LOCKED;
-    mac.set_byte(h, flags);
+    // Unlocked, it is moved as high in the heap as it goes, where
+    // `SegHiEnable` says, then locked [read out: the Plus ROM's `LoadSeg`,
+    // $40F456].
+    if mac.byte(h) & LOCKED == 0 {
+        if mac.byte(SEG_HI_ENABLE) != 0 {
+            mac.move_handle_high(h);
+        }
+        let flags = mac.byte(h) | LOCKED;
+        mac.set_byte(h, flags);
+    }
     let base = mac.deref(h);
     if mac.word(base) == 0xFFFF {
         return Err(Stop::Unsupported(format!(
@@ -59,8 +70,8 @@ pub fn load_seg(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 /// `UnloadSeg(routineAddr)` (`$A9F1`): a segment let go -- `routineAddr` a
 /// routine's jump table entry, whose word before its `JMP` is its segment;
 /// each of that segment's entries made unloaded again, so the next call
-/// through one loads it anew [documented: Inside Macintosh II-59]. MacLoom
-/// keeps the segment's block; a Mac makes it purgeable.
+/// through one loads it anew [documented: Inside Macintosh II-59]; its
+/// block unlocked.
 pub fn unload_seg(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let routine = args.long(mac);
     let segment = mac.word(routine.wrapping_sub(2));
@@ -70,6 +81,9 @@ pub fn unload_seg(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let Some(h) = mac.resource(*b"CODE", segment as i16) else {
         return Ok(Answer::Nothing);
     };
+    // Unlocked, to move or be purged as its attributes say ($40F4F0).
+    let flags = mac.byte(h) & !LOCKED;
+    mac.set_byte(h, flags);
     let code = mac.deref(h) + 4;
     for at in mac.jump_table_entries() {
         if mac.word(at + 2) == 0x4EF9 && mac.word(at) == segment {

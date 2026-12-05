@@ -80,9 +80,7 @@ pub fn unload_scrap(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
     if (mac.word(SCRAP_STATE) as i16) > 0 {
         let h = mac.long(SCRAP_HANDLE);
         if h != 0 {
-            let p = mac.deref(h);
-            mac.heap.blocks.remove(&p);
-            mac.set_long(h, 0);
+            mac.dispose_handle_of(h);
         }
         mac.set_long(SCRAP_HANDLE, 0);
         mac.set_long(SCRAP_COUNT, 0);

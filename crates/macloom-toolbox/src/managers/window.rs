@@ -22,6 +22,8 @@ use crate::quickdraw::shapes;
 // Low-memory globals.
 const WINDOW_LIST: u32 = 0x9D6;
 const GRAY_RGN: u32 = 0x9EE;
+/// `SaveVisRgn`.
+const SAVE_VIS_RGN: u32 = 0x9F2;
 const DESK_PATTERN: u32 = 0xA3C;
 const DRAG_PATTERN: u32 = 0xA34;
 /// `DragGrayRgn`'s gray.
@@ -353,6 +355,9 @@ pub fn init_windows(mac: &mut Mac, _args: &mut Args) -> Result<Answer, Stop> {
     // System's patch goes on to; observed: Joliet Volume Access, which
     // relaunches without `InitCursor`, its arrow up on the Mac].
     mac.set_cursor_level((mac.cursor_level() + 1).min(0));
+    // `SaveVisRgn`, a region of its own, made last [read out: $411620].
+    let save = mac.new_region()?;
+    mac.set_long(SAVE_VIS_RGN, save);
     Ok(Answer::Nothing)
 }
 
@@ -589,11 +594,10 @@ fn dispose_in(mac: &mut Mac, w: u32, free: bool) -> Result<(), Stop> {
     }
     for at in [STRUC_RGN, CONT_RGN, UPDATE_RGN, VIS_RGN, CLIP_RGN] {
         let h = mac.long(w + at);
-        let block = mac.deref(h);
-        mac.heap.blocks.remove(&block);
+        mac.dispose_handle_of(h);
     }
     if free {
-        mac.heap.blocks.remove(&w);
+        mac.dispose_block(w);
     }
     if mac.the_port() == w {
         let wmgr = mac.long(lowmem::WMGR_PORT);
@@ -1474,9 +1478,7 @@ pub fn draw_new(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     mac.paint_behind_from(next, &area)?;
     mac.calc_vis();
     for h in [structure, content] {
-        let block = mac.deref(h);
-        mac.heap.blocks.remove(&block);
-        mac.set_long(h, 0);
+        mac.dispose_handle_of(h);
     }
     Ok(Answer::Nothing)
 }

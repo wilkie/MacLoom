@@ -89,6 +89,12 @@ Grounded by the corpus, the Mac Plus under System 6.0.8:
   ($9A, $D5, $FA, $FF ... two recordings apart), which no run can repeat.
   The Mac met an F-line word among them. MacLoom reads $FF throughout
   the IWM's space, and shows the Mac's alert [measured: `iospace` `far`].
+- [[measured]] A write anywhere from the ROM to the VIA's space --
+  $400000 to $DFFFFF: the ROM and its copies, the space past it, the
+  SCC's read and write spaces, the IWM's -- is lost, with no fault
+  [[probe:iowrite]]. AutoCat's start-up adds into the longs a table it
+  misreads names, these among them, and runs on to its address error;
+  MacLoom stopped at the first.
 - [[observed]] Unicycle's `NewPixPat` ($AA07) and `MakeRGBPat` ($AA0D) are
   `SndNewChannel` and `Count1Resources` on a Plus, called with its colour
   and saved registers for arguments: its return goes to $340002, the

@@ -21,14 +21,13 @@ use macloom_machine::lowmem;
 
 use crate::mac::{Mac, RETURN_ADDRESS, Stop, stub_address};
 use crate::managers::disk::SYSTEM_REFNUM;
+use crate::managers::resource::{RES_SYS_HEAP, resource_flags};
 use crate::traps::{OS_TABLE, Trap};
 
 /// `SysMapHndl`.
 const SYS_MAP_HNDL: u32 = 0xA54;
 /// `ResLoad`.
 const RES_LOAD: u32 = 0xA5E;
-/// A handle's flag: a resource's.
-const RESOURCE: u8 = 0x20;
 
 /// The maps in memory: each file's map handle, and where each of its
 /// resources' references and types' entries are in it.
@@ -118,6 +117,37 @@ impl Mac {
             }
         }
         self.res_maps.handles.push((refnum, h));
+    }
+
+    /// The resources a file's map marks `resPreload` (4) read in, in the
+    /// map's order, as the ROM's open does where `ResLoad` is true -- each
+    /// through `CheckLoad`'s entry, a program's patch included ($4134AE,
+    /// $414130) [read out: the Plus ROM; observed: `SimpleText`'s locked
+    /// `CODE` 1, read in low as its file opens, before the program runs].
+    pub(crate) fn preload(&mut self, refnum: u16) {
+        if self.byte(RES_LOAD) == 0 {
+            return;
+        }
+        let Some(mh) = self.map_handle(refnum) else {
+            return;
+        };
+        let p = self.deref(mh);
+        let types = p + u32::from(self.word(p + 24));
+        let mut marked = Vec::new();
+        for t in 0..=u32::from(self.word(types)) {
+            let e = types + 2 + 8 * t;
+            let kind = self.long(e).to_be_bytes();
+            let refs = types + u32::from(self.word(e + 6));
+            for i in 0..=u32::from(self.word(e + 4)) {
+                let r = refs + 12 * i;
+                if self.byte(r + 4) & 4 != 0 {
+                    marked.push((kind, self.word(r) as i16));
+                }
+            }
+        }
+        for (kind, id) in marked {
+            self.resource_in(kind, id, &[refnum]);
+        }
     }
 
     /// A file's map taken out of the chain and given up.
@@ -212,11 +242,16 @@ impl Mac {
 /// A2 a resource's reference in the map A4 names; its data read into its
 /// handle -- a new one where it has none -- where `ResLoad` is true, an
 /// empty handle where it is not; the handle in its reference and in A0.
+/// As the ROM's: a locked resource's room reserved low first, in the
+/// System heap for `resSysHeap`, and its master pointer's flags its
+/// attributes' ($414136-$4141CA). `ReserveMem` may move the map, so the
+/// reference is kept as an offset into it.
 pub fn check_load(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
     let (a2, a4) = (mac.cpu.registers.a[2], mac.cpu.registers.a[4]);
     let p = mac.deref(a4);
     let file = mac.word(p + 20);
-    let Some(&(kind, id)) = mac.res_maps.keys.get(&(file, a2.wrapping_sub(p))) else {
+    let offset = a2.wrapping_sub(p);
+    let Some(&(kind, id)) = mac.res_maps.keys.get(&(file, offset)) else {
         mac.cpu.registers.a[0] = 0;
         mac.cpu.registers.d[0] = (-192i32) as u32;
         return Ok(());
@@ -226,29 +261,41 @@ pub fn check_load(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
         .and_then(|f| f.get(macloom_rsrc::OsType(kind), id))
         .map(|r| r.data.clone())
         .unwrap_or_default();
+    let attributes = mac.byte(a2 + 4);
+    let system = attributes & RES_SYS_HEAP != 0;
     let load = mac.byte(RES_LOAD) != 0;
     let mut h = mac.long(a2 + 8);
     if h == 0 {
         h = if load {
-            let h = mac.new_handle_of(data.len() as u32, false).unwrap_or(0);
+            mac.reserve_for_resource(data.len() as u32, attributes);
+            let h = if system {
+                mac.system_new_handle(data.len() as u32)
+            } else {
+                mac.new_handle_of(data.len() as u32, false)
+            }
+            .unwrap_or(0);
             if h != 0 {
                 let b = mac.deref(h);
                 mac.set_bytes(b, &data);
+                mac.set_byte(h, resource_flags(attributes));
             }
             h
         } else {
             mac.new_master().unwrap_or(0)
         };
-        if h != 0 && load {
-            mac.set_byte(h, mac.byte(h) | RESOURCE);
+    } else if load && mac.deref(h) == 0 {
+        mac.reserve_for_resource(data.len() as u32, attributes);
+        if let Some(block) = mac.fill_handle(h, data.len() as u32, system) {
+            mac.set_bytes(block, &data);
+            mac.set_byte(h, resource_flags(attributes));
         }
-    } else if load
-        && mac.deref(h) == 0
-        && let Some(block) = mac.fill_handle(h, data.len() as u32, false)
-    {
-        mac.set_bytes(block, &data);
-        mac.set_byte(h, RESOURCE);
     }
+    // A2 and A3 follow the map where it moved, as the ROM's leave them
+    // ($414154, $4141A6, $4141B0).
+    let moved = mac.deref(a4);
+    let a2 = moved + offset;
+    mac.cpu.registers.a[2] = a2;
+    mac.cpu.registers.a[3] = mac.cpu.registers.a[3].wrapping_sub(p).wrapping_add(moved);
     mac.set_long(a2 + 8, h);
     if h != 0 {
         mac.resources.insert((kind, id, file), h);

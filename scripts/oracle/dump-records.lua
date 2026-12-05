@@ -282,8 +282,12 @@ end
 -- WRITE_LOG and WRITE_RANGE (for looking into a run by hand): each write
 -- to the addresses WRITE_RANGE names (`start-end`, hex), a line `ticks pc
 -- address data return` in WRITE_LOG -- the return address the one A6's
--- frame holds; at most 20000 lines.
+-- frame holds; at most 20000 lines. WRITE_PC (`start-end`, hex), where
+-- given, keeps the writes of code there alone.
 local write_log = os.getenv("WRITE_LOG")
+local pc_first, pc_last = string.match(os.getenv("WRITE_PC") or "", "(%x+)-(%x+)")
+pc_first = pc_first and tonumber(pc_first, 16)
+pc_last = pc_last and tonumber(pc_last, 16)
 if write_log then
   local mem = manager.machine.devices[":maincpu"].spaces["program"]
   local cpu = manager.machine.devices[":maincpu"]
@@ -298,6 +302,10 @@ if write_log then
     end
     write_tap = mem:install_write_tap(tonumber(first, 16), tonumber(last, 16), "write_log", function(offset, data, mask)
       if lines >= 20000 then
+        return
+      end
+      local pc = cpu.state["CURPC"].value & 0x00FFFFFF
+      if pc_first and (pc < pc_first or pc > pc_last) then
         return
       end
       lines = lines + 1

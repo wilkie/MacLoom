@@ -34,11 +34,6 @@ const BUF_PTR: u32 = 0x003F_A700;
 /// System heap [measured: `sysmap`, `sysmaphd` `zones`].
 const APPL_ZONE: u32 = 0x0002_3A4C;
 const APPL_ZONE_HD: u32 = 0x0002_5196;
-/// How far the zone reaches (`HeapEnd`, its `bkLim`, less `ApplZone`) as
-/// a program begins, before `MaxApplZone`: from the floppy, $28640; from
-/// the hard disk, $29D8A, its zone higher [measured: `lowmem`, `sysmap`
-/// and `sysmaphd` `heap`].
-const FIRST_ZONE_SIZE: u32 = 0x4BF4;
 /// `AppParmHandle`: the files the application was opened with.
 pub(crate) const APP_PARM_HANDLE: u32 = 0xAEC;
 /// The application's stack: 8 KiB below its globals, as `ApplLimit` is
@@ -146,6 +141,7 @@ fn launch_from_volume(
         mac.init_all_packs();
     }
     mac.install_map(crate::managers::disk::APP_REFNUM, &app_bytes);
+    mac.preload(crate::managers::disk::APP_REFNUM);
     mac.launch.path = app_path.to_vec();
     Ok(mac)
 }
@@ -436,15 +432,17 @@ fn launch_at(
     mac.set_long(0x2D8, 0xFFFF_FFFF);
     // The Memory Manager's own: `MinStack` $400, `DefltStack` $2000, the
     // zones' flags nought [measured: the Mac's RAM]. Then the
-    // application's zone, as `InitApplZone` makes it, grown to where the
-    // Segment Loader leaves it as a program begins (`FIRST_ZONE_SIZE`).
+    // application's zone, as `InitApplZone` makes it: 6K, grown only as
+    // the program's code is read in. (The probe's begins at $29D8A from
+    // the hard disk [measured: `sysmaphd` `heap`] by its own code's
+    // growth; AutoCat's stays at $2698A until its 67K `CODE` grows it by
+    // that much, a kilobyte rounded [observed: its `bkLim` written].)
     mac.set_long(0x31E, 0x400);
     mac.set_long(0x322, 0x2000);
     mac.set_word(0x326, 0);
     // `SegHiEnable` [measured: the Mac's RAM, $FF].
     mac.set_byte(crate::managers::segment::SEG_HI_ENABLE, 0xFF);
     mac.init_appl_zone(appl_zone, stack_base - STACK);
-    mac.grow_appl_zone_to(appl_zone + FIRST_ZONE_SIZE);
     mac.set_long(lowmem::CURRENT_A5, a5);
     mac.set_long(lowmem::CUR_STACK_BASE, stack_base);
     mac.set_long(lowmem::WINDOW_LIST, 0xFFFF_FFFF);

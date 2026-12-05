@@ -47,7 +47,12 @@ begins:
 - [[measured]] As `main` begins, the application zone ends $4BF4 above
   `ApplZone`, from floppy and hard disk alike ($28640 from a floppy), and
   `zcbFree` is $FC2 [[probe:sysmap]] [[probe:sysmaphd]]: the zone the
-  Segment Loader makes, grown once for the code it loads. `SegHiEnable`
+  Segment Loader makes, grown once for the code it loads. That growth is
+  the probe's own, not a size every program starts with: `InitApplZone`
+  makes 6K ($1800), and AutoCat's zone ends at $2698A until its 67K
+  CODE 1 grows it by just that, rounded to a kilobyte, to $3718A
+  ($41087C, its `bkLim` written) [observed]. MacLoom no longer grows
+  the zone at launch; a program's code grows it as it is read in. `SegHiEnable`
   ($BB2) is $FF, so `LoadSeg` moves each unlocked segment high
   (`MoveHHi`) before it locks it ($40F456); CODE 1 then lies at $2544C on
   both machines. `UnloadSeg` only unlocks ($40F4E0).
@@ -137,6 +142,13 @@ fresh implementation of what these do, cited by address.
   AppDisk's CODE 1 is left 3 KiB under its stack base, where an
   uninitialized local of AppDisk's has bit 3 set. That skips AppDisk's
   "requires System 7.0" alert.
+
+- [[read out]] The allocator's walk for a free block ($4106A2) joins each
+  free block to the free ones after it by their headers' sizes: a free
+  block whose header is nought is joined to itself for ever, and the Mac
+  hangs. Virtus VR writes nought over a block's header in its own heap as
+  it draws its first picture; MacLoom stops there (`Stop::Hang`) rather
+  than spin [observed].
 
 ## Implementation
 

@@ -104,7 +104,7 @@ impl Mac {
         h
     }
 
-    fn resource_in(&mut self, kind: [u8; 4], id: i16, chain: &[u16]) -> Option<u32> {
+    pub(crate) fn resource_in(&mut self, kind: [u8; 4], id: i16, chain: &[u16]) -> Option<u32> {
         let file = chain.iter().copied().find(|&r| {
             self.fork_of(r)
                 .is_some_and(|f| f.get(macloom_rsrc::OsType(kind), id).is_some())
@@ -127,6 +127,7 @@ impl Mac {
             }
             let data = self.resource_read(kind, id, file)?;
             let attributes = self.resource_attributes(kind, id, file);
+            self.reserve_for_resource(data.len() as u32, attributes);
             let block = self.fill_handle(h, data.len() as u32, attributes & RES_SYS_HEAP != 0)?;
             self.set_bytes(block, &data);
             self.set_byte(h, resource_flags(attributes));
@@ -156,6 +157,7 @@ impl Mac {
         }
         let data = self.resource_read(kind, id, file)?;
         let attributes = self.resource_attributes(kind, id, file);
+        self.reserve_for_resource(data.len() as u32, attributes);
         let h = if attributes & RES_SYS_HEAP != 0 {
             self.system_new_handle(data.len() as u32)?
         } else {
@@ -368,6 +370,7 @@ impl Mac {
                 .map(|r| r.data.clone())
                 .unwrap_or_default();
             let attributes = self.resource_attributes(kind, id, file);
+            self.reserve_for_resource(data.len() as u32, attributes);
             let Some(block) =
                 self.fill_handle(h, data.len() as u32, attributes & RES_SYS_HEAP != 0)
             else {
@@ -470,13 +473,13 @@ pub fn size_resource(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
 const ROM_ATTRIBUTES: u8 = 0x58;
 
 /// A resource's attribute: read into the System heap.
-const RES_SYS_HEAP: u8 = 0x40;
+pub(crate) const RES_SYS_HEAP: u8 = 0x40;
 
 /// A loaded resource's master pointer flags: the resource bit, and locked
 /// and purgeable as its attributes `resLocked` (16) and `resPurgeable`
 /// (32) have it [measured: `sysmap` `where` -- MBDF 0's $A0, KCHR 0's
 /// $60].
-fn resource_flags(attributes: u8) -> u8 {
+pub(crate) fn resource_flags(attributes: u8) -> u8 {
     let mut flags = RESOURCE;
     if attributes & 0x10 != 0 {
         flags |= crate::managers::memory::LOCKED;
@@ -762,6 +765,7 @@ fn open_res(mac: &mut Mac, name: &[u8], vref: i16) -> Answer {
     };
     mac.res_files.push((refnum, fork));
     mac.install_map(refnum, &bytes);
+    mac.preload(refnum);
     mac.set_word(CUR_MAP, refnum);
     mac.res_err(0);
     Answer::Word(refnum)

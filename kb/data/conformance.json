@@ -1011,6 +1011,17 @@
     "probe": "iospace",
     "system": "System 6.0.8"
   },
+  "iowrite": {
+    "functions": {
+      "write": {
+        "agree": 15,
+        "records": 15
+      }
+    },
+    "machine": "plus",
+    "probe": "iowrite",
+    "system": "System 6.0.8"
+  },
   "itemstyle": {
     "functions": {
       "style": {

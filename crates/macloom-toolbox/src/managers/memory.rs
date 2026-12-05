@@ -212,6 +212,10 @@ impl Mac {
     }
 }
 
+/// Why a run stops where the Mac's allocator would walk a heap for ever.
+const ZERO_FREE_BLOCK: &str =
+    "the heap has a free block of no size, which the Memory Manager walks for ever";
+
 // The ROM's routines.
 impl Mac {
     /// The first free block from the rover on that holds `phys` bytes,
@@ -230,6 +234,15 @@ impl Mac {
                     continue;
                 }
                 let mut size = self.size_of(a);
+                if size == 0 {
+                    // A free block of no size -- its header written over
+                    // with nought -- is joined to itself for ever: the
+                    // ROM's walk ($4106D2) never ends, and the Mac hangs
+                    // [read out; observed: Virtus VR's heap, nought at a
+                    // block's header as it draws its first picture].
+                    self.pending.get_or_insert(Stop::Hang(ZERO_FREE_BLOCK));
+                    return None;
+                }
                 loop {
                     let next = a + size;
                     if next >= lim || !self.is_free(next) {
@@ -1031,17 +1044,6 @@ impl Mac {
         self.init_zone_at(start, end, 64, 0);
         let lim = self.bk_lim(start);
         self.set_long(lowmem::HEAP_END, lim);
-    }
-
-    /// The application's zone grown to end at `end`, if it ends short of
-    /// it.
-    pub(crate) fn grow_appl_zone_to(&mut self, end: u32) {
-        let z = self.appl_zone();
-        let old = self.long(lowmem::HEAP_END) & MASK;
-        if end > old && end - old >= MIN_BLOCK {
-            self.set_long(lowmem::HEAP_END, end);
-            self.set_bk_lim(z, end);
-        }
     }
 
     /// A zone made from `start` to `limit` and made current ($40FF38).
@@ -1920,23 +1922,50 @@ pub fn get_zone(mac: &mut Mac, _flags: u8) -> Result<(), Stop> {
 /// `ReserveMem` (`$A040`): room for D0's bytes made low in the zone, and
 /// for a block of master pointers too where none are free ($41001E).
 pub fn reserve_mem(mac: &mut Mac, flags: u8) -> Result<(), Stop> {
-    let mut size = mac.cpu.registers.d[0];
+    let size = mac.cpu.registers.d[0];
     let err = match mac.trap_zone(flags) {
-        Some(z) => {
-            if mac.long(z + H_FST_FREE) == 0 {
-                let masters = i32::from(mac.word(z + MORE_MAST) as i16);
-                size = size.wrapping_add((masters * 4 + 8) as u32);
-            }
-            if mac.low_space(z, size).is_some() {
-                0
-            } else {
-                MEM_FULL
-            }
-        }
+        Some(z) => mac.reserve_low(z, size),
         None => 0,
     };
     mac.set_mem_err(err);
     Ok(())
+}
+
+impl Mac {
+    /// `ReserveMem`'s work in zone `z`: room for `size` bytes made low,
+    /// and for a block of master pointers too where none are free; 0 or
+    /// `memFullErr`.
+    pub(crate) fn reserve_low(&mut self, z: u32, mut size: u32) -> i16 {
+        if self.long(z + H_FST_FREE) == 0 {
+            let masters = i32::from(self.word(z + MORE_MAST) as i16);
+            size = size.wrapping_add((masters * 4 + 8) as u32);
+        }
+        if self.low_space(z, size).is_some() {
+            0
+        } else {
+            MEM_FULL
+        }
+    }
+
+    /// Before a locked resource is read in, room made for it low in its
+    /// zone -- the System's where it is the System heap's, else
+    /// `TheZone` -- as the Resource Manager calls `ReserveMem` [read out:
+    /// the Plus ROM, $414136-$414176; observed: `AutoCat`, its locked `CODE` 1
+    /// read in below its resource map, the map moved up].
+    pub(crate) fn reserve_for_resource(&mut self, size: u32, attributes: u8) {
+        if attributes & 0x10 == 0 {
+            return;
+        }
+        let z = if attributes & 0x40 != 0 {
+            SYS_HEAP
+        } else {
+            self.the_zone()
+        };
+        if self.real_zone(z) {
+            let err = self.reserve_low(z, size);
+            self.set_mem_err(err);
+        }
+    }
 }
 
 /// `SetApplLimit` (`$A02D`): `ApplLimit` and `HiHeapMark` moved to A0;

@@ -23,6 +23,24 @@ How resources are kept in memory, for the programs that look: the maps,
   heap; a loaded resource's master pointer flags are the resource bit
   ($20), locked ($80) for `resLocked` and purgeable ($40) for
   `resPurgeable` -- MBDF 0's $A0, KCHR 0's $60 [[probe:sysmap]].
+- [[read out]] Before it reads in a locked resource, the Resource Manager
+  calls `ReserveMem` for its size, in the System heap or `TheZone`
+  ($414136-$414176), so the block is made low and what is in the way is
+  moved up. AutoCat's locked CODE 1 (67K) lies just above the master
+  pointers on the Mac, its resource map moved above it; MacLoom put it
+  above the map until it did the same [observed].
+- [[read out]] Opening a file preloads, where `ResLoad` is true, each
+  resource its map marks `resPreload` (4), in the map's order, each
+  through `CheckLoad`'s table entry ($4134AE, $414130) -- so a program's
+  patch sees them. The application's own file is opened so as it
+  launches: SimpleText's locked CODE 1 is read in, reserved low, before
+  the program runs (the Mac's `ReserveMem` from $414176 comes before its
+  first `LoadSeg`) [observed: its trap log].
+- [[read out]] The ROM's `CheckLoad` reads the reference's attributes:
+  a locked resource's room reserved, `resSysHeap` in the System heap, the
+  master pointer's flags its attributes'. `ReserveMem` may move the map,
+  so it hands A2 and A3 back moved with it ($414154, $4141A6, $4141B0):
+  BBEdit Lite's patch calls it, then reads the handle through A2.
 - [[measured]] A new window's standard definition procedure, `WDEF` 0, is
   the ROM's (its master pointer's flags $20, not locked), not the System
   file's [[probe:sysmap]] -- `ROMMapInsert` puts the ROM's map ahead of the

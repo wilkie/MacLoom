@@ -1,0 +1,92 @@
+{
+  "probe": "iowrite",
+  "machine": "plus",
+  "source": {
+    "system": "System 6.0.8",
+    "systemSha256": "464ff9b8a55b0a8fe10d394b411f9c753fcd9d477c0d2f1118ce9927b19bee54",
+    "rom": "Mac Plus ROM v3 (Loud Harmonicas)",
+    "romChecksum": "4d1f8172",
+    "romSha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "host": "mame 0.264 (unknown), macplus",
+    "ram": "4M",
+    "keyboard": "M0110A (U.S.)",
+    "probeSha256": "41b8e5f6c38700f06cd6f24a3cf7e8109adfb12c3379539d803070eb5ae5886e"
+  },
+  "records": [
+    {
+      "function": "write",
+      "args": "400000",
+      "result": "lost"
+    },
+    {
+      "function": "write",
+      "args": "41A46C",
+      "result": "lost"
+    },
+    {
+      "function": "write",
+      "args": "420000",
+      "result": "lost"
+    },
+    {
+      "function": "write",
+      "args": "440000",
+      "result": "lost"
+    },
+    {
+      "function": "write",
+      "args": "4FFFFE",
+      "result": "lost"
+    },
+    {
+      "function": "write",
+      "args": "500000",
+      "result": "lost"
+    },
+    {
+      "function": "write",
+      "args": "57FFFE",
+      "result": "lost"
+    },
+    {
+      "function": "write",
+      "args": "600000",
+      "result": "lost"
+    },
+    {
+      "function": "write",
+      "args": "7FFFFE",
+      "result": "lost"
+    },
+    {
+      "function": "write",
+      "args": "A00000",
+      "result": "lost"
+    },
+    {
+      "function": "write",
+      "args": "BFFFFE",
+      "result": "lost"
+    },
+    {
+      "function": "write",
+      "args": "819FBE",
+      "result": "lost"
+    },
+    {
+      "function": "write",
+      "args": "800000",
+      "result": "lost"
+    },
+    {
+      "function": "write",
+      "args": "D19FBE",
+      "result": "lost"
+    },
+    {
+      "function": "write",
+      "args": "C00000",
+      "result": "lost"
+    }
+  ]
+}

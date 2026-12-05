@@ -128,8 +128,15 @@ impl Bus for MacBus {
         if self.ram.set_byte(address, value).is_some() {
             return Ok(());
         }
-        // The ROM takes writes and keeps nothing.
-        if self.rom_byte(address).is_some() {
+        // The ROM takes writes and keeps nothing, and so does all the
+        // space from it to the VIA's: its copies, the SCC's read and write
+        // spaces and the IWM's -- no fault, nothing read back [measured:
+        // `iowrite`; observed: AutoCat's start-up, which adds into longs
+        // a table it misreads names, the ROM's, the SCC's and the IWM's
+        // among them, and runs on].
+        if self.rom_byte(address).is_some()
+            || (ROM_BASE..0x00E0_0000).contains(&(address & 0x00FF_FFFF))
+        {
             return Ok(());
         }
         if let Some(r) = via_register(address) {

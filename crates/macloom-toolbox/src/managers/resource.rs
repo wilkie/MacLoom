@@ -384,12 +384,24 @@ impl Mac {
 }
 
 /// `GetResInfo(theResource, VAR theID, VAR theType, VAR name)` (`$A9A8`):
-/// its ID, type and name, from its file's map.
+/// its ID, type and name, from its file's map -- or the ROM's, for a
+/// resource MacLoom keeps in its ROM space (`rom_resource`): a font the
+/// Font Manager swaps in, Chicago 12, is `FONT` 12 [measured: `swapfont`].
 pub fn get_res_info(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let h = args.long(mac);
     let (id_at, type_at, name_at) = (args.long(mac), args.long(mac), args.long(mac));
-    let Some(&(kind, id, file)) = mac.resources.iter().find(|&(_, &v)| v == h).map(|(k, _)| k)
-    else {
+    let found = mac
+        .resources
+        .iter()
+        .find(|&(_, &v)| v == h)
+        .map(|(k, _)| *k)
+        .or_else(|| {
+            mac.rom_resources
+                .iter()
+                .find(|&(_, &v)| v == h)
+                .map(|(&(kind, id), _)| (kind, id, SYSTEM_REFNUM))
+        });
+    let Some((kind, id, file)) = found else {
         mac.res_err(RES_NOT_FOUND);
         return Ok(Answer::Nothing);
     };

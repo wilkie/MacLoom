@@ -145,6 +145,20 @@ every `CharWidth` for nine families at nine sizes, and 27 drawings.
   12 unscaled (ascent 13, widMax 16) and Times 72 at numer 4 (ascent 14,
   descent 5, widMax 18) with Times 12's handle -- not yet understood, and
   not done. What a family's `FOND` gives a style here is not measured.
+- [[read out]] The Font Manager reads the strike it swaps in -- an `NFNT`,
+  else a `FONT` -- with `ROMMapInsert` and `TmpResLoad` set (the
+  System's patch, $7FB6-$7FFC), and gives it a height table where
+  `fontType`'s bit 0 says it has none ($832A): the handle grown by a word
+  for each character from `firstChar` to two past `lastChar` (after the
+  width table, if bit 1 says there is one), bit 0 set, each word the
+  character's first row with ink (high byte) and how many rows on (low
+  byte), nought for one with no columns. Columns are looked at in 32-bit
+  windows; a window with no ink makes the word nought and ends the
+  character. The Plus ROM's one font is Chicago 12, which has its table
+  already (`fontType` $9001, its record at $41F28C); the rest are the
+  System file's, read into the heap [observed: Disk Copy's Geneva 9 --
+  2152 bytes in the System, 2594 in the Mac's heap, which MacLoom's now
+  matches byte for byte].
 - [[measured]] `InitDateCache` ($8204FFF8) answers noErr and fills its
   512 bytes: the clock's date as a `LongDateRec` at 2 (hour 0 to 23, then
   day of the week, day of the year, week of the year, pm), 1 January 1904

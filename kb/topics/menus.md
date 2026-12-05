@@ -86,6 +86,10 @@ the bar after it, and the whole screen after two. 32 records with
 - [[inferred]] `MenuSelect` sets `TopMenuItem` and `AtMenuBottom` to the
   menu's top and bottom before the `MDEF` draws it (the menus agree; the
   `menus` probe's, drawn without it, show its scroll arrow).
+- [[read out]] `NewMenu` (the System's, $1282E) and `GetMenu` (the
+  ROM's, $415FF2) ask for the `MDEF` with `ROMMapInsert` set: `MDEF` 0
+  is the ROM's, and takes nothing from the heap [observed: Disk Copy's
+  heap on the Mac, no `MDEF` in it, where MacLoom read the System's in].
 
 ## Implementation
 

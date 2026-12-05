@@ -243,8 +243,9 @@ end
 -- TRAP_LOG (for looking into a run by hand): the traps the program calls,
 -- once it is launched, as the ROM's dispatcher reads their addresses from
 -- the trap tables (the OS's at $400, the Toolbox's at $C00), a line
--- `ticks trap return` each in TRAP_LOG -- the return the caller's, from
--- the stack, for an OS trap; GetTrapAddress's reads among them.
+-- `ticks trap return d0 D0 a0 A0` each in TRAP_LOG -- the return the
+-- caller's, from the stack, for an OS trap; D0 and A0 as the dispatcher
+-- has them, an OS trap's arguments; GetTrapAddress's reads among them.
 local trap_log = os.getenv("TRAP_LOG")
 if trap_log then
   local mem = manager.machine.devices[":maincpu"].spaces["program"]
@@ -258,8 +259,8 @@ if trap_log then
       end
       lines = lines + 1
       local sp = cpu.state["SP"].value & 0x00FFFFFF
-      log:write(string.format("%d %04x %x\n", mem:read_u32(0x016A), trap_base + (offset - base) // 4,
-        mem:read_u32(sp + 16) & 0x00FFFFFF))
+      log:write(string.format("%d %04x %x d0 %x a0 %x\n", mem:read_u32(0x016A), trap_base + (offset - base) // 4,
+        mem:read_u32(sp + 16) & 0x00FFFFFF, cpu.state["D0"].value, cpu.state["A0"].value))
       log:flush()
     end
   end

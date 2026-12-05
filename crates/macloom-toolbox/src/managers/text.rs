@@ -23,6 +23,8 @@ const TX_SIZE: u32 = 74;
 const SP_EXTRA: u32 = 76;
 /// `FractEnable`: fractional widths on (`SetFractEnable`).
 const FRACT_ENABLE: u32 = 0xBF4;
+/// `ResLoad`.
+const RES_LOAD: u32 = 0xA5E;
 
 impl Mac {
     /// The font the current port draws in, and how it is scaled.
@@ -47,7 +49,108 @@ impl Mac {
                 .ok_or_else(|| Stop::Unsupported(format!("FONT {} unreadable", choice.id)))?;
             slot.insert(font);
         }
+        self.font_manager_reads(choice.id);
         Ok((choice, self.fonts[&choice.id].clone()))
+    }
+
+    /// The font's handle, as the Font Manager has it read whenever it
+    /// swaps a font in -- an `NFNT`, else a `FONT`, with `ROMMapInsert`
+    /// and `TmpResLoad` set ($7FB6-$7FFC in the System's patch) -- and
+    /// given a height table (`add_height_table`). Of the fonts, the Plus's
+    /// ROM has Chicago 12 alone, which needs none [read out: the ROM, its
+    /// one font record $41F28C]; the rest are the System file's, read
+    /// into the heap [observed: Disk Copy's Geneva 9, 2152 bytes in the
+    /// System, 2594 in the Mac's heap].
+    pub(crate) fn font_manager_reads(&mut self, id: i16) -> u32 {
+        const ROM_FONTS: [i16; 1] = [12];
+        let load = self.byte(RES_LOAD);
+        self.set_byte(RES_LOAD, 0xFF);
+        let h = if ROM_FONTS.contains(&id) {
+            self.rom_resource(*b"FONT", id)
+        } else {
+            self.resource(*b"NFNT", id)
+                .or_else(|| self.resource(*b"FONT", id))
+        }
+        .unwrap_or(0);
+        self.set_byte(RES_LOAD, load);
+        if h != 0 {
+            self.add_height_table(h);
+        }
+        h
+    }
+
+    /// A font record's height table, as the Font Manager adds one where
+    /// `fontType`'s bit 0 says it has none ($832A in the System's patch):
+    /// the handle grown by a word for each character from `firstChar` to
+    /// two past `lastChar` (after the width table, where bit 1 says there
+    /// is one), bit 0 set, and each character's word its first row with
+    /// ink (high byte) and how many rows on (low byte), nought where it
+    /// has no columns. Its columns are looked at in 32-bit windows from
+    /// the word it begins in; a window with no ink makes the word nought
+    /// and ends the character. The table's last word is not written.
+    fn add_height_table(&mut self, h: u32) {
+        let p = self.deref(h);
+        if p == 0 || p >= 0x40_0000 {
+            return;
+        }
+        let font_type = self.word(p);
+        if font_type & 1 != 0 {
+            return;
+        }
+        let count = u32::from(self.word(p + 4).wrapping_sub(self.word(p + 2)).wrapping_add(3)) * 2;
+        let high = self.word(p + 10) as i16;
+        let ow_t_loc = if high > 0 { u32::from(high as u16) << 16 } else { 0 }
+            | u32::from(self.word(p + 16));
+        let ow_table = ow_t_loc.wrapping_add(8).wrapping_mul(2);
+        let locations = ow_table.wrapping_sub(count);
+        let (mut table, mut size) = (ow_table + count, ow_table + 2 * count);
+        if font_type & 2 != 0 {
+            table += count;
+            size += count;
+        }
+        if self.resize_handle(h, size) != 0 {
+            return;
+        }
+        let p = self.deref(h);
+        self.set_word(p, font_type | 1);
+        let rows = u32::from(self.word(p + 14));
+        let row_bytes = u32::from(self.word(p + 24)) * 2;
+        let left = |bits: i32| -> u32 {
+            if bits <= 0 { 0 } else { (0xFFFF_u32 << (16 - bits.min(16))) & 0xFFFF }
+        };
+        for i in 0..count / 2 - 1 {
+            let at = p + locations + 2 * i;
+            let mut column = self.word(at);
+            let mut width = i32::from(self.word(at + 2).wrapping_sub(column) as i16);
+            let (mut first, mut past) = if width == 0 { (0, 0) } else { (0xFFu8, 0u8) };
+            while width != 0 {
+                let window = p + 26 + u32::from(column >> 4) * 2;
+                let bit = i32::from(column & 15);
+                let mut mask = (0xFFFF_u32 >> bit) << 16;
+                column = column.wrapping_add((16 - bit) as u16);
+                width -= 16 - bit;
+                if width < 0 {
+                    mask &= left(width + 16) << 16;
+                } else if width > 0 {
+                    mask |= left(width.min(16));
+                    width -= 16;
+                    column = column.wrapping_add(16);
+                }
+                let ink = |mac: &Mac, r: u32| mac.long(window + r * row_bytes) & mask != 0;
+                let Some(top) = (0..rows).find(|&r| ink(self, r)) else {
+                    (first, past) = (0, 0);
+                    break;
+                };
+                first = first.min(top as u8);
+                let bottom = (0..rows).rev().find(|&r| ink(self, r)).map_or(0, |r| r + 1);
+                past = past.max(bottom as u8);
+                if width <= 0 {
+                    break;
+                }
+            }
+            self.set_byte(p + table + 2 * i, first);
+            self.set_byte(p + table + 2 * i + 1, past.wrapping_sub(first));
+        }
     }
 
     /// A character's advance, scaled to the size asked, with the style's
@@ -725,10 +828,7 @@ pub fn fm_swap_font(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
         .unwrap_or_default();
     let font = Font::parse(&data)
         .ok_or_else(|| Stop::Unsupported(format!("FONT {} unreadable", choice.id)))?;
-    let handle = mac
-        .resource(*b"NFNT", choice.id)
-        .or_else(|| mac.resource(*b"FONT", choice.id))
-        .unwrap_or(0);
+    let handle = mac.font_manager_reads(choice.id);
     // The style bits' additions, as the ROM adds them.
     let mut fields = [0u8; 7];
     let table = mac.bytes(0x9B6, 24);

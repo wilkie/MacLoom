@@ -387,6 +387,22 @@ fn init_menu_list(mac: &mut Mac) -> Result<(), Stop> {
 
 /// `NewMenu(menuID, menuTitle): MenuHandle` (`$A931`): no items, every one
 /// enabled, its size not yet known (-1) [measured: `menus` `menu`], drawn by
+impl Mac {
+    /// A menu's definition procedure, as `NewMenu` and `GetMenu` ask for
+    /// it, with `ROMMapInsert` set ($1282E, the System's `NewMenu`; the
+    /// ROM's `GetMenu` at $415FF2): `MDEF` 0 the ROM's, taking nothing
+    /// from the heap [observed: Disk Copy's heap, no `MDEF` in it]; any
+    /// other the program's or the System's.
+    fn menu_definition(&mut self, id: i16) -> u32 {
+        if id == 0 {
+            self.rom_resource(*b"MDEF", 0)
+        } else {
+            self.resource(*b"MDEF", id)
+        }
+        .unwrap_or(0)
+    }
+}
+
 /// `MDEF` 0.
 pub fn new_menu(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let id = args.word(mac);
@@ -394,7 +410,7 @@ pub fn new_menu(mac: &mut Mac, args: &mut Args) -> Result<Answer, Stop> {
     let m = mac
         .new_handle_of(MENU_DATA + 1 + title.len() as u32 + 1, true)
         .ok_or_else(|| Stop::Unsupported("NewMenu: no room".into()))?;
-    let mdef = mac.resource(*b"MDEF", 0).unwrap_or(0);
+    let mdef = mac.menu_definition(0);
     let p = mac.deref(m);
     mac.set_word(p, id);
     mac.set_word(p + MENU_WIDTH, 0xFFFF);
@@ -981,7 +997,7 @@ fn get_menu_at(mac: &mut Mac, id: i16) -> Result<u32, Stop> {
     let proc = mac.long(p + MENU_PROC);
     // Already made a menu: the resource is loaded once.
     if proc & 0x00FF_0000 == 0 && proc >> 16 == u32::from(mdef_id as u16) {
-        let mdef = mac.resource(*b"MDEF", mdef_id).unwrap_or(0);
+        let mdef = mac.menu_definition(mdef_id);
         let p = mac.deref(m);
         mac.set_long(p + MENU_PROC, mdef);
         // Sized by its `MDEF` as it is loaded: the resource's own size is

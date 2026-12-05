@@ -59,7 +59,12 @@ every `CharWidth` for nine families at nine sizes, and 27 drawings.
   `teachtext-da-alarm`]. In `srcOr`, `srcXor` and `srcBic` the glyphs'
   black alone. The box is the font's ascent and descent whatever the
   glyphs reach, plain or bold: Geneva 9, 12 and 14, Chicago, Times,
-  Monaco, and New York (absent, drawn in Geneva) [[probe:textcopy]].
+  Monaco, and New York (absent, drawn in Geneva) [[probe:textcopy]]. A
+  line's box covers what the line above it left there: Geneva 14's `y`
+  reaches three rows below its baseline and loses the fourth to the line
+  15 below (`pair`). [[observed]] On the Mac the Absynth manual's heading
+  keeps that row: it is drawn again after the line under it ($40A554 at
+  tick 444, the line's box at 416), a pass MacLoom's run does not make.
 - [[measured]] A family the System lacks -- New York (2) on the oracle's
   disk -- is drawn in Geneva, its metrics, widths and glyphs, every style
   [[probe:styles14]].

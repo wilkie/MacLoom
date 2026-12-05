@@ -2329,6 +2329,10 @@
       "box": {
         "agree": 10,
         "records": 10
+      },
+      "pair": {
+        "agree": 3,
+        "records": 3
       }
     },
     "machine": "plus",

@@ -5,6 +5,11 @@
  *
  * * `box` args `family-size-face-string`: for each row 0 to 39 with any
  *   white, `row:first-last`, joined by spaces; then the pen's h.
+ * * `pair` args the first line's `family-size-face`: on white, "Absynth?"
+ *   in it at (4, 16), then "computers" in New York 12 plain at (4, 31),
+ *   both in srcCopy, as the Absynth manual's eDOC draws a heading and the
+ *   line under it: for each row 14 to 22, the black pixels' columns, from
+ *   4 to 40, as a string of 0s and 1s.
  */
 
 #include "probe.h"
@@ -73,6 +78,40 @@ static void one(short family, short size, short face, const char *s)
     probe("box", probeArgs, probeResult);
 }
 
+static void pair(short family, short size, short face)
+{
+    short y, x;
+    char *p;
+
+    FillRect(&all, &qd.white);
+    TextMode(srcCopy);
+    TextFont(family);
+    TextSize(size);
+    TextFace(face);
+    MoveTo(4, 16);
+    DrawString("\pAbsynth?");
+    TextFont(2);
+    TextSize(12);
+    TextFace(0);
+    MoveTo(4, 31);
+    DrawString("\pcomputers");
+
+    p = probeNumber(probeArgs, family);
+    *p++ = '-';
+    p = probeNumber(p, size);
+    *p++ = '-';
+    p = probeNumber(p, face);
+    *p = '\0';
+    p = probeResult;
+    for (y = 14; y <= 22; y++) {
+        for (x = 4; x <= 40; x++)
+            *p++ = white(x, y) ? '0' : '1';
+        *p++ = ' ';
+    }
+    *p = '\0';
+    probe("pair", probeArgs, probeResult);
+}
+
 int main(void)
 {
     probeInitToolbox();
@@ -99,6 +138,9 @@ int main(void)
     one(20, 12, 0, "Absynth");
     one(4, 9, 0, "Absynth");
     one(2, 12, 0, "Absynth");
+    pair(2, 14, 5);
+    pair(2, 14, 0);
+    pair(3, 14, 0);
 
     ClosePort(&port);
     probeEnd();

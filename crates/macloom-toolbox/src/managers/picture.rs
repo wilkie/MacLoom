@@ -263,7 +263,22 @@ impl Mac {
         let frame = rect_at(pic, 2)?;
         let port = self.the_port();
         let saved = self.bytes(port + 32, 56);
-        self.call_with(0xA89E, &[])?; // PenNormal
+        // The port as a picture starts from, whatever the program left in
+        // it: bkPat white, fillPat black, the pen at (0, 0), 1 by 1,
+        // patCopy, black; txFont, txFace and txSize nought, txMode srcOr,
+        // no spExtra; black on white (the System's `DrawPicture`,
+        // $AFA4-$AFD6) [observed: Absynth's manual, its text drawn in
+        // srcOr from a picture played in a port left in srcCopy].
+        let mut start = vec![0u8; 56];
+        start[8..16].fill(0xFF); // fillPat
+        start[20..24].copy_from_slice(&[0, 1, 0, 1]); // pnSize
+        start[24..26].copy_from_slice(&8u16.to_be_bytes()); // pnMode
+        start[26..34].fill(0xFF); // pnPat
+        start[34..36].copy_from_slice(&saved[34..36]); // pnVis kept
+        start[40..42].copy_from_slice(&1u16.to_be_bytes()); // txMode
+        start[48..52].copy_from_slice(&33u32.to_be_bytes()); // fgColor
+        start[52..56].copy_from_slice(&30u32.to_be_bytes()); // bkColor
+        self.set_bytes(port + 32, &start);
         let mut play = Play {
             map: Map {
                 frame,

@@ -177,8 +177,9 @@ Probed by [[probe:dlgte]]:
   `apple-campus-installer-...`, the same every pixel].
 - [[measured]] With no edit item the record's view and destination are
   the port's rect, and its text a handle the Dialog Manager gave up --
-  whose master pointer the next item's control took. Known gap
-  (`dlgte:te`): MacLoom's heap does not reuse master pointers.
+  whose master pointer the next item's control took. MacLoom now gives
+  it up as the ROM does, and the master pointer is reused the same way:
+  20 of 20 records agree.
 - [[documented]] `ParamText` keeps its strings as handles in `DAStrings`
   ($AA0), where programs read them (the Campus Installer substitutes
   `^0` itself) [Inside Macintosh I-421]. `HideDItem` and `ShowDItem` add

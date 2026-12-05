@@ -62,9 +62,11 @@ every `CharWidth` for nine families at nine sizes, and 27 drawings.
   Monaco, and New York (absent, drawn in Geneva) [[probe:textcopy]]. A
   line's box covers what the line above it left there: Geneva 14's `y`
   reaches three rows below its baseline and loses the fourth to the line
-  15 below (`pair`). [[observed]] On the Mac the Absynth manual's heading
-  keeps that row: it is drawn again after the line under it ($40A554 at
-  tick 444, the line's box at 416), a pass MacLoom's run does not make.
+  15 below (`pair`). [[observed]] The Absynth manual's heading keeps
+  that row on the Mac because its page is a picture, and `DrawPicture`
+  starts the port in `srcOr`. The line under the heading is drawn with
+  no white box, though the program left the port in `srcCopy` (see
+  pictures).
 - [[measured]] A family the System lacks -- New York (2) on the oracle's
   disk -- is drawn in Geneva, its metrics, widths and glyphs, every style
   [[probe:styles14]].

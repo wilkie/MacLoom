@@ -51,6 +51,18 @@ Plus under System 6.0.8, all 44 of its records agreeing (ovals:
 
 ## Pictures
 
+- [[read out]] `DrawPicture` (the System's, $AEDC) saves the port's first
+  108 bytes and starts it fresh ($AFA4-$AFD6):
+  - `bkPat` white and `fillPat` black;
+  - the pen at (0, 0), 1 by 1, `patCopy` and black, with `pnVis` kept;
+  - `txFont`, `txFace` and `txSize` nought, `txMode` `srcOr`, no
+    `spExtra`;
+  - black on white.
+
+  It puts the port back after. Text in a picture with no mode opcode is
+  drawn in `srcOr` [observed: the Absynth manual's page, played in a port
+  left in `srcCopy`, keeps the heading's descender over the line under
+  it, as MacLoom now does].
 - [[measured]] `DrawPicture` draws nothing until the picture's clip
   region opcode ($01): the clip starts empty. The region, mapped as the
   frame to the destination, is then the clip, within the port's own; the

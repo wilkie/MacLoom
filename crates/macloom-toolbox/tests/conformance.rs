@@ -156,10 +156,6 @@ const KNOWN_GAPS: &[(&str, &str)] = &[
         "rgnlines:path",
         "a path not closed (`open`): each line marks its own two ends as well, which a closed path cancels at every corner; one not closed leaves them, and the Mac's region never closes -- its last row the line's end, its box the ends' box (10..40). MacLoom's bands cannot hold a region that never closes, and cover the same pixels within the box: 14 of 15 records",
     ),
-    (
-        "dlgte:te",
-        "a dialog with no edit item: the Mac's record keeps a handle the Dialog Manager gave up, whose master pointer item 1's control then took -- its hText that control, its length after TECalText the control's 43 bytes; MacLoom's heap does not reuse master pointers, and its record keeps its own empty text: 16 of 20 records",
-    ),
     // The File Manager on a volume (`managers::disk`).
     (
         "vinfohd:vinfo",

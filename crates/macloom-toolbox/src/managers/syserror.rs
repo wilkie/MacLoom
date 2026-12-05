@@ -109,17 +109,18 @@ impl Mac {
             return Ok(());
         };
         let saved_regs = self.cpu.registers.clone();
-        // QuickDraw's globals, which a port is made from: the program's,
-        // or -- where it has none yet -- the handler's own, as the ROM's
-        // has [observed: the Fallout character editor's address error,
-        // before its `InitGraf`].
-        let a5 = self.cpu.registers.a[5];
-        if a5 == 0 || self.long(a5) == 0 {
-            let world = self.scratch(&[0; 4 + 206])?;
-            self.set_long(world, world + 4 + 202);
-            self.cpu.registers.a[5] = world;
-            self.call_with(0xA86E, &[P::L(world + 4 + 202)])?; // InitGraf
-        }
+        // QuickDraw's globals, which a port is made from: always the
+        // handler's own, A5 pointed at them, `InitGraf` called on them,
+        // `QDExist` ($8F3) kept as it was -- never the program's, which
+        // before its own `InitGraf` may be anything [read out: the Plus
+        // ROM, $401234; observed: the Fallout character editor's address
+        // error, and AutoCat's, its A5 world unpacked but not yet set up].
+        let world = self.scratch(&[0; 4 + 206])?;
+        self.set_long(world, world + 4 + 202);
+        self.cpu.registers.a[5] = world;
+        let qd_exist = self.byte(0x8F3);
+        self.call_with(0xA86E, &[P::L(world + 4 + 202)])?; // InitGraf
+        self.set_byte(0x8F3, qd_exist);
         let records = records(&dsat);
         let find = |rid: i16| {
             records

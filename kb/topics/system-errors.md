@@ -46,6 +46,13 @@ Grounded by the corpus, the Mac Plus under System 6.0.8:
   pattern inside the screen's rounded rectangle, black outside, no menu
   bar, the arrow cursor showing (hidden at launch, shown by the alert's
   `ShowCursor`) -- which MacLoom now paints at launch.
+- [[read out]] The handler always draws with its own QuickDraw globals,
+  never the program's (the Plus ROM, $401234). It points A5 just under SP
+  and calls `InitGraf` there, keeping `QDExist` ($8F3) as it was. It
+  draws in a port of its own. AutoCat's address error comes after its
+  start-up has filled its A5 world but before its `InitGraf`, so the
+  program's globals there are garbage. MacLoom now draws the alert the
+  same way.
 - [[observed]] A package the System has not (`_Pack8`, Apple events, on
   6.0.8) is the handler's error 17 and the package's number: 25, whose
   text is "out of memory" (Slippy). MacLoom answers 4, 5 and 7 itself, as

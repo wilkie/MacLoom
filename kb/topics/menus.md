@@ -87,9 +87,11 @@ the bar after it, and the whole screen after two. 32 records with
   menu's top and bottom before the `MDEF` draws it (the menus agree; the
   `menus` probe's, drawn without it, show its scroll arrow).
 - [[read out]] `NewMenu` (the System's, $1282E) and `GetMenu` (the
-  ROM's, $415FF2) ask for the `MDEF` with `ROMMapInsert` set: `MDEF` 0
-  is the ROM's, and takes nothing from the heap [observed: Disk Copy's
-  heap on the Mac, no `MDEF` in it, where MacLoom read the System's in].
+  ROM's, $415FF2) ask for the `MDEF` with `ROMMapInsert` set, but the
+  System's `ROv#` 117 -- the ROM resources it overrides on ROM version
+  $75, the Plus's: `DRVR` 2, `MBDF` 0 and `MDEF` 0 -- makes `MDEF` 0 the
+  System file's, read into the heap [observed: Disk Copy's heap on the
+  Mac, the System's 3602-byte `MDEF` 0 in it].
 
 ## Implementation
 
